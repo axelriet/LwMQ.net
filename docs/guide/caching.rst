@@ -2,202 +2,88 @@
 In-Memory LRU Caching
 #####################
 
-High-performance, concurrent LRU caches for C and C++ applications.
+LwMQ supplies a regular cache and a segmented cache. Both store entries under
+128-bit keys and use least-recently-used (LRU) replacement. Larger regular
+caches can use approximate recent-use order. Applications must accept the
+eviction of any entry when the cache needs capacity. Both caches support
+optional TTL policies, read-through callbacks, compression, and encryption.
+The regular cache can store byte buffers or reference-counted COM objects.
 
-LwMQ provides two powerful in-memory LRU caching solutions:
+Choosing a Cache
+================
 
-* **Regular Cache** — Excellent for low-to-moderate contention workloads.
-* **Segmented Cache** — Designed for extreme concurrency and massive scale (hundreds of millions of operations per second on server hardware).
+Start with a regular cache. Consider a segmented cache for concurrent
+workloads. Segmentation divides the available capacity. An uneven key
+distribution can make one segment evict entries when another segment has
+free capacity. Select the segment count from measurements of the workload.
+See :doc:`../api/segmented-cache` for configuration limits.
 
-Both support **zero-allocation steady-state** operation, **TTL eviction**, **safe read-through** with tombstone protection, optional **compression** (LZ4 or Intel QAT), and **AES-256-GCM encryption** with per-entry entropy.
+Keys
+====
 
-When to Use Each Cache
-======================
+Supply an ``LMQ_KEY`` directly, generate one with ``LmqMakeRfc4122Key()``,
+or derive one with ``LmqStringToKey()`` or ``LmqBytesToKey()``. Hash-derived
+keys can collide. If two items have the same key, adding the second replaces
+the first. The application must decide whether this collision risk is
+acceptable.
 
-.. list-table::
-   :header-rows: 1
-
-   * - Use Case
-     - Recommended Cache
-     - Why
-   * - Low-to-moderate threading (≤8-16 threads)
-     - Regular Cache
-     - Simpler, lower overhead
-   * - Heavy multithreading + high contention
-     - **Segmented Cache**
-     - Direct bit partitioning eliminates global lock contention
-   * - Millions to hundreds of millions ops/sec
-     - **Segmented Cache**
-     - Scales with cores and memory bandwidth
-   * - Predictable memory usage / embedded / real-time
-     - Both
-     - Custom huge-block allocator + inline small data
-   * - AI inference, session stores, hot data layers
-     - Both (with read-through)
-     - Safe single backfill + tombstone protection
-
-Key Concepts
-============
-
-Direct Bit-Based Partitioning (Segmented Cache)
-----------------------------------------------------
-You control partitioning by designating 1–10 bits from your 128-bit keys. This provides **direct, zero-overhead indexing** into 2–1024 independent segments. Each segment maintains its own LRU list, dramatically reducing contention under heavy concurrency.
-
-**Requirement**: Supply well-distributed keys (e.g., RFC 4122 GUIDs or high-quality hashes). Poor distribution leads to hot segments.
-
-Read-Through with Tombstone Protection
---------------------------------------
-On a cache miss when using a callback:
-
-* The cache inserts a **tombstone** (placeholder) protected by a per-entry lock.
-* Exactly **one** thread performs the backfill.
-* Other threads wait efficiently on the same key.
-* The entry is protected from eviction while the backfill is in progress.
-
-This eliminates the thundering herd problem without locking the entire cache or segment.
-
-Memory Management
------------------
-* Allocates one or more large virtual memory block(s) upfront.
-* Uses a custom fixed-size allocator inside the block(s) → **zero runtime allocations** in steady state (especially when storing small values inline).
-* Supports runtime extension via additional extents.
-* Capable of handling terabytes of cached data.
-
-Security & Efficiency Features
-------------------------------
-* Per-entry AES-GCM encryption with additional entropy.
-* LZ4 (fast), Deflate, or hardware-accelerated Deflate (Intel QAT) compression.
-* TTL-based eviction (checked on access).
-
-Quickstart Example
-==================
-
-.. code-block:: cpp
-
-    #include <api-lwmq-cache.h>
-
-    LMQ_KEY Key{};
-    SIZE_T DataSize{};
-    LMQ_CACHE Cache{};
- 
-    //
-    // Prepare cache parameters for 1 million slots.
-    //
-
-    constexpr LMQ_CACHEPARAMETERS Parameters
-    {
-        sizeof(LMQ_CACHEPARAMETERS),
-        LMQ_CACHETYPE_DATA_CACHE,
-        LMQ_CACHEFLAGS_NONE,
-        1'000'000
-    };
-
-    //
-    // Create one key.
-    //
-
-    LmqMakeRfc4122Key(&Key);
-
-    //
-    // Create the cache.
-    //
-
-    LmqCreateCache(&Parameters,
-                   &Cache);
-
-    //
-    // Add one entry.
-    //
-
-    LmqAddCacheEntry(Cache,
-                     &Key,
-                     Data,
-                     Length,
-                     LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY,
-                     LMQ_CACHEENTRY_FLAGS_NONE,
-                     0.0f);
-
-    //
-    // Existence test: lookup one entry.
-    //
-
-    LmqLookupCacheEntry(Cache,
-                        &Key,
-                        &DataSize);
-
-    //
-    // Retrieve one entry.
-    //
-
-    LmqRetrieveCacheEntry(Cache,
-                          &Key,
-                          Data,
-                          &DataSize,
-                          LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY,
-                          nullptr);
-
-    //
-    // Delete an entry.
-    //
-
-    LmqRemoveCacheEntry(Cache,
-                        &Key);
-
-    //
-    // Destroy the cache.
-    //
-
-    LmqDestroyCache(&Cache);
-
-Best Practices
-==============
-
-Key Selection
--------------
-
-* Prefer **GUIDs** created with ``LmqMakeRfc4122Key()`` — no hashing required at lookup time.
-* For strings or binary data, use ``LmqStringToKey()`` or ``LmqBytesToKey()``.
-* For Segmented Cache, choose partition bits from high-entropy positions in the key.
-
-Choosing Segment Count (Segmented Cache)
-----------------------------------------
-
-* Start with **256** or **512** segments on high-core-count servers.
-* More segments = better scalability, slightly higher memory overhead.
-* Fewer segments = more contention.
+For segmented caches, select key bits with a reasonably uniform distribution.
+See :doc:`../api/segmented-cache` for key types and partition parameters.
 
 Read-Through Callbacks
-----------------------
+======================
 
-* Keep callbacks reasonably fast.
-* The cache protects the entry (via tombstone) during the callback.
+With read-through enabled, a miss can call an application callback to fill
+the entry. Concurrent requests for the same missing key are coordinated.
+Operations on that key wait for the active fill. Operations on other keys
+can proceed. A failed fill reports its callback error to the callers that
+waited for it. A later operation can try a new fill when the error was not
+cached. Keep callbacks short and follow their lifetime and error-handling
+rules. Avoid waiting in a fill for work that itself needs the pending key.
 
-Performance Tips
-----------------
+Memory, Compression, and Encryption
+===================================
 
-* Use small inline data when possible.
-* Enable Hardware Lock Elision (HLE) where supported by the CPU.
-* Pre-size the cache appropriately to minimize extent allocations.
-* Monitor performance with ``LmqGetCacheMetrics()``.
+Set entry capacity and data limits for the application's memory budget.
+``MaxCacheDataSizeGB`` is a soft limit on cached data. Account for cache
+metadata separately. Observe process memory use as well as
+cache metrics when choosing these settings.
 
-Performance Characteristics
-===========================
+Compression options include LZ4, Deflate, and Intel QAT Deflate where the build,
+hardware, and drivers support it. Compression can reduce memory use but adds
+CPU cost. Measure with representative values.
 
-* **Regular Cache**: Multi-million ops/sec even under moderate contention.
-* **Segmented Cache**: Tens of millions ops/sec on laptops; **hundreds of millions** on multi-socket servers with sufficient memory bandwidth.
-* Near-linear scaling with cores when keys are well-distributed.
-* Predictable low latency (no background threads or global locks).
+Use process and resource permissions to control access to the cache.
+Encryption options and authentication behavior depend on entry size. Some
+small entries use encryption without authentication. See :doc:`../api/caching`
+for entropy requirements and failure behavior.
 
-Limitations & Considerations
-============================
+TTL measures elapsed time, including sleep and hibernation. Changes to the
+system date or time leave the expiry interval unchanged. Expiration is
+checked during cache operations. Expired entries can remain allocated until
+further cache activity removes them.
 
-* Keys are 128-bit values. Collision risk is extremely low but present if using weak hashing.
-* Segmented Cache requires well-distributed keys for optimal load balancing.
-* Encryption and compression add CPU overhead (valuable trade-off for memory/IO-bound workloads).
-* The cache is passive: eviction and TTL checks occur on access.
+Large retrievals can delay concurrent cache modifications. Include value
+sizes and mixed reads and writes when measuring a shared cache. See
+:doc:`../api/caching` for retrieval and callback concurrency contracts.
 
-Next Steps
-==========
+Cache Example
+=============
 
-* Full **API Reference** → :doc:`/api/caching`
-* Advanced topics: memory extents, metrics, custom allocators (see API documentation)
+The ``MiniCache`` sample creates a byte-buffer cache, adds an entry, retrieves
+it, and removes it. It checks operation results and releases the cache on
+exit. ``SegCache`` and ``ExpiringCache`` show segmented access and TTL use.
+See :doc:`samples` for build and run instructions.
+
+Sizing and Observation
+======================
+
+Measure in **Release** builds with representative keys, hit rates, value
+sizes, concurrency, and segment counts. Repeatedly retrieving one key does
+not represent every workload.
+
+To collect cache metrics, set ``LMQ_CACHEFLAGS_MAINTAIN_METRICS``. Then
+query ``LmqGetCacheMetrics()`` or ``LmqGetSegmentedCacheMetrics()``.
+Metrics collection has a cost. Use it only when you need the information.
+
+See :doc:`../api/caching` and :doc:`../api/segmented-cache` for the APIs.

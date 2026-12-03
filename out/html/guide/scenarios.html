@@ -1,0 +1,1138 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Scenarios &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Advanced Application Architecture Patterns" href="scenario-patterns.html" />
+    <link rel="prev" title="Why LwMQ?" href="why-lwmq.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Application Scenarios</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ai-workers-in-vms-without-networking">AI Workers in VMs Without Networking</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shared-commands-for-isolated-workers">Shared Commands for Isolated Workers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#html-and-document-rendering-workers">HTML and Document Rendering Workers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#file-inspection-in-a-vm-without-networking">File Inspection in a VM Without Networking</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#node-management-and-diagnostic-collection">Node Management and Diagnostic Collection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-vm-service-bus-with-a-host-audit-collector">A VM Service Bus with a Host Audit Collector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#isolated-risk-engine-in-a-headless-vm">Isolated Risk Engine in a Headless VM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#market-data-for-many-terminals">Market Data for Many Terminals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#synchronized-image-viewers-across-computers">Synchronized Image Viewers Across Computers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#robotics-and-distributed-perception-services">Robotics and Distributed Perception Services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#acquisition-analysis-and-display-on-one-machine">Acquisition, Analysis, and Display on One Machine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#single-frame-work-items-between-trusted-processes">Single-Frame Work Items Between Trusted Processes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#image-and-measurement-pipelines-over-rdma">Image and Measurement Pipelines Over RDMA</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-bridge-between-local-vm-and-network-paths">A Bridge Between Local, VM, and Network Paths</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hardware-in-the-loop-and-simulation-test-benches">Hardware-in-the-Loop and Simulation Test Benches</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#maintenance-on-an-ethernet-link-without-ip">Maintenance on an Ethernet Link Without IP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-windows-service-connected-to-desktop-sessions">A Windows Service Connected to Desktop Sessions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-local-data-service-for-desktop-applications">A Local Data Service for Desktop Applications</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-processing-between-threads-in-one-process">Message Processing Between Threads in One Process</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-browser-console-for-a-native-windows-service">A Browser Console for a Native Windows Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clients-in-other-languages-or-operating-systems">Clients in Other Languages or Operating Systems</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#connection-and-delivery-rules">Connection and Delivery Rules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Application Scenarios</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/scenarios.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="application-scenarios">
+<h1>Application Scenarios<a class="headerlink" href="#application-scenarios" title="Link to this heading"></a></h1>
+<p>LwMQ connects parts of Windows applications across threads, processes,
+Hyper-V partitions, and network hosts. The scenarios below emphasize
+host-to-guest communication without guest networking, shared-memory IPC,
+RDMA, multicast distribution, and forwarding between different transports.</p>
+<p>The diagrams show application components and logical connections. A transport
+can use messages or raw buffers where supported. Listening and connecting
+roles are separate from send and receive directions. See <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a>
+for channel selection and <a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a> for requirements.
+Use <a class="reference internal" href="distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> to add service discovery, directed routes,
+and switch topologies to these application layouts.</p>
+<p>For implementation choices across discovery, control, and data paths, see
+<a class="reference internal" href="scenario-patterns.html"><span class="doc">Advanced Application Architecture Patterns</span></a>. For namespace, gateway, and nested-realm commands,
+see <a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a>.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ai-workers-in-vms-without-networking" id="id1">AI Workers in VMs Without Networking</a></p></li>
+<li><p><a class="reference internal" href="#shared-commands-for-isolated-workers" id="id2">Shared Commands for Isolated Workers</a></p></li>
+<li><p><a class="reference internal" href="#html-and-document-rendering-workers" id="id3">HTML and Document Rendering Workers</a></p></li>
+<li><p><a class="reference internal" href="#file-inspection-in-a-vm-without-networking" id="id4">File Inspection in a VM Without Networking</a></p></li>
+<li><p><a class="reference internal" href="#node-management-and-diagnostic-collection" id="id5">Node Management and Diagnostic Collection</a></p></li>
+<li><p><a class="reference internal" href="#a-vm-service-bus-with-a-host-audit-collector" id="id6">A VM Service Bus with a Host Audit Collector</a></p></li>
+<li><p><a class="reference internal" href="#isolated-risk-engine-in-a-headless-vm" id="id7">Isolated Risk Engine in a Headless VM</a></p></li>
+<li><p><a class="reference internal" href="#market-data-for-many-terminals" id="id8">Market Data for Many Terminals</a></p></li>
+<li><p><a class="reference internal" href="#synchronized-image-viewers-across-computers" id="id9">Synchronized Image Viewers Across Computers</a></p></li>
+<li><p><a class="reference internal" href="#robotics-and-distributed-perception-services" id="id10">Robotics and Distributed Perception Services</a></p></li>
+<li><p><a class="reference internal" href="#acquisition-analysis-and-display-on-one-machine" id="id11">Acquisition, Analysis, and Display on One Machine</a></p></li>
+<li><p><a class="reference internal" href="#single-frame-work-items-between-trusted-processes" id="id12">Single-Frame Work Items Between Trusted Processes</a></p></li>
+<li><p><a class="reference internal" href="#image-and-measurement-pipelines-over-rdma" id="id13">Image and Measurement Pipelines Over RDMA</a></p></li>
+<li><p><a class="reference internal" href="#a-bridge-between-local-vm-and-network-paths" id="id14">A Bridge Between Local, VM, and Network Paths</a></p></li>
+<li><p><a class="reference internal" href="#hardware-in-the-loop-and-simulation-test-benches" id="id15">Hardware-in-the-Loop and Simulation Test Benches</a></p></li>
+<li><p><a class="reference internal" href="#maintenance-on-an-ethernet-link-without-ip" id="id16">Maintenance on an Ethernet Link Without IP</a></p></li>
+<li><p><a class="reference internal" href="#a-windows-service-connected-to-desktop-sessions" id="id17">A Windows Service Connected to Desktop Sessions</a></p></li>
+<li><p><a class="reference internal" href="#a-local-data-service-for-desktop-applications" id="id18">A Local Data Service for Desktop Applications</a></p></li>
+<li><p><a class="reference internal" href="#message-processing-between-threads-in-one-process" id="id19">Message Processing Between Threads in One Process</a></p></li>
+<li><p><a class="reference internal" href="#a-browser-console-for-a-native-windows-service" id="id20">A Browser Console for a Native Windows Service</a></p></li>
+<li><p><a class="reference internal" href="#clients-in-other-languages-or-operating-systems" id="id21">Clients in Other Languages or Operating Systems</a></p></li>
+<li><p><a class="reference internal" href="#connection-and-delivery-rules" id="id22">Connection and Delivery Rules</a></p></li>
+</ul>
+</nav>
+<section id="ai-workers-in-vms-without-networking">
+<span id="scenario-isolated-agents"></span><h2><a class="toc-backref" href="#id1" role="doc-backlink">AI Workers in VMs Without Networking</a><a class="headerlink" href="#ai-workers-in-vms-without-networking" title="Link to this heading"></a></h2>
+<p>Run the orchestrator on a Windows Hyper-V host and each AI worker in its own
+Windows VM. Assign work and collect results through <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code>. The VMs
+need no network adapter, IP address, DNS configuration, or virtual network
+switch for these connections. Hyper-V sockets use VMBus independently of
+guest IP networking. See <a class="reference external" href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/make-integration-service">Microsoft’s Hyper-V socket guide</a>.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph Host[&quot;Windows Hyper-V host&quot;]
+        O[&quot;Orchestrator&lt;br/&gt;Work dispatch and results&lt;br/&gt;Approved tools / model access&quot;]
+    end
+    A[&quot;Windows VM A&lt;br/&gt;AI worker A&lt;br/&gt;No network adapter&quot;]
+    B[&quot;Windows VM B&lt;br/&gt;AI worker B&lt;br/&gt;No network adapter&quot;]
+    C[&quot;Windows VM C&lt;br/&gt;AI worker C&lt;br/&gt;No network adapter&quot;]
+    O &lt;--&gt;|&quot;Hyper-V socket&quot;| A
+    O &lt;--&gt;|&quot;Hyper-V socket&quot;| B
+    O &lt;--&gt;|&quot;Hyper-V socket&quot;| C
+    </pre><p>Use a separate 1:1 channel per worker for private jobs and replies. The host
+selects the worker and can mediate requests for external models or tools,
+without giving guests general network access. Workers use LwMQ-aware
+endpoints or application wrappers around their agent code.</p>
+<p>The VM and Windows security configuration provide isolation. The host applies
+its access policy and checks worker requests and results. LwMQ carries those
+requests across the boundary. See <a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a> for endpoint
+registration and permissions.</p>
+</section>
+<section id="shared-commands-for-isolated-workers">
+<span id="scenario-command-distribution"></span><h2><a class="toc-backref" href="#id2" role="doc-backlink">Shared Commands for Isolated Workers</a><a class="headerlink" href="#shared-commands-for-isolated-workers" title="Link to this heading"></a></h2>
+<p>Distribute instructions such as stop new work, reload configuration, or
+prepare for shutdown through a separate command path. A host application
+can post to IPC, and a forwarder copies each buffer to a send-only Hyper-V
+socket port for each VM.</p>
+<pre  class="mermaid">
+        flowchart LR
+    O[&quot;Host controller&quot;] --&gt;|&quot;IPC&quot;| S[&quot;LmqSwitch&lt;br/&gt;1:n command topology&quot;]
+    S --&gt;|&quot;Hyper-V socket: send only&quot;| A[&quot;VM A&lt;br/&gt;No guest networking&quot;]
+    S --&gt;|&quot;Hyper-V socket: send only&quot;| B[&quot;VM B&lt;br/&gt;No guest networking&quot;]
+    S --&gt;|&quot;Hyper-V socket: send only&quot;| C[&quot;VM C&lt;br/&gt;No guest networking&quot;]
+    </pre><p>This is a one-way command feed. Keep acknowledgments on private worker
+connections when they are required. Message barriers
+can coordinate local work-channel gates with these private control paths;
+see <a class="reference internal" href="barriers.html#barrier-c2-maintenance"><span class="std std-ref">C2 Maintenance and Configuration Changes</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code> selects a raw 1:n channel for one ingress and send-only
+VM ports. All ports use equal buffer capacities. A slow destination
+can apply backpressure to the forwarder, so use separate paths when workers
+must progress independently. See <a class="reference internal" href="lmqswitch.html#switch-ipc-vm-control"><span class="std std-ref">IPC Commands for Isolated VMs</span></a>. The controller
+and the switch use the same account for IPC. Use a named pipe with suitable
+permissions when they run under different accounts.</p>
+</section>
+<section id="html-and-document-rendering-workers">
+<span id="scenario-render-workers"></span><h2><a class="toc-backref" href="#id3" role="doc-backlink">HTML and Document Rendering Workers</a><a class="headerlink" href="#html-and-document-rendering-workers" title="Link to this heading"></a></h2>
+<p>A document service can send HTML, fonts, and approved resources to a separate
+Windows render worker, then receive an image or document. A VM can provide
+that worker environment without a guest IP connection. A Windows container
+deployment needs a runtime that exposes a Hyper-V socket endpoint to the
+worker and permits the required host connections.</p>
+<pre  class="mermaid">
+        flowchart LR
+    H[&quot;Host document service&lt;br/&gt;Jobs and output checks&quot;]
+    H &lt;--&gt;|&quot;Hyper-V socket&quot;| A[&quot;Windows render worker A&lt;br/&gt;VM or container&quot;]
+    H &lt;--&gt;|&quot;Hyper-V socket&quot;| B[&quot;Windows render worker B&lt;br/&gt;VM or container&quot;]
+    </pre><p>This arrangement lets the host control access to input resources and replace
+a worker without changing the application’s job interface. The application
+supplies the rendering engine and defines input, output, and execution limits.</p>
+<p>Container isolation modes differ: process isolation shares the host kernel;
+Hyper-V isolation provides a separate kernel. Choose the boundary required
+by the content being processed. See <a class="reference external" href="https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/hyperv-container">Microsoft’s container isolation guide</a>
+and the <a class="reference external" href="https://learn.microsoft.com/en-us/virtualization/api/hcs/schemareference#container_hvsocket">HCS schema reference</a> for container HvSocket configuration. Runtime
+endpoint exposure and permissions are prerequisites, not consequences of
+using a container identifier in a descriptor.</p>
+</section>
+<section id="file-inspection-in-a-vm-without-networking">
+<span id="scenario-file-inspection"></span><h2><a class="toc-backref" href="#id4" role="doc-backlink">File Inspection in a VM Without Networking</a><a class="headerlink" href="#file-inspection-in-a-vm-without-networking" title="Link to this heading"></a></h2>
+<p>A host application can submit documents, archives, or media to an inspection
+worker in a Windows VM with no network adapter. The worker returns findings
+through a private Hyper-V socket connection. This applies to format parsers,
+metadata extraction, and content-analysis tools.</p>
+<pre  class="mermaid">
+        flowchart LR
+    I[&quot;Host file intake&quot;] --&gt; H[&quot;Host inspection controller&quot;]
+    H &lt;--&gt;|&quot;Hyper-V socket: input and findings&quot;| W[&quot;Inspection worker VM&lt;br/&gt;No network adapter&quot;]
+    H --&gt; R[&quot;Application decision&lt;br/&gt;Accept, reject, or review&quot;]
+    </pre><p>The host can supply the required data through the command path without
+exposing an IP service in the guest. Large inputs need application-defined
+chunks that fit the transport buffer limits, or another controlled data path.</p>
+<p>The inspection engine and its decisions belong to the application. Treat its
+output as input to host policy, with explicit host-side authorization for each action.
+VM configuration, file access, and the host request handler remain part of
+the isolation design. See <a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>.</p>
+</section>
+<section id="node-management-and-diagnostic-collection">
+<span id="scenario-node-management"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">Node Management and Diagnostic Collection</a><a class="headerlink" href="#node-management-and-diagnostic-collection" title="Link to this heading"></a></h2>
+<p>Use a management service on each Windows node to receive configuration and
+diagnostic commands. It can contact local guest agents through Hyper-V
+sockets, and keep a network connection to an operations application. Guest
+control then does not depend on the guest IP configuration.</p>
+<pre  class="mermaid">
+        flowchart TB
+    O[&quot;Operations application&quot;] &lt;--&gt;|&quot;TLS: commands and status&quot;| A
+    O &lt;--&gt;|&quot;TLS: commands and status&quot;| B
+    subgraph NA[&quot;Windows node A&quot;]
+        A[&quot;Host management service&quot;]
+        A &lt;--&gt;|&quot;Hyper-V socket&quot;| GA[&quot;Guest agent&quot;]
+        A -.-&gt;|&quot;Windows management APIs&quot;| VA[&quot;VM lifecycle operations&quot;]
+    end
+    subgraph NB[&quot;Windows node B&quot;]
+        B[&quot;Host management service&quot;]
+        B &lt;--&gt;|&quot;Hyper-V socket&quot;| GB[&quot;Guest agent&quot;]
+        B -.-&gt;|&quot;Windows diagnostic APIs&quot;| D[&quot;Dumps and ETW capture&quot;]
+    end
+    </pre><p>The application can request state reports, VM lifecycle actions, crash dumps,
+or TraceLogging captures. Node services perform those actions through Windows
+APIs with the required rights; LwMQ carries commands, results, and data. Keep
+host management available when a guest is stopped or unresponsive.</p>
+<p>Use separate send queues for commands, current node state, and diagnostics.
+A tagged queue can keep the last pending absolute status for each node. A
+bounded command queue and a lower-priority diagnostic queue can use
+different backlog policies. If diagnostic backpressure must not hold up
+commands, use separate channels. See <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a> and <a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a>.</p>
+<p>Transfer large diagnostic artifacts in bounded chunks or through a separate
+artifact path. Correlate each command with its result and define recovery
+after a disconnect. See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> and <a class="reference internal" href="tracelogging.html"><span class="doc">Tracing and Logging</span></a>.</p>
+</section>
+<section id="a-vm-service-bus-with-a-host-audit-collector">
+<span id="scenario-audited-vm-bus"></span><h2><a class="toc-backref" href="#id6" role="doc-backlink">A VM Service Bus with a Host Audit Collector</a><a class="headerlink" href="#a-vm-service-bus-with-a-host-audit-collector" title="Link to this heading"></a></h2>
+<p>Cooperating services in different VMs can share a host-based bus through
+Hyper-V sockets, without configuring guest IP networks. Give VM ports send
+and receive capability, and attach a receive-only host collector over IPC.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;VM service A&quot;] &lt;--&gt;|&quot;Hyper-V socket&quot;| S[&quot;Host LmqSwitch&lt;br/&gt;n:m bus&quot;]
+    B[&quot;VM service B&quot;] &lt;--&gt;|&quot;Hyper-V socket&quot;| S
+    C[&quot;VM service C&quot;] &lt;--&gt;|&quot;Hyper-V socket&quot;| S
+    S --&gt;|&quot;IPC: audit copies&quot;| L[&quot;Host audit collector&quot;]
+    </pre><p>A buffer from one VM is forwarded to every other writable port, excluding
+its ingress. The collector is an eligible destination for VM-to-VM traffic.
+A separate host sender, or a duplex host port, can also inject commands.</p>
+<p>This topology serves participants that have permission to share the
+traffic. Use private connections for isolated workers or targeted data. The
+switch copies opaque buffers to the other send-enabled ports. Applications
+interpret the payload and any recipient or topic fields. See
+<a class="reference internal" href="lmqswitch.html#lmqswitch-vm-bus"><span class="std std-ref">A Shared VM Bus</span></a> and <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a> for flow and cycle rules.</p>
+</section>
+<section id="isolated-risk-engine-in-a-headless-vm">
+<span id="scenario-isolated-risk-engine"></span><h2><a class="toc-backref" href="#id7" role="doc-backlink">Isolated Risk Engine in a Headless VM</a><a class="headerlink" href="#isolated-risk-engine-in-a-headless-vm" title="Link to this heading"></a></h2>
+<p>A trading or order service can run on a Windows or Windows Server host. It
+can exchange risk inputs and decisions with a separate risk engine in a
+headless Windows Server VM. Run the risk engine as a service. It needs no
+interactive desktop. Use a private 1:1 <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code> channel for requests
+and responses. The guest needs no IP network connection.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph Host[&quot;Windows / Windows Server host&quot;]
+        T[&quot;Trading or order service&lt;br/&gt;Input checks and decision handling&quot;]
+        C[&quot;Private 1:1 LwMQ channel&quot;]
+        T &lt;--&gt; C
+    end
+    subgraph Guest[&quot;Headless Windows Server VM&lt;br/&gt;No guest IP network&quot;]
+        R[&quot;Risk engine service&lt;br/&gt;Application risk logic&quot;]
+    end
+    C &lt;--&gt;|&quot;Hyper-V socket / VMBus&lt;br/&gt;Risk inputs and decisions&quot;| R
+    </pre><p>This puts a VM boundary around the risk computation and keeps a direct
+host-to-guest communication path. Hyper-V and Windows configuration supply
+the isolation boundary. The host applies access policy and validates inputs
+and responses. LwMQ carries the application traffic.</p>
+<p>Balance boundary placement, message sizes, concurrency, and outstanding work
+against the required decision latency and throughput. Measure the complete
+decision path under the intended load, including pauses, slow responses,
+and reconnection. The application defines request correlation, decision
+deadlines, and the action taken after a timeout or engine failure. See
+<a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a> and <a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a>.</p>
+</section>
+<section id="market-data-for-many-terminals">
+<span id="scenario-market-data"></span><h2><a class="toc-backref" href="#id8" role="doc-backlink">Market Data for Many Terminals</a><a class="headerlink" href="#market-data-for-many-terminals" title="Link to this heading"></a></h2>
+<p>Publish quotes, prices, or live measurements to an IP multicast group.
+Terminals join the group on a multicast-capable network. Use <code class="docutils literal notranslate"><span class="pre">mudp://</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mudp+rio://</span></code>, or <code class="docutils literal notranslate"><span class="pre">pgm://</span></code> to distribute one feed through network multicast.</p>
+<pre  class="mermaid">
+        flowchart LR
+    P[&quot;Feed publisher&quot;] --&gt; G[&quot;IP multicast group&lt;br/&gt;UDP multicast or PGM&quot;]
+    G --&gt; A[&quot;Terminal A&quot;]
+    G --&gt; B[&quot;Terminal B&quot;]
+    G --&gt; N[&quot;Additional terminals&quot;]
+    R[&quot;Application snapshot service&quot;] -.-&gt;|&quot;TLS: state or gap recovery&quot;| A
+    R -.-&gt;|&quot;TLS: state or gap recovery&quot;| B
+    </pre><p>One multicast transport addresses the group. Multicast-capable switches and
+routers replicate the feed through the network. The publisher does not need
+one application send or forwarding port for each receiver. LwMQ imposes no
+fixed recipient-count limit on the multicast group; practical capacity
+depends on network multicast support, traffic rate, and receiver resources. A 1:n forwarder instead serves relatively small
+routing and dispatch groups with one transport per destination.</p>
+<p>UDP multicast does not repair loss. PGM repair is limited to its repair
+window. Applications can combine live updates with snapshots and gap
+detection; late joiners do not receive earlier traffic automatically.
+Distinguish replaceable current values from events that must all be processed.
+At the publisher, a tagged send queue can keep the last pending price per
+topic. Include topic and revision in the message; subscribers maintain their
+own current-value state. See <a class="reference internal" href="queues.html#queue-tags"><span class="std std-ref">Tags: Last Pending Value per Key</span></a> and the <code class="docutils literal notranslate"><span class="pre">TaggedTopics</span></code> sample.
+Use a topic frame and subscriber-side filtering when several logical feeds
+share one multicast group. See <a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a> for framing, reliability,
+skew, and access-policy details. See <a class="reference internal" href="../transports/mudp.html"><span class="doc">LwMQ UDP Multicast Transport</span></a>, <a class="reference internal" href="../transports/mudp%2Brio.html"><span class="doc">LwMQ MUDP+RIO Transport</span></a>, and
+<a class="reference internal" href="../transports/pgm.html"><span class="doc">LwMQ PGM Transport</span></a> for limits and access requirements.</p>
+</section>
+<section id="synchronized-image-viewers-across-computers">
+<span id="scenario-image-viewers"></span><h2><a class="toc-backref" href="#id9" role="doc-backlink">Synchronized Image Viewers Across Computers</a><a class="headerlink" href="#synchronized-image-viewers-across-computers" title="Link to this heading"></a></h2>
+<p>A controller can direct image viewers on separate Windows computers in a
+review room, inspection bench, or display wall. Send image selection, view
+state, and presentation commands through LwMQ. Images can be stored locally
+at each viewer or transferred through a separate data path.</p>
+<pre  class="mermaid">
+        flowchart LR
+    C[&quot;Presentation controller&quot;] --&gt;|&quot;IPC&quot;| S[&quot;1:n command forwarder&quot;]
+    S --&gt;|&quot;TLS&quot;| A[&quot;Computer A&lt;br/&gt;Image viewer&quot;]
+    S --&gt;|&quot;TLS&quot;| B[&quot;Computer B&lt;br/&gt;Image viewer&quot;]
+    S --&gt;|&quot;TLS&quot;| D[&quot;Computer C&lt;br/&gt;Image viewer&quot;]
+    </pre><p>A forwarder suits commands that every viewer needs. Private connections let
+the controller choose different content for each viewer. The IPC ingress and
+TLS egress ports can share a forwarder when their buffer capacities match.</p>
+<p>Define synchronization in the application: a desired state, its revision,
+and reports of loaded or presented content. Arrival order does not synchronize
+display refresh. Supply clock synchronization separately when presentation
+uses a shared time. Tagged posts can replace unsent intermediate view state
+when that is acceptable; see <a class="reference internal" href="queues.html#queue-tags"><span class="std std-ref">Tags: Last Pending Value per Key</span></a> and <code class="docutils literal notranslate"><span class="pre">TaggedTopics</span></code> in
+<a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>. Keep prepare/present commands on a nondiscarding queue.</p>
+<p>For a prepare-then-present sequence, combine loaded-revision replies with
+local barrier or timer gates. See <a class="reference internal" href="barriers.html#barrier-coordinated-viewers"><span class="std std-ref">Prepare Content, Then Release Presentation</span></a>.</p>
+</section>
+<section id="robotics-and-distributed-perception-services">
+<span id="scenario-robotics"></span><h2><a class="toc-backref" href="#id10" role="doc-backlink">Robotics and Distributed Perception Services</a><a class="headerlink" href="#robotics-and-distributed-perception-services" title="Link to this heading"></a></h2>
+<p>A robotics application can separate perception, planning, supervision, and
+operator interfaces into processes on Windows or Windows Server nodes.
+Use IPC within a node and RDMA or network transports between nodes. Keep
+high-volume perception data and operational commands on separate paths
+when their queue and pressure policies differ.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph Robot[&quot;Windows robotics node&quot;]
+        P[&quot;Perception service&quot;] --&gt;|&quot;IPC: frames and features&quot;| L[&quot;Planning service&quot;]
+        L --&gt;|&quot;Application commands&quot;| S[&quot;Supervision service&quot;]
+    end
+    P --&gt;|&quot;RDMA or network transport&quot;| A[&quot;Windows Server&lt;br/&gt;Analysis / shared compute&quot;]
+    O[&quot;Operator tools&quot;] &lt;--&gt;|&quot;TLS: commands and status&quot;| S
+    S --&gt;|&quot;Telemetry&quot;| T[&quot;Recording / diagnostics&quot;]
+    </pre><p>The application supplies the robotics logic, command checks, timing model,
+operational safety policy, and required safety interlocks. Budget scheduling,
+processing, and transport delays against the application’s deadlines. Define data age, request correlation,
+and behavior after process failure or connection loss. See
+<a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a>, <a class="reference internal" href="../transports/rdma.html"><span class="doc">LwMQ RDMA Transport</span></a>, and <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a>.</p>
+</section>
+<section id="acquisition-analysis-and-display-on-one-machine">
+<span id="scenario-local-pipeline"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">Acquisition, Analysis, and Display on One Machine</a><a class="headerlink" href="#acquisition-analysis-and-display-on-one-machine" title="Link to this heading"></a></h2>
+<p>Separate device acquisition, analysis, and display into Windows processes.
+Shared-memory IPC carries samples, images, and results without an IP
+connection between the stages. Device access and user-interface work can
+then have separate process lifetimes and access rights.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Acquisition process&lt;br/&gt;Device access&quot;] --&gt;|&quot;IPC: raw samples&quot;| B[&quot;Analysis process&quot;]
+    B --&gt;|&quot;IPC: results&quot;| C[&quot;Display process&quot;]
+    C --&gt;|&quot;IPC: settings&quot;| A
+    </pre><p>Use raw 1:1 channels when stages own their data format and exchange transport
+buffers directly. Use message channels for framed records and timestamps.
+The API exposes both models without requiring a network service on the host.</p>
+<p>Bound outstanding work and define how a slow display affects acquisition:
+block, discard replaceable updates, or retain data elsewhere. Holding raw
+buffers consumes receive capacity. Follow ownership and disposal rules,
+including IPC’s <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code> invalidation result. See
+<a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a> and <a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a>.</p>
+</section>
+<section id="single-frame-work-items-between-trusted-processes">
+<span id="scenario-local-direct-messages"></span><h2><a class="toc-backref" href="#id12" role="doc-backlink">Single-Frame Work Items Between Trusted Processes</a><a class="headerlink" href="#single-frame-work-items-between-trusted-processes" title="Link to this heading"></a></h2>
+<p>Use IPC Direct to send work items from an acquisition process to an analysis
+process in the same Windows session. Give each acquisition thread its own
+send queue. Process each item in the receive callback, or retain it for
+work that continues after the receive call.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Acquisition thread A&quot;] --&gt; QA[&quot;Direct send queue A&quot;]
+    B[&quot;Acquisition thread B&quot;] --&gt; QB[&quot;Direct send queue B&quot;]
+    QA --&gt;|&quot;Single-frame work items&quot;| R[&quot;Analysis process&lt;br/&gt;One receiving thread&quot;]
+    QB --&gt;|&quot;Single-frame work items&quot;| R
+    </pre><p>Choose a payload limit that fits each work item. Set a send timeout that
+matches the application’s response to backpressure. Release retained
+messages promptly. See <a class="reference internal" href="../transports/ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a> for setup and
+peer restart behavior.</p>
+</section>
+<section id="image-and-measurement-pipelines-over-rdma">
+<span id="scenario-rdma-pipeline"></span><h2><a class="toc-backref" href="#id13" role="doc-backlink">Image and Measurement Pipelines Over RDMA</a><a class="headerlink" href="#image-and-measurement-pipelines-over-rdma" title="Link to this heading"></a></h2>
+<p>Connect Windows acquisition and analysis machines through an RDMA-capable
+network. <code class="docutils literal notranslate"><span class="pre">rdma://</span></code> supports raw application blocks and framed messages
+through the same channel API used for local IPC and other network paths.
+An operator interface can use a separate TLS connection for results.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Windows acquisition machine&lt;br/&gt;Images or measurements&quot;] --&gt;|&quot;RDMA: data blocks&quot;| B[&quot;Windows analysis service&quot;]
+    B --&gt;|&quot;TLS: results and status&quot;| V[&quot;Operator workstation&quot;]
+    </pre><p>Use this design when a data path must use existing RDMA hardware and the
+application keeps the message or raw-buffer model of LwMQ. Both peers need
+suitable adapters, NetworkDirect v2 providers, and a configured network.
+Query the buffer limits for each selected endpoint.</p>
+<p>The API exchanges buffers; it does not expose arbitrary remote-memory
+operations. Split objects that exceed a buffer’s capacity at the application
+level. Assess the intended workload in Release, including bursts and slow
+consumers. See <a class="reference internal" href="../transports/rdma.html"><span class="doc">LwMQ RDMA Transport</span></a> for prerequisites and loss behavior.</p>
+</section>
+<section id="a-bridge-between-local-vm-and-network-paths">
+<span id="scenario-mixed-transport-relay"></span><h2><a class="toc-backref" href="#id14" role="doc-backlink">A Bridge Between Local, VM, and Network Paths</a><a class="headerlink" href="#a-bridge-between-local-vm-and-network-paths" title="Link to this heading"></a></h2>
+<p>A host can receive data from a network instrument service and forward it to
+a local process and an isolated VM. The connections can use different
+protocols, and the payload format stays the same. The same design also
+works with several instances of one protocol.</p>
+<pre  class="mermaid">
+        flowchart LR
+    I[&quot;Instrument service&lt;br/&gt;LwMQ endpoint&quot;] --&gt;|&quot;TLS&quot;| S[&quot;Host buffer forwarder&quot;]
+    S --&gt;|&quot;IPC&quot;| A[&quot;Local analysis process&quot;]
+    S --&gt;|&quot;Hyper-V socket&quot;| B[&quot;Windows VM consumer&lt;br/&gt;No guest networking&quot;]
+    </pre><p>A switch copies opaque transport buffers without decoding and re-encoding
+messages. This lets one application format cross a TLS, shared-memory, and
+Hyper-V boundary without a payload-conversion service at each hop.</p>
+<p>Every port on the forwarder needs the same nonzero buffer capacity. Peers
+must understand the same payload. The switch forwards the payload through
+the selected transports. Supply an application gateway when a
+device uses another payload format. See <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> and
+<a class="reference internal" href="../transports/transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a>.</p>
+</section>
+<section id="hardware-in-the-loop-and-simulation-test-benches">
+<span id="scenario-test-bench"></span><h2><a class="toc-backref" href="#id15" role="doc-backlink">Hardware-in-the-Loop and Simulation Test Benches</a><a class="headerlink" href="#hardware-in-the-loop-and-simulation-test-benches" title="Link to this heading"></a></h2>
+<p>A test controller, a Windows device service, and simulation processes can
+exchange stimuli and observations through a shared bus. A simulator can run
+inside a VM, and the device service stays on the host with access to the
+physical hardware.</p>
+<pre  class="mermaid">
+        flowchart LR
+    C[&quot;Test controller&quot;] &lt;--&gt;|&quot;IPC&quot;| S[&quot;n:m test bus&quot;]
+    D[&quot;Windows device service&quot;] &lt;--&gt;|&quot;IPC&quot;| S
+    V[&quot;Simulation VM&quot;] &lt;--&gt;|&quot;Hyper-V socket&quot;| S
+    S --&gt;|&quot;TLS: observations&quot;| R[&quot;Run recorder&quot;]
+    </pre><p>The bus reflects each input to the other writable ports. A receive-only
+recorder can collect the shared traffic without injecting stimuli. This
+combines host device access and VM execution without adding an IP interface
+to the simulator.</p>
+<p>The same communication model can connect distributed simulation and
+wargaming participants, scenario controllers, and visualizers across Windows
+and Windows Server nodes. Choose private channels for participant-specific
+commands, and a shared bus or multicast feed for common state. The application
+defines state ownership and simulation time management.</p>
+<p>Define test phases, time interpretation, and result correlation in the
+application. Define the ordering and execution deadlines that the model
+needs. Separate command and bulk-data paths when their pressure policies
+differ. To connect several duplex switches, use a tree. See
+<a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a>. Message barriers can coordinate phase release on local
+work channels, and results use independent paths. See
+<a class="reference internal" href="barriers.html#barrier-simulation-steps"><span class="std std-ref">Simulation Steps Across Several Participants</span></a>.</p>
+</section>
+<section id="maintenance-on-an-ethernet-link-without-ip">
+<span id="scenario-link-local-maintenance"></span><h2><a class="toc-backref" href="#id16" role="doc-backlink">Maintenance on an Ethernet Link Without IP</a><a class="headerlink" href="#maintenance-on-an-ethernet-link-without-ip" title="Link to this heading"></a></h2>
+<p>Two Windows services on an LLDP link can exchange diagnostic requests or
+configuration data without IP addresses. Use this link to diagnose an IP
+configuration problem, or to operate equipment whose application link does
+not use IP.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Windows maintenance console&lt;br/&gt;Selected Ethernet adapter&quot;] &lt;--&gt;|&quot;LLDP: no IP&quot;| B[&quot;Windows equipment service&lt;br/&gt;Selected Ethernet adapter&quot;]
+    </pre><p><code class="docutils literal notranslate"><span class="pre">lldp://</span></code> selects a local adapter and logical port. Both machines need the
+separately installed LwMQ LLDP driver and device access. Use a direct Ethernet
+link or a path that carries the reserved LLDP destination. Each payload must
+fit the interface’s frame limit.</p>
+<p>The OS and endpoint service must be running. Apply an application access
+policy, loss handling, and appropriate protection for sensitive data. See <a class="reference internal" href="../transports/lldp.html"><span class="doc">LwMQ LLDP Transport</span></a>.</p>
+</section>
+<section id="a-windows-service-connected-to-desktop-sessions">
+<span id="scenario-service-desktop"></span><h2><a class="toc-backref" href="#id17" role="doc-backlink">A Windows Service Connected to Desktop Sessions</a><a class="headerlink" href="#a-windows-service-connected-to-desktop-sessions" title="Link to this heading"></a></h2>
+<p>A Windows service can communicate with desktop applications in other Windows
+sessions through shared-memory IPC. The service keeps its device or system
+access. The user interfaces run with their own tokens and lifetimes.</p>
+<pre  class="mermaid">
+        flowchart LR
+    S[&quot;Windows service&lt;br/&gt;Session 0&quot;] &lt;--&gt;|&quot;Named pipe with client ACL&quot;| A[&quot;Desktop application&lt;br/&gt;User session A&quot;]
+    S &lt;--&gt;|&quot;Named pipe with client ACL&quot;| B[&quot;Desktop application&lt;br/&gt;User session B&quot;]
+    </pre><p>Use a separate channel and endpoint for each private client connection.
+A single duplex 1:1 channel has one send-capable and one receive-capable
+transport.</p>
+<p>IPC supports a service and clients that run under the same Windows account
+at medium integrity or higher, including across sessions. For separate user
+accounts, use the named-pipe topology above and grant each client the required
+endpoint access. The service authenticates and authorizes each request.
+See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> and <a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a>.</p>
+</section>
+<section id="a-local-data-service-for-desktop-applications">
+<span id="scenario-local-data-service"></span><h2><a class="toc-backref" href="#id18" role="doc-backlink">A Local Data Service for Desktop Applications</a><a class="headerlink" href="#a-local-data-service-for-desktop-applications" title="Link to this heading"></a></h2>
+<p>Several applications can share a service that owns an in-memory cache and a
+persistent key-value store. The service accepts requests through local
+channels and applies an application policy for access, expiration, and
+updates. Frequently used metadata or rendered results can stay in the cache.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Desktop application A&quot;] &lt;--&gt;|&quot;IPC or ALPC&quot;| S[&quot;Application data service&quot;]
+    B[&quot;Desktop application B&quot;] &lt;--&gt;|&quot;IPC or ALPC&quot;| S
+    S --&gt; C[&quot;In-process LwMQ cache&quot;]
+    S --&gt; K[&quot;LwMQ persistent key-value store&quot;]
+    </pre><p>This puts the store under one owning process. Other processes access it
+through a service API. The application defines request formats, consistency,
+and when a write is complete. Return an operation result after the data is
+stored. A successful message post alone does not confirm persistence.</p>
+<p>Use the cache for in-memory data and the store for persistent key-value data.
+Review their data and protection limits when choosing values and options. See <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> and <a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a>.</p>
+</section>
+<section id="message-processing-between-threads-in-one-process">
+<span id="scenario-inproc-stages"></span><h2><a class="toc-backref" href="#id19" role="doc-backlink">Message Processing Between Threads in One Process</a><a class="headerlink" href="#message-processing-between-threads-in-one-process" title="Link to this heading"></a></h2>
+<p>An importer, a parser, and a result consumer can run on separate threads
+and use <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> channels between the stages. The processing stages
+then have a message interface without a local socket or a separate process.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph P[&quot;One Windows process&quot;]
+        I[&quot;Importer thread&quot;] --&gt;|&quot;inproc: messages&quot;| A[&quot;Analysis thread&quot;]
+        A --&gt;|&quot;inproc: messages&quot;| R[&quot;Result consumer thread&quot;]
+    end
+    </pre><p>The in-process transport moves message objects between stages that share
+an address space. Use it with the message API. Choose a buffered transport
+for raw channels and forwarding ports.</p>
+<p>Choose queue concurrency for the callers that actually share each queue,
+and capacity policies for overload. The process remains one failure and
+security boundary; use separate processes or VMs when those boundaries need
+to differ. See <a class="reference internal" href="../transports/inproc.html"><span class="doc">LwMQ In-Process Transport</span></a> and <a class="reference internal" href="messaging.html"><span class="doc">Process-to-Process Messaging</span></a>.</p>
+</section>
+<section id="a-browser-console-for-a-native-windows-service">
+<span id="scenario-websocket-console"></span><h2><a class="toc-backref" href="#id20" role="doc-backlink">A Browser Console for a Native Windows Service</a><a class="headerlink" href="#a-browser-console-for-a-native-windows-service" title="Link to this heading"></a></h2>
+<p>A native Windows service can expose status and application commands to a
+WebSocket client through <code class="docutils literal notranslate"><span class="pre">wss://</span></code>. A browser dashboard can use an agreed
+binary payload over a raw channel. The service uses IPC or other transports
+for its local data paths.</p>
+<pre  class="mermaid">
+        flowchart LR
+    B[&quot;Browser console&lt;br/&gt;Application binary payload&quot;] &lt;--&gt;|&quot;WSS&quot;| S[&quot;Windows service&lt;br/&gt;Raw channel endpoint&quot;]
+    S &lt;--&gt;|&quot;IPC&quot;| D[&quot;Local data process&quot;]
+    W[&quot;Application web server&quot;] --&gt;|&quot;HTTPS: page and scripts&quot;| B
+    </pre><p>This is a compatibility path for WebSocket clients. The application supplies
+the web content, authentication, authorization, and command handling. Its
+payload codec defines the binary records exchanged through the adapter.</p>
+<p>Use matching request targets and nonempty binary WebSocket messages within
+the configured buffer capacity. Message-channel peers instead use the public
+LwMQ message encoding. Configure server certificates and client trust for WSS.
+See <a class="reference internal" href="../transports/ws.html"><span class="doc">LwMQ WebSocket Transport</span></a>, <a class="reference internal" href="../transports/wss.html"><span class="doc">LwMQ Secure WebSocket Transport</span></a>, and
+<a class="reference internal" href="../transports/wire-format.html"><span class="doc">LwMQ Wire Format</span></a>.</p>
+</section>
+<section id="clients-in-other-languages-or-operating-systems">
+<span id="scenario-independent-clients"></span><h2><a class="toc-backref" href="#id21" role="doc-backlink">Clients in Other Languages or Operating Systems</a><a class="headerlink" href="#clients-in-other-languages-or-operating-systems" title="Link to this heading"></a></h2>
+<p>An independently implemented client can communicate with a Windows LwMQ
+application using the published message encoding and transport wire protocol.
+This is useful for a device application, another language runtime, or a peer
+that cannot load Windows DLLs.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Independent client&lt;br/&gt;Application and wire codec&quot;] &lt;--&gt;|&quot;TCP or TLS&quot;| B[&quot;Windows LwMQ application&quot;]
+    B &lt;--&gt;|&quot;IPC&quot;| C[&quot;Local Windows component&quot;]
+    </pre><p>The client implements the selected connection preamble, framing, byte order,
+and version checks. It can exchange LwMQ messages or use an agreed raw-buffer
+payload. TCP and TCP+RIO share a wire protocol, as do TLS and TLS+RIO, so the
+Windows I/O choice need not become a different client protocol.</p>
+<p>The Windows runtime packages and an independent client implementation are
+distinct deployment choices. Match the documented protocol and security
+settings for both endpoints. See
+<a class="reference internal" href="../transports/wire-format.html"><span class="doc">LwMQ Wire Format</span></a> and <a class="reference internal" href="../transports/transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a>.</p>
+</section>
+<section id="connection-and-delivery-rules">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">Connection and Delivery Rules</a><a class="headerlink" href="#connection-and-delivery-rules" title="Link to this heading"></a></h2>
+<p>Protocols can be the same or different across an application. Use locator
+queries to find advertised instances and direct connections for private
+workloads. Use a forwarding topology when its eligible destinations should
+receive the same buffers. An application router maps a resolved route’s
+outgoing link GUID to the required egress.</p>
+<p>Applications confirm remote processing with replies and define reconnect
+behavior, overload policies, and access controls. Operators keep shared
+switch graphs connected and free of forwarding cycles. Match buffer capacities on forwarding paths and follow
+the selected transport’s limits. See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for API use,
+<a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> for cardinalities, and <a class="reference internal" href="tools.html"><span class="doc">LwMQ SDK Tools</span></a> for Release
+measurements of the intended workload.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="why-lwmq.html" class="btn btn-neutral float-left" title="Why LwMQ?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scenario-patterns.html" class="btn btn-neutral float-right" title="Advanced Application Architecture Patterns" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

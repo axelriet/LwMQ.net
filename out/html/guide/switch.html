@@ -1,0 +1,937 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffer Switches &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Graphs of Switches" href="switch-graphs.html" />
+    <link rel="prev" title="Channel Types and Topology" href="channel-types.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Buffer Switches</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#per-ingress-forwarding">Per-Ingress Forwarding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shared-vm-bus">Shared VM Bus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#peer-trust">Peer Trust</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#one-to-many-port-rules">One-to-Many Port Rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#local-message-broadcast">Local Message Broadcast</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ordering-backpressure-and-shutdown">Ordering, Backpressure, and Shutdown</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#try-the-samples-on-one-machine">Try the Samples on One Machine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#one-way-fan-out-sample">One-Way Fan-Out Sample</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tcp-to-hyper-v-sockets">TCP to Hyper-V Sockets</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Buffer Switches</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/switch.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="buffer-switches">
+<h1>Buffer Switches<a class="headerlink" href="#buffer-switches" title="Link to this heading"></a></h1>
+<p>A switch connects transport endpoints using the same protocol or different
+protocols. Use it for host-to-VM commands, shared service buses, acquisition
+feeds, and staged distribution across machines. See
+<a class="reference internal" href="distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> for end-to-end examples with service discovery.</p>
+<p>A switch forwards buffers between its ports. Each received buffer goes to every
+other transport with <code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_SEND</span></code> enabled. The ingress
+transport is excluded, even when it can also send. A receive-only port
+supplies traffic; a send-only port receives forwarded traffic.</p>
+<p>For multiple switches, the operator must ensure connectivity, intended
+reachability, and the absence of forwarding cycles. Use a connected tree
+for a duplex bus. Local configuration validation checks the current switch
+configuration. Operators check the complete deployed graph. See
+<a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a> before adding inter-switch connections.</p>
+<p>A 1:n channel uses the same buffer forwarding model with at most one
+receive-capable port. It copies that ingress to every other writable port.
+Additional receive-capable ports are rejected at open. Ports can use any
+compatible buffered transport. A multicast port can serve many network
+peers through one local send transport.</p>
+<p>The switch copies opaque bytes and preserves the enclosed message frames or
+raw application format. Endpoints agree on payload encoding, compression,
+authentication, and encryption settings. Transport security, such as TLS,
+ends at each transport connection.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_MANY_TO_MANY</span></code> and <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_ONE_TO_MANY</span></code> identify
+forwarding of encoded LwMQ messages. Their <code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code> and
+<code class="docutils literal notranslate"><span class="pre">RAW_ONE_TO_MANY</span></code> variants identify raw payloads. All four modes copy the
+same opaque bytes. Endpoint applications interpret and validate the enclosed
+payload format.</p>
+<section id="per-ingress-forwarding">
+<h2>Per-Ingress Forwarding<a class="headerlink" href="#per-ingress-forwarding" title="Link to this heading"></a></h2>
+<p>These two views show the same three-port switch for two different buffer
+arrivals. All three ports can send and receive. A buffer received from A goes
+to B and C; a later buffer from B goes to A and C. Neither is sent back through
+its ingress port. The rule is the same for <code class="docutils literal notranslate"><span class="pre">MANY_TO_MANY</span></code> and <code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code>.</p>
+<pre  class="mermaid">
+        flowchart LR
+   subgraph fromA[&quot;Buffer received from A&quot;]
+      A1[&quot;Port A: ingress&quot;] --&gt; S1[&quot;Opaque buffer forwarding&quot;]
+      S1 --&gt; B1[&quot;Port B: destination&quot;]
+      S1 --&gt; C1[&quot;Port C: destination&quot;]
+   end
+   subgraph fromB[&quot;Later buffer received from B&quot;]
+      B2[&quot;Port B: ingress&quot;] --&gt; S2[&quot;Opaque buffer forwarding&quot;]
+      S2 --&gt; A2[&quot;Port A: destination&quot;]
+      S2 --&gt; C2[&quot;Port C: destination&quot;]
+   end
+    </pre><p>A switch broadcasts to eligible ports. In this example, C receives both
+A’s traffic and B’s replies. Use separate channels or explicit port directions
+when different workloads must not receive each other’s traffic. See
+<a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for command-line topologies, including IPC control of isolated
+VM workloads over Hyper-V sockets.</p>
+</section>
+<section id="shared-vm-bus">
+<span id="switch-vm-bus"></span><h2>Shared VM Bus<a class="headerlink" href="#shared-vm-bus" title="Link to this heading"></a></h2>
+<p>A switch can form a shared bus between VMs. Give each VM one bidirectional
+Hyper-V socket port on a switch on the host. Every VM can send to the bus
+and receive buffers from the other VM ports. The VMs need no IP networking
+for these links; see <a class="reference internal" href="../transports/hvsocket.html#hvsocket-without-networking"><span class="std std-ref">Communication Without Networking</span></a>.</p>
+<p>The forwarding rule is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destinations(ingress) = every send-enabled port except ingress
+intended copies       = the number of those destinations
+</pre></div>
+</div>
+<p>For a bus with exactly one duplex port for each of <code class="docutils literal notranslate"><span class="pre">n</span></code> VMs, a buffer from
+one VM has <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> VM destinations. A separate host observer adds one
+host destination. The number of VM destinations stays <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>. These
+counts describe eligible destinations. Applications use replies to confirm
+receipt or processing. Ingress exclusion applies to the local transport
+instance. Another port connected to the same VM stays eligible for a copy.</p>
+<p>Host applications can attach to the bus too. The directions below are
+from the switch’s point of view; the flags abbreviate
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_*</span></code>. Listening or connecting is a separate
+choice.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Host application</p></th>
+<th class="head"><p>Switch port flags</p></th>
+<th class="head"><p>Tool option</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sends only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RECEIVE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-in</span></code></p></td>
+<td><p>Injects host buffers into all send-enabled bus ports.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Receives only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-out</span></code></p></td>
+<td><p>Receives copies from every ingress, for observation or audit.</p></td>
+</tr>
+<tr class="row-even"><td><p>Sends and receives</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SENDRECEIVE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-inout</span></code></p></td>
+<td><p>Injects buffers and observes other ingresses. Its own ingress is excluded.</p></td>
+</tr>
+</tbody>
+</table>
+<pre  class="mermaid">
+        flowchart TB
+   subgraph hostbus[&quot;Hyper-V host&quot;]
+      Injector[&quot;Host sender: optional&quot;] --&gt;|&quot;IPC to RECEIVE port&quot;| Bus[&quot;MANY_TO_MANY or RAW_MANY_TO_MANY&quot;]
+      Bus --&gt;|&quot;IPC from SEND port&quot;| Observer[&quot;Host observer: optional&quot;]
+   end
+   Bus &lt;--&gt;|&quot;Hyper-V socket&quot;| A[&quot;VM A: duplex&quot;]
+   Bus &lt;--&gt;|&quot;Hyper-V socket&quot;| B[&quot;VM B: duplex&quot;]
+   Bus &lt;--&gt;|&quot;Hyper-V socket&quot;| C[&quot;VM C: duplex&quot;]
+    </pre><p>The diagram shows link directions. A buffer from A reaches B, C, and the
+host observer. No copy goes back through the ingress of A. A host injection
+reaches A, B, C, and the separate observer. One duplex host port can replace
+the separate sender and observer. Its injections then reach the VM ports,
+and no copy goes back through that same host port.</p>
+<p>These host applications use transport connections. They do not require a
+local posting API on <code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code>. Every participant, including an
+observer, must use the same buffer capacity on the relayed path and agree
+on the payload format. The switch does not decode or add source identifiers.
+Include producer identifiers and sequence numbers in the application data
+when the observer needs them.</p>
+<p>Keep an observer draining its input. A slow or absent observer can block
+forwarding and apply backpressure to the bus, as a VM destination can.
+Destination copies complete independently. Some peers can receive a buffer
+when another destination fails. <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> stops when it finds a
+permanent port failure, also on an observer port. An application that uses
+the channel API can read <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS</span></code>.</p>
+<p>There is no bus-wide total order. Each ingress keeps its own order. Traffic
+from different ingresses can interleave differently at different
+destinations. The records of an observer show the buffers that it
+received. To establish workload receipt or processing, use application
+acknowledgments. See <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for shared-bus command lines, and
+for separate relays for each VM when workloads need independent channels.</p>
+</section>
+<section id="peer-trust">
+<h2>Peer Trust<a class="headerlink" href="#peer-trust" title="Link to this heading"></a></h2>
+<p>When you add transports through the channel API, keep
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER</span></code> clear. Set it only if all
+processes that can open each affected endpoint are trusted to follow the
+protocol. The flag permits forwarding optimizations for trusted peers.
+Endpoint access policy and application validation still apply. The default
+supports deployments whose peers have different levels of trust. Shared
+memory stays writable by both peers. See <a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a> for IPC
+account and validity rules.</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Create a channel with <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_MANY_TO_MANY</span></code> or <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_RAW_MANY_TO_MANY</span></code>.</p></li>
+<li><p>Add transports with the same nonzero <code class="docutils literal notranslate"><span class="pre">BufferSizeBytes</span></code>. Select the send
+and receive flags for each port. Each transport must support the size and
+buffer counts. <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> cannot be used for forwarding.</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">LmqSetTransportRole()</span></code> for ports whose client/server role differs
+from the default role you will pass to <code class="docutils literal notranslate"><span class="pre">LmqOpenChannel()</span></code>.</p></li>
+<li><p>Open with <code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_NA</span></code> and <code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_NA</span></code>.</p></li>
+</ol>
+<p>Opening seals the configuration. A switch must have at least one
+receive-enabled transport and at least one send-enabled transport. One
+bidirectional transport satisfies those checks, but cannot forward to
+itself. At least two ports are needed to forward traffic. The one-to-many
+variants have the stricter port rules below.</p>
+<p>All four forwarding types manage their own transport buffers. The
+<code class="docutils literal notranslate"><span class="pre">LmqRawChannel*Buffer()</span></code> functions return
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)</span></code> for their ports. They have no
+application receive queue. Use <code class="docutils literal notranslate"><span class="pre">RAW_ONE_TO_ONE</span></code> or <code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_ONE</span></code> when application code must
+obtain, send, receive, and dispose of raw buffers itself. See
+<a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> for standard channel cardinalities and type names.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MANY_TO_MANY</span></code> also accepts optional send queues for local messages. Add these
+queues before opening, then use <code class="docutils literal notranslate"><span class="pre">LmqPostMessage()</span></code> as on an ordinary
+message channel. A local message is sent toward every writable port.
+Transit buffers still bypass message decoding and encoding.</p>
+<p><code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code> forwards buffers, but has no message concept or
+local send queues. Both one-to-many variants also reject local send queues:
+their single designated ingress supplies all traffic.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code> sample shows channel creation, transport setup, role
+selection, and error handling. It accepts port descriptors on its command
+line. See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>.</p>
+</section>
+<section id="one-to-many-port-rules">
+<h2>One-to-Many Port Rules<a class="headerlink" href="#one-to-many-port-rules" title="Link to this heading"></a></h2>
+<p>Create <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_ONE_TO_MANY</span></code> for encoded messages or
+<code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_RAW_ONE_TO_MANY</span></code> for raw payloads. A 1:n forwarder
+accepts at most one receive-capable transport and several send-capable
+transports. It must have at least one port in each direction. A duplex
+ingress counts in both directions and is excluded from its own forwarding.
+Every other port must be send-only. The open rejects a second receiver,
+also a duplex egress.</p>
+<p>Use the same nonzero buffer capacity on every port, no application queues,
+and <code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_NA</span></code> with <code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_NA</span></code> when opening.
+The raw variant uses the same forwarding rules and exposes no application
+buffer APIs. Listening or connecting is independent of direction.</p>
+<pre  class="mermaid">
+        flowchart LR
+   P[&quot;Producer&quot;] --&gt; I[&quot;1:n forwarder&lt;br/&gt;one receive-capable ingress&quot;]
+   I --&gt;|&quot;send-only&quot;| A[&quot;Consumer A&quot;]
+   I --&gt;|&quot;send-only&quot;| B[&quot;Consumer B&quot;]
+    </pre><p>Use 1:n for a relatively small number of routing or dispatch destinations.
+The forwarder copies each input buffer to every eligible output; it does
+not distribute different buffers among different workers. For large
+multicast groups with no receiver count fixed in channel configuration,
+use <code class="docutils literal notranslate"><span class="pre">mudp://</span></code>, <code class="docutils literal notranslate"><span class="pre">mudp+rio://</span></code>, or <code class="docutils literal notranslate"><span class="pre">pgm://</span></code>. Network multicast serves
+many receivers through one local send transport. See <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a>
+for same-protocol and mixed-protocol examples of every cardinality.</p>
+</section>
+<section id="local-message-broadcast">
+<h2>Local Message Broadcast<a class="headerlink" href="#local-message-broadcast" title="Link to this heading"></a></h2>
+<p>A local message has no ingress port, so it is sent toward every
+send-enabled port. Only <code class="docutils literal notranslate"><span class="pre">MANY_TO_MANY</span></code> accepts optional local message
+queues. Both n:m variants also forward incoming buffers and have no
+application receive queue.</p>
+<pre  class="mermaid">
+        flowchart LR
+   App[&quot;Application: local post&quot;] --&gt; S[&quot;MANY_TO_MANY channel&quot;]
+   S --&gt; A[&quot;Peer A: writable port&quot;]
+   S --&gt; B[&quot;Peer B: writable port&quot;]
+   In[&quot;Remote sender: receive-only port&quot;] --&gt; S
+    </pre><p><code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code> has no message API or local buffer broadcast API. Use its
+transport ports for transit traffic. For example, the message switch can
+originate one text frame. In separate terminals:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages -receive tcp://127.0.0.1:5556
+TransportSwitch -post &quot;Hello from the switch&quot; 256 listen rx tcp://127.0.0.1:5555 connect tx tcp://127.0.0.1:5556
+</pre></div>
+</div>
+<p>The sample adds an optional send queue to <code class="docutils literal notranslate"><span class="pre">MANY_TO_MANY</span></code> and posts one UTF-16
+text frame. The receiver checks the frame and prints its text. Wait for the
+receiver to finish before pressing Enter in the switch terminal. The
+receive-only port satisfies the switch topology rule; it does not need an
+active sender for the local broadcast. Raw switches have no message API.</p>
+</section>
+<section id="ordering-backpressure-and-shutdown">
+<h2>Ordering, Backpressure, and Shutdown<a class="headerlink" href="#ordering-backpressure-and-shutdown" title="Link to this heading"></a></h2>
+<p>Forwarding preserves the arrival order of buffers from each ingress.
+Traffic from different ingresses can interleave differently at different
+destinations. There is no total order across ports. The selected transports
+can also impose their own loss and ordering limits.</p>
+<p>A slow or absent destination can block forwarding and apply backpressure to
+sources. Configure the ports that you expect to take part. A destination
+can negotiate smaller buffers with its peer. An input that does not fit is
+then dropped whole for that destination, and the error is logged. Configure
+matching capacities at the endpoints and at the switch.</p>
+<p>Each destination receives complete transport buffers. Destination copies
+complete independently. A
+failure can occur after another destination accepted a copy. The switch
+cannot undo that delivery. Normal transport loss and reconnection rules
+still apply. Avoid loops between switches; there is no automatic prevention
+of forwarding cycles. See <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqFlushChannel()</span></code> waits for locally posted messages on <code class="docutils literal notranslate"><span class="pre">MANY_TO_MANY</span></code> to be
+handed to its transports. With no local queues it returns immediately. It
+does not wait for transit forwarding or acknowledge peer receipt.
+<code class="docutils literal notranslate"><span class="pre">LmqCloseChannel()</span></code> cancels forwarding and closes the transports. Pending
+traffic can be lost. A closed forwarding channel can be opened again with
+the same configuration.</p>
+</section>
+<section id="try-the-samples-on-one-machine">
+<h2>Try the Samples on One Machine<a class="headerlink" href="#try-the-samples-on-one-machine" title="Link to this heading"></a></h2>
+<p>Start these programs in separate terminals. The switch listens on TCP and
+connects to the named-pipe endpoint:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages server npipe://SwitchPeer
+TransportSwitch 256 listen both tcp://127.0.0.1:5555 connect both npipe://SwitchPeer
+SwitchMessages client tcp://127.0.0.1:5555
+</pre></div>
+</div>
+<p>The endpoint programs check request/reply exchanges, including frames and
+timestamps. The switch forwards the buffers without decoding messages. Press Enter in the
+switch terminal to stop it.</p>
+<p>For raw buffers, replace both <code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code> commands with
+<code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code> commands and add <code class="docutils literal notranslate"><span class="pre">-raw</span></code> before the relay’s buffer size.
+Keep the same URIs, roles, and 256-byte buffers. To add a third destination,
+add another role, direction, and URI triple to <code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code>. A <code class="docutils literal notranslate"><span class="pre">tx</span></code>
+port receives forwarded buffers but does not supply an ingress; an <code class="docutils literal notranslate"><span class="pre">rx</span></code>
+port only supplies an ingress in switch mode.</p>
+</section>
+<section id="one-way-fan-out-sample">
+<h2>One-Way Fan-Out Sample<a class="headerlink" href="#one-way-fan-out-sample" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">TransportSwitch</span> <span class="pre">-one-to-many</span></code> selects the one-to-many channel type.
+Add <code class="docutils literal notranslate"><span class="pre">-raw</span></code> to select its raw variant. The same program has finite
+<code class="docutils literal notranslate"><span class="pre">-send</span></code> and <code class="docutils literal notranslate"><span class="pre">-receive</span></code> endpoint modes that use
+<code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_RAW_ONE_TO_ONE</span></code> with 256-byte buffers. They exchange
+numbered buffers without a reply protocol.</p>
+<p>Start two receivers, then the relay, then the sender, in separate terminals:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TransportSwitch -receive tcp://127.0.0.1:5556
+TransportSwitch -receive tcp://127.0.0.1:5557
+TransportSwitch -one-to-many -raw 256 listen rx tcp://127.0.0.1:5555 connect tx tcp://127.0.0.1:5556 connect tx tcp://127.0.0.1:5557
+TransportSwitch -send tcp://127.0.0.1:5555
+</pre></div>
+</div>
+<p>Each receiver verifies the buffers and exits. After both receivers
+finish, press Enter in the sender, then press Enter in the relay. Keep the
+sender open until then: a flush only hands data to its transport and does
+not acknowledge receiver completion.</p>
+<p>Both egress ports are send-only, so this topology has no reply path. A
+duplex egress would add a second receiver and fail the 1:n limit. The
+<code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code>, <code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code>, and SDK performance tool pairs expect
+application replies, so use the one-way endpoint modes for this example.
+Use n:m for multiple duplex peers.</p>
+</section>
+<section id="tcp-to-hyper-v-sockets">
+<h2>TCP to Hyper-V Sockets<a class="headerlink" href="#tcp-to-hyper-v-sockets" title="Link to this heading"></a></h2>
+<p>Register a Hyper-V socket service as described in <a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>.
+Use the same service GUID on the host and guest. Substitute the guest VM GUID
+and the registered service GUID below.</p>
+<p>The host-side switch terminates the TCP connection and forwards its LwMQ
+transport buffers through Hyper-V sockets. Responses follow the reverse path.
+The guest does not need a virtual network adapter, an IP address, or a virtual
+switch for this link. Hyper-V sockets use VMBus. The host application’s TCP endpoint is independent of that link.</p>
+<pre  class="mermaid">
+        flowchart TB
+   A[&quot;Host application&quot;] &lt;--&gt;|&quot;TCP on host&quot;| S[&quot;MANY_TO_MANY or RAW_MANY_TO_MANY on host&quot;]
+   S &lt;--&gt;|&quot;Hyper-V socket over VM bus&quot;| G[&quot;LwMQ endpoint in guest&quot;]
+   subgraph vm[&quot;Running VM: no guest networking required&quot;]
+      G
+   end
+    </pre><p>In the guest:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages server hvsocket://*:{service-guid}
+</pre></div>
+</div>
+<p>On the host:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TransportSwitch 256 listen both tcp://127.0.0.1:5555 connect both hvsocket://{vm-guid}:{service-guid}
+SwitchMessages client tcp://127.0.0.1:5555
+</pre></div>
+</div>
+<p>Traffic flows in both directions: TCP ingress goes to the Hyper-V port, and
+Hyper-V ingress goes to TCP. The same setup carries raw buffers with
+<code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code> endpoints and the relay’s <code class="docutils literal notranslate"><span class="pre">-raw</span></code> option. The VM must be
+running, and its LwMQ endpoint must listen on the matching Hyper-V socket
+service. Hyper-V socket support, host service registration, and access
+permissions still apply even when the VM has no networking.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="channel-types.html" class="btn btn-neutral float-left" title="Channel Types and Topology" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="switch-graphs.html" class="btn btn-neutral float-right" title="Graphs of Switches" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../../_static/ga.js?v=3f0458de"></script>
@@ -54,7 +55,10 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">LwMQ API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../common-types.html">Common Types and Pointer Aliases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../locator-wire.html">Locator Wire Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../caching.html">LwMQ Caching API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../segmented-cache.html">LwMQ Segmented Cache API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hashing.html">LwMQ Hashing and Auxiliary API</a></li>
@@ -63,15 +67,17 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">LwMQ Utility APIs</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="time.html">LwMQ Time Functions</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ File Functions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#header-file">Header File</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#binaries">Binaries</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#dependencies">Dependencies</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#details">Details</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#file-size-and-hashing">File Size and Hashing</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#api-conventions">API Conventions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../transports/index.html">LwMQ Transports</a></li>
@@ -106,34 +112,18 @@
              
   <section id="lwmq-file-functions">
 <h1>LwMQ File Functions<a class="headerlink" href="#lwmq-file-functions" title="Link to this heading"></a></h1>
-<p>The file API consists of only one function at this time, <code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code>,
-which is a utility function that can be used to delete files matching a given
-file specifications within a given path, with various options for controlling
-the behavior of the cleanup operation.</p>
-<p>It is designed for server and cloud scenarios where large amounts of files
-(millions) need to be scanned and some removed based on name matching or age,
-and it is optimized for reliable performance, with a best effort approach
-to deleting files and folders as it scans them, without the need to first
-build an in-memory representation of the entire folder structure or the
-list of files to be removed.</p>
-<p>As such, it performs well where other approaches fail in presence of
-very large numbers of files and folders, deep folder structures, and extended
-length paths. The function is optimized for constant memory usage (it only
-performs a single allocation) and reliability in demanding scenarios.</p>
-<p>The function can delete files matching a list of file specifications in one
-pass, for example <code class="docutils literal notranslate"><span class="pre">&quot;*.tmp;*.dmp;*.log&quot;</span></code> older than N days, and it can be
-configured to ignore errors when trying to delete files and folders.</p>
-<p>Additionally, a <em>maximum run time</em> can be specified to cap the time spent
-cleaning up, which is useful in scenarios where the cleanup operation is
-performed periodically and it is desirable to avoid long cleanup runs that
-could negatively impact the system’s performance.</p>
-<p>Finally, the function optionally provides detailed statistics about the cleanup
-operation, such as the number of files considered and removed, the number of
-folders visited and removed, the total size of the files removed, and the
-elapsed time, useful for monitoring and tuning the cleanup process and/or
-logging to telemetry.</p>
-<section id="c-and-c-header-file">
-<h2>C and C++ Header File<a class="headerlink" href="#c-and-c-header-file" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code> deletes files that match name and age filters.
+Options control subfolder traversal, deletion errors, and run time.
+Optional statistics report the work completed.</p>
+<p>By default, cleanup does not follow or remove subfolder links to other
+locations, such as directory junctions, directory symbolic links, or volume
+mount points. Their targets can be outside the cleanup path.
+<code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS</span></code> makes cleanup follow these links.
+Pass this flag explicitly. The aggregate flags do not include it.</p>
+<p>If the root path itself is a link, the function follows it. File symbolic
+links are deleted as links; their target files are not deleted.</p>
+<section id="header-file">
+<h2>Header File<a class="headerlink" href="#header-file" title="Link to this heading"></a></h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-files.h&gt;</span>
 </pre></div>
 </div>
@@ -166,6 +156,11 @@ logging to telemetry.</p>
 <span class="n">LMQ_CLEANUPFILES_STATS</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">PLMQ_CLEANUPFILES_STATS</span><span class="p">;</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">FilesConsidered</span></code> counts every file that the directory search returns,
+before the age and name checks. With one file specification and no
+recursion, the file system applies the specification during the search,
+so only the files that match are counted. <code class="docutils literal notranslate"><span class="pre">FoldersVisited</span></code> and
+<code class="docutils literal notranslate"><span class="pre">FoldersRemoved</span></code> include the root folder.</p>
 </section>
 <section id="constants">
 <h3>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h3>
@@ -175,11 +170,12 @@ logging to telemetry.</p>
 <span class="cp">#define LMQ_CLEANUPFILES_DELETE_SUBFOLDERS_LEFT_EMPTY 0x00000008</span>
 <span class="cp">#define LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY  0x00000010</span>
 <span class="cp">#define LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS             0x00000020</span>
+<span class="cp">#define LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS        0x00000040  </span><span class="c1">// Opt-in only, not part of any aggregate.</span>
 
 <span class="cp">#define LMQ_CLEANUPFILES_IGNORE_FILE_DELETION_ERRORS  0x00000100</span>
 <span class="cp">#define LMQ_CLEANUPFILES_IGNORE_FOLDER_ACCESS_ERRORS  0x00000200</span>
 
-<span class="cp">#define LMQ_CLEANUPFILES_TRY_DELETE_EVERYTHING       (LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS | \</span>
+<span class="cp">#define LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING     (LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS | \</span>
 <span class="cp">                                                      LMQ_CLEANUPFILES_DELETE_READONLY_FILES | \</span>
 <span class="cp">                                                      LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS | \</span>
 <span class="cp">                                                      LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY | \</span>
@@ -213,33 +209,25 @@ logging to telemetry.</p>
 <h2>Details<a class="headerlink" href="#details" title="Link to this heading"></a></h2>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqCleanupFiles">
-<span class="n"><span class="pre">LMQAPI</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCleanupFiles</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCWSTR</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span>, <span class="n"><span class="pre">PCWSTR</span></span><span class="w"> </span><span class="n"><span class="pre">FileSpecList</span></span>, <span class="n"><span class="pre">UINT64</span></span><span class="w"> </span><span class="n"><span class="pre">MinimumAge</span></span>, <span class="n"><span class="pre">DWORD</span></span><span class="w"> </span><span class="n"><span class="pre">Flags</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">UINT32</span></span><span class="w"> </span><span class="n"><span class="pre">TimeoutMs</span></span>, <span class="n"><span class="pre">PLMQ_CLEANUPFILES_STATS</span></span><span class="w"> </span><span class="n"><span class="pre">Stats</span></span><span class="sig-paren">)</span><span class="p"><span class="pre">;</span></span><a class="headerlink" href="#c.LmqCleanupFiles" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="../index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCleanupFiles</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCWSTR</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span>, <span class="n"><span class="pre">PCWSTR</span></span><span class="w"> </span><span class="n"><span class="pre">FileSpecList</span></span>, <span class="n"><span class="pre">UINT64</span></span><span class="w"> </span><span class="n"><span class="pre">MinimumAge</span></span>, <span class="n"><span class="pre">DWORD</span></span><span class="w"> </span><span class="n"><span class="pre">Flags</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">UINT32</span></span><span class="w"> </span><span class="n"><span class="pre">TimeoutMs</span></span>, <a class="reference internal" href="#c.PLMQ_CLEANUPFILES_STATS" title="PLMQ_CLEANUPFILES_STATS"><span class="n"><span class="pre">PLMQ_CLEANUPFILES_STATS</span></span></a><span class="w"> </span><span class="n"><span class="pre">Stats</span></span><span class="sig-paren">)</span><span class="p"><span class="pre">;</span></span><a class="headerlink" href="#c.LmqCleanupFiles" title="Link to this definition"></a><br /></dt>
 <dd><blockquote>
-<div><p>This function deletes files that match a given file specification
-within a given path. Optionally, it can recurse into subfolders and
-when doing so it will remove any subfolder(s) left empty. The function
-supports extended length paths (up to 32K) and recurse into very deep
-folder structures. It is designed for server scenarios where large amounts
-of files (millions) need to be scanned and some removed.</p>
-<p>The function uses a (low) fixed amount of memory independent of the number
-of files and folders, and it is optimized for performance, with a best effort
-approach to deleting files and folders as it scans them, without the need
-to first build an in-memory representation of the entire folder structure
-or the list of files to be removed.</p>
+<div><p>Deletes matching files. Options select subfolder traversal and the
+removal of empty folders. The function supports extended-length paths.</p>
 </div></blockquote>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>Path</strong> – Provides the path to the folder where the cleanup operation is to be performed. The path must exist and cannot contain wildcards.</p></li>
-<li><p><strong>FileSpecList</strong> – Provides an optional DOS file specification to match files against. If nullptr, all files are considered. The function accepts either a single filespec like L”<em>.tmp” or multiple filespecs in a semi-colon separated list, e.g. L”</em>.tmp;*.mdmp;abc_????.log” For best performance, do not terminate the list with a semi-colon.</p></li>
-<li><p><strong>MinimumAge</strong> – Provides the minimum age in 100ns units (“clunks” or NT Time) that a file must have since last written in order to be considered for deletion. If zero, all files are considered.</p></li>
-<li><p><strong>Flags</strong> – <p>Control the function behavior. The following self-explanatory flags are supported:</p>
+<li><p><strong>Path</strong> – The path to the folder to clean up. The path must exist and cannot contain wildcards.</p></li>
+<li><p><strong>FileSpecList</strong> – An optional DOS file specification. If null, all files match. Use one specification such as L”<em>.tmp”, or a semicolon-separated list such as L”</em>.tmp;*.mdmp;abc_????.log”. A specification names files in Path. It must not contain a path separator (\, / or :). A separator returns E_INVALIDARG.</p></li>
+<li><p><strong>MinimumAge</strong> – The minimum time since the last write, in 100-nanosecond units (“clunks” or NT Time), for a file to be deleted. If zero, all files are considered.</p></li>
+<li><p><strong>Flags</strong> – <p>Controls cleanup behavior. Supported flags:</p>
 <blockquote>
 <div><p>LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS
 LMQ_CLEANUPFILES_DELETE_READONLY_FILES
 LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS
 LMQ_CLEANUPFILES_DELETE_SUBFOLDERS_LEFT_EMPTY
 LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY
+LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS
 LMQ_CLEANUPFILES_IGNORE_FILE_DELETION_ERRORS
 LMQ_CLEANUPFILES_IGNORE_FOLDER_ACCESS_ERRORS</p>
 </div></blockquote>
@@ -248,14 +236,130 @@ LMQ_CLEANUPFILES_IGNORE_FOLDER_ACCESS_ERRORS</p>
 <div><p>LMQ_CLEANUPFILES_DEFAULT
 LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING</p>
 </div></blockquote>
+<p>Opt-in flag; pass it explicitly:</p>
+<blockquote>
+<div><p>LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS</p>
+</div></blockquote>
+<p>By default, cleanup leaves subfolder links to other locations in place and does not follow them. This includes directory junctions, directory symbolic links, and volume mount points. A folder containing such a link is not empty. Other reparse-point folders, such as cloud placeholders, are handled as regular subfolders. File symbolic links are deleted as links when they match the filters; their target files are not deleted. If Path itself is a link, cleanup follows it.</p>
+<p>With LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS, cleanup follows subfolder links. Matching files in their targets can be deleted even outside Path. The link itself is removed according to the folder-deletion options.</p>
+<p>With LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS, the age of a folder is the last write time of the folder itself. This applies to the root folder too, for all file specifications.</p>
 </p></li>
-<li><p><strong>TimeoutMs</strong> – Provides a maximum run time for the function, enabling to cap the time spent cleaning up, in milliseconds. Pass INFINITE to disable the timeout feature.</p></li>
-<li><p><strong>Stats</strong> – Optional pointer to an LMQ_CLEANUPFILES_STATS structure.</p></li>
+<li><p><strong>TimeoutMs</strong> – The maximum run time of the function, in milliseconds. Pass INFINITE to disable the timeout. When the time runs out, the function returns HRESULT_FROM_WIN32(WAIT_TIMEOUT). A value of zero returns HRESULT_FROM_WIN32(WAIT_TIMEOUT) before any work.</p></li>
+<li><p><strong>Stats</strong> – Optional pointer to an LMQ_CLEANUPFILES_STATS structure. When the function fails, the structure holds the counts of the work done before the failure.</p></li>
 </ul>
 </dd>
 </dl>
+<p>The function returns these values:</p>
+<ul class="simple">
+<li><p>S_OK on success.</p></li>
+<li><p>E_INVALIDARG for unknown flags.</p></li>
+<li><p>E_INVALIDARG for LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS together with LMQ_CLEANUPFILES_DELETE_SUBFOLDERS_LEFT_EMPTY.</p></li>
+<li><p>E_INVALIDARG for LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS without a folder deletion flag.</p></li>
+<li><p>E_INVALIDARG for an empty Path, or a Path that is “.” or starts with “..” or “.\”.</p></li>
+<li><p>E_INVALIDARG for a path separator in FileSpecList.</p></li>
+<li><p>HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND) if Path does not exist.</p></li>
+<li><p>HRESULT_FROM_WIN32(ERROR_STACK_OVERFLOW) if the folder tree is too deep for the stack of the calling thread.</p></li>
+<li><p>An HRESULT value for other file system errors.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The function deletes files with the access rights of the caller. When a privileged caller cleans a folder tree, principals with fewer rights must not have write access to that tree.</p>
+</div>
 </dd></dl>
 
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// Delete the *.tmp and *.dmp files older than 7 days.</span>
+<span class="c1">//</span>
+
+<span class="n">LMQ_CLEANUPFILES_STATS</span><span class="w"> </span><span class="n">Stats</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">Temp&quot;</span><span class="p">,</span>
+<span class="w">                             </span><span class="sa">L</span><span class="s">&quot;*.tmp;*.dmp&quot;</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">7ULL</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10000000</span><span class="p">,</span><span class="w"> </span><span class="c1">// 100-ns units.</span>
+<span class="w">                             </span><span class="n">LMQ_CLEANUPFILES_DEFAULT</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">60000</span><span class="p">,</span><span class="w"> </span><span class="c1">// At most 1 minute.</span>
+<span class="w">                             </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="file-size-and-hashing">
+<h2>File Size and Hashing<a class="headerlink" href="#file-size-and-hashing" title="Link to this heading"></a></h2>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_CLEANUPFILES_STATS">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CLEANUPFILES_STATS</span></span></span><a class="headerlink" href="#c.LMQ_CLEANUPFILES_STATS" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_CLEANUPFILES_STATS">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_CLEANUPFILES_STATS</span></span></span><a class="headerlink" href="#c.PLMQ_CLEANUPFILES_STATS" title="Link to this definition"></a><br /></dt>
+<dd><p>Cleanup counters and a pointer to them. The fields are listed under Types.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqGetFileSizeBytes">
+<a class="reference internal" href="../index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqGetFileSizeBytes</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCWSTR</span></span><span class="w"> </span><span class="n"><span class="pre">FileName</span></span>, <span class="n"><span class="pre">PULONGLONG</span></span><span class="w"> </span><span class="n"><span class="pre">FileSizeBytes</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqGetFileSizeBytes" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the size of a file in bytes. <code class="docutils literal notranslate"><span class="pre">FileName</span></code> is a null-terminated path.
+On success, <code class="docutils literal notranslate"><span class="pre">FileSizeBytes</span></code> receives the size. The function returns
+<code class="docutils literal notranslate"><span class="pre">S_OK</span></code> or an applicable file I/O error as an <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code>.</p>
+<p>For a file symbolic link, the function follows the link and returns the
+size of the target file.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">ULONGLONG</span><span class="w"> </span><span class="n">FileSizeBytes</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetFileSizeBytes</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">orders.db&quot;</span><span class="p">,</span>
+<span class="w">                                 </span><span class="o">&amp;</span><span class="n">FileSizeBytes</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqHashFile">
+<a class="reference internal" href="../index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqHashFile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCWSTR</span></span><span class="w"> </span><span class="n"><span class="pre">FileName</span></span>, <span class="n"><span class="pre">HCRYPTPROV</span></span><span class="w"> </span><span class="n"><span class="pre">Provider</span></span>, <span class="n"><span class="pre">ALG_ID</span></span><span class="w"> </span><span class="n"><span class="pre">AlgID</span></span>, <span class="n"><span class="pre">PBYTE</span></span><span class="w"> </span><span class="n"><span class="pre">Hash</span></span>, <span class="n"><span class="pre">PUINT32</span></span><span class="w"> </span><span class="n"><span class="pre">HashLength</span></span>, <span class="n"><span class="pre">ULONGLONG</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">FileSizeBytes</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqHashFile" title="Link to this definition"></a><br /></dt>
+<dd><p>Hashes the contents of a file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>FileName</strong> – Null-terminated path of the file to hash.</p></li>
+<li><p><strong>Provider</strong> – CryptoAPI provider for a cryptographic hash. Select a
+provider that supports <code class="docutils literal notranslate"><span class="pre">AlgID</span></code>. The checksum algorithms below
+ignore this parameter.</p></li>
+<li><p><strong>AlgID</strong> – A supported CryptoAPI hash algorithm, such as
+<code class="docutils literal notranslate"><span class="pre">CALG_SHA_256</span></code>, or <code class="docutils literal notranslate"><span class="pre">CALG_CRC32C</span></code>, <code class="docutils literal notranslate"><span class="pre">CALG_ZIPCRC</span></code>, or <code class="docutils literal notranslate"><span class="pre">CALG_ADLER</span></code>.</p></li>
+<li><p><strong>Hash</strong> – Caller-owned output buffer.</p></li>
+<li><p><strong>HashLength</strong> – On input, the buffer capacity in bytes. On success,
+the number of bytes written. Check the return code before using them.</p></li>
+<li><p><strong>FileSizeBytes</strong> – Optional output for the file size in bytes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">S_OK</span></code> or an applicable error as an <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code>.</p>
+</dd>
+</dl>
+<p>CRC-32C, ZIP CRC-32, and Adler-32 produce four-byte checksums. Checksums
+detect accidental changes. Use a cryptographic authentication construction
+when the application must verify the sender or deliberate changes.</p>
+<p>An empty file returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_FILE_INVALID)</span></code>.</p>
+<p>The function writes the four bytes of a checksum in big-endian order: the
+most significant byte first.</p>
+<p>If the buffer is too small, the function returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)</span></code> and sets <code class="docutils literal notranslate"><span class="pre">HashLength</span></code>
+to the necessary size. It does this before it reads the file.</p>
+<p>For a file symbolic link, the function follows the link and hashes the
+target file.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">BYTE</span><span class="w"> </span><span class="n">Hash</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span><span class="w"> </span><span class="c1">// SHA-256.</span>
+<span class="n">UINT32</span><span class="w"> </span><span class="n">HashLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Hash</span><span class="p">);</span>
+<span class="n">ULONGLONG</span><span class="w"> </span><span class="n">FileSizeBytes</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqHashFile</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">orders.db&quot;</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">Provider</span><span class="p">,</span><span class="w"> </span><span class="c1">// From CryptAcquireContext().</span>
+<span class="w">                         </span><span class="n">CALG_SHA_256</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">Hash</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">HashLength</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">FileSizeBytes</span><span class="p">);</span>
+</pre></div>
+</div>
 </section>
 </section>
 
@@ -270,7 +374,7 @@ LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

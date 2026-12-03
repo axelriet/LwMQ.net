@@ -1,0 +1,908 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding with LwMQ and an AI Assistant &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Linux Interoperability Samples" href="linux-interop.html" />
+    <link rel="prev" title="LwMQ SDK" href="sdk.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Coding with LwMQ and an AI Assistant</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#start-with-the-contract">Start with the Contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#find-a-task-guide-and-sample">Find a Task, Guide, and Sample</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#advanced-task-paths">Advanced Task Paths</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#details-to-keep-in-generated-code">Details to Keep in Generated Code</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-useful-application-brief">A Useful Application Brief</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#program-and-plan-a-routed-deployment">Program and plan a routed deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#machine-readable-entry-points">Machine-Readable Entry Points</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Coding with LwMQ and an AI Assistant</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/coding-assistants.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="coding-with-lwmq-and-an-ai-assistant">
+<h1>Coding with LwMQ and an AI Assistant<a class="headerlink" href="#coding-with-lwmq-and-an-ai-assistant" title="Link to this heading"></a></h1>
+<p>Use this page to find the API contract, tutorial, and complete sample for an
+application task. It also provides a reading path for coding assistants that
+work from the public repository or installed SDK.</p>
+<section id="start-with-the-contract">
+<h2>Start with the Contract<a class="headerlink" href="#start-with-the-contract" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Read <a class="reference internal" href="requirements.html"><span class="doc">Runtime Requirements</span></a> and <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> for runtime, architecture,
+installation, and build requirements. The native runtime uses Windows or
+Windows Server x64 with AVX2. Match the SDK, native DLLs, and process architecture.</p></li>
+<li><p>Choose C, C++, <a class="reference internal" href="rust.html"><span class="doc">LwMQ from Rust</span></a>, <a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a>, or <a class="reference internal" href="csharp.html"><span class="doc">LwMQ from C#</span></a>. Each projection’s
+README describes its interfaces, coverage, examples, and tests. Check the
+checked-in bindings for the exact functions and constants available in that
+projection version before generating code from a newer native API contract.</p></li>
+<li><p>Select the <a class="reference internal" href="channel-types.html"><span class="doc">channel type</span></a>, <a class="reference internal" href="queues.html"><span class="doc">queue policy</span></a>,
+and <a class="reference internal" href="../transports/index.html"><span class="doc">transport</span></a> for the application.</p></li>
+<li><p>Find each function in <a class="reference internal" href="../api/index.html"><span class="doc">LwMQ API Reference</span></a> and the matching installed SDK
+header. Read its parameters, ownership rules, return codes, and prerequisites.</p></li>
+<li><p>Start from the complete sample below. Build and run it in the intended
+environment, then adapt its endpoint, payload, queue policy, and cleanup.</p></li>
+</ol>
+<p>The installed headers define the declarations and ABI for that SDK version.
+The SDK’s <a class="reference internal" href="sdk.html"><span class="doc">WinMD files</span></a> describe the native API for projection and
+interop tools. The guides explain behavior and provide application examples.
+Use a projection’s documented wrapper API or its available native bindings.</p>
+</section>
+<section id="find-a-task-guide-and-sample">
+<h2>Find a Task, Guide, and Sample<a class="headerlink" href="#find-a-task-guide-and-sample" title="Link to this heading"></a></h2>
+<p>The linked samples include setup, error handling, and cleanup. Build instructions
+and command-line options are in <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> and each sample’s help output.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 37.0%" />
+<col style="width: 25.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>Guide</p></th>
+<th class="head"><p>Complete native sample</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Exchange multipart messages</p></td>
+<td><p><a class="reference internal" href="messaging.html"><span class="doc">Process-to-Process Messaging</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/MultipartMessages/MultipartMessages.cpp">MultipartMessages</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Select buffer capacity and enumerate frames</p></td>
+<td><p><a class="reference internal" href="tutorial-buffers-and-frames.html"><span class="doc">Buffer Limits, Frames and Channel Statistics</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BufferLimits/BufferLimits.cpp">BufferLimits</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Use externally owned frame data</p></td>
+<td><p><a class="reference internal" href="tutorial-buffers-and-frames.html"><span class="doc">Buffer Limits, Frames and Channel Statistics</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ExternalFrames/ExternalFrames.cpp">ExternalFrames</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Exchange raw buffers with explicit ownership</p></td>
+<td><p><a class="reference internal" href="messaging.html"><span class="doc">Process-to-Process Messaging</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/RawPingPong/RawPingPong.cpp">RawPingPong</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Forward buffers across transports</p></td>
+<td><p><a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/TransportSwitch/TransportSwitch.cpp">TransportSwitch</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Send multipart requests through a switch</p></td>
+<td><p><a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp">SwitchMessages</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange messages with a Linux or POSIX peer (proof of concept)</p></td>
+<td><p><a class="reference internal" href="linux-interop.html"><span class="doc">Linux Interoperability Samples</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Interop/Posix/lwmq-posix-peer.c">lwmq-posix-peer</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Merge several message producers</p></td>
+<td><p><a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/FanInMessages/FanInMessages.cpp">FanInMessages</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Receive from several raw inputs</p></td>
+<td><p><a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/FanInBuffers/FanInBuffers.cpp">FanInBuffers</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Share a send queue between producers</p></td>
+<td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/SendQueues/SendQueues.cpp">SendQueues</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Share a receive queue between workers</p></td>
+<td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ReceiveWorkers/ReceiveWorkers.cpp">ReceiveWorkers</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Bound pending work and choose a discard policy</p></td>
+<td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/QueuePolicies/QueuePolicies.cpp">QueuePolicies</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Keep the latest pending value per topic</p></td>
+<td><p><a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/TaggedTopics/TaggedTopics.cpp">TaggedTopics</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Bound received-message backlog</p></td>
+<td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BoundedReceiveQueues/BoundedReceiveQueues.cpp">BoundedReceiveQueues</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Coordinate send phases</p></td>
+<td><p><a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BarrierPhases/BarrierPhases.cpp">BarrierPhases</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Run a local callback at a queue barrier</p></td>
+<td><p><a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/CallbackBarriers/CallbackBarriers.cpp">CallbackBarriers</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Read channel counters and failure status</p></td>
+<td><p><a class="reference internal" href="messaging.html"><span class="doc">Process-to-Process Messaging</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ChannelStatistics/ChannelStatistics.cpp">ChannelStatistics</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Register a service and resolve a route</p></td>
+<td><p><a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ServiceDiscovery/ServiceDiscovery.cpp">ServiceDiscovery</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Take part in several locator namespaces</p></td>
+<td><p><a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/NamespaceDiscovery/NamespaceDiscovery.cpp">NamespaceDiscovery</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Forward work between two locator namespaces</p></td>
+<td><p><a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/NamespaceGateway/NamespaceGateway.cpp">NamespaceGateway</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Route buffers across containers, VMs, and a host switch</p></td>
+<td><p><a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/NestedRealmRouting/NestedRealmRouting.cpp">NestedRealmRouting</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Read and write forward/reply route envelopes</p></td>
+<td><p><a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/RouteEnvelopes/RouteEnvelopes.cpp">RouteEnvelopes</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Build a read-through cache</p></td>
+<td><p><a class="reference internal" href="tutorial-cache-callbacks.html"><span class="doc">Read-Through and Write-Behind Caching</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Caching/CacheCallbacks/CacheCallbacks.cpp">CacheCallbacks</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Expire cached entries</p></td>
+<td><p><a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Caching/ExpiringCache/ExpiringCache.cpp">ExpiringCache</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Keep encrypted cached values</p></td>
+<td><p><a class="reference internal" href="tutorial-secure-cache.html"><span class="doc">Encrypted, Compressed and Bounded Cache Entries</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Caching/SecureCache/SecureCache.cpp">SecureCache</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Use segmented caching</p></td>
+<td><p><a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Caching/SegCache/SegCache.cpp">SegCache</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Store and retrieve persistent values</p></td>
+<td><p><a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Storage/KeyValueStore/KeyValueStore.cpp">KeyValueStore</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Compact and maintain a store</p></td>
+<td><p><a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Storage/StoreMaintenance/StoreMaintenance.cpp">StoreMaintenance</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Store compressed values</p></td>
+<td><p><a class="reference internal" href="tutorial-compressed-storage.html"><span class="doc">Compressed Data and the Key-Value Store</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Compression/CompressedBlobs/CompressedBlobs.cpp">CompressedBlobs</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Compress and decompress a bounded payload</p></td>
+<td><p><a class="reference internal" href="supporting-features.html"><span class="doc">Supporting Features</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Compression/CompressionRoundTrip/CompressionRoundTrip.cpp">CompressionRoundTrip</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Authenticate application data</p></td>
+<td><p><a class="reference internal" href="tutorial-keys-and-authentication.html"><span class="doc">Keys, Message Authentication and Encodings</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Hashing/AuthenticatedPayload/AuthenticatedPayload.cpp">AuthenticatedPayload</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Protect application keys</p></td>
+<td><p><a class="reference internal" href="tutorial-keys-and-authentication.html"><span class="doc">Keys, Message Authentication and Encodings</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Hashing/KeyProtection/KeyProtection.cpp">KeyProtection</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Hash a file</p></td>
+<td><p><a class="reference internal" href="tutorial-files.html"><span class="doc">Cleaning Up and Hashing Files</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Files/HashFile/HashFile.cpp">HashFile</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Remove selected files</p></td>
+<td><p><a class="reference internal" href="tutorial-files.html"><span class="doc">Cleaning Up and Hashing Files</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Files/CleanupFiles/CleanupFiles.cpp">CleanupFiles</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Measure an elapsed interval</p></td>
+<td><p><a class="reference internal" href="supporting-features.html"><span class="doc">Supporting Features</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Time/Stopwatch/Stopwatch.cpp">Stopwatch</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>Use these references:</p>
+<ul class="simple">
+<li><p>Cache contracts: <a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a> and <a class="reference internal" href="../api/segmented-cache.html"><span class="doc">LwMQ Segmented Cache API</span></a>.</p></li>
+<li><p>Storage: <a class="reference internal" href="../api/storage.html"><span class="doc">LwMQ Storage API</span></a>.</p></li>
+<li><p>Compression: <a class="reference internal" href="../api/compression.html"><span class="doc">LwMQ Compression API</span></a>.</p></li>
+<li><p>Hashes, encodings, keys, and authentication: <a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a>.</p></li>
+<li><p>Files and time: <a class="reference internal" href="../api/utilities/index.html"><span class="doc">LwMQ Utility APIs</span></a>.</p></li>
+</ul>
+<p>For network multicast, read <a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a>, <a class="reference internal" href="../transports/mudp.html"><span class="doc">LwMQ UDP Multicast Transport</span></a>, and
+<a class="reference internal" href="../transports/pgm.html"><span class="doc">LwMQ PGM Transport</span></a>. The topic and filtering policy belong to the
+application protocol. For connected forwarders, read <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a>.
+For service discovery and directed routes, read <a class="reference internal" href="../api/locator.html"><span class="doc">Locator and Routing</span></a> and
+<a class="reference internal" href="../api/locator-wire.html"><span class="doc">Locator Wire Contracts</span></a>.</p>
+</section>
+<section id="advanced-task-paths">
+<h2>Advanced Task Paths<a class="headerlink" href="#advanced-task-paths" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Discovery across namespaces:</strong> read <a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a>, then
+<a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a> and the <code class="docutils literal notranslate"><span class="pre">NamespaceDiscovery</span></code> sample.
+Open one locator connection per namespace with
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorConnectNamespace()</span></code>. Publisher policies and endpoint
+authentication supply the application’s access controls.</p></li>
+<li><p><strong>An authorized gateway between directories:</strong> use the <code class="docutils literal notranslate"><span class="pre">NamespaceGateway</span></code>
+sample. The application opens both namespace connections, publishes its
+front endpoint, and selects and authorizes a backend route.</p></li>
+<li><p><strong>Container to VM to another host:</strong> use <a class="reference internal" href="locator-switch-scenarios.html#directed-switch-two-hosts"><span class="std std-ref">Directed request and reply across two hosts</span></a>.
+Run the complete <a class="reference internal" href="locator-switch-scenarios.html#directed-switch-local-sample"><span class="std std-ref">Putting it all together</span></a> before adapting the
+transport descriptors. Use <code class="docutils literal notranslate"><span class="pre">NestedRealmRouting</span></code> for an application router
+with an opaque host bridge.</p></li>
+<li><p><strong>RDMA pipeline, multicast snapshot recovery, worker replacement, or fleet
+diagnostics:</strong> start with <a class="reference internal" href="scenario-patterns.html"><span class="doc">Advanced Application Architecture Patterns</span></a>. Then select the API and
+the complete samples for each stage from the task table above.</p></li>
+<li><p><strong>Shutdown or receive-resource bounds:</strong> use <a class="reference internal" href="messaging-lifecycle.html"><span class="doc">Message Ownership, Limits, and Close</span></a> and
+<a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a>. Configure both payload and frame-count limits,
+preserve ownership on failure, and coordinate callbacks and close.</p></li>
+<li><p><strong>Named network endpoint recovery:</strong> read <a class="reference internal" href="../transports/addressing.html"><span class="doc">Network Names and Connection Recovery</span></a>
+and the selected transport page. Check bind addresses, certificate names,
+and adapter reachability in the deployment environment.</p></li>
+</ul>
+</section>
+<section id="details-to-keep-in-generated-code">
+<h2>Details to Keep in Generated Code<a class="headerlink" href="#details-to-keep-in-generated-code" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Check HRESULTs with <code class="docutils literal notranslate"><span class="pre">SUCCEEDED()</span></code> or <code class="docutils literal notranslate"><span class="pre">FAILED()</span></code>. Interpret <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code>
+according to the function’s contract. Native C++ samples use WIL macros
+such as <code class="docutils literal notranslate"><span class="pre">RETURN_IF_FAILED()</span></code>. C snippets can use the equivalent checked
+macro shown in <a class="reference internal" href="tutorial-buffers-and-frames.html"><span class="doc">Buffer Limits, Frames and Channel Statistics</span></a>.</p></li>
+<li><p>Follow ownership on every success and failure path. For example, successful
+message posting transfers ownership; a failed post leaves the message with
+the caller. Keep static and external frame storage valid for its documented
+lifetime. Match each raw-buffer acquisition to its send or disposal operation.</p></li>
+<li><p>Query buffer limits, keep space for encoded frames, and size send and
+receive pools for the selected transport. See
+<a class="reference internal" href="../api/messaging.html#transport-channel-compatibility"><span class="std std-ref">Transport and Channel Compatibility</span></a> for attachment requirements and
+rejected combinations.</p></li>
+<li><p>Count the directions enabled on each local transport instance when selecting
+1:1, 1:n, n:1, or n:m. Configure connection roles separately from directions.
+Forwarding ports need equal nonzero buffer capacities.</p></li>
+<li><p>Preserve queue producer/consumer contracts, tag replacement rules, and barrier
+handle lifetimes. Use finite waits where the application needs cancellation
+or a bounded response time.</p></li>
+<li><p>Read the chosen transport’s delivery, peer-loss, and restart behavior. Add
+application acknowledgments when the workflow requires confirmation that a
+peer has processed a request.</p></li>
+<li><p>Configure the documented access permissions, credentials, providers, and
+drivers. <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> identifies operations that need elevation.</p></li>
+<li><p>Keep wire formats, frame order, size limits, and schema versions explicit
+when communicating with independently implemented clients. See
+<a class="reference internal" href="../transports/transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a> and <a class="reference internal" href="../api/locator-wire.html"><span class="doc">Locator Wire Contracts</span></a>.</p></li>
+<li><p>Build and run the relevant sample and application tests. The SDK provides
+<a class="reference internal" href="sdk.html"><span class="doc">scenario tests</span></a> for end-to-end transport and topology checks.
+Their prerequisites and skip messages identify which paths were exercised.</p></li>
+</ul>
+</section>
+<section id="a-useful-application-brief">
+<h2>A Useful Application Brief<a class="headerlink" href="#a-useful-application-brief" title="Link to this heading"></a></h2>
+<p>Give an assistant the application constraints and the relevant guide or sample.
+For example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Build a Windows x64 C++ application with LwMQ.
+Two processes exchange multipart requests over TCP on a trusted network.
+Use one sender and one receiver per endpoint, bounded send queues,
+a 4 KiB maximum encoded message, finite waits, and explicit shutdown.
+Start from the MultipartMessages and BufferLimits samples.
+Check the installed SDK declarations, transport limits, ownership rules,
+and all HRESULT results. Include a loopback test and cleanup on failure.
+</pre></div>
+</div>
+<p>For a deployed system, also specify authentication, confidentiality, service
+identity, restart policy, loss handling, and whether a reply confirms receipt
+or completed work. <a class="reference internal" href="scenarios.html"><span class="doc">Application Scenarios</span></a> and <a class="reference internal" href="distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> provide
+architecture examples to discuss with an assistant.</p>
+</section>
+<section id="program-and-plan-a-routed-deployment">
+<h2>Program and plan a routed deployment<a class="headerlink" href="#program-and-plan-a-routed-deployment" title="Link to this heading"></a></h2>
+<p>Give the assistant the SDK version, application language, realm hierarchy,
+service identities, traffic directions, and trust boundaries. Include the
+transport providers available at each boundary. Ask it to produce separate
+directory and data diagrams and a table that records the listening side,
+connecting side, endpoint, and port access for every link.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Brief[&quot;List realms, service IDs, and constraints&quot;] --&gt; Graph[&quot;Draw the two graphs&quot;]
+    Graph --&gt; Ports[&quot;List endpoint roles, link IDs, and generations&quot;]
+    Ports --&gt; Code[&quot;Select sample and map APIs&quot;]
+    Code --&gt; Test[&quot;Run local and deployment checks&quot;]
+    </pre><p>Give the assistant this brief for the two-host example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A in Container A sends a request to the service GUID of B in Container B.
+Each container runs in a separate VM on a separate Windows host.
+Use HvSocket at both guest boundaries and RDMA between hosts.
+One locator runs in each realm. Use one namespace for this pair.
+Produce separate directory and data graphs and a per-link setup table.
+Describe how A publishes its reply service and resolves both paths.
+Give configuration for directed egress. Give a mirroring layout only for
+traffic intended for every peer on its bus.
+Check the installed SDK declarations and the switch help before
+generating code. Start from directed_switch.py for a one-machine check.
+List the real HvSocket and RDMA checks that still need the target machines.
+</pre></div>
+</div>
+<p>Ask for tests of exact recipient, reply correlation, stale link generation,
+wrong ingress, repeated hop, and link loss. Size the buffer for the
+payload and envelope. Specify when to resolve a fresh route and how the
+application identifies a duplicate request. Identify the permissions and
+prerequisites for each endpoint. Keep mesh keys and other credentials in
+protected local files.</p>
+</section>
+<section id="machine-readable-entry-points">
+<h2>Machine-Readable Entry Points<a class="headerlink" href="#machine-readable-entry-points" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> is a compact link map for the documentation and sample sources.
+The website also provides <code class="docutils literal notranslate"><span class="pre">llms-full.txt</span></code> with a longer product and application
+summary. Public documentation is available as HTML and RST source through each
+page’s source link. Sphinx publishes <code class="docutils literal notranslate"><span class="pre">objects.inv</span></code> with documented symbol names
+and their URL targets for programmatic lookup. The public repository includes
+<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and a sample index for repository-based coding tools.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.lwmq.net/docs/llms.txt">Documentation link map</a></p></li>
+<li><p><a class="reference external" href="https://www.lwmq.net/llms.txt">Website link map</a></p></li>
+<li><p><a class="reference external" href="https://www.lwmq.net/llms-full.txt">Extended summary</a></p></li>
+<li><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net">Public repository</a></p></li>
+<li><p><a class="reference external" href="https://www.lwmq.net/docs/objects.inv">API symbol inventory</a></p></li>
+<li><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/tree/main/docs">RST source tree</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="sdk.html" class="btn btn-neutral float-left" title="LwMQ SDK" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="linux-interop.html" class="btn btn-neutral float-right" title="Linux Interoperability Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

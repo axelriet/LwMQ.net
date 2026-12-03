@@ -1,0 +1,784 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graphs of Switches &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LmqSwitch Command" href="lmqswitch.html" />
+    <link rel="prev" title="Buffer Switches" href="switch.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Graphs of Switches</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#operator-responsibility">Operator Responsibility</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#use-a-connected-tree-for-a-duplex-bus">Use a Connected Tree for a Duplex Bus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#invalid-graph-examples">Invalid Graph Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#connectivity-and-forwarding-cycles">Connectivity and Forwarding Cycles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#directions-and-reachability">Directions and Reachability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deployment-checklist">Deployment Checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Graphs of Switches</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/switch-graphs.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="graphs-of-switches">
+<h1>Graphs of Switches<a class="headerlink" href="#graphs-of-switches" title="Link to this heading"></a></h1>
+<p>Several switches can form a chain or a branched bus. Each switch forwards a
+received buffer to every writable port except its ingress. This rule applies
+at each hop. Forwarding stays at the raw buffer level: switches copy opaque
+buffers without decoding and re-encoding messages. Switches do not add
+routing information.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Peer A&quot;] &lt;--&gt; S0[&quot;Switch 0&quot;]
+    S0 &lt;--&gt; S1[&quot;Switch 1&quot;]
+    S1 &lt;--&gt; B[&quot;Peer B&quot;]
+    </pre><p>This valid two-switch chain carries buffers from A to B and from B to A.
+Configure the inter-switch connection as a bidirectional port at both ends. One end listens
+and the other connects. All transports on each switch must use the same
+buffer capacity. Use matching capacities along the route and at its peers.</p>
+<section id="operator-responsibility">
+<h2>Operator Responsibility<a class="headerlink" href="#operator-responsibility" title="Link to this heading"></a></h2>
+<p><strong>The operator is responsible for connectivity, intended reachability, and
+the absence of forwarding cycles across the complete deployment.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code> validates its local port directions, buffer limits, and
+transport descriptors. Operators validate the complete graph, configure a
+cycle-free forwarding topology, and check remote endpoint reachability.
+Check both the deployment description and the running connections.</p>
+<p>Excluding the ingress prevents a buffer from being sent straight back on
+that same port. It does <strong>not</strong> prevent a buffer from returning through
+another connection. There is no automatic loop prevention between
+switches. An accidental forwarding cycle can repeat
+traffic, consume buffers and CPU time, and prevent normal traffic from
+making progress. It can also repeat commands at an application endpoint.</p>
+</section>
+<section id="use-a-connected-tree-for-a-duplex-bus">
+<h2>Use a Connected Tree for a Duplex Bus<a class="headerlink" href="#use-a-connected-tree-for-a-duplex-bus" title="Link to this heading"></a></h2>
+<p>Use one connected tree of switches and peers for a duplex bus. Every node
+has a path to the others. Each pair of nodes has exactly one undirected
+path between them. Chains and branches are valid. A branch can forward to
+several VMs, each through a different Hyper-V socket connection.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Host[&quot;Host controller / audit&quot;] &lt;--&gt; S0[&quot;Switch 0&quot;]
+    S0 &lt;--&gt;|&quot;bidirectional link&quot;| S1[&quot;Switch 1&quot;]
+    S0 &lt;--&gt;|&quot;bidirectional link&quot;| S2[&quot;Switch 2&quot;]
+    S1 &lt;--&gt;|&quot;Hyper-V socket&quot;| VM1[&quot;VM 1&lt;br/&gt;no guest networking&quot;]
+    S1 &lt;--&gt;|&quot;Hyper-V socket&quot;| VM2[&quot;VM 2&lt;br/&gt;no guest networking&quot;]
+    S2 &lt;--&gt;|&quot;Hyper-V socket&quot;| VM3[&quot;VM 3&lt;br/&gt;no guest networking&quot;]
+    class S0,S1,S2 switch
+    class Host,VM1,VM2,VM3 peer
+    classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
+    classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+    </pre><p>This valid three-switch tree can host all three switches on the Hyper-V
+host. Inter-switch links can use IPC, named pipes, or TCP. The host
+controller can broadcast; its receive direction also collects VM-to-VM
+traffic for audit. A receive-only host attachment can collect traffic
+without injecting it.</p>
+<p>In a duplex tree, each destination has one route for a forwarded buffer.
+Account for transport loss, reconnection, and application retries when
+designing delivery and duplicate handling. Endpoints must not retransmit
+received traffic back into the tree as new traffic unless the application
+intends that behavior. Hyper-V socket connections need no networking inside
+the VMs.</p>
+<p>Do not connect two ports of the same switch to each other. Do not add a
+second duplex connection between the same two switches. Do not close a
+chain into a ring. Parallel links form a cycle even when the diagram has
+only two switch nodes. An extra return route through an application, relay,
+multicast group, or another switch can create the same problem.</p>
+<p>The graph here describes logical transport connections. Two switches can run on one host; one transport connection can use
+several physical network devices. Give each switch, port, and logical
+connection a distinct name in the deployment description.</p>
+</section>
+<section id="invalid-graph-examples">
+<h2>Invalid Graph Examples<a class="headerlink" href="#invalid-graph-examples" title="Link to this heading"></a></h2>
+<p><strong>A ring of three duplex switches is connected but unsafe.</strong> A buffer can
+leave Switch 0 through Switch 1, go through Switch 2, and come back to a
+different port of Switch 0. That port is a new ingress, so forwarding
+continues.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Peer A&quot;] &lt;--&gt; S0[&quot;Switch 0&quot;]
+    S0 &lt;--&gt;|&quot;cycle&quot;| S1[&quot;Switch 1&quot;]
+    S1 &lt;--&gt;|&quot;cycle&quot;| S2[&quot;Switch 2&quot;]
+    S2 &lt;--&gt;|&quot;cycle: returns by another port&quot;| S0
+    S2 &lt;--&gt; B[&quot;Peer B&quot;]
+    class S0,S1,S2 bad
+    class A,B peer
+    linkStyle 1,2,3 stroke:#b91c1c,stroke-width:3px
+    classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
+    classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+    </pre><p><strong>Two parallel duplex links also form a cycle.</strong> A buffer that enters
+Switch 1 on connection 1 can leave through connection 2. Switch 0 can send
+it through connection 1 again. The ingress rule applies to a port, not to
+the identity of the remote switch. Two nodes are enough to create this loop.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Peer A&quot;] &lt;--&gt; S0[&quot;Switch 0&quot;]
+    S0 &lt;--&gt;|&quot;connection 1: ports a to a&quot;| S1[&quot;Switch 1&quot;]
+    S0 &lt;--&gt;|&quot;connection 2: ports b to b&quot;| S1
+    S1 &lt;--&gt; B[&quot;Peer B&quot;]
+    class S0,S1 bad
+    class A,B peer
+    linkStyle 1,2 stroke:#b91c1c,stroke-width:3px
+    classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
+    classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+    </pre><p><strong>A disconnected graph has no cycle, and it fails connectivity.</strong> Both
+switches can have correct local port configurations, and the command sender
+has no route to VM 2. A successful local check does not find this split.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Command sender&quot;] --&gt; S0[&quot;Switch 0&quot;]
+    S0 --&gt; B[&quot;VM 1&quot;]
+    C[&quot;Separate sender&quot;] --&gt; S1[&quot;Switch 1&quot;]
+    S1 --&gt; D[&quot;VM 2: unreachable from command sender&quot;]
+    class S0,S1 switch
+    class A,B,C peer
+    class D bad
+    classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
+    classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+    </pre></section>
+<section id="connectivity-and-forwarding-cycles">
+<h2>Connectivity and Forwarding Cycles<a class="headerlink" href="#connectivity-and-forwarding-cycles" title="Link to this heading"></a></h2>
+<p>Check connectivity and forwarding cycles in the logical graph. For a duplex
+bus, use a connected tree. A ring contains a forwarding cycle even when its
+diagram has no crossing lines.</p>
+</section>
+<section id="directions-and-reachability">
+<h2>Directions and Reachability<a class="headerlink" href="#directions-and-reachability" title="Link to this heading"></a></h2>
+<p>A connected graph can still block intended traffic. An <code class="docutils literal notranslate"><span class="pre">-out</span></code> port cannot
+receive a reply; an <code class="docutils literal notranslate"><span class="pre">-in</span></code> port cannot send one. For host-to-VM commands,
+check that the host can reach every intended VM. That topology does not need
+a return path. For a duplex bus, check reachability in both directions.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Host[&quot;Host command sender&quot;] --&gt; S0[&quot;Switch 0&quot;]
+    S0 --&gt;|&quot;send only&quot;| S1[&quot;Switch 1&quot;]
+    S1 --&gt;|&quot;send only&quot;| S2[&quot;Switch 2&quot;]
+    S1 --&gt;|&quot;Hyper-V socket&quot;| VM1[&quot;VM 1&lt;br/&gt;receive only&quot;]
+    S2 --&gt;|&quot;Hyper-V socket&quot;| VM2[&quot;VM 2&lt;br/&gt;receive only&quot;]
+    S2 --&gt;|&quot;Hyper-V socket&quot;| VM3[&quot;VM 3&lt;br/&gt;receive only&quot;]
+    class S0,S1,S2 switch
+    class Host,VM1,VM2,VM3 peer
+    classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
+    classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+    </pre><p>This valid three-switch command tree has no return path. Each switch listens
+on its receive-only ingress and connects through its send-only egress ports.
+All VMs receive commands; none sends a reply through this channel. The VMs
+need no networking when their leaves use Hyper-V sockets.</p>
+<p>The tree rule is a conservative default. A more complex directed layout can
+be safe even when its underlying graph contains a cycle, provided the port
+directions prevent all forwarding cycles. Validate that property explicitly
+before using such a layout; a later direction change can introduce a loop.</p>
+<p>A topology review must account for port directions and ingress exclusion.
+Local validation cannot check the complete deployment. Review every route
+that traffic can take before enabling a directed layout.</p>
+<p>Check multicast as well: one send port can reach several receive ports.
+Represent each possible delivery in the graph. A sender and receiver on the
+same multicast group can provide an unintended return path. The channel
+does not know that two different transports belong to the same group.</p>
+</section>
+<section id="deployment-checklist">
+<h2>Deployment Checklist<a class="headerlink" href="#deployment-checklist" title="Link to this heading"></a></h2>
+<p>Before starting the deployment:</p>
+<ul class="simple">
+<li><p>List every switch, peer, port direction, connection role, and actual
+connection. Include parallel connections and application relays.</p></li>
+<li><p>Check that the underlying graph is connected and that every intended
+source can reach its required destinations.</p></li>
+<li><p>Use a tree for a duplex bus, or check explicitly that forwarding paths
+have no cycle. Reject self-links and unintended parallel links.</p></li>
+<li><p>Check buffer capacities, transport limits, endpoint permissions, and the
+payload format expected by each application.</p></li>
+<li><p>Test live end-to-end delivery in each required direction.</p></li>
+</ul>
+<p>Apply the same checks after a configuration change or a failover. Old and
+new graphs that are safe one by one can form a cycle when both sets of
+connections are active. Remove the old links before you add the
+replacement links, or stop the affected forwarding during the change. Do
+not keep an active backup duplex link outside the validated graph.</p>
+<p>See <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> for channel behavior, <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for commands, and
+<a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> for endpoint and setup rights.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="switch.html" class="btn btn-neutral float-left" title="Buffer Switches" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="lmqswitch.html" class="btn btn-neutral float-right" title="LmqSwitch Command" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

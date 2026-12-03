@@ -20,6 +20,13 @@ html.writer-html5 .rst-content dl.citation, html.writer-html5 .rst-content dl.fi
     font-size: 11.5pt; /* Code blocks font size */
 }
 
+/* Wrap long inline identifiers while preserving their copied text. */
+.rst-content code.docutils.literal
+{
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 .wy-side-nav-search>div.switch-menus
 {
     display: none; /* Hide the version switcher top-left combobox */
@@ -32,4 +39,23 @@ html.writer-html5 .rst-content dl.citation, html.writer-html5 .rst-content dl.fi
 
 html.writer-html4 .rst-content dl:not(.docutils)>dt,html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple)>dt {
     font-size: 100%;
+}
+
+/* Keep diagram text at its rendered size; wide graphs scroll within the page. */
+.rst-content pre.mermaid {
+    max-width: 100%;
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+}
+.rst-content pre.mermaid > svg {
+    display: block;
+    margin-inline: auto;
+}
+.rst-content pre.mermaid:focus-visible {
+    outline: 2px solid #2980b9;
+    outline-offset: 2px;
+}
+.mermaid-fullscreen-modal svg {
+    min-width: 0 !important;
+    min-height: 0 !important;
 }

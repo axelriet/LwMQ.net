@@ -1,0 +1,976 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffer Limits, Frames and Channel Statistics &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Read-Through and Write-Behind Caching" href="tutorial-cache-callbacks.html" />
+    <link rel="prev" title="Permissions and Elevation" href="permissions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#tutorials">Tutorials</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Buffer Limits, Frames and Channel Statistics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#query-the-transport-limits">Query the Transport Limits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#size-the-buffers-and-open-the-channels">Size the Buffers and Open the Channels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#build-a-multipart-message-and-enumerate-its-frames">Build a Multipart Message and Enumerate Its Frames</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lend-application-memory-with-external-frames">Lend Application Memory with External Frames</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bound-the-receive-queue">Bound the Receive Queue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#read-the-counters-and-the-failure-status">Read the Counters and the Failure Status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#close-and-destroy-the-channels">Close and Destroy the Channels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-the-samples">Run the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Buffer Limits, Frames and Channel Statistics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/tutorial-buffers-and-frames.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="buffer-limits-frames-and-channel-statistics">
+<h1>Buffer Limits, Frames and Channel Statistics<a class="headerlink" href="#buffer-limits-frames-and-channel-statistics" title="Link to this heading"></a></h1>
+<p>This tutorial builds a small program that exchanges multipart messages
+between two channels of one process over TCP loopback. You size the
+transport buffers from the limits of the transport, build a message from
+several frames and enumerate them, lend an application buffer to a message
+as an external frame, bound the receive queue, and read the counters and
+the failure status of a channel. The <code class="docutils literal notranslate"><span class="pre">BufferLimits</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code>, <code class="docutils literal notranslate"><span class="pre">ExternalFrames</span></code>, <code class="docutils literal notranslate"><span class="pre">BoundedReceiveQueues</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span></code> samples contain the complete programs; two of them,
+<code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code> and <code class="docutils literal notranslate"><span class="pre">BoundedReceiveQueues</span></code>, use the in-process
+transport. See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for how to build and run them.</p>
+<p>The page builds on the delivery model of <a class="reference internal" href="messaging.html"><span class="doc">Process-to-Process Messaging</span></a>: a message holds
+zero or more frames, a successful post transfers the message to the channel,
+and a peer receives a whole message or nothing. Send queue policies, tags,
+and priorities are in <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a>. Local coordination with barriers is in
+<a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a>. The signatures and the complete return codes are in
+<a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a>.</p>
+<p>The snippets are C. They return the first failure to the caller through
+<code class="docutils literal notranslate"><span class="pre">RETURN_IF_FAILED()</span></code>. The samples take that macro from the Windows
+Implementation Libraries; a C program can define it as follows. The complete
+programs also close and destroy the channels on every path.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-messaging.h&gt;</span>
+
+<span class="cp">#define RETURN_IF_FAILED(expression)              \</span>
+<span class="cp">    do                                            \</span>
+<span class="cp">    {                                             \</span>
+<span class="cp">        const HRESULT hrCheck = (expression);     \</span>
+<span class="cp">        if (FAILED(hrCheck))                      \</span>
+<span class="cp">        {                                         \</span>
+<span class="cp">            return hrCheck;                       \</span>
+<span class="cp">        }                                         \</span>
+<span class="cp">    } while (0)</span>
+</pre></div>
+</div>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#query-the-transport-limits" id="id1">Query the Transport Limits</a></p></li>
+<li><p><a class="reference internal" href="#size-the-buffers-and-open-the-channels" id="id2">Size the Buffers and Open the Channels</a></p></li>
+<li><p><a class="reference internal" href="#build-a-multipart-message-and-enumerate-its-frames" id="id3">Build a Multipart Message and Enumerate Its Frames</a></p></li>
+<li><p><a class="reference internal" href="#lend-application-memory-with-external-frames" id="id4">Lend Application Memory with External Frames</a></p></li>
+<li><p><a class="reference internal" href="#bound-the-receive-queue" id="id5">Bound the Receive Queue</a></p></li>
+<li><p><a class="reference internal" href="#read-the-counters-and-the-failure-status" id="id6">Read the Counters and the Failure Status</a></p></li>
+<li><p><a class="reference internal" href="#close-and-destroy-the-channels" id="id7">Close and Destroy the Channels</a></p></li>
+<li><p><a class="reference internal" href="#run-the-samples" id="id8">Run the Samples</a></p></li>
+</ul>
+</nav>
+<section id="query-the-transport-limits">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Query the Transport Limits</a><a class="headerlink" href="#query-the-transport-limits" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> returns the limits of the transport that
+handles a descriptor. It does not create a transport. For most transports,
+only the scheme of the descriptor matters. The RDMA transport loads the
+provider of the adapter that the descriptor selects, because its limits
+depend on the adapter.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_TRANSPORTBUFFERLIMITS</span><span class="w"> </span><span class="n">Limits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqQueryTransportBufferLimits</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;tcp://127.0.0.1:5555&quot;</span><span class="p">,</span>
+<span class="w">                                               </span><span class="o">&amp;</span><span class="n">Limits</span><span class="p">,</span>
+<span class="w">                                               </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Limits</span><span class="p">)));</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Buffers of at most %zu bytes, %ld send buffers, %ld receive buffers.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxBufferSizeBytes</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxPendingSendBuffers</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxPendingReceiveBuffers</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The structure has these fields:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxBufferSizeBytes</span></code>: the largest transport buffer, in bytes. It is the
+largest encoded message, with all its frames and the encoding overhead,
+that the transport can carry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxPendingSendBuffers</span></code> and <code class="docutils literal notranslate"><span class="pre">MaxPendingReceiveBuffers</span></code>: the largest
+numbers of send and receive buffers that <code class="docutils literal notranslate"><span class="pre">LmqAddTransport()</span></code> accepts
+for the transport.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxInlineDataSize</span></code>: used by the RDMA transport. The other transports
+report zero. <code class="docutils literal notranslate"><span class="pre">Reserved</span></code> is zero.</p></li>
+</ul>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">sizeof(LMQ_TRANSPORTBUFFERLIMITS)</span></code> as the size. Another size fails
+with <code class="docutils literal notranslate"><span class="pre">E_UNEXPECTED</span></code>, a null descriptor with <code class="docutils literal notranslate"><span class="pre">E_POINTER</span></code>, and a
+descriptor that no transport handles with
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code>. The query can also fail for a
+transport-specific reason. The QUIC transport needs <code class="docutils literal notranslate"><span class="pre">msquic.dll</span></code> and
+fails with <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_MOD_NOT_FOUND)</span></code> without it. The LLDP
+transport reads the limits of the adapter from the LwMQ LLDP driver, whose
+device only SYSTEM and administrators can open by default: the query fails
+with <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_ACCESS_DENIED)</span></code> without elevation.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> transport has no transport buffers and reports zero for
+the size and both counts. Pass zero for all three to <code class="docutils literal notranslate"><span class="pre">LmqAddTransport()</span></code>.
+A reported limit is a configuration bound. It does not reserve the memory or
+the provider resources that a transport with those values needs at runtime.
+See <a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">BufferLimits</span></code> sample prints the limits of <code class="docutils literal notranslate"><span class="pre">inproc://</span></code>, <code class="docutils literal notranslate"><span class="pre">npipe://</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tcp://</span></code>, and <code class="docutils literal notranslate"><span class="pre">udp://</span></code> descriptors.</p>
+</section>
+<section id="size-the-buffers-and-open-the-channels">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Size the Buffers and Open the Channels</a><a class="headerlink" href="#size-the-buffers-and-open-the-channels" title="Link to this heading"></a></h2>
+<p>LwMQ does not fragment messages. A whole encoded message, with all its
+frames, must fit in one transport buffer, and the transport transfers the
+buffer as a unit: the peer receives the whole message, or nothing. Several
+small messages can share one buffer. The in-process transport has no
+buffers, and this rule does not apply to it.</p>
+<p>The encoding adds a few bytes to the message and to each frame: a one-byte
+segment header, a variable-length size or count field, and eight bytes for
+each timestamp. <a class="reference internal" href="../transports/wire-format.html"><span class="doc">LwMQ Wire Format</span></a> specifies the exact layout.
+The <code class="docutils literal notranslate"><span class="pre">BufferLimits</span></code> sample reserves 32 bytes for each frame and 32 bytes
+for the message, which is more than the encoding needs, and checks the
+result against the limit. The same buffer later serves as the frame data.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">USHORT</span><span class="w"> </span><span class="n">FrameCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">FrameSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">Payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">Overhead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">BufferSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">PBYTE</span><span class="w"> </span><span class="n">Pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">SizeTMult</span><span class="p">(</span><span class="n">FrameCount</span><span class="p">,</span><span class="w"> </span><span class="n">FrameSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">SizeTMult</span><span class="p">(</span><span class="n">FrameCount</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Overhead</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">SizeTAdd</span><span class="p">(</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">Overhead</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">BufferSize</span><span class="p">));</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">BufferSize</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxBufferSizeBytes</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_MESSAGE_EXCEEDS_MAX_SIZE</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">Pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">PBYTE</span><span class="p">)</span><span class="n">HeapAlloc</span><span class="p">(</span><span class="n">GetProcessHeap</span><span class="p">(),</span><span class="w"> </span><span class="n">HEAP_ZERO_MEMORY</span><span class="p">,</span><span class="w"> </span><span class="n">BufferSize</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Pattern</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">E_OUTOFMEMORY</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The counts select how many buffers can be in flight in each direction. They
+cost memory and must stay within the limits. A transport that only receives
+takes zero send buffers, and the reverse. Four buffers of each kind are
+enough for this exchange:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">LONG</span><span class="w"> </span><span class="n">SendBuffers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxPendingSendBuffers</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxPendingSendBuffers</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">LONG</span><span class="w"> </span><span class="n">ReceiveBuffers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxPendingReceiveBuffers</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Limits</span><span class="p">.</span><span class="n">MaxPendingReceiveBuffers</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Now create the two channels. The receiver listens on the loopback address
+with a receive-only transport. The sender connects with a send-only
+transport and one send queue. Add transports and queues before the open:
+opening seals the configuration. The receiver keeps the <code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORT</span></code>
+of its transport for the per-transport counters later in this tutorial.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CHANNEL</span><span class="w"> </span><span class="n">Receiver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="n">LMQ_CHANNEL</span><span class="w"> </span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="n">LMQ_TRANSPORT</span><span class="w"> </span><span class="n">ReceiverTransport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="n">LMQ_SENDQUEUE</span><span class="w"> </span><span class="n">Queue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqInitialize</span><span class="p">(</span><span class="n">LMQ_CURRENT_API_VERSION</span><span class="p">));</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCreateChannel</span><span class="p">(</span><span class="n">LMQ_CHANNELTYPE_ONE_TO_ONE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Receiver</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span>
+<span class="w">                                 </span><span class="sa">L</span><span class="s">&quot;tcp://127.0.0.1:5555&quot;</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">BufferSize</span><span class="p">,</span>
+<span class="w">                                 </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">ReceiveBuffers</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_RECEIVE</span><span class="p">,</span>
+<span class="w">                                 </span><span class="o">&amp;</span><span class="n">ReceiverTransport</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqOpenChannel</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_CHANNELROLE_SERVER</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_RECEIVEQUEUETYPE_MONOCONSUMER_UNBOUNDED</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_QUEUECAPACITY_UNBOUNDED</span><span class="p">));</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCreateChannel</span><span class="p">(</span><span class="n">LMQ_CHANNELTYPE_ONE_TO_ONE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Sender</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span>
+<span class="w">                                 </span><span class="sa">L</span><span class="s">&quot;tcp://127.0.0.1:5555&quot;</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">BufferSize</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">SendBuffers</span><span class="p">,</span>
+<span class="w">                                 </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SEND</span><span class="p">,</span>
+<span class="w">                                 </span><span class="k">nullptr</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAddSendQueue</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">LMQ_SENDQUEUETYPE_MONOPRODUCER_UNBOUNDED</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">LMQ_SENDQUEUEPRIORITY_NORMAL</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">LMQ_QUEUECAPACITY_UNBOUNDED</span><span class="p">,</span>
+<span class="w">                                 </span><span class="o">&amp;</span><span class="n">Queue</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqOpenChannel</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_CHANNELROLE_CLIENT</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_RECEIVEQUEUETYPE_NA</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_QUEUECAPACITY_NA</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Either side can open first. A transport whose peer is not there yet waits
+for it, and a posted message waits in the send queue until a peer connects.</p>
+<p>Both endpoints use the same <code class="docutils literal notranslate"><span class="pre">BufferSizeBytes</span></code>. <code class="docutils literal notranslate"><span class="pre">LmqPostMessage()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LmqPostMessageWithTag()</span></code> compare the encoded size of the message with
+the smallest <code class="docutils literal notranslate"><span class="pre">BufferSizeBytes</span></code> of the channel’s sending transports. A
+message that does not fit fails at post time with
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_MESSAGE_EXCEEDS_MAX_SIZE)</span></code>, and the caller
+keeps the message: post a smaller message, or destroy this one with
+<code class="docutils literal notranslate"><span class="pre">LmqDestroyUnpostedMessage()</span></code>. A single frame of <code class="docutils literal notranslate"><span class="pre">BufferSize</span></code> bytes
+leaves no room for the encoding:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCreateMessage</span><span class="p">(</span><span class="n">LMQ_MESSAGEFRAMECOUNT_DEFAULT</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAppendStaticFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">Pattern</span><span class="p">,</span><span class="w"> </span><span class="n">BufferSize</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">));</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqPostMessage</span><span class="p">(</span><span class="n">Queue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_MESSAGE_EXCEEDS_MAX_SIZE</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Message is not null: the caller still owns it.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqDestroyUnpostedMessage</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A peer can have smaller buffers than the local configuration, for example
+when another application built its channel with other values. The check at
+post time uses the local configuration only. When the channel later finds
+that a message does not fit an empty buffer of a transport, it drops the
+message for that transport and counts it in
+<code class="docutils literal notranslate"><span class="pre">MessagesDroppedNotFittingBuffer</span></code>. The message is never sent in parts. The
+<code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span></code> sample shows this with a 1024-byte server buffer and a
+4096-byte client buffer. Inspect the counters when traffic goes missing.</p>
+</section>
+<section id="build-a-multipart-message-and-enumerate-its-frames">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Build a Multipart Message and Enumerate Its Frames</a><a class="headerlink" href="#build-a-multipart-message-and-enumerate-its-frames" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqCreateMessage()</span></code> takes a hint for the number of frames. The hint
+reserves room for that many frames; the message can grow beyond it, up to
+65,535 frames. Pass <code class="docutils literal notranslate"><span class="pre">LMQ_MESSAGEFRAMECOUNT_DEFAULT</span></code> when the count is
+unknown. Three functions append a frame:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LmqAppendFrame()</span></code> copies the data into the message. The application
+can reuse or free its buffer when the call returns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LmqAppendStaticFrame()</span></code> borrows the data. Keep it valid and unchanged
+for the lifetime of the destination channel and of every reference
+created from the message. Use it for constant data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LmqAppendExternalFrame()</span></code> borrows the data and tells the application
+when the data is free again. The next section covers it.</p></li>
+</ul>
+<p>Each frame can carry a timestamp: <code class="docutils literal notranslate"><span class="pre">LMQ_TIMESTAMP_NONE</span></code>, an explicit
+Windows NT time, <code class="docutils literal notranslate"><span class="pre">LMQ_TIMESTAMP_USE_SYSTEMTIME</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">LMQ_TIMESTAMP_USE_SYSTEMTIME_PRECISE</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqQueryMaxInlineFrameSize()</span></code> returns the largest frame payload that a
+message stores inline, without a separate memory allocation. The value is
+informational and depends on the LwMQ build. Larger frames are valid within
+the message and transport limits. Build the message with frame N holding
+<code class="docutils literal notranslate"><span class="pre">FrameSize</span></code> bytes of value N:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">USHORT</span><span class="w"> </span><span class="n">MaxInlineFrameSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">USHORT</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqQueryMaxInlineFrameSize</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MaxInlineFrameSize</span><span class="p">));</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;A frame of up to %hu bytes is stored inline.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">MaxInlineFrameSize</span><span class="p">);</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCreateMessage</span><span class="p">(</span><span class="n">FrameCount</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">FrameCount</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// LmqAppendFrame() copies the data: one buffer serves every frame.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">FillMemory</span><span class="p">(</span><span class="n">Pattern</span><span class="p">,</span><span class="w"> </span><span class="n">FrameSize</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">BYTE</span><span class="p">)</span><span class="n">Index</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAppendFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">Pattern</span><span class="p">,</span><span class="w"> </span><span class="n">FrameSize</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LmqGetFrameCount()</span></code> returns the number of frames and the total payload.
+<code class="docutils literal notranslate"><span class="pre">LmqGetFrameData()</span></code> returns a read-only pointer to the data of one frame,
+its size, and its timestamp, which is zero when the frame has none. The
+message owns the data: do not change or free it, and do not use the pointer
+after the message is posted, destroyed, or disposed of. To read the frames
+in order, initialize an enumeration hint once with
+<code class="docutils literal notranslate"><span class="pre">LmqInitFrameEnumHint()</span></code> and pass it to every call. Each call then
+continues from the previous frame instead of starting from the first one.
+The hint stays valid for the same message until the message goes away or
+the hint is initialized again. Initialize it again before you use it with
+another message.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">USHORT</span><span class="w"> </span><span class="n">Frames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">UINT64</span><span class="w"> </span><span class="n">PayloadBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">LMQ_MESSAGEFRAMEENUMHINT</span><span class="w"> </span><span class="n">Hint</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqGetFrameCount</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Frames</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">PayloadBytes</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqInitFrameEnumHint</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Hint</span><span class="p">));</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Frames</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG64</span><span class="w"> </span><span class="n">Timestamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqGetFrameData</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">Index</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Timestamp</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hint</span><span class="p">));</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Frame %hu: %llu bytes.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Index</span><span class="p">,</span><span class="w"> </span><span class="n">Size</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;%hu frames, %llu payload bytes.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Frames</span><span class="p">,</span><span class="w"> </span><span class="n">PayloadBytes</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> for the outputs you do not need. The <code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code>
+sample queries only the sizes.</p>
+<p>Post the message, then receive it on the other channel.
+<code class="docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code> returns the frame count and the payload size with
+the message, and the frames are read the same way. The received message
+belongs to the application until <code class="docutils literal notranslate"><span class="pre">LmqDisposeReceivedMessage()</span></code>. The
+timeout is in milliseconds; <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code> reports
+that no message arrived in time.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Received</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="n">USHORT</span><span class="w"> </span><span class="n">ReceivedFrames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">UINT64</span><span class="w"> </span><span class="n">ReceivedBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqPostMessage</span><span class="p">(</span><span class="n">Queue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqReceiveMessage</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ReceivedFrames</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ReceivedBytes</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Received</span><span class="p">));</span>
+
+<span class="c1">//</span>
+<span class="c1">// Enumerate the frames of Received as above, with a hint of its own.</span>
+<span class="c1">//</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqDisposeReceivedMessage</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Received</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">BufferLimits</span></code> sample verifies every byte of every frame on both
+sides of this exchange.</p>
+<p>A successful post clears the handle, so a message is posted once. To send
+the same frames again, or through another channel, create a reference with
+<code class="docutils literal notranslate"><span class="pre">LmqCreateMessageRef()</span></code> before the post. A reference shares the frames of
+the message and has a lifetime of its own. Append every frame before you
+create a reference: the reference seals the message, and a later append
+fails with <code class="docutils literal notranslate"><span class="pre">UI_E_OBJECT_SEALED</span></code>. Post each reference separately, and
+destroy a reference that is not posted with <code class="docutils literal notranslate"><span class="pre">LmqDestroyUnpostedMessage()</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code> sample posts a message and a reference to it over
+<code class="docutils literal notranslate"><span class="pre">inproc://</span></code> and reads both:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Text</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;A frame can refer to static data.&quot;</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">UINT64</span><span class="w"> </span><span class="n">Sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Reference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCreateMessage</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAppendFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Sequence</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Sequence</span><span class="p">),</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAppendStaticFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">Text</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Text</span><span class="p">),</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCreateMessageRef</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Reference</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqPostMessage</span><span class="p">(</span><span class="n">Queue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqPostMessage</span><span class="p">(</span><span class="n">Queue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Reference</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+<section id="lend-application-memory-with-external-frames">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Lend Application Memory with External Frames</a><a class="headerlink" href="#lend-application-memory-with-external-frames" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqAppendExternalFrame()</span></code> appends a frame that refers to memory the
+application owns. The message does not copy the data. The channel reads the
+application memory when it encodes the message into a transport buffer. For
+an in-process peer, it copies the data when it hands the message over. The
+receiving application always gets its own copy of the data.</p>
+<p>The call takes an optional callback and context. LwMQ calls the callback
+with the pointer, the size, and the context given to
+<code class="docutils literal notranslate"><span class="pre">LmqAppendExternalFrame()</span></code>, and with one of two reasons:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ACQUIRE_DATA</span></code>: called on the calling thread, before
+<code class="docutils literal notranslate"><span class="pre">LmqAppendExternalFrame()</span></code> returns. Return <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> to lend the data. A
+failure becomes the result of <code class="docutils literal notranslate"><span class="pre">LmqAppendExternalFrame()</span></code>: the frame is
+not appended, the message is unchanged, and no <code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code> follows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code>: called exactly once for each frame that was acquired,
+when LwMQ no longer needs the data. The application can then change,
+reuse, or free the memory. The return value is logged and has no other
+effect.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code> arrives in one of these situations:</p>
+<ul class="simple">
+<li><p>On the service thread of the channel, after the message was encoded into
+the transport buffers of the channel’s sending transports, or copied for
+an in-process peer.</p></li>
+<li><p>On the posting thread, inside <code class="docutils literal notranslate"><span class="pre">LmqPostMessage()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">LmqPostMessageWithTag()</span></code>, when a tagged or discarding send queue
+replaces or discards the message.</p></li>
+<li><p>When LwMQ releases another message that it does not send: a message that
+a transport drops because it does not fit an empty buffer, or a message
+that is still queued when the channel closes.</p></li>
+<li><p>On the calling thread, when <code class="docutils literal notranslate"><span class="pre">LmqAppendExternalFrame()</span></code> fails after a
+successful <code class="docutils literal notranslate"><span class="pre">ACQUIRE_DATA</span></code>.</p></li>
+<li><p>On the calling thread, when <code class="docutils literal notranslate"><span class="pre">LmqDestroyUnpostedMessage()</span></code> destroys a
+message that was never posted.</p></li>
+</ul>
+<p>When references of the message exist, the frames are released after the
+message and every reference have been released.</p>
+<p>The ownership rule: the application keeps the memory valid and unchanged
+from a successful <code class="docutils literal notranslate"><span class="pre">ACQUIRE_DATA</span></code> until <code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code> notification is the signal that the memory is free. With a
+null callback, the data follows the rules of <code class="docutils literal notranslate"><span class="pre">LmqAppendStaticFrame()</span></code>.
+Keep the callback short. <code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code> can run on the service thread of
+the channel or on an application thread that calls the API, and the
+callback must not wait for the channel or close it with
+<code class="docutils literal notranslate"><span class="pre">LmqCloseChannel()</span></code>. Callbacks follow the
+<code class="docutils literal notranslate"><span class="pre">LMQ_NOEXCEPT</span></code> contract.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ExternalFrames</span></code> sample lends one buffer to every message and waits
+for its release before it writes the next message into the buffer. The
+callback records the release in an event:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_FRAME_CONTEXT</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">BufferSize</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HANDLE</span><span class="w"> </span><span class="n">ReleasedEvent</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">FRAME_CONTEXT</span><span class="p">;</span>
+
+<span class="n">HRESULT</span>
+<span class="n">REENTRANT_CALLBACK</span>
+<span class="n">FrameCallback</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">LQM_MESSAGECALLBACKREASON</span><span class="w"> </span><span class="n">Reason</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Context</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="n">LMQ_NOEXCEPT</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">FRAME_CONTEXT</span><span class="o">*</span><span class="w"> </span><span class="n">Frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">FRAME_CONTEXT</span><span class="o">*</span><span class="p">)</span><span class="n">Context</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// LwMQ passes the pointer, the size, and the context given to</span>
+<span class="w">    </span><span class="c1">// LmqAppendExternalFrame().</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">Frame</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">Data</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Frame</span><span class="o">-&gt;</span><span class="n">Buffer</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">DataSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Frame</span><span class="o">-&gt;</span><span class="n">BufferSize</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">Reason</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ACQUIRE_DATA</span><span class="p">:</span>
+
+<span class="w">        </span><span class="c1">//</span>
+<span class="w">        </span><span class="c1">// Return a failure here to refuse: LmqAppendExternalFrame() then</span>
+<span class="w">        </span><span class="c1">// fails with that result, and no RELEASE_DATA follows.</span>
+<span class="w">        </span><span class="c1">//</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">RELEASE_DATA</span><span class="p">:</span>
+
+<span class="w">        </span><span class="c1">//</span>
+<span class="w">        </span><span class="c1">// LwMQ does not read the buffer anymore.</span>
+<span class="w">        </span><span class="c1">//</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">SetEvent</span><span class="p">(</span><span class="n">Frame</span><span class="o">-&gt;</span><span class="n">ReleasedEvent</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">S_OK</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+
+<span class="w">    </span><span class="k">default</span><span class="o">:</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_INVALIDARG</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The application writes the buffer only while it owns it: before the post,
+and again after the callback reported <code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code>. While no peer is
+connected, the message waits in the send queue, and the buffer stays lent.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">FRAME_CONTEXT</span><span class="w"> </span><span class="n">Frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">Frame</span><span class="p">.</span><span class="n">Buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pattern</span><span class="p">;</span>
+<span class="n">Frame</span><span class="p">.</span><span class="n">BufferSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FrameSize</span><span class="p">;</span>
+<span class="n">Frame</span><span class="p">.</span><span class="n">ReleasedEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreateEventW</span><span class="p">(</span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Frame</span><span class="p">.</span><span class="n">ReleasedEvent</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="n">FillMemory</span><span class="p">(</span><span class="n">Pattern</span><span class="p">,</span><span class="w"> </span><span class="n">FrameSize</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5A</span><span class="p">);</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCreateMessage</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAppendFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Sequence</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Sequence</span><span class="p">),</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqAppendExternalFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">Pattern</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">FrameSize</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">LMQ_TIMESTAMP_USE_SYSTEMTIME</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">FrameCallback</span><span class="p">,</span>
+<span class="w">                                        </span><span class="o">&amp;</span><span class="n">Frame</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqPostMessage</span><span class="p">(</span><span class="n">Queue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+
+<span class="c1">//</span>
+<span class="c1">// The post transferred the message to the channel. The buffer stays lent</span>
+<span class="c1">// until the callback reports RELEASE_DATA.</span>
+<span class="c1">//</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">WaitForSingleObject</span><span class="p">(</span><span class="n">Frame</span><span class="p">.</span><span class="n">ReleasedEvent</span><span class="p">,</span><span class="w"> </span><span class="mi">30000</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WAIT_OBJECT_0</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">WAIT_TIMEOUT</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">//</span>
+<span class="c1">// The buffer is free again: Pattern can be changed, reused, or freed.</span>
+<span class="c1">//</span>
+</pre></div>
+</div>
+<p>A larger application keeps a pool of buffers in flight instead of waiting
+for each release. The sample also refuses one <code class="docutils literal notranslate"><span class="pre">ACQUIRE_DATA</span></code> on purpose,
+checks that the message still has no frame, and counts every callback:
+one <code class="docutils literal notranslate"><span class="pre">ACQUIRE_DATA</span></code> and one <code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code> for each message sent.</p>
+</section>
+<section id="bound-the-receive-queue">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Bound the Receive Queue</a><a class="headerlink" href="#bound-the-receive-queue" title="Link to this heading"></a></h2>
+<p>The receive queue of a 1:1 or n:1 message endpoint is selected in
+<code class="docutils literal notranslate"><span class="pre">LmqOpenChannel()</span></code>. <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a> lists the four types. Two of them are
+bounded and discard messages when they are full:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_MULTICONSUMER_BOUNDED_DISCARD_OLDEST</span></code> removes the
+oldest queued message to make room for an arrival. The queue keeps the
+newest <code class="docutils literal notranslate"><span class="pre">Capacity</span></code> messages.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_MULTICONSUMER_BOUNDED_DISCARD_NEWEST</span></code> discards
+the arriving message. The queue keeps the first <code class="docutils literal notranslate"><span class="pre">Capacity</span></code> messages
+that arrived.</p></li>
+</ul>
+<p>Several consumer threads can call <code class="docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code> on both types.
+The policy applies to each arrival, and a full receive queue never blocks
+the sender or the transport. LwMQ releases a discarded message: the
+application never sees it, and <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELSTATISTICS</span></code> has no counter for
+it. Put a sequence number in the messages when the consumer must detect
+gaps.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqOpenChannel()</span></code> checks the capacity against the type:</p>
+<ul class="simple">
+<li><p>A discarding queue needs a capacity greater than zero. Zero or a negative
+value fails with <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_MONOCONSUMER_UNBOUNDED</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_MULTICONSUMER_UNBOUNDED</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_NA</span></code> take <code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_NA</span></code>, which is zero.
+Any other value fails with <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>.</p></li>
+<li><p>A rejected open changes nothing. The channel stays closed and opens with
+valid arguments.</p></li>
+</ul>
+<p>The capacity counts messages, not bytes. The <code class="docutils literal notranslate"><span class="pre">BoundedReceiveQueues</span></code>
+sample posts a burst of 12 sequence numbers over <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> into a
+receive queue of capacity 4, flushes the sender, and checks which messages
+the consumer gets: 9 to 12 with discard oldest, 1 to 4 with discard newest,
+and all of them with an unbounded queue. <code class="docutils literal notranslate"><span class="pre">LmqFlushChannel()</span></code> returns when
+the sender has handed every queued message to its transport, which for
+<code class="docutils literal notranslate"><span class="pre">inproc://</span></code> means that the message was handed to the receiving channel.
+The sample creates a sender and a receiver for each policy, opens the
+receiver with that policy, and flushes the sender after the burst:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqOpenChannel</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_CHANNELROLE_SERVER</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_RECEIVEQUEUETYPE_MULTICONSUMER_BOUNDED_DISCARD_OLDEST</span><span class="p">,</span>
+<span class="w">                                </span><span class="mi">4</span><span class="p">));</span>
+
+<span class="c1">//</span>
+<span class="c1">// Post the burst, then wait until the sender has handed every message</span>
+<span class="c1">// to its transport. The consumer then receives the survivors.</span>
+<span class="c1">//</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqFlushChannel</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Size the capacity for a burst that the consumers can process, and for the
+memory of the queued messages. <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_MAXRECEIVEMESSAGESIZE</span></code>
+and <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_MAXRECEIVEFRAMECOUNT</span></code>, below, bound the payload
+and the frame count of each received message.</p>
+</section>
+<section id="read-the-counters-and-the-failure-status">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Read the Counters and the Failure Status</a><a class="headerlink" href="#read-the-counters-and-the-failure-status" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqChannelControl()</span></code> performs the channel settings and queries. Each
+control code takes an input, an output, or both, and each length must be
+exactly the size of that data. Other lengths fail with
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INVALID_USER_BUFFER)</span></code>, except for the failure
+status, which fails with <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. An unknown control code fails
+with <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INVALID_FUNCTION)</span></code>.</p>
+<section id="limit-the-received-payload">
+<h3>Limit the Received Payload<a class="headerlink" href="#limit-the-received-payload" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_MAXRECEIVEMESSAGESIZE</span></code> sets the largest payload,
+the total size of the frames, of a received message. The input is a
+<code class="docutils literal notranslate"><span class="pre">UINT64</span></code>; zero, the default, means no limit. The optional output receives
+the previous value. The control is legal at any time, also before the
+channel is opened. A value above <code class="docutils literal notranslate"><span class="pre">LONG64_MAX</span></code> fails with
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">UINT64</span><span class="w"> </span><span class="n">Limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">256</span><span class="p">;</span>
+<span class="n">UINT64</span><span class="w"> </span><span class="n">PreviousLimit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqChannelControl</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CHANNELCONTROLCODE_MAXRECEIVEMESSAGESIZE</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Limit</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Limit</span><span class="p">),</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">PreviousLimit</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PreviousLimit</span><span class="p">),</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>A transport with buffers discards a received message with a larger payload
+and counts it in <code class="docutils literal notranslate"><span class="pre">MessagesDiscardedTooLarge</span></code>. It delivers the other
+messages of the same buffer. The in-process transport checks the maximum of
+the receiving channel when it hands a message over, and discards and counts
+a larger message the same way. <code class="docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code> checks the messages
+that were queued before the maximum was lowered when it takes them from the
+receive queue, and never returns a message whose payload exceeds the
+maximum.</p>
+</section>
+<section id="limit-the-received-frame-count">
+<h3>Limit the Received Frame Count<a class="headerlink" href="#limit-the-received-frame-count" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_MAXRECEIVEFRAMECOUNT</span></code> sets the largest frame
+count of a received message. The input is a <code class="docutils literal notranslate"><span class="pre">UINT32</span></code>; zero, the default,
+means no limit. The optional output receives the previous value. The
+control is legal at any time, also before the channel is opened. A value
+above <code class="docutils literal notranslate"><span class="pre">LONG_MAX</span></code> fails with <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">UINT32</span><span class="w"> </span><span class="n">MaxFrameCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+<span class="n">UINT32</span><span class="w"> </span><span class="n">PreviousMaxFrameCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqChannelControl</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CHANNELCONTROLCODE_MAXRECEIVEFRAMECOUNT</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">MaxFrameCount</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">MaxFrameCount</span><span class="p">),</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">PreviousMaxFrameCount</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PreviousMaxFrameCount</span><span class="p">),</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>A received message with more frames is discarded and counted in
+<code class="docutils literal notranslate"><span class="pre">MessagesDiscardedTooLarge</span></code>, like a message with a larger payload, at the
+same three places: a transport with buffers, the in-process transport, and
+<code class="docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code>. A transport with buffers discards it before it
+allocates memory for the message. <code class="docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code> never returns a
+message with more frames than the maximum.</p>
+<p>Each frame of a received message takes memory in addition to its payload.
+Set both maximums to bound the memory that a peer can make the channel
+allocate for one message.</p>
+</section>
+<section id="read-the-counters">
+<h3>Read the Counters<a class="headerlink" href="#read-the-counters" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_GETSTATISTICS</span></code> returns an
+<code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELSTATISTICS</span></code> structure. Without an input, it returns the
+counters of the channel. With the <code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORT</span></code> of one of its
+transports as the input, it returns the share of that transport. The
+counters cover the whole life of the channel: opening the channel again
+does not reset them. A transport of another channel fails with
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CHANNELSTATISTICS</span><span class="w"> </span><span class="n">Statistics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">ULONG</span><span class="w"> </span><span class="n">BytesReturned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqChannelControl</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CHANNELCONTROLCODE_GETSTATISTICS</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">,</span>
+<span class="w">                                   </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Statistics</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Statistics</span><span class="p">),</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">BytesReturned</span><span class="p">));</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Dropped %llu, malformed %llu, too large %llu.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Statistics</span><span class="p">.</span><span class="n">MessagesDroppedNotFittingBuffer</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Statistics</span><span class="p">.</span><span class="n">BuffersDiscardedMalformed</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Statistics</span><span class="p">.</span><span class="n">MessagesDiscardedTooLarge</span><span class="p">);</span>
+
+<span class="c1">//</span>
+<span class="c1">// The share of one transport: pass the LMQ_TRANSPORT that</span>
+<span class="c1">// LmqAddTransport() returned.</span>
+<span class="c1">//</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqChannelControl</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CHANNELCONTROLCODE_GETSTATISTICS</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">ReceiverTransport</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">ReceiverTransport</span><span class="p">),</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Statistics</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Statistics</span><span class="p">),</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>The structure has these counters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MessagesDroppedNotFittingBuffer</span></code>: messages the channel dropped for one
+transport because they did not fit an empty buffer of that transport.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BuffersDiscardedMalformed</span></code>: received buffers discarded as a whole
+because they were malformed. None of their messages is delivered.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MessagesDiscardedTooLarge</span></code>: received messages discarded because their
+payload or their frame count exceeded the maximum.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Reserved</span></code>: zero.</p></li>
+</ul>
+<p>Only the counters of the channel count the messages that
+<code class="docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code> discards, those queued before a maximum was
+lowered. The <code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span></code> sample posts one message that fits the
+client buffers but not the server buffers, two messages above the receive
+limit, and three small messages, then checks the counters of both channels
+and the share of the server transport.</p>
+</section>
+<section id="read-the-failure-status">
+<h3>Read the Failure Status<a class="headerlink" href="#read-the-failure-status" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS</span></code> takes no input and returns an
+<code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELFAILURESTATUS</span></code> structure. It reports the permanent transport
+failures since the channel was last opened. A lost peer, while the transport
+waits for a new connection, and a caller timeout are not failures.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CHANNELFAILURESTATUS</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqChannelControl</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">,</span>
+<span class="w">                                   </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Status</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Status</span><span class="p">),</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">));</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">Status</span><span class="p">.</span><span class="n">FailedSendingTransports</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="p">.</span><span class="n">FailedReceivingTransports</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Failed transports: %lu sending, %lu receiving.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">           </span><span class="n">Status</span><span class="p">.</span><span class="n">FailedSendingTransports</span><span class="p">,</span>
+<span class="w">           </span><span class="n">Status</span><span class="p">.</span><span class="n">FailedReceivingTransports</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FailedSendingTransports</span></code> and <code class="docutils literal notranslate"><span class="pre">FailedReceivingTransports</span></code> count every
+permanently failed transport in each direction. <code class="docutils literal notranslate"><span class="pre">SendFailure</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ReceiveFailure</span></code> hold the <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code> of the failure once every transport
+in that direction has failed. A partial failure therefore has a nonzero
+count and an <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> HRESULT. The fields are a snapshot taken while the
+transports can change state, and the next open resets them. Once every
+sending transport has failed, <code class="docutils literal notranslate"><span class="pre">LmqPostMessage()</span></code> returns the same
+<code class="docutils literal notranslate"><span class="pre">HRESULT</span></code> as <code class="docutils literal notranslate"><span class="pre">SendFailure</span></code>, and the caller keeps the message.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span></code> sample provokes a permanent failure with an
+<code class="docutils literal notranslate"><span class="pre">inproc://</span></code> sender whose peer was created without
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_RECEIVE</span></code>. The first post succeeds, because the
+message is queued. The handover then fails the sending transport for good:
+after <code class="docutils literal notranslate"><span class="pre">LmqFlushChannel()</span></code>, the status reports <code class="docutils literal notranslate"><span class="pre">SendFailure</span></code> equal to
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)</span></code> and one failed sending
+transport, and the next post returns that <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code>.</p>
+</section>
+<section id="place-the-service-thread">
+<h3>Place the Service Thread<a class="headerlink" href="#place-the-service-thread" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_SERVICETHREADIDEALPROCESSOR</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELCONTROLCODE_SERVICETHREADGROUPAFFINITY</span></code> act on the service
+thread that sends the messages of the channel. They need an open channel
+and fail with <code class="docutils literal notranslate"><span class="pre">E_UNEXPECTED</span></code> before the open. A channel without a send
+queue has no such thread, and the controls fail with <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. The
+inputs are an initialized <code class="docutils literal notranslate"><span class="pre">PROCESSOR_NUMBER</span></code> and an initialized
+<code class="docutils literal notranslate"><span class="pre">GROUP_AFFINITY</span></code>. The optional outputs receive the previous values. The
+<code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span></code> sample selects the highest processor of the group of
+the calling thread, makes it the ideal processor of the service thread,
+then restricts the thread to that processor:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">GROUP_AFFINITY</span><span class="w"> </span><span class="n">Current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">ULONG</span><span class="w"> </span><span class="n">Highest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">PROCESSOR_NUMBER</span><span class="w"> </span><span class="n">Ideal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">PROCESSOR_NUMBER</span><span class="w"> </span><span class="n">PreviousIdeal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">GROUP_AFFINITY</span><span class="w"> </span><span class="n">Affinity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">GROUP_AFFINITY</span><span class="w"> </span><span class="n">PreviousAffinity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">GetThreadGroupAffinity</span><span class="p">(</span><span class="n">GetCurrentThread</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Current</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">BitScanReverse64</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Highest</span><span class="p">,</span><span class="w"> </span><span class="n">Current</span><span class="p">.</span><span class="n">Mask</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">Ideal</span><span class="p">.</span><span class="n">Group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Current</span><span class="p">.</span><span class="n">Group</span><span class="p">;</span>
+<span class="n">Ideal</span><span class="p">.</span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">BYTE</span><span class="p">)</span><span class="n">Highest</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqChannelControl</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CHANNELCONTROLCODE_SERVICETHREADIDEALPROCESSOR</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Ideal</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Ideal</span><span class="p">),</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">PreviousIdeal</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PreviousIdeal</span><span class="p">),</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">));</span>
+
+<span class="n">Affinity</span><span class="p">.</span><span class="n">Group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Current</span><span class="p">.</span><span class="n">Group</span><span class="p">;</span>
+<span class="n">Affinity</span><span class="p">.</span><span class="n">Mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">KAFFINITY</span><span class="p">)</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Highest</span><span class="p">;</span>
+
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqChannelControl</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CHANNELCONTROLCODE_SERVICETHREADGROUPAFFINITY</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Affinity</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Affinity</span><span class="p">),</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">PreviousAffinity</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PreviousAffinity</span><span class="p">),</span>
+<span class="w">                                   </span><span class="k">nullptr</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="close-and-destroy-the-channels">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Close and Destroy the Channels</a><a class="headerlink" href="#close-and-destroy-the-channels" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqCloseChannel()</span></code> takes a linger timeout in milliseconds. A nonzero
+value waits up to that long for the queued messages to be handed to the
+sending transports, then closes. Messages still queued when the wait
+expires are discarded. The receiver has nothing to send: pass zero. Then
+destroy both channels and terminate the library once for each
+<code class="docutils literal notranslate"><span class="pre">LmqInitialize()</span></code>. A channel that was never opened is destroyed without a
+close. Free a lent buffer only after its <code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCloseChannel</span><span class="p">(</span><span class="n">Sender</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqCloseChannel</span><span class="p">(</span><span class="n">Receiver</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqDestroyChannel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Sender</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqDestroyChannel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Receiver</span><span class="p">));</span>
+<span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqTerminate</span><span class="p">());</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">CloseHandle</span><span class="p">(</span><span class="n">Frame</span><span class="p">.</span><span class="n">ReleasedEvent</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">HeapFree</span><span class="p">(</span><span class="n">GetProcessHeap</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Pattern</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A flush or a close confirms that the messages were handed to the
+transports. It does not confirm that a peer received or processed them. Add
+application acknowledgments when that confirmation is required, as
+described in <a class="reference internal" href="messaging.html"><span class="doc">Process-to-Process Messaging</span></a>.</p>
+<p>When another thread closes a channel, a call to <code class="docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code>
+that waits for a message, and a post that waits for room in a bounded send
+queue, return <code class="docutils literal notranslate"><span class="pre">E_UNEXPECTED</span></code>. The caller of the post still owns its
+message. <code class="docutils literal notranslate"><span class="pre">LmqCloseChannel()</span></code> returns after these calls have returned. A
+received message stays valid after the close and the destroy: dispose of it
+at any later time, on any thread.</p>
+</section>
+<section id="run-the-samples">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Run the Samples</a><a class="headerlink" href="#run-the-samples" title="Link to this heading"></a></h2>
+<p>Every sample of this tutorial runs both endpoints in one process and
+returns a nonzero exit code on failure. The TCP samples listen on
+<code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> and need no elevation and no firewall rule; their port must
+be free. The in-process samples need no network configuration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BufferLimits</span> <span class="pre">[-frames</span> <span class="pre">COUNT]</span> <span class="pre">[-bytes</span> <span class="pre">SIZE]</span> <span class="pre">[-port</span> <span class="pre">PORT]</span></code> prints the
+limits of four descriptors and the inline frame size, sizes the TCP
+buffers for the selected message, shows the rejected oversized post, and
+verifies a multipart message over TCP loopback. The defaults are 4 frames
+of 1000 bytes on port 5555.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code> sends a message with a copied and a static frame
+and a reference to it over <code class="docutils literal notranslate"><span class="pre">inproc://</span></code>, and prints the size of each
+received frame.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExternalFrames</span> <span class="pre">[-count</span> <span class="pre">MESSAGES]</span> <span class="pre">[-size</span> <span class="pre">BYTES]</span> <span class="pre">[-port</span> <span class="pre">PORT]</span></code> refuses
+one acquisition, then lends one buffer to each message over TCP loopback
+and counts the callbacks. The defaults are 16 messages of 1 MiB on
+port 5590.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BoundedReceiveQueues</span> <span class="pre">[-capacity</span> <span class="pre">N]</span> <span class="pre">[-burst</span> <span class="pre">N]</span></code> runs both discard
+policies and the unbounded queue over <code class="docutils literal notranslate"><span class="pre">inproc://</span></code>, verifies which
+messages survive, and checks the capacity rules. The defaults are a
+capacity of 4 and a burst of 12.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span> <span class="pre">[-port</span> <span class="pre">PORT]</span></code> sets the receive limit, reads the
+counters of both channels and of one transport, places the service
+thread, and reads the failure status of a healthy channel and of a
+channel with a permanent failure. The default port is 5556.</p></li>
+</ul>
+<p>See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for the build steps, and <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a> for the
+<code class="docutils literal notranslate"><span class="pre">QueuePolicies</span></code> sample, which covers the send queue policies.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="permissions.html" class="btn btn-neutral float-left" title="Permissions and Elevation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorial-cache-callbacks.html" class="btn btn-neutral float-right" title="Read-Through and Write-Behind Caching" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

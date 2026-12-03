@@ -2,30 +2,26 @@
 Tracing and Logging
 ###################
 
-Note that LwMQ uses the error tracing/logging and reporting
-macros provided by the `Window Internal (or Implementation) Libraries (WIL)`_ to
-provide detailed error messages and context to the developer when a failure occurs,
-which can be invaluable for debugging and troubleshooting. Most errors have
-an associated message that provides succinct details about the specific error
-condition, as illustrated above.
+Failures can produce diagnostic messages with an error code and context. To
+see this output, run the application under a debugger and reproduce the
+failure.
 
-LwMQ also makes *modest* use of the Windows TraceLogging facilities to log
-significant events which can be enabled and collected with tools such as
-`Windows Performance Recorder (WPR) and Windows Performance Analyzer (WPA)`_
-for in-depth analysis of the system's behavior, or simply viewed in
-real-time with tools such as `TraceView`_.
+LwMQ also produces Windows TraceLogging events. Collect them with
+`Windows Performance Recorder (WPR) and Windows Performance Analyzer (WPA)`_,
+or view them with tools such as `TraceView`_. Event availability depends on
+the runtime version and build.
 
-.. _Window Internal (or Implementation) Libraries (WIL): https://github.com/microsoft/wil
+Kernel or scheduler recording can require an elevated recorder. Keep the
+workload in its normal launch context, and use the same context for baseline
+and recorded measurements. Reading an accessible trace in WPA normally
+needs no elevation. See :doc:`permissions`.
+
 .. _TraceView: https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview
 .. _Windows Performance Recorder (WPR) and Windows Performance Analyzer (WPA): https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer
 
 The ETW provider GUID for the messaging component is:
 
-.. code:: cpp
+.. code:: text
 
-   //
-   // "api-lwmq-messaging"
-   //
-   // {7da8eabe-76ce-556e-7a7e-63e75c6c78f5}
-   //
+   {7da8eabe-76ce-556e-7a7e-63e75c6c78f5}
 

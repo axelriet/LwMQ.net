@@ -1,0 +1,670 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Names and Connection Recovery &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Transport Performance Tuning" href="performance.html" />
+    <link rel="prev" title="LwMQ LLDP Transport" href="lldp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Network Names and Connection Recovery</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#names-that-follow-address-changes">Names That Follow Address Changes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#listener-and-adapter-constraints">Listener and Adapter Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#certificate-names">Certificate Names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#application-recovery">Application Recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ Transports</a></li>
+      <li class="breadcrumb-item active">Network Names and Connection Recovery</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transports/addressing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="network-names-and-connection-recovery">
+<h1>Network Names and Connection Recovery<a class="headerlink" href="#network-names-and-connection-recovery" title="Link to this heading"></a></h1>
+<p>Network descriptors can use a numeric address or a host name. Choose an
+explicit numeric interface address when testing one adapter or fabric.
+Use a host name when connection attempts should follow the address currently
+published for a service. See <a class="reference internal" href="index.html"><span class="doc">LwMQ Transports</span></a> for the available transports.</p>
+<section id="names-that-follow-address-changes">
+<h2>Names That Follow Address Changes<a class="headerlink" href="#names-that-follow-address-changes" title="Link to this heading"></a></h2>
+<p>TCP, TCP+RIO, TLS, TLS+RIO, QUIC, WS, WSS, UDP, UDP+RIO, XDP, and RDMA retain
+supported host names for later connection attempts. Use a decimal port from
+1 through 65,535 and an ASCII host name with these properties:</p>
+<ul class="simple">
+<li><p>At most 103 characters.</p></li>
+<li><p>Letters, digits, hyphens, periods, and underscores only.</p></li>
+<li><p>At least one letter.</p></li>
+</ul>
+<p>These retained names resolve to IPv4 addresses. Numeric IPv4 and supported
+numeric IPv6 descriptors keep their usual transport behavior. Other names,
+and descriptors that use a service name for the port, must resolve when
+the descriptor is parsed. They resolve one time. For WebSockets, the path
+of the URI stays the WebSocket request target.</p>
+<p>You can configure a client before a retained name resolves. The client
+tries again until the peer is available. At each later connection attempt,
+it resolves the name again. A successful connection keeps its address for
+the life of that connection. When a later lookup fails, the client can try
+the last address that resolved. A DNS change has an effect on the next
+connection attempts. A live session keeps its address.</p>
+<pre  class="mermaid">
+        flowchart LR
+    C[&quot;Configure client: worker.example:5555&quot;] --&gt; W[&quot;Wait for address and peer&quot;]
+    W --&gt; A[&quot;Connected session at address A&quot;]
+    A --&gt;|&quot;Connection lost&quot;| R[&quot;Resolve name for retry&quot;]
+    R --&gt; B[&quot;Connect at current address B&quot;]
+    R --&gt;|&quot;Lookup fails; prior address exists&quot;| P[&quot;Retry prior address&quot;]
+    </pre></section>
+<section id="listener-and-adapter-constraints">
+<h2>Listener and Adapter Constraints<a class="headerlink" href="#listener-and-adapter-constraints" title="Link to this heading"></a></h2>
+<p>A listener needs a usable local address when its channel opens. An unavailable
+local address, a port already in use, or a missing credential can make open
+fail. A wildcard bind can serve several local interfaces where the transport
+supports it. A host-name change does not rebind an open listener.</p>
+<p>RDMA selects its adapter when the transport opens. A new destination address
+must remain reachable through that selected adapter and provider. Configure
+the intended fabric and use explicit addresses when adapter selection matters.</p>
+<p>XDP needs a resolved destination and a usable route and interface at the first
+open. Later retries keep that selected interface. Choose an address whose
+changes remain reachable through it. XDP and UDP retain their datagram loss
+behavior. See <a class="reference internal" href="rdma.html"><span class="doc">LwMQ RDMA Transport</span></a> and <a class="reference internal" href="xdp.html"><span class="doc">LwMQ XDP Transport</span></a> for their provider and interface limits.</p>
+</section>
+<section id="certificate-names">
+<h2>Certificate Names<a class="headerlink" href="#certificate-names" title="Link to this heading"></a></h2>
+<p>Endpoint discovery and certificate validation both need configuration.
+For TLS, TLS+RIO, and QUIC, set the expected certificate name with
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION</span></code> when the certificate
+is issued to a DNS name. With no explicit name, validation uses the resolved
+numeric address. Preserve validation when a name resolves to a new address.
+WSS uses the host name in its URI for the default certificate name.</p>
+<p>Applications authenticate the selected endpoint and authorize its requests.
+Protect the DNS and locator configuration appropriate to the deployment.
+See <a class="reference internal" href="tls.html"><span class="doc">LwMQ TLS Transport</span></a>, <a class="reference internal" href="quic.html"><span class="doc">LwMQ QUIC Transport</span></a>, and <a class="reference internal" href="wss.html"><span class="doc">LwMQ Secure WebSocket Transport</span></a> for credential requirements.</p>
+</section>
+<section id="application-recovery">
+<h2>Application Recovery<a class="headerlink" href="#application-recovery" title="Link to this heading"></a></h2>
+<p>Reconnect permits new traffic after peer loss. In-flight data can be lost,
+and complete data already received can remain queued. A successful local
+post or raw send establishes the API ownership transfer; application replies
+establish what a peer processed.</p>
+<p>Include request identifiers, sequence numbers, deadlines, and a retry policy
+where the application needs recovery. Make repeated commands safe to process,
+or detect duplicates. Use the channel failure and transport statistics to
+distinguish an absent peer from a permanent local failure.</p>
+<p>A locator query or resolved route is a snapshot. Refresh it when the directory
+changes, a send fails, or an application reply times out. An immutable route
+keeps the path selected when it was resolved. See <a class="reference internal" href="../guide/locator.html"><span class="doc">Service Discovery and Routing</span></a> and
+<a class="reference internal" href="../guide/locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a> for service and alternate-path use.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lldp.html" class="btn btn-neutral float-left" title="LwMQ LLDP Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="performance.html" class="btn btn-neutral float-right" title="Transport Performance Tuning" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

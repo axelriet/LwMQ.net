@@ -1,0 +1,375 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LwMQ QUIC Transport &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ WebSocket Transport" href="ws.html" />
+    <link rel="prev" title="LwMQ TLS+RIO Transport" href="tls%2Brio.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ QUIC Transport</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uri-and-roles">URI and Roles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#server-certificate">Server Certificate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#server-validation">Server Validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#getting-a-certificate">Getting a Certificate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-codes">Control Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#peer-loss">Peer Loss</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ Transports</a></li>
+      <li class="breadcrumb-item active">LwMQ QUIC Transport</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transports/quic.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lwmq-quic-transport">
+<h1>LwMQ QUIC Transport<a class="headerlink" href="#lwmq-quic-transport" title="Link to this heading"></a></h1>
+<p>The QUIC transport connects LwMQ endpoints over UDP with QUIC and TLS 1.3.
+It uses MsQuic with Windows Schannel. The server presents a certificate,
+and clients validate it by default. Message channels and raw buffer access
+are supported.</p>
+<p>This adapter requires a LwMQ QUIC peer. It does not interoperate with TCP,
+UDP, TLS, WebSocket, or general HTTP/3 endpoints. Encryption does not supply
+an application’s authorization policy.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<p>The bundled Schannel build requires Windows 11 or Windows Server 2022,
+or later, for TLS 1.3. This QUIC adapter is unavailable on Windows 10.
+TLS, TLS+RIO, and WSS can use TLS 1.2 on supported Windows 10 versions.</p>
+<p>QUIC requires <code class="docutils literal notranslate"><span class="pre">msquic.dll</span></code>. The runtime installer places it at:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%SystemRoot%\System32\LwMQ\msquic.dll
+</pre></div>
+</div>
+<p>For application-local deployment, place it in an <code class="docutils literal notranslate"><span class="pre">LwMQ</span></code> subdirectory next
+to <code class="docutils literal notranslate"><span class="pre">api-lwmq-messaging-1-0.dll</span></code>, or beside that DLL. Do not copy a generic
+<code class="docutils literal notranslate"><span class="pre">msquic.dll</span></code> directly into System32. Other products can use a different
+version.</p>
+<p>A missing DLL makes QUIC creation or a buffer-limit query fail with
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_MOD_NOT_FOUND)</span></code>. An unsupported TLS stack also
+prevents QUIC opening; these requirements do not apply to unrelated
+transports.</p>
+</section>
+<section id="uri-and-roles">
+<h2>URI and Roles<a class="headerlink" href="#uri-and-roles" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">quic://address:port</span></code>. Address syntax follows <a class="reference internal" href="tcp.html"><span class="doc">LwMQ TCP Transport</span></a>: IPv4,
+bracketed IPv6, or a host name. A server can use a wildcard address and
+request an assigned port. A client needs a destination port. The network
+and firewall must permit the selected UDP endpoint.</p>
+<p>Examples: <code class="docutils literal notranslate"><span class="pre">quic://127.0.0.1:5555</span></code>, <code class="docutils literal notranslate"><span class="pre">quic://[::1]:5555</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">quic://*:5555</span></code>.</p>
+<p>Each transport has one peer at a time. A server listens and a client
+connects. The creation flags select send, receive, or both. Configure the
+certificate before opening the channel.</p>
+</section>
+<section id="buffer-configuration">
+<h2>Buffer Configuration<a class="headerlink" href="#buffer-configuration" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> to get the limits for the
+descriptor before creating the transport. The selected size and counts must
+also fit the memory and provider resources available at runtime. Each
+encoded message must fit in a transport buffer, including its metadata.
+See <a class="reference internal" href="index.html"><span class="doc">LwMQ Transports</span></a> for buffer configuration.</p>
+</section>
+<section id="server-certificate">
+<h2>Server Certificate<a class="headerlink" href="#server-certificate" title="Link to this heading"></a></h2>
+<p>A server needs a certificate and its private key before the channel opens.
+Set one of these controls; the last one set selects the certificate:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEHASH</span></code> takes
+<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEHASH</span></code>. Supply the certificate’s SHA-1 thumbprint.
+An empty <code class="docutils literal notranslate"><span class="pre">StoreName</span></code> selects <code class="docutils literal notranslate"><span class="pre">MY</span></code> in the current user’s store.
+<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE</span></code> selects the machine store.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEPKCS12</span></code> takes
+<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEPKCS12</span></code>: a PKCS#12/PFX blob, its byte length, and an
+optional UTF-8 password. The call copies the blob and password, so they
+need not remain valid afterward.</p></li>
+</ul>
+<p>The server account needs access to the private key. PKCS#12 credentials
+use temporary private-key storage for the server account, which is removed
+when the transport closes. Configure certificate trust separately.</p>
+<p>The open reports credential errors:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CRYPT_E_NOT_FOUND</span></code> for a missing thumbprint.</p></li>
+<li><p>An import error for an incorrect blob or password.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SEC_E_NO_CREDENTIALS</span></code> when no usable certificate and private key are
+available.</p></li>
+</ul>
+</section>
+<section id="server-validation">
+<h2>Server Validation<a class="headerlink" href="#server-validation" title="Link to this heading"></a></h2>
+<p>Clients validate the server certificate by default: its trust chain,
+server-authentication use, name, and validity period. Configure
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION</span></code> with
+<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEVALIDATION</span></code> before opening:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ServerName</span></code> is the expected certificate name and the server name
+indication (SNI). If it is empty, validation uses the resolved numeric
+address. Set this field when the certificate is issued to a DNS name.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_END_CERT</span></code> requests a
+revocation check for the server certificate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_CHAIN</span></code> requests
+revocation checks for the certificate chain.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEVALIDATION_FLAG_NO_VALIDATION</span></code> accepts any certificate.
+Use it only in controlled tests. It removes server authentication and
+must not be used for production connections.</p></li>
+</ul>
+<p>A certificate validation error is reported as a transport failure. Examples include <code class="docutils literal notranslate"><span class="pre">CERT_E_UNTRUSTEDROOT</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CERT_E_CN_NO_MATCH</span></code>, and <code class="docutils literal notranslate"><span class="pre">CERT_E_EXPIRED</span></code>. Connection retries do not
+repair an invalid certificate or trust configuration.</p>
+</section>
+<section id="getting-a-certificate">
+<span id="transport-certificates"></span><h2>Getting a Certificate<a class="headerlink" href="#getting-a-certificate" title="Link to this heading"></a></h2>
+<p>A server certificate needs:</p>
+<ul class="simple">
+<li><p>A chain to a root that clients trust, such as the organization’s PKI or
+a public certificate authority.</p></li>
+<li><p>A Subject Alternative Name that matches the client’s <code class="docutils literal notranslate"><span class="pre">ServerName</span></code>,
+or the numeric address if the client leaves that field empty.</p></li>
+<li><p>Server Authentication enhanced key usage (<code class="docutils literal notranslate"><span class="pre">1.3.6.1.5.5.7.3.1</span></code>) and
+a validity period that includes the current date.</p></li>
+<li><p>A supported RSA or ECDSA private key that the server account can use.</p></li>
+</ul>
+<p>For a store certificate, use <code class="docutils literal notranslate"><span class="pre">Cert:\CurrentUser\My</span></code> for the server
+account, or <code class="docutils literal notranslate"><span class="pre">Cert:\LocalMachine\My</span></code> with
+<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE</span></code>. To grant access to a machine
+certificate’s key, use <strong>All Tasks &gt; Manage Private Keys</strong> in
+<code class="docutils literal notranslate"><span class="pre">certlm.msc</span></code>. Changing machine key permissions requires administrative
+rights. Grant the server account access to the private key it uses.</p>
+<p>List user certificates and thumbprints with:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Get-ChildItem</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Format-List</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">Thumbprint</span><span class="p">,</span> <span class="n">NotAfter</span><span class="p">,</span> <span class="n">HasPrivateKey</span>
+</pre></div>
+</div>
+<p>For controlled tests, create a self-signed certificate in the current user’s
+store. This does not require elevation:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">New-SelfSignedCertificate</span> <span class="n">-DnsName</span> <span class="n">server</span><span class="p">.</span><span class="n">example</span><span class="p">.</span><span class="n">com</span> <span class="p">`</span>
+                          <span class="n">-CertStoreLocation</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">My</span> <span class="p">`</span>
+                          <span class="n">-KeyAlgorithm</span> <span class="n">ECDSA_nistP256</span> <span class="p">`</span>
+                          <span class="n">-NotAfter</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddYears</span><span class="p">(</span><span class="n">1</span><span class="p">)</span> <span class="p">`</span>
+                          <span class="n">-TextExtension</span> <span class="p">@(</span><span class="s2">&quot;2.5.29.37={text}1.3.6.1.5.5.7.3.1&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The certificate is not trusted by default. In a test environment, export
+the public certificate and import it into the test client’s trusted roots:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Export-Certificate</span> <span class="n">-Cert</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">My</span><span class="p">\&lt;</span><span class="n">thumbprint</span><span class="p">&gt;</span> <span class="n">-FilePath</span> <span class="n">server</span><span class="p">.</span><span class="n">cer</span>
+<span class="nb">Import-Certificate</span> <span class="n">-FilePath</span> <span class="n">server</span><span class="p">.</span><span class="n">cer</span> <span class="n">-CertStoreLocation</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">Root</span>
+</pre></div>
+</div>
+<p>Trusting a root changes the client’s security policy. Limit this setup to
+the intended test accounts and remove the test certificate afterward.
+Use <code class="docutils literal notranslate"><span class="pre">Export-PfxCertificate</span></code> to produce a PKCS#12 file when its key is
+exportable. Protect that file and its password as private-key material.</p>
+<p>The performance tools accept certificate options. These examples select
+endpoints and test parameters; they are not performance recommendations:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>server_lat quic://*:5555 64 100000 -cert &lt;thumbprint&gt; [-machine]
+client_lat quic://server.example.com:5555 64 100000 -servername server.example.com
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SEC_E_NO_CREDENTIALS</span></code> means that usable credentials are unavailable.
+<code class="docutils literal notranslate"><span class="pre">E_ACCESSDENIED</span></code> can indicate private-key access failure.
+<code class="docutils literal notranslate"><span class="pre">CERT_E_UNTRUSTEDROOT</span></code> identifies a trust-chain problem,
+<code class="docutils literal notranslate"><span class="pre">CERT_E_CN_NO_MATCH</span></code> a name mismatch, and <code class="docutils literal notranslate"><span class="pre">CERT_E_EXPIRED</span></code> a validity
+period error. Correct the certificate or trust configuration.</p>
+</section>
+<section id="control-codes">
+<h2>Control Codes<a class="headerlink" href="#control-codes" title="Link to this heading"></a></h2>
+<p>Set options before opening the channel. Query an open transport with
+<code class="docutils literal notranslate"><span class="pre">LmqTransportControl()</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> (<code class="docutils literal notranslate"><span class="pre">ULONG</span></code>):
+client retry interval, in milliseconds; at least 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSERVICETHREAD</span></code> (<code class="docutils literal notranslate"><span class="pre">HANDLE</span></code>): I/O service thread.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETLOCALADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">LMQ_ADDRESSINFO</span></code>): local
+endpoint. A server can query it after opening; a client must be connected.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSTATISTICS</span></code> (<code class="docutils literal notranslate"><span class="pre">UINT64[8]</span></code>): transport counters.</p></li>
+</ul>
+<p>QUIC also supports these controls before opening:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETHEARTBEATINTERVALMS</span></code> (<code class="docutils literal notranslate"><span class="pre">ULONG</span></code>): keep-alive
+interval in milliseconds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETPEERTIMEOUTMS</span></code> (<code class="docutils literal notranslate"><span class="pre">ULONG</span></code>): peer idle timeout
+in milliseconds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEHASH</span></code>
+(<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEHASH</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEPKCS12</span></code>
+(<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEPKCS12</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION</span></code>
+(<code class="docutils literal notranslate"><span class="pre">LMQ_CERTIFICATEVALIDATION</span></code>).</p></li>
+</ul>
+<p>Heartbeat and peer-timeout values range from 1 to 86,400,000 milliseconds.
+The heartbeat interval must be smaller than the peer timeout. If it is not,
+<code class="docutils literal notranslate"><span class="pre">LmqOpenChannel()</span></code> fails with <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. Make the timeout longer
+than several heartbeat intervals and the pauses that you expect in the
+deployment. A short timeout can disconnect a busy or paused peer.</p>
+<p>Statistics report received buffers, sent buffers, invalid input, rejected
+connections, lost connections, failed or canceled sends, received bytes,
+and connection attempts, in that order.</p>
+</section>
+<section id="peer-loss">
+<h2>Peer Loss<a class="headerlink" href="#peer-loss" title="Link to this heading"></a></h2>
+<p>The transport waits for a new peer after a connection is lost. A server
+serves one connection at a time: it refuses other connection attempts until
+its peer is lost, and a refused client keeps retrying. After a loss, a server
+accepts another client, and a client retries its connection. Access errors
+and other permanent failures are reported to the application.</p>
+<p>Data in flight can be lost. Applications use acknowledgments, sequence
+checks, and retry policy to establish which earlier sends were processed
+and which require recovery after reconnection. Complete data already in a channel’s
+receive queue can remain available. Check send, receive, and disposal
+results, and follow the raw-channel buffer ownership rules when using raw
+access.</p>
+<p>A new connection uses TLS 1.3 and certificate validation. Mutual TLS and
+QUIC DATAGRAM delivery are not supported by this adapter.</p>
+<p>See <a class="reference internal" href="addressing.html"><span class="doc">Network Names and Connection Recovery</span></a> for host-name retries, address changes, certificate
+names, and the listener or adapter limits that apply during recovery.</p>
+</section>
+<section id="performance-tips">
+<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Reuse connections when suitable. Measure connection setup and TLS handshake
+separately from established-connection traffic.</p></li>
+<li><p>Compare buffer counts and payload sizes with the actual loss, RTT, and CPU
+load. Assess the UDP path and NIC settings in <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a>.</p></li>
+<li><p>Select keepalive and idle-timeout controls for the required liveness policy.
+Include their traffic and reconnect costs in the assessment. Preserve peer
+certificate validation.</p></li>
+</ul>
+<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tls%2Brio.html" class="btn btn-neutral float-left" title="LwMQ TLS+RIO Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ws.html" class="btn btn-neutral float-right" title="LwMQ WebSocket Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

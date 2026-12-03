@@ -1,0 +1,1232 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locator and Switch Scenarios &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="In-Memory LRU Caching" href="caching.html" />
+    <link rel="prev" title="Service Discovery and Routing" href="locator.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Locator and Switch Scenarios</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reading-the-diagrams">Reading the diagrams</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#two-namespaces-on-one-network">Two namespaces on one network</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-gateway-between-two-namespaces">A gateway between two namespaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nested-realms-and-a-host-switch">Nested realms and a host switch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#request-and-reply-across-nested-realms">Request and reply across nested realms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#directed-request-and-reply-across-two-hosts">Directed request and reply across two hosts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tenant-namespaces-on-one-hyper-v-host">Tenant namespaces on one Hyper-V host</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#two-sites-two-switch-buses-one-directory">Two sites, two switch buses, one directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#alternate-paths-and-link-cost">Alternate paths and link cost</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#checklist">Checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Locator and Switch Scenarios</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/locator-switch-scenarios.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="locator-and-switch-scenarios">
+<h1>Locator and Switch Scenarios<a class="headerlink" href="#locator-and-switch-scenarios" title="Link to this heading"></a></h1>
+<p>This page shows deployments that combine LmqLocator, LmqSwitch, and
+application routers. Each scenario gives the topology, the configuration of
+each component, and the rules that keep the deployment correct. See
+<a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a> for the locator options, <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for the switch
+options, and <a class="reference internal" href="distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> for the basic patterns.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#reading-the-diagrams" id="id1">Reading the diagrams</a></p></li>
+<li><p><a class="reference internal" href="#two-namespaces-on-one-network" id="id2">Two namespaces on one network</a></p></li>
+<li><p><a class="reference internal" href="#a-gateway-between-two-namespaces" id="id3">A gateway between two namespaces</a></p></li>
+<li><p><a class="reference internal" href="#nested-realms-and-a-host-switch" id="id4">Nested realms and a host switch</a></p></li>
+<li><p><a class="reference internal" href="#request-and-reply-across-nested-realms" id="id5">Request and reply across nested realms</a></p></li>
+<li><p><a class="reference internal" href="#directed-request-and-reply-across-two-hosts" id="id6">Directed request and reply across two hosts</a></p></li>
+<li><p><a class="reference internal" href="#tenant-namespaces-on-one-hyper-v-host" id="id7">Tenant namespaces on one Hyper-V host</a></p></li>
+<li><p><a class="reference internal" href="#two-sites-two-switch-buses-one-directory" id="id8">Two sites, two switch buses, one directory</a></p></li>
+<li><p><a class="reference internal" href="#alternate-paths-and-link-cost" id="id9">Alternate paths and link cost</a></p></li>
+<li><p><a class="reference internal" href="#checklist" id="id10">Checklist</a></p></li>
+</ul>
+</nav>
+<section id="reading-the-diagrams">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Reading the diagrams</a><a class="headerlink" href="#reading-the-diagrams" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dashed line</p></td>
+<td><p>Directory traffic: local RPC between an application and its locator,
+or a mesh link between two locators.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Solid line</p></td>
+<td><p>Application traffic: messages or raw buffers on application channels.</p></td>
+</tr>
+<tr class="row-even"><td><p>Locator</p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code> host. It is one node of each namespace that it
+serves. A Windows realm (a machine, a VM, or a container with its own
+object namespace) has one locator host.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Switch</p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> instance. It copies complete buffers between its
+ports and has no directory identity.</p></td>
+</tr>
+<tr class="row-even"><td><p>Router</p></td>
+<td><p>An application that registers directed links with its locator and
+forwards routed messages or buffers to the egress that a route names.</p></td>
+</tr>
+</tbody>
+</table>
+<p>A namespace GUID identifies one mesh and its directory. A lookup uses the
+namespace of the connection and a service GUID. Locator network endpoints
+use port <strong>21057</strong>.</p>
+<p>Local clients can select any namespace served by their locator. A namespace
+organizes discovery and peer-key administration. Configure endpoint permissions,
+publisher policy, and application authorization for the required access control.
+The host’s publisher policy for a service GUID applies across its namespaces.</p>
+</section>
+<section id="two-namespaces-on-one-network">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Two namespaces on one network</a><a class="headerlink" href="#two-namespaces-on-one-network" title="Link to this heading"></a></h2>
+<p>Two groups of machines share one LAN and one multicast discovery group. Each
+group has its own directory. Machine B takes part in both.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph A[&quot;Machine A&quot;]
+        AppA[&quot;Plant application&quot;] -.-&gt;|&quot;Local RPC&quot;| LA[&quot;Locator: plant&quot;]
+    end
+    subgraph B[&quot;Machine B&quot;]
+        AppB[&quot;Application in both namespaces&quot;]
+        LB[&quot;Locator: plant and office&quot;]
+        AppB -.-&gt;|&quot;Connection 1: plant&quot;| LB
+        AppB -.-&gt;|&quot;Connection 2: office&quot;| LB
+    end
+    subgraph C[&quot;Machine C&quot;]
+        AppC[&quot;Office application&quot;] -.-&gt;|&quot;Local RPC&quot;| LC[&quot;Locator: office&quot;]
+    end
+    LA &lt;-.-&gt;|&quot;MUDP group, plant namespace and key&quot;| LB
+    LB &lt;-.-&gt;|&quot;MUDP group, office namespace and key&quot;| LC
+    </pre><div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># Machine A</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-namespace</span> <span class="n">0a793b6e</span><span class="p">-</span><span class="n">1480</span><span class="p">-</span><span class="n">42fd-a28b-d9dd3db46e6d</span> <span class="p">`</span>
+    <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">plant</span><span class="p">.</span><span class="n">key</span> <span class="n">-discover</span> <span class="n">mudp</span><span class="p">://</span><span class="n">239</span><span class="p">.</span><span class="n">255</span><span class="p">.</span><span class="n">76</span><span class="p">.</span><span class="n">77</span><span class="p">:</span><span class="n">21057</span>
+
+<span class="c"># Machine B</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="p">`</span>
+    <span class="n">-namespace</span> <span class="n">0a793b6e</span><span class="p">-</span><span class="n">1480</span><span class="p">-</span><span class="n">42fd-a28b-d9dd3db46e6d</span> <span class="p">`</span>
+    <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">plant</span><span class="p">.</span><span class="n">key</span> <span class="n">-discover</span> <span class="n">mudp</span><span class="p">://</span><span class="n">239</span><span class="p">.</span><span class="n">255</span><span class="p">.</span><span class="n">76</span><span class="p">.</span><span class="n">77</span><span class="p">:</span><span class="n">21057</span> <span class="p">`</span>
+    <span class="n">-namespace</span> <span class="n">5d0c2f5e</span><span class="p">-</span><span class="n">93a4</span><span class="p">-</span><span class="n">4c0b</span><span class="p">-</span><span class="n">8a55</span><span class="p">-</span><span class="n">0c6f1f3f7a21</span> <span class="p">`</span>
+    <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">office</span><span class="p">.</span><span class="n">key</span> <span class="n">-discover</span> <span class="n">mudp</span><span class="p">://</span><span class="n">239</span><span class="p">.</span><span class="n">255</span><span class="p">.</span><span class="n">76</span><span class="p">.</span><span class="n">77</span><span class="p">:</span><span class="n">21057</span>
+
+<span class="c"># Machine C</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-namespace</span> <span class="n">5d0c2f5e</span><span class="p">-</span><span class="n">93a4</span><span class="p">-</span><span class="n">4c0b</span><span class="p">-</span><span class="n">8a55</span><span class="p">-</span><span class="n">0c6f1f3f7a21</span> <span class="p">`</span>
+    <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">office</span><span class="p">.</span><span class="n">key</span> <span class="n">-discover</span> <span class="n">mudp</span><span class="p">://</span><span class="n">239</span><span class="p">.</span><span class="n">255</span><span class="p">.</span><span class="n">76</span><span class="p">.</span><span class="n">77</span><span class="p">:</span><span class="n">21057</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Each locator accepts the packets of its own namespaces. Machine A has no
+record of an office service, and machine C has no record of a plant service.</p></li>
+<li><p>Give each namespace its own key. A key holder can publish records in the
+namespaces that use that key.</p></li>
+<li><p>The application on machine B opens one connection for each namespace with
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorConnectNamespace()</span></code>. A service GUID can have one instance in
+the plant namespace and another one in the office namespace.</p></li>
+<li><p>A connection made with <code class="docutils literal notranslate"><span class="pre">LmqLocatorConnect()</span></code> uses the first namespace of
+the locator command line.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">NamespaceDiscovery</span></code> sample publishes one service GUID in several
+namespaces from one process and exchanges a routed message inside each one.</p>
+</section>
+<section id="a-gateway-between-two-namespaces">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">A gateway between two namespaces</a><a class="headerlink" href="#a-gateway-between-two-namespaces" title="Link to this heading"></a></h2>
+<p>Clients use a front namespace. Backend services use a back namespace. A
+gateway application takes part in both and is the one component that has a
+record of each side.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph Front[&quot;Front namespace&quot;]
+        Client[&quot;Client&quot;]
+    end
+    subgraph G[&quot;Gateway host&quot;]
+        Gateway[&quot;Gateway application&quot;]
+        LG[&quot;Locator: front and back&quot;]
+        Gateway -.-&gt;|&quot;Connection: front, registers the gateway service&quot;| LG
+        Gateway -.-&gt;|&quot;Connection: back, finds the backend service&quot;| LG
+    end
+    subgraph Back[&quot;Back namespace&quot;]
+        Backend[&quot;Backend service&quot;]
+    end
+    Client --&gt;|&quot;Routed message, front route&quot;| Gateway
+    Gateway --&gt;|&quot;Routed message, back route&quot;| Backend
+    </pre><ul class="simple">
+<li><p>A route belongs to one namespace. <code class="docutils literal notranslate"><span class="pre">LMQ_ROUTE_INFO.MeshId</span></code> holds its
+namespace GUID. The gateway resolves a new route in the back namespace for
+each request that it forwards.</p></li>
+<li><p>The gateway applies the access and validation policy between the two sides.
+A client has no endpoint of a backend service.</p></li>
+<li><p>Registrations stay separate. Closing the front connection of the gateway
+withdraws the gateway service and keeps its back connection.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">NamespaceGateway</span></code> sample has the three roles of this diagram.</p>
+</section>
+<section id="nested-realms-and-a-host-switch">
+<span id="scenario-nested-realms"></span><h2><a class="toc-backref" href="#id4" role="doc-backlink">Nested realms and a host switch</a><a class="headerlink" href="#nested-realms-and-a-host-switch" title="Link to this heading"></a></h2>
+<p>A client in a container inside VM A sends routed buffers to a service in a
+container inside VM B. The two VMs have no network link. Each VM has a
+Hyper-V socket connection to an LmqSwitch instance on their host. The
+switch copies each buffer from VM A to VM B.</p>
+<p>The directory mesh follows the nesting. Each container locator joins the
+locator of its VM through a mapped named pipe. Each VM locator joins the host
+locator through a Hyper-V socket. The host locator relays the records between
+the two VMs.</p>
+<pre  class="mermaid">
+        flowchart TB
+    subgraph Host[&quot;Windows Hyper-V host&quot;]
+        LH[&quot;Host locator&quot;]
+        subgraph VA[&quot;VM A&quot;]
+            LVA[&quot;VM A locator&quot;]
+            subgraph CA[&quot;Container A&quot;]
+                Client[&quot;Client&quot;] -.-&gt;|&quot;Local RPC&quot;| LCA[&quot;Container A locator&quot;]
+            end
+            RA[&quot;Router A&quot;] -.-&gt;|&quot;Local RPC&quot;| LVA
+            LCA &lt;-.-&gt;|&quot;Mapped named pipe&quot;| LVA
+        end
+        subgraph VB[&quot;VM B&quot;]
+            LVB[&quot;VM B locator&quot;]
+            subgraph CB[&quot;Container B&quot;]
+                Service[&quot;Service&quot;] -.-&gt;|&quot;Local RPC&quot;| LCB[&quot;Container B locator&quot;]
+            end
+            RB[&quot;Router B&quot;] -.-&gt;|&quot;Local RPC&quot;| LVB
+            LCB &lt;-.-&gt;|&quot;Mapped named pipe&quot;| LVB
+        end
+        LVA &lt;-.-&gt;|&quot;Hyper-V socket&quot;| LH
+        LVB &lt;-.-&gt;|&quot;Hyper-V socket&quot;| LH
+    end
+    </pre><p>The application data uses its own endpoints. The route has four nodes:
+container A, VM A, VM B, and container B. The switch is between two route
+nodes and forwards the complete buffers.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph VA[&quot;VM A&quot;]
+        subgraph CA[&quot;Container A&quot;]
+            Client[&quot;Client&quot;]
+        end
+        RA[&quot;Router A&quot;]
+    end
+    subgraph Host[&quot;Hyper-V host&quot;]
+        S[&quot;LmqSwitch: 1:1 forwarder&quot;]
+    end
+    subgraph VB[&quot;VM B&quot;]
+        RB[&quot;Router B&quot;]
+        subgraph CB[&quot;Container B&quot;]
+            Service[&quot;Service&quot;]
+        end
+    end
+    Client --&gt;|&quot;Link 1: mapped named pipe&quot;| RA
+    RA --&gt;|&quot;Link 2: Hyper-V socket&quot;| S
+    S --&gt;|&quot;Link 2: Hyper-V socket&quot;| RB
+    RB --&gt;|&quot;Link 3: mapped named pipe&quot;| Service
+    </pre><p>Each node except the destination registers the directed link to the next
+node with <code class="docutils literal notranslate"><span class="pre">LmqLocatorRegisterLink()</span></code>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 42.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Link</p></th>
+<th class="head"><p>Registered by</p></th>
+<th class="head"><p>Destination node</p></th>
+<th class="head"><p>Transport</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Client, at the container A locator</p></td>
+<td><p>VM A</p></td>
+<td><p>Named pipe that VM A maps into container A</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Router A, at the VM A locator</p></td>
+<td><p>VM B</p></td>
+<td><p>Hyper-V socket to the host switch, then Hyper-V socket to VM B</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Router B, at the VM B locator</p></td>
+<td><p>Container B</p></td>
+<td><p>Named pipe that VM B maps into container B</p></td>
+</tr>
+</tbody>
+</table>
+<p>The client calls <code class="docutils literal notranslate"><span class="pre">LmqLocatorResolveRoute()</span></code>. The route becomes available
+when the service record and the three links reach the container A locator
+through the mesh. <code class="docutils literal notranslate"><span class="pre">LmqRouteWriteEnvelope()</span></code> writes the route at the start
+of each buffer. Each router calls <code class="docutils literal notranslate"><span class="pre">LmqRouteParseEnvelope()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LmqRouteGetNextHop()</span></code>. It checks that the hop names its own link GUID,
+link generation, node incarnation, and node epoch. Then it sends the
+complete buffer to its egress.</p>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<p>Register two Hyper-V service GUIDs on the host, one for the directory links
+and one for the data links. Registration writes a protected registry key and
+needs an elevated administrator; see <a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>. Give each
+locator a fixed node GUID with <code class="docutils literal notranslate"><span class="pre">-node</span></code> so that each link can name its
+destination node. All locators use the same namespace and key file.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># Host: the locator relays the directory; the switch forwards the data.</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-node</span> <span class="nv">$HostNode</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-peer</span> <span class="s2">&quot;hvsocket://${VmA}:$DirectoryService&quot;</span> <span class="n">-peer</span> <span class="s2">&quot;hvsocket://${VmB}:$DirectoryService&quot;</span>
+
+<span class="n">LmqSwitch</span><span class="p">.</span><span class="n">exe</span> <span class="n">-connect</span> <span class="n">-in</span> <span class="s2">&quot;hvsocket://${VmA}:$DataService&quot;</span> <span class="p">`</span>
+    <span class="n">-out</span> <span class="s2">&quot;hvsocket://${VmB}:$DataService&quot;</span> <span class="n">-buffer-size</span> <span class="n">4096</span> <span class="n">-buffer-count</span> <span class="n">8</span>
+
+<span class="c"># VM A: one listener for its container, one for the host.</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-node</span> <span class="nv">$VmANode</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-listen</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-directory</span> <span class="n">-listen</span> <span class="s2">&quot;hvsocket://*:$DirectoryService&quot;</span>
+
+<span class="n">NestedRealmRouting</span><span class="p">.</span><span class="n">exe</span> <span class="n">router</span> <span class="n">-ingress</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-data</span> <span class="p">`</span>
+    <span class="n">-listen</span> <span class="n">-egress</span> <span class="s2">&quot;hvsocket://*:$DataService&quot;</span> <span class="n">-next</span> <span class="nv">$VmBNode</span>
+
+<span class="c"># VM B</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-node</span> <span class="nv">$VmBNode</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-listen</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-directory</span> <span class="n">-listen</span> <span class="s2">&quot;hvsocket://*:$DirectoryService&quot;</span>
+
+<span class="n">NestedRealmRouting</span><span class="p">.</span><span class="n">exe</span> <span class="n">router</span> <span class="n">-ingress</span> <span class="s2">&quot;hvsocket://*:$DataService&quot;</span> <span class="p">`</span>
+    <span class="n">-listen</span> <span class="n">-egress</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-data</span> <span class="n">-next</span> <span class="nv">$ContainerBNode</span>
+
+<span class="c"># Container B: the mapped pipes connect to the listeners of VM B.</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-node</span> <span class="nv">$ContainerBNode</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-peer</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-directory</span>
+
+<span class="n">NestedRealmRouting</span><span class="p">.</span><span class="n">exe</span> <span class="n">service</span> <span class="n">-connect</span> <span class="n">-ingress</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-data</span>
+
+<span class="c"># Container A</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-node</span> <span class="nv">$ContainerANode</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-peer</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-directory</span>
+
+<span class="n">NestedRealmRouting</span><span class="p">.</span><span class="n">exe</span> <span class="n">client</span> <span class="n">-egress</span> <span class="n">npipe</span><span class="p">://</span><span class="n">lwmq-data</span> <span class="n">-next</span> <span class="nv">$VmANode</span>
+</pre></div>
+</div>
+<p>Start the locators, the switch, the service, and the routers before the
+client. The <code class="docutils literal notranslate"><span class="pre">NestedRealmRouting</span></code> sample contains the three roles.
+<code class="docutils literal notranslate"><span class="pre">Run-Loopback.ps1</span></code> in the sample folder runs the complete path on one
+Windows instance, with five locator hosts and Hyper-V socket loopback.</p>
+</section>
+<section id="rules">
+<h3>Rules<a class="headerlink" href="#rules" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use one buffer size on the switch, on both routers, on the client, and on
+the service. Advertise that size as the payload limit of the service and of
+each link. The size includes the route envelope.</p></li>
+<li><p>The switch has two ports and one direction in this scenario. A one-way
+switch with one egress forwards each buffer without a receive, copy, and
+send loop in an application.</p></li>
+<li><p>Link registration needs the account of the locator, LocalSystem, or an
+enabled administrator token. Run each router with the account of its
+locator, or use <strong>Run as administrator</strong>.</p></li>
+<li><p>A link lives as long as the locator connection that registered it. When a
+router stops, its link leaves the directory and the route stops resolving.</p></li>
+<li><p>The container runtime maps each named pipe into its container. The
+container side connects; the VM side listens.</p></li>
+<li><p>Each locator keeps its own state file. Create a fresh state file for each
+cloned VM or container image.</p></li>
+</ul>
+</section>
+</section>
+<section id="request-and-reply-across-nested-realms">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Request and reply across nested realms</a><a class="headerlink" href="#request-and-reply-across-nested-realms" title="Link to this heading"></a></h2>
+<p>A reply uses its own directed path. Add the reverse links and make the host
+switch duplex. The client registers a reply service on its own node and asks
+for a reply path when it resolves the route.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Client[&quot;Client and reply service: container A&quot;]
+    RA[&quot;Router A: VM A&quot;]
+    S[&quot;LmqSwitch: duplex ports&quot;]
+    RB[&quot;Router B: VM B&quot;]
+    Service[&quot;Service: container B&quot;]
+    Client --&gt;|&quot;Forward link 1&quot;| RA
+    RA --&gt;|&quot;Forward link 2&quot;| S
+    S --&gt; RB
+    RB --&gt;|&quot;Forward link 3&quot;| Service
+    Service --&gt;|&quot;Reply link 1&quot;| RB
+    RB --&gt;|&quot;Reply link 2&quot;| S
+    S --&gt; RA
+    RA --&gt;|&quot;Reply link 3&quot;| Client
+    </pre><div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">LmqSwitch</span><span class="p">.</span><span class="n">exe</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="s2">&quot;hvsocket://${VmA}:$DataService&quot;</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="s2">&quot;hvsocket://${VmB}:$DataService&quot;</span> <span class="n">-buffer-size</span> <span class="n">4096</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Each router registers two links: one toward the service and one toward the
+client. The service registers the first reply link at its own locator.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_ROUTE_REQUIRE_REPLY</span></code> and name a READY reply service that
+the client hosts and publishes through its own locator. The route then
+contains both ordered paths.</p></li>
+<li><p>A router reads the reply flag of the envelope and calls
+<code class="docutils literal notranslate"><span class="pre">LmqRouteGetNextHop()</span></code> with the matching path.</p></li>
+<li><p>The service writes its reply with the reply path of the received route and
+the message GUID of the request as the correlation GUID.</p></li>
+<li><p>With two duplex ports, the switch sends each buffer to the other port. Keep
+one path between the two routers: a second switch between the same routers
+creates a forwarding cycle. See <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a>.</p></li>
+</ul>
+</section>
+<section id="directed-request-and-reply-across-two-hosts">
+<span id="directed-switch-two-hosts"></span><h2><a class="toc-backref" href="#id6" role="doc-backlink">Directed request and reply across two hosts</a><a class="headerlink" href="#directed-request-and-reply-across-two-hosts" title="Link to this heading"></a></h2>
+<p>A trading engine in Container A knows the service GUID of the risk engine in
+Container B. Each container, VM, and host has a locator. The four intermediate
+realms run directed switches for the application data. The containers run
+their application endpoints.</p>
+<section id="directory-and-route-selection">
+<h3>Directory and route selection<a class="headerlink" href="#directory-and-route-selection" title="Link to this heading"></a></h3>
+<p>Use one common namespace and mesh key for these six locators. Give each node
+a unique GUID and state file. Configure each mesh connection with one
+listener and one connector. Use separate endpoints for directory and
+application traffic.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;A&quot;] -.-&gt;|&quot;Local RPC: resolve risk service&quot;| CA[&quot;Container A locator&quot;]
+    CA &lt;--&gt;|&quot;HvSocket&quot;| VA[&quot;VM A locator&quot;]
+    VA &lt;--&gt;|&quot;HvSocket&quot;| HA[&quot;Host A locator&quot;]
+    HA &lt;--&gt;|&quot;RDMA&quot;| HB[&quot;Host B locator&quot;]
+    HB &lt;--&gt;|&quot;HvSocket&quot;| VB[&quot;VM B locator&quot;]
+    VB &lt;--&gt;|&quot;HvSocket&quot;| CB[&quot;Container B locator&quot;]
+    B[&quot;B&quot;] -.-&gt;|&quot;Local RPC: publish READY&quot;| CB
+    </pre><p>B opens its data endpoint, then registers its service and instance as
+READY. A opens its reply endpoint and registers a READY reply service on
+its own node. Register one directed link for each available direction.
+Each link record gives the next node, outgoing link GUID, generation,
+capabilities, cost, and maximum buffer size. Keep the registering
+connections open while the records are active.</p>
+<p>A calls <code class="docutils literal notranslate"><span class="pre">LmqLocatorResolveRoute()</span></code> with B’s service GUID, the
+<code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_ROUTE_REQUIRE_REPLY</span></code> flag, and A’s reply service and
+instance GUIDs. A’s local locator selects a reachable instance and
+resolves both paths. The reply has its own path and can use different
+links. Applications use the result as a route snapshot.</p>
+</section>
+<section id="data-forwarding">
+<h3>Data forwarding<a class="headerlink" href="#data-forwarding" title="Link to this heading"></a></h3>
+<p>On each directed switch, map each outgoing link GUID to one egress port
+and its adjacent node. Configure the local locator endpoint and namespace.
+The directed service reads its node GUID, incarnation, and epoch from the
+locator and owns the outgoing link registrations. The leaf applications
+publish their own links. See <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for service configuration.
+Use compatible buffer settings on both sides of each connection. Include
+the complete route envelope in the maximum buffer size.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant A as Container A
+    participant VA as VM A switch
+    participant HA as Host A switch
+    participant HB as Host B switch
+    participant VB as VM B switch
+    participant B as Container B
+    A-&gt;&gt;VA: HvSocket, request, index 1
+    VA-&gt;&gt;HA: HvSocket, index 2
+    HA-&gt;&gt;HB: RDMA, index 3
+    HB-&gt;&gt;VB: HvSocket, index 4
+    VB-&gt;&gt;B: HvSocket, index 5
+    B-&gt;&gt;VB: HvSocket, reply, index 1
+    VB-&gt;&gt;HB: HvSocket, index 2
+    HB-&gt;&gt;HA: RDMA, index 3
+    HA-&gt;&gt;VA: HvSocket, index 4
+    VA-&gt;&gt;A: HvSocket, index 5
+    </pre><p>The request carries one <a class="reference internal" href="../api/locator-wire.html#directed-switch-envelope"><span class="std std-ref">version 2 envelope</span></a>
+and the application bytes. The hop index names the receiving node. A switch checks its position, ingress,
+and outgoing link generation. It advances the index and sends the buffer
+to the selected port. A repeated node or a hop that fails validation causes
+a drop. The index and path length bound one traversal. A deadline and
+request-ID policy govern application retries and duplicate processing.</p>
+<p>B reads the request at the final index. It sets the reply flag, starts at
+index 1 of the reply path, and sets the correlation GUID to the request’s
+message GUID. A uses the correlation GUID to match the reply.</p>
+</section>
+<section id="windows-and-transport-setup">
+<h3>Windows and transport setup<a class="headerlink" href="#windows-and-transport-setup" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The container runtime must expose HvSocket to its containing VM and
+permit the application and directory connections. Configure separate
+service GUIDs and access for the two paths. See <a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>
+for service registration, permissions, and roles.</p></li>
+<li><p>The two hosts need a compatible NetworkDirect v2 provider and a working
+RDMA path. Use separate endpoint ports for directory and data. Use port
+21057 in network examples for the locator. See <a class="reference internal" href="../transports/rdma.html"><span class="doc">LwMQ RDMA Transport</span></a>.</p></li>
+<li><p>Use route-aware forwarding on a shared branch that serves unrelated
+destinations. Use a stock mirroring switch when every reachable peer
+should receive the buffer. In a duplex tree, each peer has one path.
+Parallel or cyclic mirroring paths can repeat delivery. See
+<a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a>.</p></li>
+</ul>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Ingress A&quot;] --&gt; D[&quot;Directed switch&quot;]
+    D --&gt;|&quot;Selected port&quot;| B[&quot;B&quot;]
+    D -.- C[&quot;Unselected port&quot;]
+    M[&quot;Ingress A&quot;] --&gt; S[&quot;Mirroring switch&quot;]
+    S --&gt; P[&quot;B&quot;]
+    S --&gt; Q[&quot;Other writable port&quot;]
+    </pre></section>
+<section id="putting-it-all-together">
+<span id="directed-switch-local-sample"></span><h3>Putting it all together<a class="headerlink" href="#putting-it-all-together" title="Link to this heading"></a></h3>
+<p>The complete <a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Python/directed_switch.py">directed_switch.py</a>
+sample runs all six locators and four switches on one Windows instance. The
+driver plays A and B through separate raw channels. It registers links and
+both services, resolves both paths through real locator RPC calls, checks
+the correlated reply, and verifies that an extra switch port receives no data.
+The local sample uses named pipes for the directory and data connections. The two-host arrangement
+above uses the configured HvSocket and RDMA connections.</p>
+<p>Install the LwMQ SDK and use an <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> build whose help lists
+<code class="docutils literal notranslate"><span class="pre">-directed</span></code>. Install the <a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a> projection and run this command from
+the sample checkout:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">samples</span><span class="p">/</span><span class="n">Python</span><span class="p">/</span><span class="n">directed_switch</span><span class="p">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>For a local native build, use <code class="docutils literal notranslate"><span class="pre">-runtime</span> <span class="pre">PATH</span></code> with the directory that
+contains its DLLs, <code class="docutils literal notranslate"><span class="pre">LmqLocator.ScenarioHost.exe</span></code>, and <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code>.
+The sample uses temporary endpoints and keeps the directory records active
+until the reply arrives. It stops the processes it starts.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Start[&quot;Start six locators&quot;] --&gt; Register[&quot;Register directed links&quot;]
+    Register --&gt; StartData[&quot;Start four switches and open raw peers&quot;]
+    StartData --&gt; Resolve[&quot;Register both services and resolve both paths&quot;]
+    Resolve --&gt; Exchange[&quot;Check request, reply, and extra port&quot;]
+    Exchange --&gt; Close[&quot;Close handles and stop the lab processes&quot;]
+    </pre></section>
+</section>
+<section id="tenant-namespaces-on-one-hyper-v-host">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Tenant namespaces on one Hyper-V host</a><a class="headerlink" href="#tenant-namespaces-on-one-hyper-v-host" title="Link to this heading"></a></h2>
+<p>One host runs VMs of two tenants. The host locator serves one namespace for
+each tenant. Each VM locator serves the namespace of its tenant. Each tenant
+has its own switch, so the buffers of one tenant go to the VMs of that tenant
+only.</p>
+<pre  class="mermaid">
+        flowchart TB
+    subgraph Host[&quot;Windows Hyper-V host&quot;]
+        LH[&quot;Host locator: red and blue namespaces&quot;]
+        SR[&quot;LmqSwitch: red bus&quot;]
+        SB[&quot;LmqSwitch: blue bus&quot;]
+        Admin[&quot;Host management application&quot;]
+        Admin -.-&gt;|&quot;Connection: red&quot;| LH
+        Admin -.-&gt;|&quot;Connection: blue&quot;| LH
+    end
+    subgraph R1[&quot;Red VM 1&quot;]
+        LR1[&quot;Locator: red&quot;]
+        AR1[&quot;Red service&quot;]
+    end
+    subgraph R2[&quot;Red VM 2&quot;]
+        LR2[&quot;Locator: red&quot;]
+        AR2[&quot;Red service&quot;]
+    end
+    subgraph B1[&quot;Blue VM 1&quot;]
+        LB1[&quot;Locator: blue&quot;]
+        AB1[&quot;Blue service&quot;]
+    end
+    LR1 &lt;-.-&gt;|&quot;Hyper-V socket, red key&quot;| LH
+    LR2 &lt;-.-&gt;|&quot;Hyper-V socket, red key&quot;| LH
+    LB1 &lt;-.-&gt;|&quot;Hyper-V socket, blue key&quot;| LH
+    AR1 &lt;--&gt;|&quot;Hyper-V socket&quot;| SR
+    AR2 &lt;--&gt;|&quot;Hyper-V socket&quot;| SR
+    AB1 &lt;--&gt;|&quot;Hyper-V socket&quot;| SB
+    </pre><div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># Host locator: one namespace, key, and set of links for each tenant.</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="p">`</span>
+    <span class="n">-namespace</span> <span class="nv">$Red</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">red</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-peer</span> <span class="s2">&quot;hvsocket://${RedVm1}:$RedDirectory&quot;</span> <span class="n">-peer</span> <span class="s2">&quot;hvsocket://${RedVm2}:$RedDirectory&quot;</span> <span class="p">`</span>
+    <span class="n">-namespace</span> <span class="nv">$Blue</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">blue</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-peer</span> <span class="s2">&quot;hvsocket://${BlueVm1}:$BlueDirectory&quot;</span>
+
+<span class="c"># A red VM</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-namespace</span> <span class="nv">$Red</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">red</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-listen</span> <span class="s2">&quot;hvsocket://*:$RedDirectory&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A red VM has the red key only. It has no record of a blue service and
+cannot publish one.</p></li>
+<li><p>The host management application opens one connection for each namespace
+and sees each tenant directory separately.</p></li>
+<li><p>Use separate Hyper-V service GUIDs and separate switches for each tenant.
+A switch copies each buffer to every writable port except its ingress.</p></li>
+<li><p>One locator host serves at most 16 namespaces and 64 peer links in total.</p></li>
+</ul>
+</section>
+<section id="two-sites-two-switch-buses-one-directory">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Two sites, two switch buses, one directory</a><a class="headerlink" href="#two-sites-two-switch-buses-one-directory" title="Link to this heading"></a></h2>
+<p>Each site has a host switch that connects local services. One TCP link joins
+the two switches. The locators of the two sites share one namespace, so a
+service at either site is found by its service GUID.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph SiteA[&quot;Site A&quot;]
+        LA[&quot;Locator A&quot;]
+        SA[&quot;LmqSwitch A: n:m&quot;]
+        A1[&quot;Service A1&quot;] &lt;--&gt;|&quot;IPC&quot;| SA
+        A2[&quot;VM service A2&quot;] &lt;--&gt;|&quot;Hyper-V socket&quot;| SA
+        A1 -.-&gt; LA
+    end
+    subgraph SiteB[&quot;Site B&quot;]
+        LB[&quot;Locator B&quot;]
+        SB[&quot;LmqSwitch B: n:m&quot;]
+        B1[&quot;Service B1&quot;] &lt;--&gt;|&quot;IPC&quot;| SB
+        B2[&quot;VM service B2&quot;] &lt;--&gt;|&quot;Hyper-V socket&quot;| SB
+        B1 -.-&gt; LB
+    end
+    SA &lt;--&gt;|&quot;TCP: one inter-site link&quot;| SB
+    LA &lt;-.-&gt;|&quot;TCP 21057: directory&quot;| LB
+    </pre><div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># Site A</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-namespace</span> <span class="nv">$Namespace</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="n">-listen</span> <span class="n">tcp</span><span class="p">://</span><span class="n">10</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span><span class="p">:</span><span class="n">21057</span>
+
+<span class="n">LmqSwitch</span><span class="p">.</span><span class="n">exe</span> <span class="n">-inout</span> <span class="n">ipc</span><span class="p">://</span><span class="n">BusA</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="s2">&quot;hvsocket://${VmA2}:$BusService&quot;</span> <span class="p">`</span>
+    <span class="n">-inout</span> <span class="n">tcp</span><span class="p">://</span><span class="n">10</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span><span class="p">:</span><span class="n">5555</span> <span class="n">-buffer-size</span> <span class="n">4096</span>
+
+<span class="c"># Site B</span>
+<span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-namespace</span> <span class="nv">$Namespace</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="n">-peer</span> <span class="n">tcp</span><span class="p">://</span><span class="n">10</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span><span class="p">:</span><span class="n">21057</span>
+
+<span class="n">LmqSwitch</span><span class="p">.</span><span class="n">exe</span> <span class="n">-inout</span> <span class="n">ipc</span><span class="p">://</span><span class="n">BusB</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="s2">&quot;hvsocket://${VmB2}:$BusService&quot;</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="n">tcp</span><span class="p">://</span><span class="n">10</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span><span class="p">:</span><span class="n">5555</span> <span class="n">-buffer-size</span> <span class="n">4096</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A buffer from one participant reaches every other participant of both
+buses. Applications select their traffic by the service, topic, or recipient
+fields of their own payload.</p></li>
+<li><p>Each service registers its bus endpoint. A client queries the service GUID
+to learn which instances exist, their state, and their load.</p></li>
+<li><p>Keep the switch graph a connected tree: one link between the two switches.
+The directory mesh can have cycles and alternate links; the switch graph
+cannot.</p></li>
+<li><p>Use the same buffer size on both switches and on every participant.</p></li>
+<li><p>Use private channels or directed routes for traffic that one recipient
+must receive. Use a second namespace when the two sites need separate
+directories.</p></li>
+</ul>
+</section>
+<section id="alternate-paths-and-link-cost">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Alternate paths and link cost</a><a class="headerlink" href="#alternate-paths-and-link-cost" title="Link to this heading"></a></h2>
+<p>Two routers have a preferred link through the host switch and a second link
+over the network. Each link has a cost. The locator selects the path with the
+lower total cost.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Client[&quot;Client&quot;] --&gt;|&quot;Link: cost 1&quot;| RA[&quot;Router A: VM A&quot;]
+    RA --&gt;|&quot;Preferred link: cost 1&quot;| S[&quot;Host LmqSwitch&quot;]
+    S --&gt; RB[&quot;Router B: VM B&quot;]
+    RA --&gt;|&quot;Second link over TCP: cost 10&quot;| RB
+    RB --&gt;|&quot;Link: cost 1&quot;| Service[&quot;Service&quot;]
+    </pre><ul class="simple">
+<li><p>Router A registers two links to the node of VM B, each with its own link
+GUID, cost, payload limit, and egress transport.</p></li>
+<li><p>A resolved route names one link GUID for each hop. Router A sends the
+buffer to the egress of that link.</p></li>
+<li><p>Router A closes the registration of a link whose transport fails, with
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorUnregisterLink()</span></code>. A route that the client resolves after the
+directory update uses the second link.</p></li>
+<li><p>A route snapshot keeps its original path. The client resolves a fresh
+route when a send fails or a reply does not arrive in its time limit.</p></li>
+<li><p>Increment the link generation when the forwarding configuration of a link
+changes. A router rejects a hop whose generation differs from its
+configuration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_ROUTE_REQUIRE_RELIABLE</span></code> selects links that report the
+reliable flag. A payload limit on the route selects links and instances
+that accept that size.</p></li>
+</ul>
+</section>
+<section id="checklist">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Checklist</a><a class="headerlink" href="#checklist" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Give each realm one locator and one persistent state file.</p></li>
+<li><p>Choose the namespaces, and give each namespace its own key.</p></li>
+<li><p>Connect the directory mesh. Each <code class="docutils literal notranslate"><span class="pre">-listen</span></code> endpoint accepts one peer.</p></li>
+<li><p>Open the application endpoints, then register READY service instances.</p></li>
+<li><p>For directed routes, register one link for each hop and direction, and
+keep a link GUID to egress mapping in each router.</p></li>
+<li><p>Use one buffer size along a path and on each switch of that path.</p></li>
+<li><p>Keep each switch graph a connected tree.</p></li>
+<li><p>Test the loss of each link, the restart of each locator, and a slow
+receiver.</p></li>
+</ol>
+<p>See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for <code class="docutils literal notranslate"><span class="pre">NamespaceDiscovery</span></code>, <code class="docutils literal notranslate"><span class="pre">NamespaceGateway</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">NestedRealmRouting</span></code>, and <a class="reference internal" href="../api/locator.html"><span class="doc">Locator and Routing</span></a> for the API contracts.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="locator.html" class="btn btn-neutral float-left" title="Service Discovery and Routing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="caching.html" class="btn btn-neutral float-right" title="In-Memory LRU Caching" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

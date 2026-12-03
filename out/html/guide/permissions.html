@@ -1,0 +1,374 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permissions and Elevation &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Buffer Limits, Frames and Channel Statistics" href="tutorial-buffers-and-frames.html" />
+    <link rel="prev" title="Runtime Requirements" href="requirements.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Permissions and Elevation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#transport-access">Transport Access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tools-and-services">Tools and Services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#certificates-and-protected-resources">Certificates and Protected Resources</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tests-drivers-and-vm-labs">Tests, Drivers, and VM Labs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-recording">Performance Recording</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Permissions and Elevation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/permissions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="permissions-and-elevation">
+<h1>Permissions and Elevation<a class="headerlink" href="#permissions-and-elevation" title="Link to this heading"></a></h1>
+<p>Most LwMQ applications can run from a normal terminal. The required rights
+come from the selected operation, transport, and resource. Installing the
+runtime does not give an application administrator rights.</p>
+<p>An administrator account can still run with a filtered, non-elevated token.
+When a step below requires elevation, open the terminal with <strong>Run as
+administrator</strong>, then run the command there. A UAC prompt can ask for
+administrator credentials. Tools do not silently elevate themselves.</p>
+<p>Use an elevated terminal only for the steps that need it. A service uses
+its configured service account; it does not inherit the account or token
+of the terminal that ran <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">start</span></code>.</p>
+<section id="transport-access">
+<h2>Transport Access<a class="headerlink" href="#transport-access" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Transport or operation</p></th>
+<th class="head"><p>Required rights and reason</p></th>
+<th class="head"><p>What to run elevated</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ipc://</span></code></p></td>
+<td><p>Both endpoints use the same Windows account at medium integrity or
+higher. Cross-session communication is supported.</p></td>
+<td><p>Ordinary desktop tokens can use IPC. A service and its IPC clients
+must use the same account. See <a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ipc+direct://</span></code></p></td>
+<td><p>Use trusted peers in the same Windows session and under the same
+account. Windows object permissions control access.</p></td>
+<td><p>Use ordinary desktop tokens. See <a class="reference internal" href="../transports/ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xdp://</span></code></p></td>
+<td><p>Opening an XDP socket normally requires administrator rights and a
+running XDP for Windows driver. Driver access policy also applies.</p></td>
+<td><p>Run elevated or as SYSTEM, unless the driver explicitly permits
+the account access.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pgm://</span></code> sender</p></td>
+<td><p>Windows can deny sender socket binding with <code class="docutils literal notranslate"><span class="pre">WSAEACCES</span></code> when the
+process is not elevated.</p></td>
+<td><p>Run the sender and tests that create senders elevated. Receivers
+normally do not need elevation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code> name or index lookup</p></td>
+<td><p>VM name/index resolution uses Host Compute Service (HCS), which
+requires administrator or Hyper-V Administrator access.</p></td>
+<td><p>Use an authorized account, or use a known VM GUID to avoid this
+lookup. A GUID does not bypass endpoint permissions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code> host service registration</p></td>
+<td><p>Writing <code class="docutils literal notranslate"><span class="pre">GuestCommunicationServices</span></code> changes protected HKLM data.</p></td>
+<td><p>Register the service once from an elevated host terminal, or use
+an account with explicit write access to that key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rdma://</span></code></p></td>
+<td><p>A suitable adapter, NetworkDirect v2 provider, and RDMA-enabled path
+must exist. Provider policy can add access requirements.</p></td>
+<td><p>No general LwMQ elevation requirement.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lldp://</span></code> and LLDP probe driver commands</p></td>
+<td><p>By default, the driver device permits SYSTEM and Administrators.
+A filtered administrator token normally cannot open it.</p></td>
+<td><p>Run elevated or as SYSTEM, unless the device ACL explicitly grants
+the account access.</p></td>
+</tr>
+<tr class="row-even"><td><p>Other transports</p></td>
+<td><p>In-process, ALPC, named-pipe, Unix socket, TCP, TLS, QUIC, WebSocket,
+UDP, RIO, and UDP multicast operations use their normal resource
+permissions and prerequisites.</p></td>
+<td><p>No general LwMQ elevation requirement. Check endpoint ACLs, paths,
+certificate keys, and provider or firewall policy when access fails.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Installing, starting, stopping, removing, or changing the bindings of the
+LLDP or XDP driver normally requires an elevated terminal. Querying service
+status with <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">query</span> <span class="pre">LwMqLldp</span></code> or <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">query</span> <span class="pre">xdp</span></code> normally does
+not. The driver must be installed and running as well as accessible.</p>
+<p>Hyper-V socket applications do not need guest networking. Host service
+registration and HCS lookup permissions still apply when the guest has no
+network adapter. See <a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>.</p>
+</section>
+<section id="tools-and-services">
+<h2>Tools and Services<a class="headerlink" href="#tools-and-services" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool or step</p></th>
+<th class="head"><p>Elevation requirement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Messaging performance tools</p></td>
+<td><p>Determined by the descriptor in the command. For example,
+<code class="docutils literal notranslate"><span class="pre">tcp://</span></code> can run normally; IPC requires the same account at both
+endpoints; LLDP and XDP need their device or socket access rights.
+Use Release builds for measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lldpprobe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">send</span></code>, <code class="docutils literal notranslate"><span class="pre">recv</span></code>, and <code class="docutils literal notranslate"><span class="pre">selftest</span></code> open the
+protected driver device and need elevation or SYSTEM with its
+default ACL. Explicit device access can permit another account.
+<code class="docutils literal notranslate"><span class="pre">framecheck</span></code> and help do not open the device and need no elevation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code> console mode</p></td>
+<td><p>Determined by every selected port. A TCP-to-named-pipe switch needs
+no general elevation. LLDP and XDP ports add the access requirements
+above. IPC clients use the account of the switch process.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LmqSwitch</span> <span class="pre">-service</span> <span class="pre">NAME</span></code> with ports</p></td>
+<td><p>Saves configuration under HKLM. Use an elevated terminal, or an
+account with the required write access to the configuration key.
+This command does not install or start a service.</p></td>
+</tr>
+<tr class="row-even"><td><p>Create or change a Windows service</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">create</span></code> and configuration changes normally need an
+elevated terminal. Start, stop, and delete require the corresponding
+rights on that service. A status query normally does not.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LmqSwitch</span> <span class="pre">-service</span> <span class="pre">NAME</span></code> without ports</p></td>
+<td><p>SCM must launch this form. Its service account needs
+configuration read access and the rights for each selected port.</p></td>
+</tr>
+<tr class="row-even"><td><p>Register an Application Event Log source</p></td>
+<td><p>Requires write access to the protected HKLM Event Log key, normally
+from an elevated installer or terminal. The LwMQ MSI does this for
+LmqSwitch; the running switch does not need to repeat it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>File utilities and cache tools</p></td>
+<td><p>No general elevation requirement. File access depends on the file
+and directory ACLs. Elevation does not grant access to every file.</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for service commands and configuration recovery, and
+<a class="reference internal" href="tools.html"><span class="doc">LwMQ SDK Tools</span></a> for tool syntax. Windows checks the SCM and service access
+rights separately; see <a class="reference external" href="https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights">Service security and access rights</a>.</p>
+</section>
+<section id="certificates-and-protected-resources">
+<h2>Certificates and Protected Resources<a class="headerlink" href="#certificates-and-protected-resources" title="Link to this heading"></a></h2>
+<p>TLS, TLS+RIO, QUIC, and WSS servers need access to the selected certificate’s
+private key. A certificate in <code class="docutils literal notranslate"><span class="pre">LocalMachine\My</span></code> does not by itself require
+every server process to run elevated. Grant the server or service account
+the required private-key access. Installing certificates or changing a
+machine key’s permissions can require an administrator.</p>
+<p>The test setup script can create one dedicated software certificate in
+<code class="docutils literal notranslate"><span class="pre">CurrentUser\My</span></code>. Select it with <code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_CERTIFICATE_SHA1</span></code> for reuse by
+TLS and QUIC fixtures. The alternative <code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_CREATE_CERTIFICATES=1</span></code>
+fixture uses in-memory credentials. See <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> for unattended test setup,
+including Windows Firewall notification policy. Changing that machine policy
+requires an elevated terminal. See <a class="reference internal" href="../transports/quic.html#transport-certificates"><span class="std std-ref">Getting a Certificate</span></a> for application
+certificate configuration. For certificate trust or name-validation errors,
+check the certificate chain, expected server name, and trust settings.</p>
+<p>Likewise, a named pipe, Unix socket path, file, or registry key can deny an
+account even when it is elevated. Check the denied resource and its ACL.
+Do not treat every <code class="docutils literal notranslate"><span class="pre">E_ACCESSDENIED</span></code> or <code class="docutils literal notranslate"><span class="pre">WSAEACCES</span></code> as proof that a UAC
+restart will solve it.</p>
+</section>
+<section id="tests-drivers-and-vm-labs">
+<h2>Tests, Drivers, and VM Labs<a class="headerlink" href="#tests-drivers-and-vm-labs" title="Link to this heading"></a></h2>
+<p>The SDK ships the scenario suite as <code class="docutils literal notranslate"><span class="pre">LwMQ.ScenarioTests.dll</span></code>. Run it from
+an elevated terminal for the full suite; see <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> for discovery,
+execution, and log-capture commands. Scenarios that need elevation skip with
+an explanatory message in a normal terminal. Missing LLDP drivers also cause
+an explicit skip, because the kernel driver is installed separately from
+the runtime and SDK. Each skip identifies the prerequisite needed to exercise that path.</p>
+<p>Run tests with the prerequisites of the paths they exercise. IPC peers use
+the same account. PGM sender tests bind sender sockets. LLDP and XDP
+live tests open protected driver devices. These paths need the rights in
+the transport table; parser, frame-builder, and simulated tests can have
+fewer requirements.</p>
+<p>A test that prints <em>INCONCLUSIVE</em>, <em>unavailable</em>, or a similar environment
+notice has not proved that hardware-dependent path, even if the framework
+reports a pass. Check both the test summary and the notices. Missing
+hardware, a missing driver, a stopped service, access denial, and a product
+failure are different results. Record the unavailable path and its reason.</p>
+<p>Hyper-V VM administration requires host administrator or Hyper-V
+Administrator access, as permitted by the operation. Guest driver setup,
+boot-policy changes, and <code class="docutils literal notranslate"><span class="pre">powercfg</span></code> changes require the appropriate rights
+inside the guest as well. Host elevation does not automatically elevate a
+program inside the VM. Do not send guest credentials through logs or chat.</p>
+<p>For a live driver lifecycle test, keep the observer and its open driver
+handle in the guest. Then, on the host, change the dedicated lab NIC or
+resume the VM. Do guest sleep and hibernation through the guest OS. The
+output of <code class="docutils literal notranslate"><span class="pre">powercfg.exe</span> <span class="pre">/a</span></code> in the guest shows the available power
+states. Elevation cannot add a power state that the platform does not
+support.</p>
+</section>
+<section id="performance-recording">
+<h2>Performance Recording<a class="headerlink" href="#performance-recording" title="Link to this heading"></a></h2>
+<p>WPR kernel and scheduler recording can require an elevated recorder because
+it controls system tracing sessions. Open or analyze a saved trace in WPA
+with normal rights when its file is accessible.</p>
+<p>Keep the recorder and workload launch separate when possible: run WPR from
+an elevated terminal, and launch the workload in its usual terminal. If the
+selected transport needs elevation, use the same elevated workload context
+for both the baseline and recorded runs. Changing the launch account,
+elevation, affinity, or job can change the measurement.</p>
+<p>See <a class="reference internal" href="tracelogging.html"><span class="doc">Tracing and Logging</span></a> for LwMQ tracing. Measure performance only in Release
+builds.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="requirements.html" class="btn btn-neutral float-left" title="Runtime Requirements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorial-buffers-and-frames.html" class="btn btn-neutral float-right" title="Buffer Limits, Frames and Channel Statistics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

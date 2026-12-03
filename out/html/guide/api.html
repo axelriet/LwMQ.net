@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -56,11 +57,23 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -68,14 +81,15 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
@@ -111,31 +125,23 @@
              
   <section id="api">
 <h1>API<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
-<p>The API follows a clean C-style design, with a flat API and
-opaque types, and is designed to be easily callable from C,
-C++, Rust, Go, Python and more. Wrappers and bindings can
-also be created for almost any programming language.</p>
-<p>The ABI (Application Binary Interface) remains stable between
-releases, ensuring backward compatibility: post v1, new versions
-of LwMQ will generally be drop-in replacements for any previous
-version, meaning the API surface is stable and extensions
-are made by adding new functions and types, rather than
-modifying existing ones. Existing functions will <em>never</em> be
-removed, ensuring as much as possible that older applications
-can use newer versions of LwMQ unmodified and without breaking.</p>
-<p>The naming convention is to prefix all API functions with “Lmq”
-and all types with “LMQ_” (and “PLMQ_” for pointers to types)
-to avoid any naming collision with other APIs or libraries.</p>
-<p>The naming format follows the PrefixVerbNoun structure in TitleCase,
-with the verb describing the action performed by the function and
-the noun describing the main entity the function operates on.</p>
-<p>For example, LmqCreateChannel() creates a new communication channel,
-LmqPostMessage() posts a message to a queue, and so on. No surprises.</p>
-<p>Create verbs are complemented by Destroy verbs that free the
-resources allocated by the Create functions. Open -&gt; Close,
-Allocate -&gt; Free, and so on.</p>
-<p>Save for a couple of rare exceptions, LwMQ’s API calls return a structured
-status code (<a class="reference external" href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/705fb797-2175-4a90-b5a3-3918024b10b8">HRESULT</a>) indicating success or failure.</p>
+<p>LwMQ exposes C functions and opaque handles. The published headers support
+C and C++. Other languages can use bindings for the C binary interface.
+See <a class="reference internal" href="../api/index.html"><span class="doc">LwMQ API Reference</span></a> for declaration and return-value conventions.</p>
+<p>Use the headers and runtime supplied for the release you deploy. Check
+initialization results and review release notes when updating an application.
+Do not infer compatibility with a different release from matching function
+names alone.</p>
+<p>Public function names start with <code class="docutils literal notranslate"><span class="pre">Lmq</span></code>. Most type names start with
+<code class="docutils literal notranslate"><span class="pre">LMQ_</span></code>, and pointer aliases use <code class="docutils literal notranslate"><span class="pre">PLMQ_</span></code> or <code class="docutils literal notranslate"><span class="pre">PCLMQ_</span></code>.</p>
+<p>Function names describe an action and an object. For example,
+<code class="docutils literal notranslate"><span class="pre">LmqCreateChannel()</span></code> creates a channel, and <code class="docutils literal notranslate"><span class="pre">LmqPostMessage()</span></code> posts a
+message to a queue. The API reference identifies the matching cleanup
+operation for each resource and the ownership changes associated with it.</p>
+<p>Most functions return an <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code> status. Check the documented result
+codes as well as success or failure. A success code can carry information
+that the caller must handle explicitly.</p>
+<p>Independent clients can implement the public <a class="reference internal" href="../transports/wire-format.html"><span class="doc">message encoding</span></a> and <a class="reference internal" href="../transports/transport-protocols.html"><span class="doc">transport wire protocols</span></a> without using the Windows DLLs.</p>
 </section>
 
 
@@ -149,7 +155,7 @@ status code (<a class="reference external" href="https://learn.microsoft.com/en-
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

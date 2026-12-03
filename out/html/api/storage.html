@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -54,23 +55,44 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caching.html">LwMQ Caching API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ Storage API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#header-file">Header File</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#binaries">Binaries</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#dependencies">Dependencies</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#key-value-storage-functions">Key-Value Storage Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compression-of-entries">Compression of Entries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#return-codes">Return Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#concurrency">Concurrency</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#constants">Constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_KVSTORE"><code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqOpenKvStore"><code class="docutils literal notranslate"><span class="pre">LmqOpenKvStore()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqAddKvStoreEntry"><code class="docutils literal notranslate"><span class="pre">LmqAddKvStoreEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqLookupKvStoreEntry"><code class="docutils literal notranslate"><span class="pre">LmqLookupKvStoreEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqRetrieveKvStoreEntry"><code class="docutils literal notranslate"><span class="pre">LmqRetrieveKvStoreEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqDeleteKvStoreEntry"><code class="docutils literal notranslate"><span class="pre">LmqDeleteKvStoreEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqCloseKvStore"><code class="docutils literal notranslate"><span class="pre">LmqCloseKvStore()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="compression.html">LwMQ Compression API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#api-conventions">API Conventions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
@@ -104,13 +126,14 @@
              
   <section id="lwmq-storage-api">
 <h1>LwMQ Storage API<a class="headerlink" href="#lwmq-storage-api" title="Link to this heading"></a></h1>
-<p>LwMQ provides a key-value storage API that allows applications to create and manage on-disk key-value stores for various purposes such as caching, storing application state, and more.</p>
-<p>The storage API also includes fast LZ4-based functions for compressing and decompressing data buffers, which can be used in conjunction with the key-value storage or independently.</p>
-<p>The LwMQ Storage component is based, in part, on a modified version of LMDB, customized for use as part is the LwMQ Storage API.</p>
-<p>Notable modifications include support for NTFS sparse files and alternate data streams.</p>
-<p>LMDB is licensed under the <a class="reference external" href="https://github.com/LMDB/lmdb/blob/mdb.master/libraries/liblmdb/LICENSE">OpenLDAP Public License</a>.</p>
-<section id="c-and-c-header-file">
-<h2>C and C++ Header File<a class="headerlink" href="#c-and-c-header-file" title="Link to this heading"></a></h2>
+<p>The storage API manages on-disk key-value stores. The component also
+provides <a class="reference internal" href="compression.html"><span class="doc">LwMQ Compression API</span></a> functions for use with stored values or
+application buffers.</p>
+<p>The storage component includes LMDB, licensed under the
+<a class="reference external" href="https://github.com/LMDB/lmdb/blob/mdb.master/libraries/liblmdb/LICENSE">OpenLDAP Public License</a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE_USE_NTFS_STREAMS</span></code> is accepted and has no effect.</p>
+<section id="header-file">
+<h2>Header File<a class="headerlink" href="#header-file" title="Link to this heading"></a></h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-storage.h&gt;</span>
 </pre></div>
 </div>
@@ -183,6 +206,243 @@
 </pre></div>
 </div>
 </section>
+<section id="compression-of-entries">
+<h3>Compression of Entries<a class="headerlink" href="#compression-of-entries" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LmqAddKvStoreEntry()</span></code> accepts <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_LZ4</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_DEFLATE</span></code>, or <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_NONE</span></code>.
+<code class="docutils literal notranslate"><span class="pre">LmqLookupKvStoreEntry()</span></code> reports the original value size, and
+<code class="docutils literal notranslate"><span class="pre">LmqRetrieveKvStoreEntry()</span></code> returns the original value.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_NONE</span></code>, certain byte patterns can be interpreted
+as compressed values. For arbitrary binary values, select a compression
+mode that encodes the value with its storage header. See <a class="reference internal" href="../guide/storage.html"><span class="doc">Persistent Key-Value Storage</span></a>.</p>
+</div>
+<p>With compression enabled, values must not exceed
+<code class="docutils literal notranslate"><span class="pre">LMQ_MAX_UNCOMPRESSED_DATA_SIZE</span></code>. With compression disabled, the API accepts
+sizes up to <code class="docutils literal notranslate"><span class="pre">ULONG_MAX</span></code>, subject to the store’s capacity and available memory.</p>
+</section>
+<section id="return-codes">
+<h3>Return Codes<a class="headerlink" href="#return-codes" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">LmqRetrieveKvStoreEntry()</span></code> returns <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code> when the
+supplied buffer is too small. It also returns it when you call it with a null
+buffer and a size of zero, to get the necessary size. In both cases, the size
+variable receives the necessary buffer size, and the function writes nothing
+to the buffer.</p>
+<p>For a missing entry, <code class="docutils literal notranslate"><span class="pre">LmqLookupKvStoreEntry()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LmqRetrieveKvStoreEntry()</span></code> return <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">LmqDeleteKvStoreEntry()</span></code> returns <code class="docutils literal notranslate"><span class="pre">S_OK</span></code>.</p>
+</section>
+<section id="concurrency">
+<h3>Concurrency<a class="headerlink" href="#concurrency" title="Link to this heading"></a></h3>
+<p>Several threads in one process can share an open key-value store handle.
+Coordinate closing the handle with all users of it.</p>
+<p>Open each backing file only once, in one process at a time.</p>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// Creation flags.</span>
+<span class="c1">//</span>
+
+<span class="cp">#define LMQ_KVSTORE_NORMAL                  0x00000000</span>
+<span class="cp">#define LMQ_KVSTORE_USE_NTFS_STREAMS        0x00000001</span>
+<span class="cp">#define LMQ_KVSTORE_USE_NTFS_SPARSE_FILE    0x00000002</span>
+
+<span class="c1">//</span>
+<span class="c1">// Size macros for MaximumSizeBytes.</span>
+<span class="c1">//</span>
+
+<span class="cp">#define LMQ_KVSTORE_1MB_MAX_SIZE            (1024 * 1024ULL)</span>
+<span class="cp">#define LMQ_KVSTORE_2MB_MAX_SIZE            (2 * LMQ_KVSTORE_1MB_MAX_SIZE)</span>
+
+<span class="c1">// ... powers of two up to:</span>
+
+<span class="cp">#define LMQ_KVSTORE_64GB_MAX_SIZE           (65536 * LMQ_KVSTORE_1MB_MAX_SIZE)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSIONTYPE</span></code> values and <code class="docutils literal notranslate"><span class="pre">LMQ_MAX_UNCOMPRESSED_DATA_SIZE</span></code> are
+described in <a class="reference internal" href="compression.html"><span class="doc">LwMQ Compression API</span></a>.</p>
+</section>
+<section id="id1">
+<h2>Types<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_KVSTORE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_KVSTORE</span></span></span><a class="headerlink" href="#c.LMQ_KVSTORE" title="Link to this definition"></a><br /></dt>
+<dd><p>An opaque key-value store handle. Pass only handles returned by
+LmqOpenKvStore(). An invalid handle can terminate the calling process.</p>
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqOpenKvStore">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqOpenKvStore</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCWSTR</span></span><span class="w"> </span><span class="n"><span class="pre">Pathname</span></span>, <span class="n"><span class="pre">UINT32</span></span><span class="w"> </span><span class="n"><span class="pre">CreationFlags</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">MaximumSizeBytes</span></span>, <span class="n"><span class="pre">BOOL</span></span><span class="w"> </span><span class="n"><span class="pre">ReadOnly</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_KVSTORE" title="PLMQ_KVSTORE"><span class="n"><span class="pre">PLMQ_KVSTORE</span></span></a><span class="w"> </span><span class="n"><span class="pre">KvStore</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqOpenKvStore" title="Link to this definition"></a><br /></dt>
+<dd><p>Opens a key-value store, or creates it if the backing file does not
+exist.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Pathname</strong> – The full path of the backing file. An empty path returns E_INVALIDARG.</p></li>
+<li><p><strong>CreationFlags</strong> – LMQ_KVSTORE_NORMAL, or a combination of LMQ_KVSTORE_USE_NTFS_SPARSE_FILE and LMQ_KVSTORE_USE_NTFS_STREAMS. LMQ_KVSTORE_USE_NTFS_SPARSE_FILE marks the backing file as an NTFS sparse file. LMQ_KVSTORE_USE_NTFS_STREAMS has no effect. Other flags return E_INVALIDARG.</p></li>
+<li><p><strong>MaximumSizeBytes</strong> – The maximum size of the memory map of the store, which is the maximum size of the backing file. The value must not be zero. The store rounds it up to a multiple of the page size. The minimum size is two pages. A read-only open ignores this value and maps the existing file.</p></li>
+<li><p><strong>ReadOnly</strong> – TRUE to open an existing store in read-only mode. If the backing file does not exist, a read-only open returns HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND) and does not create the file.</p></li>
+<li><p><strong>KvStore</strong> – A pointer to a variable that receives the store handle. On failure, the variable receives null. Close the store with LmqCloseKvStore().</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns these values:</p>
+<ul class="simple">
+<li><p>S_OK on success.</p></li>
+<li><p>E_INVALIDARG for an incorrect parameter.</p></li>
+<li><p>HRESULT_FROM_WIN32(ERROR_SHARING_VIOLATION) at once if the backing file is already open as a store, in this process or in another process.</p></li>
+<li><p>An HRESULT_FROM_WIN32 value for an operating system error.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The store does not reserve MaximumSizeBytes on disk. The backing file grows as entries are written, with or without LMQ_KVSTORE_USE_NTFS_SPARSE_FILE. A store keeps no lock file and holds its backing file until it is closed or the process ends. Threads of the owning process can share the handle.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_KVSTORE</span><span class="w"> </span><span class="n">KvStore</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqOpenKvStore</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">orders.db&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">LMQ_KVSTORE_NORMAL</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">LMQ_KVSTORE_1GB_MAX_SIZE</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="c1">// Read and write.</span>
+<span class="w">                            </span><span class="o">&amp;</span><span class="n">KvStore</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqAddKvStoreEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAddKvStoreEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_KVSTORE" title="LMQ_KVSTORE"><span class="n"><span class="pre">LMQ_KVSTORE</span></span></a><span class="w"> </span><span class="n"><span class="pre">KvStore</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.LMQ_COMPRESSIONTYPE" title="LMQ_COMPRESSIONTYPE"><span class="n"><span class="pre">LMQ_COMPRESSIONTYPE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionType</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAddKvStoreEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds an entry to a key-value store. The new entry replaces an entry with
+the same key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>KvStore</strong> – The store to add the entry to.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry. A null pointer returns E_INVALIDARG.</p></li>
+<li><p><strong>Data</strong> – A pointer to the data of the entry. A null pointer with a nonzero DataSize returns E_INVALIDARG.</p></li>
+<li><p><strong>DataSize</strong> – The size of the data in bytes. Without compression, the maximum is ULONG_MAX. With compression, the maximum is LMQ_MAX_UNCOMPRESSED_DATA_SIZE. A larger size returns E_INVALIDARG, and the function stores nothing. An entry with a DataSize of zero is stored without compression.</p></li>
+<li><p><strong>CompressionType</strong> – LMQ_COMPRESSION_NONE, LMQ_COMPRESSION_LZ4, or LMQ_COMPRESSION_DEFLATE. LMQ_COMPRESSION_DEFLATE stores a raw DEFLATE stream, without a zlib or gzip header. Another value returns E_INVALIDARG. If compression does not make the data smaller, the function stores the original data.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success. A write to a store opened in read-only mode returns E_ACCESSDENIED. A store without space for the entry in its memory map returns an error. Errors of the operating system are returned as HRESULT_FROM_WIN32 values.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddKvStoreEntry</span><span class="p">(</span><span class="n">KvStore</span><span class="p">,</span>
+<span class="w">                                </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">Order</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">OrderSizeBytes</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqLookupKvStoreEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqLookupKvStoreEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_KVSTORE" title="LMQ_KVSTORE"><span class="n"><span class="pre">LMQ_KVSTORE</span></span></a><span class="w"> </span><span class="n"><span class="pre">KvStore</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqLookupKvStoreEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Finds an entry and gets the buffer size necessary to retrieve it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>KvStore</strong> – The store to search.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry.</p></li>
+<li><p><strong>DataSize</strong> – An optional pointer to a variable that receives the size of the original data of the entry.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK if it found the entry, and HRESULT_FROM_WIN32(ERROR_NOT_FOUND) if it did not.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqLookupKvStoreEntry</span><span class="p">(</span><span class="n">KvStore</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqRetrieveKvStoreEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRetrieveKvStoreEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_KVSTORE" title="LMQ_KVSTORE"><span class="n"><span class="pre">LMQ_KVSTORE</span></span></a><span class="w"> </span><span class="n"><span class="pre">KvStore</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRetrieveKvStoreEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Copies the original data of an entry. The function decompresses
+compressed entries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>KvStore</strong> – The store to search.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry.</p></li>
+<li><p><strong>Data</strong> – A pointer to the buffer that receives the data, or null to get the necessary size.</p></li>
+<li><p><strong>DataSize</strong> – A pointer to a variable. On input, it holds the size of the buffer in bytes. On output, it holds the number of bytes written, which can be less than the buffer size. Set it again to the buffer size before the next call. To get the necessary size, pass a null Data pointer and set the variable to zero.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns these values:</p>
+<ul class="simple">
+<li><p>S_OK on success. A size query for an empty entry also returns S_OK, with a size of zero.</p></li>
+<li><p>HRESULT_FROM_WIN32(ERROR_NOT_FOUND) if the store does not have the key.</p></li>
+<li><p>E_NOT_SUFFICIENT_BUFFER for a buffer that is too small, and for a size query. The variable receives the necessary size. The function writes nothing to the buffer.</p></li>
+<li><p>E_INVALIDARG for a non-null Data pointer with a null DataSize pointer, and for a null Data pointer with a nonzero size.</p></li>
+<li><p>HRESULT_FROM_WIN32(ERROR_INVALID_DATA) for a damaged entry.</p></li>
+</ul>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveKvStoreEntry</span><span class="p">(</span><span class="n">KvStore</span><span class="p">,</span>
+<span class="w">                                     </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                                     </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="c1">// Get the necessary size.</span>
+<span class="w">                                     </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_NOT_SUFFICIENT_BUFFER</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Allocate DataSize bytes, then call again with the buffer.</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqDeleteKvStoreEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqDeleteKvStoreEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_KVSTORE" title="LMQ_KVSTORE"><span class="n"><span class="pre">LMQ_KVSTORE</span></span></a><span class="w"> </span><span class="n"><span class="pre">KvStore</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqDeleteKvStoreEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes an entry from a key-value store.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>KvStore</strong> – The store to remove the entry from.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success, also when the store does not have the key. A delete in a store opened in read-only mode returns E_ACCESSDENIED.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDeleteKvStoreEntry</span><span class="p">(</span><span class="n">KvStore</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqCloseKvStore">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCloseKvStore</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PLMQ_KVSTORE" title="PLMQ_KVSTORE"><span class="n"><span class="pre">PLMQ_KVSTORE</span></span></a><span class="w"> </span><span class="n"><span class="pre">KvStore</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqCloseKvStore" title="Link to this definition"></a><br /></dt>
+<dd><p>Closes a key-value store and releases its backing file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>KvStore</strong> – A pointer to the store handle. On success, the function sets the handle to null.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Make sure that no other thread uses the store during and after the call.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCloseKvStore</span><span class="p">(</span><span class="o">&amp;</span><span class="n">KvStore</span><span class="p">);</span>
+</pre></div>
+</div>
 </section>
 </section>
 
@@ -197,7 +457,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

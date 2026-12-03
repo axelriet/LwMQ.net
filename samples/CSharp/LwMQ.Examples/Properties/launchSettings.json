@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Messages": {
+      "commandName": "Project",
+      "commandLineArgs": "messages"
+    },
+    "IPC Direct - 1 Sender": {
+      "commandName": "Project",
+      "commandLineArgs": "ipc_direct_pair -one"
+    },
+    "IPC Direct - 8 Senders": {
+      "commandName": "Project",
+      "commandLineArgs": "ipc_direct_pair -eight"
+    }
+  }
+}

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -56,11 +57,23 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -68,14 +81,15 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
@@ -111,23 +125,19 @@
              
   <section id="tracing-and-logging">
 <h1>Tracing and Logging<a class="headerlink" href="#tracing-and-logging" title="Link to this heading"></a></h1>
-<p>Note that LwMQ uses the error tracing/logging and reporting
-macros provided by the <a class="reference external" href="https://github.com/microsoft/wil">Window Internal (or Implementation) Libraries (WIL)</a> to
-provide detailed error messages and context to the developer when a failure occurs,
-which can be invaluable for debugging and troubleshooting. Most errors have
-an associated message that provides succinct details about the specific error
-condition, as illustrated above.</p>
-<p>LwMQ also makes <em>modest</em> use of the Windows TraceLogging facilities to log
-significant events which can be enabled and collected with tools such as
-<a class="reference external" href="https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer">Windows Performance Recorder (WPR) and Windows Performance Analyzer (WPA)</a>
-for in-depth analysis of the system’s behavior, or simply viewed in
-real-time with tools such as <a class="reference external" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview">TraceView</a>.</p>
+<p>Failures can produce diagnostic messages with an error code and context. To
+see this output, run the application under a debugger and reproduce the
+failure.</p>
+<p>LwMQ also produces Windows TraceLogging events. Collect them with
+<a class="reference external" href="https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer">Windows Performance Recorder (WPR) and Windows Performance Analyzer (WPA)</a>,
+or view them with tools such as <a class="reference external" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview">TraceView</a>. Event availability depends on
+the runtime version and build.</p>
+<p>Kernel or scheduler recording can require an elevated recorder. Keep the
+workload in its normal launch context, and use the same context for baseline
+and recorded measurements. Reading an accessible trace in WPA normally
+needs no elevation. See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a>.</p>
 <p>The ETW provider GUID for the messaging component is:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
-<span class="c1">// &quot;api-lwmq-messaging&quot;</span>
-<span class="c1">//</span>
-<span class="c1">// {7da8eabe-76ce-556e-7a7e-63e75c6c78f5}</span>
-<span class="c1">//</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{7da8eabe-76ce-556e-7a7e-63e75c6c78f5}
 </pre></div>
 </div>
 </section>
@@ -143,7 +153,7 @@ real-time with tools such as <a class="reference external" href="https://learn.m
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

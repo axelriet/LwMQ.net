@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <RunAnalyzers>true</RunAnalyzers>
+    <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <Target Name="VerifyBuildHost" BeforeTargets="CoreCompile">
+    <Error Condition="'$([System.Environment]::Is64BitProcess)' != 'True'" Text="Use 64-bit MSBuild in MSBuild/Current/Bin/amd64." />
+    <Error Condition="'$(EnableNETAnalyzers)' != 'true' Or '$(RunAnalyzers)' != 'true' Or '$(RunAnalyzersDuringBuild)' != 'true'" Text="Keep code analysis enabled for every build." />
+    <Message Importance="High" Text="MSBuildIs64Bit=$([System.Environment]::Is64BitProcess); MSBuildBinPath=$(MSBuildBinPath)" />
+  </Target>
+</Project>

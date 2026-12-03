@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -56,11 +57,23 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -68,14 +81,15 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
@@ -111,8 +125,17 @@
              
   <section id="licensing">
 <h1>Licensing<a class="headerlink" href="#licensing" title="Link to this heading"></a></h1>
-<p>LwMQ’s licensing terms are not decided at this time.</p>
-<p>Inquiries should be directed to <a class="reference external" href="mailto:info&#37;&#52;&#48;lwmq&#46;net">info<span>&#64;</span>lwmq<span>&#46;</span>net</a></p>
+<p>The LwMQ native runtime and SDK are proprietary, copyrighted software.
+For their licensing terms and distribution inquiries, contact <a class="reference external" href="mailto:info&#37;&#52;&#48;lwmq&#46;net">info<span>&#64;</span>lwmq<span>&#46;</span>net</a>.</p>
+<p>The Rust, Python, and C# projections, including their examples and tests,
+are open source under the MIT license. First-party sample source in the
+public repository is also MIT licensed. Each projection and the samples
+directory include a <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> file. Keep separate third-party and
+contributed-file copyright and license notices.</p>
+<p>The MIT licenses apply to that projection and sample source. They do not
+change the native runtime or SDK terms or grant rights to redistribute
+native binaries or SDK components. Install the native runtime and SDK
+separately. See <a class="reference internal" href="rust.html"><span class="doc">LwMQ from Rust</span></a>, <a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a>, <a class="reference internal" href="csharp.html"><span class="doc">LwMQ from C#</span></a>, and <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>.</p>
 </section>
 
 
@@ -126,7 +149,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

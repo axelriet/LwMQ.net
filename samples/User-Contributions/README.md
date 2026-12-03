@@ -17,7 +17,7 @@ Say your new messaging sample is named PingPong.
 No particular coding convention (or language) is required for user-contributed samples,
 but sure everything builds directly from the IDE with zero warnings!
 
-At the end, the folders on disk looks like 
+At the end, the folders on disk looks like
 
     .\LwMQ.net\samples\User-Contributions\Messaging\PingPong
 

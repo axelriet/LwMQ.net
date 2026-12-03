@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,16 +20,453 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
       <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
     <script src="../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="LwMQ Transport Layer Interface" href="tli.html" />
-    <link rel="prev" title="LwMQ IPC Transport" href="ipc.html" /> 
+    <link rel="next" title="LwMQ LLDP Transport" href="lldp.html" />
+    <link rel="prev" title="LwMQ Hyper-V Socket Transport" href="hvsocket.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,10 +492,49 @@
 <li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ RDMA Transport</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tli.html">LwMQ Transport Layer Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ RDMA Transport</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fabrics-and-adapter-support">Fabrics and Adapter Support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uri-and-roles">URI and Roles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-an-rdma-transport">Adding an RDMA Transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-codes">Control Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#peer-loss">Peer Loss</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#trademark-attribution">Trademark Attribution</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
@@ -91,56 +567,131 @@
              
   <section id="lwmq-rdma-transport">
 <h1>LwMQ RDMA Transport<a class="headerlink" href="#lwmq-rdma-transport" title="Link to this heading"></a></h1>
-<p>The RDMA transport (upcoming) enables direct
-peer-to-peer bi-directional communication between
-pairs of processes in different machines, physical
-or virtual.</p>
-<p>The transport leverages special capabilities
-of the network adapters and requires appropriate
-drivers and NetworkDirect v2 providers, available
-from the network hardware manufacturers.</p>
-<p>LwMQ fully abstracts the network provider details
-and enables seamless RDMA connections simply
-by using “rdma:” as connection scheme.</p>
-<p>For example, <cite>rdma://localhost:5555</cite> will find
-the first RDMA-capable adapter on the machine and bind
-to it on port 5555. It’s that easy.</p>
-<p>All of LwMQ’s capabilities are available on the RDMA
-transport, including raw buffer access and the
-entire set of message queuing capabilities.</p>
-<p>The actual data movements are offloaded to
-the network adapter and buffer transfer happens
-truly asynchronously.</p>
-<p>Network adapters have limitations regarding the
-maximum memory aperture size they support and
-those limitations of course apply to the LwMQ
-RDMA transport too. You can query the buffer limits
-of the transport through the LwMQ API to learn
-what those limits are on your particular network
-adapter and network provider combination.</p>
-<p>When communicating across a network the entire
-path from source to destination must be RDMA-capable
-and RDMA-enables. This often requires complex
-configuration of both the network driver, RDMA
-provider, operating system, and any hardware (routers etc)
-standing in between machines.</p>
-<p>We recommend to test the full network path using
-the tools supplied by the network card manufacturer
-before attempting to use RDMA from LwMQ.</p>
+<p>The RDMA transport connects LwMQ endpoints through NetworkDirect v2.
+It supports message channels and raw buffer access.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Process A&lt;br/&gt;registered buffers&quot;] --&gt; NA[&quot;RDMA adapter&lt;br/&gt;NetworkDirect v2&quot;]
+    NA &lt;--&gt;|&quot;InfiniBand, RoCEv2, or iWARP&quot;| NB[&quot;RDMA adapter&lt;br/&gt;NetworkDirect v2&quot;]
+    NB --&gt; B[&quot;Process B&lt;br/&gt;registered buffers&quot;]
+    </pre><p>Each peer registers its transport buffers with its adapter. The adapters move
+the data between the registered buffers.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<p>Both endpoints need compatible RDMA-capable adapters, drivers, and
+NetworkDirect v2 providers. The network path must support the selected
+RDMA technology and be configured for it. Verify that path with the
+hardware vendor’s tools before using it with LwMQ.</p>
+<p>Hardware and provider limits affect buffer sizes, counts, and memory
+registration. Query the limits for the selected descriptor.</p>
+<p>RDMA applications can run under an ordinary account when the provider’s
+access policy permits it. Configure the adapter, provider, and address for
+the selected path. See <a class="reference internal" href="../guide/permissions.html"><span class="doc">Permissions and Elevation</span></a>.</p>
+</section>
+<section id="fabrics-and-adapter-support">
+<h2>Fabrics and Adapter Support<a class="headerlink" href="#fabrics-and-adapter-support" title="Link to this heading"></a></h2>
+<p>NetworkDirect is independent of the underlying RDMA fabric. Depending on the
+adapter, firmware, Windows driver, and NetworkDirect v2 provider, that path
+can use:</p>
+<ul class="simple">
+<li><p><strong>InfiniBand</strong>: an InfiniBand fabric with compatible endpoints and fabric
+configuration.</p></li>
+<li><p><strong>RoCEv2</strong>: RDMA over UDP/IP on Ethernet. Check the adapter vendor’s network,
+flow-control, and congestion-management requirements.</p></li>
+<li><p><strong>iWARP</strong>: RDMA over TCP/IP on Ethernet, using compatible RDMA adapters.</p></li>
+</ul>
+<p>Ethernet RDMA can use existing Ethernet infrastructure where that
+infrastructure meets the selected technology and adapter requirements.
+Both endpoints need compatible RDMA technology, adapters, providers, and
+a configured RDMA network path.</p>
+<p>RDMA-capable hardware families include NVIDIA® Mellanox® ConnectX®, Broadcom®,
+and Intel®. Support depends on the exact model, firmware, Windows driver,
+and provider.
+See <a class="reference external" href="https://networking-docs.nvidia.com/winof2driverum/240750000/network-direct-interface">NVIDIA’s Network Direct interface guide</a> and <a class="reference external" href="https://www.intel.com/content/www/us/en/support/articles/000031905.html">Intel’s RDMA guide</a>
+for the transport and provider requirements.</p>
+</section>
+<section id="uri-and-roles">
+<h2>URI and Roles<a class="headerlink" href="#uri-and-roles" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">rdma://address:port</span></code>. The address is IPv4, IPv6 in brackets, or a
+host name. A server uses the adapter that owns its address. A client uses
+an adapter that can reach the server. A loopback or wildcard address
+selects an address supplied by the provider; it need not be a loopback
+connection. Use explicit adapter addresses when testing a specific path.</p>
+<p>A transport has one peer at a time. The creation flags select send,
+receive, or both.</p>
+</section>
+<section id="adding-an-rdma-transport">
+<h2>Adding an RDMA Transport<a class="headerlink" href="#adding-an-rdma-transport" title="Link to this heading"></a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
+<span class="w">                             </span><span class="sa">L</span><span class="s">&quot;rdma://192.168.1.10:5555&quot;</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">65536</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">nullptr</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> to get the limits for the
+descriptor before creating the transport. The selected size and counts must
+also fit the memory and provider resources available at runtime. Each
+encoded message must fit in a transport buffer, including its metadata.
+See <a class="reference internal" href="index.html"><span class="doc">LwMQ Transports</span></a> for buffer configuration.</p>
+</section>
+<section id="control-codes">
+<h2>Control Codes<a class="headerlink" href="#control-codes" title="Link to this heading"></a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> before
+opening the channel. Its input is a <code class="docutils literal notranslate"><span class="pre">ULONG</span></code> interval in milliseconds.</p>
+</section>
+<section id="peer-loss">
+<h2>Peer Loss<a class="headerlink" href="#peer-loss" title="Link to this heading"></a></h2>
+<p>The transport waits for a new peer after a connection is lost. A server
+accepts another client, and a client retries its connection. Access errors
+and other permanent failures are reported to the application.</p>
+<p>Data in flight can be lost. Applications use acknowledgments, sequence
+checks, and retry policy to establish which earlier sends were processed
+and which require recovery after reconnection. Complete data already in a channel’s
+receive queue can remain available. Check send, receive, and disposal
+results, and follow the raw-channel buffer ownership rules when using raw
+access.</p>
+<p>See <a class="reference internal" href="addressing.html"><span class="doc">Network Names and Connection Recovery</span></a> for host-name retries, address changes, certificate
+names, and the listener or adapter limits that apply during recovery.</p>
+</section>
+<section id="performance-tips">
+<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Query limits for the selected adapter address. Try different buffer sizes
+and counts. Include registered memory and provider resources.</p></li>
+<li><p>Compare NIC, CPU, and memory placement on NUMA systems. Include both peers,
+concurrent links, bursts, and slow consumers.</p></li>
+<li><p>For RoCEv2, assess ECN/DCQCN and any required DCB PFC/ETS configuration with
+the adapter and switch vendors’ tools. Coordinate priority mappings across
+endpoints and the fabric, and inspect congestion, pause, and discard counters.</p></li>
+<li><p>For iWARP, use provider-supported TCP/RDMA settings. For InfiniBand, use
+fabric-specific controls. See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for the scope of each mechanism.</p></li>
+</ul>
+<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
+</section>
+<section id="trademark-attribution">
+<h2>Trademark Attribution<a class="headerlink" href="#trademark-attribution" title="Link to this heading"></a></h2>
+<p>NVIDIA, Mellanox, and ConnectX are trademarks and/or registered trademarks
+of NVIDIA Corporation and/or its affiliates. Broadcom and Intel are
+trademarks of their respective owners. InfiniBand is a trademark of the
+InfiniBand Trade Association.</p>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ipc.html" class="btn btn-neutral float-left" title="LwMQ IPC Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="tli.html" class="btn btn-neutral float-right" title="LwMQ Transport Layer Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="hvsocket.html" class="btn btn-neutral float-left" title="LwMQ Hyper-V Socket Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="lldp.html" class="btn btn-neutral float-right" title="LwMQ LLDP Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

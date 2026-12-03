@@ -1,0 +1,1265 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LmqSwitch Command &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Service Discovery and Routing" href="locator.html" />
+    <link rel="prev" title="Graphs of Switches" href="switch-graphs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LmqSwitch Command</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#command-line-options">Command-Line Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#console-examples">Console Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ipc-commands-for-isolated-vms">IPC Commands for Isolated VMs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-shared-vm-bus">A Shared VM Bus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#per-vm-duplex-control">Per-VM Duplex Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#permissions">Permissions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save-and-run-a-service">Save and Run a Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#registry-format">Registry Format</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#errors-and-delivery">Errors and Delivery</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">LmqSwitch Command</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/lmqswitch.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lmqswitch-command">
+<h1>LmqSwitch Command<a class="headerlink" href="#lmqswitch-command" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> connects LwMQ transport endpoints. Its mirroring mode forwards opaque
+buffers. It runs in a console or as an own-process Windows service. It
+requires no application message queues. Both LwMQ messages and raw payloads
+can pass through it, provided all endpoints agree on the buffer contents.
+See <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> for routing, ordering, backpressure, and delivery rules.</p>
+<p>For multiple switches, the operator must ensure connectivity, intended
+reachability, and the absence of forwarding cycles. Use a connected tree
+for a duplex bus. Local configuration validation checks this switch;
+operators validate the complete graph and deployed connections. See <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a> before adding inter-switch connections.</p>
+<section id="command-line-options">
+<h2>Command-Line Options<a class="headerlink" href="#command-line-options" title="Link to this heading"></a></h2>
+<p>Use single-dash options. Quote a URI or service name that contains spaces.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-in</span> <span class="pre">URI</span></code></p></td>
+<td><p>Receive-only port. Listens by default.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-out</span> <span class="pre">URI</span></code></p></td>
+<td><p>Send-only port. Connects by default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-inout</span> <span class="pre">URI</span></code></p></td>
+<td><p>Bidirectional port. Listens by default.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-listen</span></code> or <code class="docutils literal notranslate"><span class="pre">-connect</span></code></p></td>
+<td><p>Override the role of the next port only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-buffer-size</span> <span class="pre">BYTES</span></code></p></td>
+<td><p>Buffer capacity on every port. Alias: <code class="docutils literal notranslate"><span class="pre">-size</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-buffer-count</span> <span class="pre">COUNT</span></code></p></td>
+<td><p>Buffer count for each enabled direction of every port. Alias: <code class="docutils literal notranslate"><span class="pre">-count</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-service</span> <span class="pre">&quot;Service</span> <span class="pre">Name&quot;</span></code></p></td>
+<td><p>Save service configuration when ports are supplied; otherwise run it through SCM.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-help</span></code></p></td>
+<td><p>Show usage and defaults.</p></td>
+</tr>
+</tbody>
+</table>
+<p>At least two ports are required, including at least one receive-capable
+port and one send-capable port. A received buffer goes to every writable
+port except its ingress. Exactly one receive-capable port selects
+<code class="docutils literal notranslate"><span class="pre">RAW_ONE_TO_MANY</span></code> (1:n); multiple receive-capable ports select
+<code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code> (n:m). A duplex port counts in both directions. A
+one-to-many topology can have one egress: a 1:1 buffer forwarder needs no
+manual receive/copy/send loop.</p>
+<p>The default count is 8 buffers for each enabled direction. Without a size,
+the tool uses the smallest queried transport maximum, up to 65,536 bytes.
+An explicit size and count must be positive and meet the limits of every
+transport. All ports use the same size. These limits apply:</p>
+<ul class="simple">
+<li><p>At most 64 ports.</p></li>
+<li><p>At most 2,048 UTF-16 code units in a URI.</p></li>
+<li><p>At most 1 GiB of configured buffer data in total. That budget is size
+times count times the number of enabled directions. Transport metadata
+and other allocations are in addition to it.</p></li>
+</ul>
+<p>The tool validates descriptors and closed transport configuration before
+running or saving. Validation does not bind network addresses or prove
+that peers are reachable. Runtime permissions and transport prerequisites
+still apply. <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> is not supported by this tool.
+The tool does not expose every transport-specific control, such as setting
+a TLS server certificate. Use an application when such configuration is
+required.</p>
+</section>
+<section id="console-examples">
+<h2>Console Examples<a class="headerlink" href="#console-examples" title="Link to this heading"></a></h2>
+<p>Forward one TCP ingress to two named-pipe endpoints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LmqSwitch -in tcp://127.0.0.1:5555 -out npipe://SinkA -out npipe://SinkB -buffer-size 4096 -buffer-count 8
+</pre></div>
+</div>
+<p>The TCP port listens; both named-pipe ports connect. The peers must use
+matching capacities. Press Ctrl-C or Ctrl-Break to stop.</p>
+<p>For the full list of schemes, see <a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a>.
+<code class="docutils literal notranslate"><span class="pre">LmqSwitch</span> <span class="pre">-help</span></code> also lists the schemes. The tool does not support
+<code class="docutils literal notranslate"><span class="pre">inproc://</span></code>, which has no transport buffers. It does not support
+<code class="docutils literal notranslate"><span class="pre">ipc+direct://</span></code>, because IPC Direct needs its own channel type. PGM, MUDP,
+and MUDP+RIO ports must be one-way. Secure listeners need certificate
+controls. The tool does not supply them: use an application for a TLS,
+TLS+RIO, QUIC, or WSS listener.</p>
+<p>Use <a class="reference internal" href="../transports/ws.html"><span class="doc">WebSocket ports</span></a> for integration with
+WebSocket peers. Each binary WebSocket message carries one raw transport
+buffer. The switch preserves its contents. Applications using LwMQ
+message channels use the compatible message format.</p>
+<p>For bidirectional TCP to Hyper-V forwarding:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LmqSwitch -inout tcp://127.0.0.1:5555 -connect -inout hvsocket://{vm-guid}:{service-guid} -buffer-size 4096
+</pre></div>
+</div>
+<p>The TCP port listens, and the Hyper-V port connects. Register the service
+GUID and start the guest endpoint as described in
+<a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>. The switch forwards the buffers from each side
+to the other side. It does not decode the messages.</p>
+</section>
+<section id="ipc-commands-for-isolated-vms">
+<span id="switch-ipc-vm-control"></span><h2>IPC Commands for Isolated VMs<a class="headerlink" href="#ipc-commands-for-isolated-vms" title="Link to this heading"></a></h2>
+<p>A host controller can use <code class="docutils literal notranslate"><span class="pre">ipc://</span></code> to send commands to isolated workloads
+in several Hyper-V VMs. LmqSwitch listens on the host IPC endpoint and
+forwards each command buffer to each guest through <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code>.
+This is a command and control (C2) channel for starting work, changing
+configuration, and cancelling work without adding guest networking.</p>
+<pre  class="mermaid">
+        flowchart TB
+    subgraph Host[&quot;Windows Hyper-V host&quot;]
+        Controller[&quot;Controller / command sender&quot;]
+        Commands[&quot;LmqSwitch: RAW_ONE_TO_MANY&quot;]
+        Controller --&gt;|&quot;IPC shared memory&quot;| Commands
+    end
+    subgraph GuestA[&quot;VM A: no virtual NIC&quot;]
+        WorkerA[&quot;Worker A / command receiver&quot;]
+    end
+    subgraph GuestB[&quot;VM B: no virtual NIC&quot;]
+        WorkerB[&quot;Worker B / command receiver&quot;]
+    end
+    Commands --&gt;|&quot;Hyper-V socket / VMBus&quot;| WorkerA
+    Commands --&gt;|&quot;Hyper-V socket / VMBus&quot;| WorkerB
+    </pre><p><strong>The VMs do not need networking for this channel.</strong> Hyper-V sockets use
+VMBus. No guest virtual NIC, IP address, DNS service,
+or Hyper-V virtual switch is needed for these connections. Microsoft
+explains this network-independent mechanism in its
+<a class="reference external" href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/make-integration-service">Hyper-V socket guide</a>.
+The IPC endpoint is on the host. Each guest needs Hyper-V socket support
+and a compatible LwMQ endpoint. See <a class="reference internal" href="../transports/hvsocket.html#hvsocket-without-networking"><span class="std std-ref">Communication Without Networking</span></a> for prerequisites.</p>
+<p>The directions in this example are deliberate:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Switch port</p></th>
+<th class="head"><p>Connection role</p></th>
+<th class="head"><p>Data flow</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-in</span> <span class="pre">ipc://...</span></code></p></td>
+<td><p>Listen on the host</p></td>
+<td><p>Controller to switch</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-out</span> <span class="pre">hvsocket://VM_A:Service</span></code></p></td>
+<td><p>Connect to VM A</p></td>
+<td><p>Switch to worker A</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-out</span> <span class="pre">hvsocket://VM_B:Service</span></code></p></td>
+<td><p>Connect to VM B</p></td>
+<td><p>Switch to worker B</p></td>
+</tr>
+</tbody>
+</table>
+<p>Register the command service GUID on the host as described in
+<a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>. Use the same service GUID in the guest
+listeners. On the host, use concrete VM GUIDs; the Hyper-V <code class="docutils literal notranslate"><span class="pre">Get-VM</span></code>
+command below obtains them without relying on the transport’s HCS name
+resolution. The account that creates the host IPC section also needs the
+privilege described in <a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a>.</p>
+<p>On the host, set the VM names to those of your workloads and run:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$Switch</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:SystemRoot</span> <span class="s1">&#39;System32\LwMQ\LmqSwitch.exe&#39;</span>
+<span class="nv">$VmA</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-VM</span> <span class="n">-Name</span> <span class="s1">&#39;WorkerA&#39;</span><span class="p">).</span><span class="n">Id</span><span class="p">.</span><span class="n">Guid</span>
+<span class="nv">$VmB</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-VM</span> <span class="n">-Name</span> <span class="s1">&#39;WorkerB&#39;</span><span class="p">).</span><span class="n">Id</span><span class="p">.</span><span class="n">Guid</span>
+<span class="nv">$CommandService</span> <span class="p">=</span> <span class="s1">&#39;4276db9c-d3f0-4f22-92ba-d01f5542f216&#39;</span>
+<span class="nv">$CommandIpc</span> <span class="p">=</span> <span class="s1">&#39;ipc://Example/Workloads/Commands&#39;</span>
+<span class="nv">$CommandsA</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmA</span><span class="p">,</span> <span class="nv">$CommandService</span>
+<span class="nv">$CommandsB</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmB</span><span class="p">,</span> <span class="nv">$CommandService</span>
+
+<span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-in</span> <span class="nv">$CommandIpc</span> <span class="p">`</span>
+    <span class="n">-out</span> <span class="nv">$CommandsA</span> <span class="n">-out</span> <span class="nv">$CommandsB</span> <span class="p">`</span>
+    <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<p>The service GUID above is an example. Use your own registered service GUID
+for a deployed application. Each Hyper-V socket port connects to one guest
+endpoint; add a port for each additional VM.</p>
+<p>The existing <code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code> sample supplies finite test peers. Build
+it as described in <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>. In a terminal in each guest, from its
+built sample directory, run:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$CommandService</span> <span class="p">=</span> <span class="s1">&#39;4276db9c-d3f0-4f22-92ba-d01f5542f216&#39;</span>
+<span class="p">.\</span><span class="n">TransportSwitch</span><span class="p">.</span><span class="n">exe</span> <span class="n">-receive</span> <span class="p">(</span><span class="s1">&#39;hvsocket://*:{0}&#39;</span> <span class="o">-f</span> <span class="nv">$CommandService</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In another host terminal, from the built sample directory, send test
+buffers to the switch:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">TransportSwitch</span><span class="p">.</span><span class="n">exe</span> <span class="n">-send</span> <span class="s1">&#39;ipc://Example/Workloads/Commands&#39;</span>
+</pre></div>
+</div>
+<p>Both guests report the number of buffers received and verified. Leave the
+sender and switch open until both receivers finish; follow the sender’s
+prompt before closing it. These peers use 256-byte buffers and a count of
+4, which is why the switch example uses those values. The test payloads
+are sequence numbers; an application supplies its own command format.
+No TCP endpoint is used in this example.</p>
+<p>This topology broadcasts commands and has no reply path. A slow or absent
+guest can apply backpressure to the other guests. If commands must reach
+only one workload, use a per-VM channel or define addressing in the
+application payload. The switch does not select recipients from a message.</p>
+<section id="separate-commands-from-reports">
+<h3>Separate Commands from Reports<a class="headerlink" href="#separate-commands-from-reports" title="Link to this heading"></a></h3>
+<p>For command broadcast with reports returned only to the controller, use
+two directed switches and two service GUIDs. The first switch is the
+command fan-out above. The second receives reports from the VMs and
+forwards them to a separate host IPC endpoint.</p>
+<pre  class="mermaid">
+        flowchart TB
+    Controller[&quot;Host controller&quot;]
+    CommandRelay[&quot;Command switch: fan-out&quot;]
+    ReportRelay[&quot;Report switch: fan-in&quot;]
+    A[&quot;VM A worker&quot;]
+    B[&quot;VM B worker&quot;]
+    Controller --&gt;|&quot;IPC: Commands&quot;| CommandRelay
+    CommandRelay --&gt;|&quot;hvsocket: command service&quot;| A
+    CommandRelay --&gt;|&quot;hvsocket: command service&quot;| B
+    A --&gt;|&quot;hvsocket: report service&quot;| ReportRelay
+    B --&gt;|&quot;hvsocket: report service&quot;| ReportRelay
+    ReportRelay --&gt;|&quot;IPC: Reports&quot;| Controller
+    </pre><p>In a second host terminal, set <code class="docutils literal notranslate"><span class="pre">$Switch</span></code>, <code class="docutils literal notranslate"><span class="pre">$VmA</span></code>, and <code class="docutils literal notranslate"><span class="pre">$VmB</span></code> as in the
+previous example, then start the report switch:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$ReportService</span> <span class="p">=</span> <span class="s1">&#39;8bb70562-58a2-4a67-a4b0-564392b61657&#39;</span>
+<span class="nv">$ReportsA</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmA</span><span class="p">,</span> <span class="nv">$ReportService</span>
+<span class="nv">$ReportsB</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmB</span><span class="p">,</span> <span class="nv">$ReportService</span>
+
+<span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-connect</span> <span class="n">-in</span> <span class="nv">$ReportsA</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-in</span> <span class="nv">$ReportsB</span> <span class="p">`</span>
+    <span class="n">-out</span> <span class="s1">&#39;ipc://Example/Workloads/Reports&#39;</span> <span class="p">`</span>
+    <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<p>Register the separate report service GUID on the host too. Each guest
+application listens on that service and sends reports. The host controller
+listens on <code class="docutils literal notranslate"><span class="pre">ipc://Example/Workloads/Reports</span></code> to receive them. Connection
+role and data direction are independent: the report switch connects to
+each guest listener, but it receives data on those connections.</p>
+<p>Guest applications need distinct command and report endpoints in this
+design. All peers must use the same capacity on each relayed path. The
+finite <code class="docutils literal notranslate"><span class="pre">TransportSwitch</span> <span class="pre">-receive</span></code> helper above only demonstrates command
+receipt; a workload application implements the report side. Include a
+worker identifier and a request identifier in the application data so the
+controller can identify interleaved reports.</p>
+<p>There are no VM destinations on the report switch, so a guest report is
+not copied to another guest. In contrast, making every port <code class="docutils literal notranslate"><span class="pre">-inout</span></code> on
+one shared switch also sends each guest’s reports to the other writable
+VM ports. That shared-bus behavior is useful for VM-to-VM communication and
+host auditing, as shown below. Excluding ingress prevents an immediate echo;
+it does not select recipients from the application data. The directed design also requires two
+separate Hyper-V socket connections per guest; it does not reuse a single
+one-to-one listener for both services.</p>
+</section>
+</section>
+<section id="a-shared-vm-bus">
+<span id="lmqswitch-vm-bus"></span><h2>A Shared VM Bus<a class="headerlink" href="#a-shared-vm-bus" title="Link to this heading"></a></h2>
+<p>Give every VM port both send and receive capability to create a bus.
+LmqSwitch receives a buffer from one VM and copies it to every other
+send-capable port. For <code class="docutils literal notranslate"><span class="pre">n</span></code> duplex VM ports, a VM-origin buffer has
+<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> other VM destinations. It is not sent back to its ingress port.</p>
+<p>A host application can join this bus to inject commands, receive audit
+traffic, or do both. The host port’s direction is defined from the switch’s
+point of view, so it is the opposite of the application endpoint’s direction:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Host application</p></th>
+<th class="head"><p>Application transport</p></th>
+<th class="head"><p>Switch port</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Not attached</p></td>
+<td><p>None</p></td>
+<td><p>No IPC port</p></td>
+<td><p>Only the VMs exchange buffers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Send only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-in</span> <span class="pre">IPC_URI</span></code></p></td>
+<td><p>Each VM is a destination for host buffers. There is no receive path to the host.</p></td>
+</tr>
+<tr class="row-even"><td><p>Receive only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RECEIVE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-out</span> <span class="pre">IPC_URI</span></code></p></td>
+<td><p>The host is a destination for VM-origin buffers. It does not inject traffic.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Send and receive</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SENDRECEIVE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-inout</span> <span class="pre">IPC_URI</span></code></p></td>
+<td><p>The host can broadcast to the VMs and is a destination for VM-origin buffers. Its own input is excluded.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">SEND</span></code>, <code class="docutils literal notranslate"><span class="pre">RECEIVE</span></code>, and <code class="docutils literal notranslate"><span class="pre">SENDRECEIVE</span></code> in this table are the suffixes of
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_*</span></code>. Connection roles remain independent of
+these directions. The diagram shows the receive-only audit variant:</p>
+<pre  class="mermaid">
+        flowchart TB
+    subgraph Host[&quot;Windows Hyper-V host&quot;]
+        Bus[&quot;LmqSwitch: RAW_MANY_TO_MANY&quot;]
+        Audit[&quot;Host audit / logging application&quot;]
+        Bus --&gt;|&quot;IPC: audit copies&quot;| Audit
+    end
+    A[&quot;VM A: duplex&quot;] &lt;--&gt;|&quot;hvsocket / VMBus&quot;| Bus
+    B[&quot;VM B: duplex&quot;] &lt;--&gt;|&quot;hvsocket / VMBus&quot;| Bus
+    C[&quot;VM C: duplex&quot;] &lt;--&gt;|&quot;hvsocket / VMBus&quot;| Bus
+    </pre><p>A buffer from VM A is forwarded toward VMs B and C and the audit application.
+A buffer from VM B is forwarded toward VMs A and C and the audit application. The
+VM-to-VM paths pass through the host switch; they require no guest network
+adapters or IP network. With the host attached for receiving, each VM-origin
+buffer has <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> VM copies plus one host copy. With a duplex host port,
+a host-origin buffer is forwarded toward all <code class="docutils literal notranslate"><span class="pre">n</span></code> VMs and is excluded from
+the host port.</p>
+<p>For three guest listeners, prepare a separate bus service GUID and endpoints:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$Switch</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:SystemRoot</span> <span class="s1">&#39;System32\LwMQ\LmqSwitch.exe&#39;</span>
+<span class="nv">$VmA</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-VM</span> <span class="n">-Name</span> <span class="s1">&#39;WorkerA&#39;</span><span class="p">).</span><span class="n">Id</span><span class="p">.</span><span class="n">Guid</span>
+<span class="nv">$VmB</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-VM</span> <span class="n">-Name</span> <span class="s1">&#39;WorkerB&#39;</span><span class="p">).</span><span class="n">Id</span><span class="p">.</span><span class="n">Guid</span>
+<span class="nv">$VmC</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-VM</span> <span class="n">-Name</span> <span class="s1">&#39;WorkerC&#39;</span><span class="p">).</span><span class="n">Id</span><span class="p">.</span><span class="n">Guid</span>
+<span class="nv">$BusService</span> <span class="p">=</span> <span class="s1">&#39;d4d7f605-e6de-4f05-bd20-7e4f96dadb0a&#39;</span>
+<span class="nv">$BusA</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmA</span><span class="p">,</span> <span class="nv">$BusService</span>
+<span class="nv">$BusB</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmB</span><span class="p">,</span> <span class="nv">$BusService</span>
+<span class="nv">$BusC</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmC</span><span class="p">,</span> <span class="nv">$BusService</span>
+</pre></div>
+</div>
+<p>Register that service GUID on the host. Each guest application listens on
+<code class="docutils literal notranslate"><span class="pre">hvsocket://*:&lt;BusService&gt;</span></code> with both send and receive buffers. The
+receive-only finite peers used for the C2 demonstration cannot send bus
+traffic; use duplex workload endpoints here. All examples below use
+256-byte buffers with a count of 4 on every endpoint.</p>
+<p>Each following block is an alternative switch configuration for those
+listeners. Run only one at a time: a guest listener accepts one connection.</p>
+<p><strong>VM bus without a host application:</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusA</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusB</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusC</span> <span class="p">`</span>
+    <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<p><strong>VM bus with host broadcast injection only:</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-in</span> <span class="s1">&#39;ipc://Example/Workloads/BusCommands&#39;</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusA</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusB</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusC</span> <span class="p">`</span>
+    <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<p>The host application connects to the IPC listener with a send-only
+transport. Its buffers reach all VMs. VM-origin buffers continue to reach
+the other VMs, but no host receive path exists.</p>
+<p><strong>VM bus with a host audit or logging receiver only:</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-out</span> <span class="s1">&#39;ipc://Example/Workloads/BusAudit&#39;</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusA</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusB</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusC</span> <span class="p">`</span>
+    <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<p>The host application listens on that IPC endpoint with a receive-only
+transport. The switch connects to it and sends copies of all VM-origin
+traffic. This host endpoint cannot inject data into the bus.</p>
+<p><strong>VM bus with a duplex host controller and audit receiver:</strong></p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-inout</span> <span class="s1">&#39;ipc://Example/Workloads/BusControl&#39;</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusA</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusB</span> <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$BusC</span> <span class="p">`</span>
+    <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<p>The host application connects with a send/receive transport. It can
+broadcast and observe every VM-origin buffer through the same IPC
+connection. Alternatively, attach both a receive-only switch ingress for
+a sender and a send-only switch egress for a separate logger, using
+different IPC names.</p>
+<p>These bus configurations select <code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code> because multiple VM
+ports can receive as well as send. A one-to-many channel rejects a second
+receive-capable port at open. A slow or
+absent observer applies backpressure. Keep its receive loop draining buffers. A permanent port
+failure stops LmqSwitch, and a failure can occur after another destination
+has accepted a copy.</p>
+<p>The switch does not add a VM ID, ingress label, timestamp, or request ID to
+the bytes. Put the information needed for attribution and correlation in
+the application data. A raw logger can record opaque buffers; a message
+receiver must use matching message settings to decode them. Concurrent
+sources keep their own order but do not gain one bus-wide order. See
+<a class="reference internal" href="switch.html#switch-vm-bus"><span class="std std-ref">Shared VM Bus</span></a> for the exact forwarding rule.</p>
+</section>
+<section id="per-vm-duplex-control">
+<h2>Per-VM Duplex Control<a class="headerlink" href="#per-vm-duplex-control" title="Link to this heading"></a></h2>
+<p>For independent request/reply channels, run a two-port switch for each VM.
+Use a separate IPC name per VM. This avoids guest-to-guest forwarding and
+lets each relay apply backpressure independently.</p>
+<pre  class="mermaid">
+        flowchart TB
+    Controller[&quot;Host controller&quot;]
+    RelayA[&quot;Switch process A&quot;]
+    RelayB[&quot;Switch process B&quot;]
+    A[&quot;VM A worker&quot;]
+    B[&quot;VM B worker&quot;]
+    Controller &lt;--&gt;|&quot;IPC: ControlA&quot;| RelayA
+    RelayA &lt;--&gt;|&quot;hvsocket / VMBus&quot;| A
+    Controller &lt;--&gt;|&quot;IPC: ControlB&quot;| RelayB
+    RelayB &lt;--&gt;|&quot;hvsocket / VMBus&quot;| B
+    </pre><p>This is an alternative to the earlier command-only guest listeners. Use
+a separately registered service GUID and duplex guest endpoints, as below;
+do not reuse the receive-only test peers. In each host terminal, set
+<code class="docutils literal notranslate"><span class="pre">$Switch</span></code>, <code class="docutils literal notranslate"><span class="pre">$VmA</span></code>, and <code class="docutils literal notranslate"><span class="pre">$VmB</span></code> as above, then define:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$DuplexService</span> <span class="p">=</span> <span class="s1">&#39;80260d1e-43ff-4e9c-bc7e-1bca4ad5b116&#39;</span>
+<span class="nv">$DuplexA</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmA</span><span class="p">,</span> <span class="nv">$DuplexService</span>
+<span class="nv">$DuplexB</span> <span class="p">=</span> <span class="s1">&#39;hvsocket://{0}:{1}&#39;</span> <span class="o">-f</span> <span class="nv">$VmB</span><span class="p">,</span> <span class="nv">$DuplexService</span>
+</pre></div>
+</div>
+<p>Run the first command in one terminal and the second in another:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-inout</span> <span class="s1">&#39;ipc://Example/Workloads/ControlA&#39;</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$DuplexA</span> <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-inout</span> <span class="s1">&#39;ipc://Example/Workloads/ControlB&#39;</span> <span class="p">`</span>
+    <span class="n">-connect</span> <span class="n">-inout</span> <span class="nv">$DuplexB</span> <span class="n">-buffer-size</span> <span class="n">256</span> <span class="n">-buffer-count</span> <span class="n">4</span>
+</pre></div>
+</div>
+<p>Each guest application listens on its Hyper-V service and uses both send
+and receive buffers. The controller connects to the corresponding IPC
+endpoint. These are general <code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code> channels with two bidirectional
+ports. The guests still need no networking.</p>
+</section>
+<section id="permissions">
+<h2>Permissions<a class="headerlink" href="#permissions" title="Link to this heading"></a></h2>
+<p>Console mode needs the rights for its selected transports. TCP and local
+named-pipe ports do not impose a general elevation requirement. IPC ports
+connect processes of the same Windows account at medium integrity or higher.
+For example, IPC clients of a LocalSystem service also run as LocalSystem.
+Use named pipes with appropriate permissions for clients of another account.
+LLDP and XDP open protected devices or sockets. Their default access policy requires SYSTEM
+or an elevated administrator token; explicit access can permit another
+account.</p>
+<p>Saving a service configuration writes to HKLM. Use an elevated terminal or
+an account granted write access to that configuration key. Creating a
+service, changing its configuration, or registering its Event Log source
+normally needs elevation. Starting and stopping an existing service require
+the corresponding service access rights; a status query normally does not.</p>
+<p>SCM starts the switch under its configured service account. That account
+needs configuration read access and the rights for every selected port.
+Running <code class="docutils literal notranslate"><span class="pre">-service</span></code> without ports manually from an elevated terminal does
+not turn it into a service. Use <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">start</span></code> after registration.</p>
+<p>See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> for transport, certificate, and Hyper-V requirements.</p>
+</section>
+<section id="save-and-run-a-service">
+<h2>Save and Run a Service<a class="headerlink" href="#save-and-run-a-service" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code> as a standard SCM service name, or choose a distinct name
+for each instance. The <code class="docutils literal notranslate"><span class="pre">-service</span></code> argument must match it. The optional
+<code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">create</span></code> <code class="docutils literal notranslate"><span class="pre">displayName=</span></code> setting supplies the name shown in Services
+and msconfig; <code class="docutils literal notranslate"><span class="pre">LwMQ</span> <span class="pre">Network</span> <span class="pre">Switch</span> <span class="pre">Service</span></code> is suitable for a single instance.</p>
+<p>Mirroring services use the saved configuration described below. For a
+directed service, set the executable’s ImagePath arguments to
+<code class="docutils literal notranslate"><span class="pre">-service</span> <span class="pre">NAME</span> <span class="pre">-directed</span> <span class="pre">-locator</span> <span class="pre">ENDPOINT</span> <span class="pre">-namespace</span> <span class="pre">{GUID}</span></code> followed
+by its duplex port mappings. Each mapping gives the adjacent node GUID,
+local outgoing link GUID, generation, and URI. Use <code class="docutils literal notranslate"><span class="pre">-listen</span></code> or
+<code class="docutils literal notranslate"><span class="pre">-connect</span></code> before each mapping. The <code class="docutils literal notranslate"><span class="pre">-listen-reliable</span></code> and
+<code class="docutils literal notranslate"><span class="pre">-connect-reliable</span></code> options advertise a reliable link.</p>
+<p>Give the directed service an SCM dependency on its local locator. Run
+the switch with an account that the local locator can authenticate and
+that can publish links. The switch reads its own identity and publishes
+its outgoing links as part of startup. It reports Running after it opens
+its ports and registers those links. It stops forwarding if its locator
+connection fails. Start it again when the locator is available. See
+<a class="reference internal" href="locator-switch-scenarios.html#directed-switch-two-hosts"><span class="std std-ref">Directed request and reply across two hosts</span></a> for the topology and sample.</p>
+<p>The runtime MSI installs <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> and its <code class="docutils literal notranslate"><span class="pre">LmqSwitch.md</span></code> guide in
+<code class="docutils literal notranslate"><span class="pre">%SystemRoot%\System32\LwMQ</span></code>. It installs the core runtime DLLs in
+<code class="docutils literal notranslate"><span class="pre">%SystemRoot%\System32</span></code>. Administrators save the topology and create each
+required SCM service. Stop configured services before replacing or removing
+the runtime files.</p>
+<p>The tool first tries the messaging DLL beside its executable. If that file
+is absent, it tries the Windows system directory. A sibling DLL that exists
+but cannot load does not trigger this fallback. Dependency lookup excludes
+the current directory and PATH. A custom deployment can keep matching
+runtime DLLs beside the executable in a protected application directory.</p>
+<p>From an elevated PowerShell 7.3 or later terminal, or an account with the
+required HKLM write access, save a configuration:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$Switch</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:SystemRoot</span> <span class="s1">&#39;System32\LwMQ\LmqSwitch.exe&#39;</span>
+<span class="p">&amp;</span> <span class="nv">$Switch</span> <span class="n">-service</span> <span class="s1">&#39;TCP Pipe Relay&#39;</span> <span class="n">-in</span> <span class="n">tcp</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">5555</span> <span class="n">-out</span> <span class="n">npipe</span><span class="p">://</span><span class="n">Sink</span> <span class="n">-buffer-size</span> <span class="n">4096</span> <span class="n">-buffer-count</span> <span class="n">8</span>
+</pre></div>
+</div>
+<p>With any port options, <code class="docutils literal notranslate"><span class="pre">-service</span></code> validates the topology, replaces the
+saved configuration with recovery protection, and exits. It does not install
+or start a service. Invalid configuration leaves the previous values intact.
+Replacing a configuration does not reload a running service; restart it.</p>
+<p>Install and start an own-process service separately. For example:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$PSNativeCommandArgumentPassing</span> <span class="p">=</span> <span class="s1">&#39;Standard&#39;</span>
+<span class="nv">$Switch</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:SystemRoot</span> <span class="s1">&#39;System32\LwMQ\LmqSwitch.exe&#39;</span>
+<span class="nv">$Image</span> <span class="p">=</span> <span class="s1">&#39;&quot;{0}&quot; -service &quot;TCP Pipe Relay&quot;&#39;</span> <span class="o">-f</span> <span class="nv">$Switch</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">create</span> <span class="s1">&#39;TCP Pipe Relay&#39;</span> <span class="n">type</span><span class="p">=</span> <span class="n">own</span> <span class="n">start</span><span class="p">=</span> <span class="n">demand</span> <span class="n">displayName</span><span class="p">=</span> <span class="s1">&#39;LwMQ Network Switch Service&#39;</span> <span class="n">binPath</span><span class="p">=</span> <span class="nv">$Image</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="nb">start </span><span class="s1">&#39;TCP Pipe Relay&#39;</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">query</span> <span class="s1">&#39;TCP Pipe Relay&#39;</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">stop</span> <span class="s1">&#39;TCP Pipe Relay&#39;</span>
+</pre></div>
+</div>
+<p>Select the service account and permissions for your deployment. It must be
+able to read its configuration and use the selected transports. Protect the
+application directory and registry key from untrusted writes. The default
+account selected by <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">create</span></code> is LocalSystem.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-service</span> <span class="pre">&quot;Service</span> <span class="pre">Name&quot;</span></code> without ports loads the saved configuration
+through the Windows Service Control Manager (SCM). A missing or empty
+configuration is an error. Buffer options without ports are rejected; save
+a complete replacement instead. Launching this form from a console is an
+error because it cannot connect to SCM. The service accepts stop and system
+shutdown controls. A startup or shutdown timeout is reported as an error.</p>
+</section>
+<section id="registry-format">
+<h2>Registry Format<a class="headerlink" href="#registry-format" title="Link to this heading"></a></h2>
+<p>Configuration is stored in the 64-bit registry view at:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>HKEY_LOCAL_MACHINE\Software\ARSD\LwMQ\LmqSwitch\&lt;Service Name&gt;
+</pre></div>
+</div>
+<p>The service name is one nonempty key component, up to 255 UTF-16 code units.
+It cannot contain a slash, backslash, or control character.</p>
+<p>Each URI is a <code class="docutils literal notranslate"><span class="pre">REG_SZ</span></code> value named <code class="docutils literal notranslate"><span class="pre">in0</span></code>, <code class="docutils literal notranslate"><span class="pre">in1</span></code>, <code class="docutils literal notranslate"><span class="pre">out0</span></code>, <code class="docutils literal notranslate"><span class="pre">out1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">inout0</span></code>, and so on. Indices within each group are contiguous from zero.
+Each entry has a <code class="docutils literal notranslate"><span class="pre">&lt;entry&gt;.Role</span></code> <code class="docutils literal notranslate"><span class="pre">REG_DWORD</span></code>: 1 means connect (client),
+and 2 means listen (server). The tool also writes these metadata values:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Registry type</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">REG_DWORD</span></code></p></td>
+<td><p>Schema version, currently 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BufferSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">REG_QWORD</span></code></p></td>
+<td><p>Common buffer capacity in bytes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BufferCount</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">REG_DWORD</span></code></p></td>
+<td><p>Buffer count per enabled direction.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PortOrder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">REG_MULTI_SZ</span></code></p></td>
+<td><p>Port value names in command-line order.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code class="docutils literal notranslate"><span class="pre">LmqSwitch</span> <span class="pre">-service</span></code> with a complete set of ports to maintain saved
+configuration. Do not edit the key by hand or modify recovery metadata.
+The tool validates saved values when loading them. Malformed configuration
+is an error; there is no per-user configuration fallback.</p>
+<p>Saving does not require Windows registry transaction support. If a save is
+interrupted, the tool can load the previous valid configuration and log a
+warning. An interrupted first save, with no prior valid configuration,
+cannot start a service. Invalid recovery data is an error. Review warnings
+and save the intended configuration again before restarting the service.</p>
+</section>
+<section id="errors-and-delivery">
+<h2>Errors and Delivery<a class="headerlink" href="#errors-and-delivery" title="Link to this heading"></a></h2>
+<p>Console errors include a status code and a diagnostic. Service errors go
+to the Windows Application event log with source <code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code>. The runtime
+MSI registers that source and its embedded message resource. For a custom
+deployment, an administrator can register <code class="docutils literal notranslate"><span class="pre">EventMessageFile</span></code> with the
+executable’s absolute path. The diagnostic insertion text is also present
+in the event when the source has not been registered.</p>
+<p>A permanent transport failure stops the tool with a nonzero exit code, also
+when only one port fails. After a normal peer disconnection, the port can
+wait for reconnection according to the rules of the transport. A slow
+destination can apply backpressure to other destinations. Stop cancels
+pending work. Expect undelivered traffic during shutdown.</p>
+<section id="performance-counters">
+<h3>Performance counters<a class="headerlink" href="#performance-counters" title="Link to this heading"></a></h3>
+<p>The runtime and SDK installers register the <code class="docutils literal notranslate"><span class="pre">LwMQ</span> <span class="pre">Switch</span></code> counter set.
+Each host publishes an instance identified by its configured name and process ID.
+Cumulative totals start at zero in each process. Windows calculates rates from
+successive samples. Values can have small collection-time skews.</p>
+<p>Switch totals count valid ingress buffers and accepted egress submissions.
+Each destination copy adds to the egress totals. Byte counters measure raw buffer
+contents. Transport acceptance and peer delivery follow the selected protocol.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Counter</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Buffers</span> <span class="pre">Sent</span></code></p></td>
+<td><p>Egress buffer submissions accepted by transports. Each destination copy is counted.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Buffers</span> <span class="pre">Sent/sec</span></code></p></td>
+<td><p>Accepted egress buffer submissions per second.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Bytes</span> <span class="pre">Sent</span></code></p></td>
+<td><p>Buffer payload bytes accepted by egress transports, including destination copies.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Bytes</span> <span class="pre">Sent/sec</span></code></p></td>
+<td><p>Accepted egress buffer payload bytes per second.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Buffers</span> <span class="pre">Received</span></code></p></td>
+<td><p>Ingress buffers with valid contents after disposal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Buffers</span> <span class="pre">Received/sec</span></code></p></td>
+<td><p>Valid ingress buffers per second.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Bytes</span> <span class="pre">Received</span></code></p></td>
+<td><p>Valid ingress buffer payload bytes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Bytes</span> <span class="pre">Received/sec</span></code></p></td>
+<td><p>Valid ingress buffer payload bytes per second.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ingress</span> <span class="pre">Transports</span></code></p></td>
+<td><p>Configured receive-capable transports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Egress</span> <span class="pre">Transports</span></code></p></td>
+<td><p>Configured send-capable transports.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">Sending</span> <span class="pre">Transports</span></code></p></td>
+<td><p>Permanently failed sending directions since channel open.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">Receiving</span> <span class="pre">Transports</span></code></p></td>
+<td><p>Permanently failed receiving directions since channel open.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Uptime</span></code></p></td>
+<td><p>Seconds since forwarding started.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Process</span> <span class="pre">ID</span></code></p></td>
+<td><p>Process identifier of this switch instance.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Collect samples from PowerShell:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Get</span><span class="o">-</span><span class="n">Counter</span> <span class="s1">&#39;\LwMQ Switch(*)\Buffers Sent/sec&#39;</span> <span class="o">-</span><span class="n">SampleInterval</span> <span class="mi">1</span> <span class="o">-</span><span class="n">MaxSamples</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<p>For manual deployment, put <code class="docutils literal notranslate"><span class="pre">LmqSwitchCounters.man</span></code> beside <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code>.
+Use elevated 64-bit PowerShell to register its counter descriptions:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$Manifest = Join-Path $env:SystemRoot &#39;System32\LwMQ\LmqSwitchCounters.man&#39;
+&amp; &quot;$env:SystemRoot\System32\lodctr.exe&quot; &quot;/m:$Manifest&quot;
+</pre></div>
+</div>
+<p>This command changes the protected Windows performance-counter catalog under
+HKLM. Use <strong>Run as administrator</strong>. Host execution after registration uses its
+ordinary account permissions. Counter access follows Windows performance-data
+permissions. Before removing a manual deployment, unregister the manifest:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span> <span class="s2">&quot;$env:SystemRoot\System32\unlodctr.exe&quot;</span> <span class="s2">&quot;/m:$Manifest&quot;</span>
+</pre></div>
+</div>
+<p>The MSI manages registration and removal for its installed files.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="switch-graphs.html" class="btn btn-neutral float-left" title="Graphs of Switches" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="locator.html" class="btn btn-neutral float-right" title="Service Discovery and Routing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

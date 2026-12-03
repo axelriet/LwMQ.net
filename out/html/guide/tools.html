@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -55,10 +56,24 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
 <li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ SDK Tools</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ SDK Tools</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#messaging-performance-tools">Messaging Performance Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lldp-driver-probe">LLDP Driver Probe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#file-and-cache-tools">File and Cache Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buffer-switch-command">Buffer Switch Command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#service-discovery">Service Discovery</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -95,34 +110,256 @@
              
   <section id="lwmq-sdk-tools">
 <h1>LwMQ SDK Tools<a class="headerlink" href="#lwmq-sdk-tools" title="Link to this heading"></a></h1>
-<p>The LwMQ SDK ships with command-line test tools. See the ‘tools’ subfolder
-for more details, in particular Tools.txt</p>
-<table class="docutils align-left" style="width: 95%">
+<p>Use the command-line tools to check connectivity, measure messaging
+performance, and test the runtime. The SDK installs the messaging
+performance tools below. See <code class="docutils literal notranslate"><span class="pre">Tools.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">RunningTests.txt</span></code> in the
+SDK’s <code class="docutils literal notranslate"><span class="pre">tools</span></code> folder for the files included with your SDK version.</p>
+<section id="messaging-performance-tools">
+<h2>Messaging Performance Tools<a class="headerlink" href="#messaging-performance-tools" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
 <colgroup>
-<col style="width: 33.3%" />
-<col style="width: 66.7%" />
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Variable</p></th>
-<th class="head"><p>Description</p></th>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Purpose</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>client_thr.exe</p></td>
-<td><p>Throughput test (client)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">server_thr.exe</span></code></p></td>
+<td><p>Receives a fixed number of messages and reports throughput.</p></td>
 </tr>
-<tr class="row-odd"><td><p>server_thr.exe</p></td>
-<td><p>Throughput test (server)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">client_thr.exe</span></code></p></td>
+<td><p>Sends messages to <code class="docutils literal notranslate"><span class="pre">server_thr</span></code> and reports throughput.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">server_lat.exe</span></code></p></td>
+<td><p>Sends each received message back to <code class="docutils literal notranslate"><span class="pre">client_lat</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">client_lat.exe</span></code></p></td>
+<td><p>Measures round-trip latency and reports half the round-trip time as
+an estimate of one-way latency, with its distribution.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">raw_lat.exe</span></code></p></td>
+<td><p>Exchanges raw buffers, validates their bytes and case identity, and
+reports round-trip latency without message encoding.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inproc_thr.exe</span></code></p></td>
+<td><p>Measures throughput between two threads in one process.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inproc_lat.exe</span></code></p></td>
+<td><p>Measures latency between two threads in one process.</p></td>
 </tr>
 </tbody>
 </table>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>The supplied test tools, <strong>client_thr.exe</strong> and <strong>server_thr.exe</strong> require
-the <strong>SeCreateGlobalPrivilege</strong> when using the IPC protocol, as described on
-the <a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a> page.</p>
-<p>The IPC protocol is the ONLY transport available in the April 7, 2026 1.0.0.8 ALPHA DEMO release of the SDK.</p>
+<p>Run a tool without arguments to see its syntax, transport options, and
+examples. See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> before running a protected operation;
+ordinary TCP, UDP, and in-process tool runs need no general elevation.
+Message sizes are in bytes. Use positive message sizes and counts.
+The two tools in a pair must use the same message size and count.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>server_thr &lt;bind-to&gt; &lt;message-size&gt; &lt;message-count&gt; [options]
+client_thr &lt;connect-to&gt; &lt;message-size&gt; &lt;message-count&gt; [options]
+server_lat &lt;bind-to&gt; &lt;message-size&gt; &lt;roundtrip-count&gt; [options]
+client_lat &lt;connect-to&gt; &lt;message-size&gt; &lt;roundtrip-count&gt; [options]
+raw_lat &lt;server|client&gt; &lt;uri&gt; &lt;buffer-size&gt; &lt;payload-size&gt; &lt;roundtrip-count&gt; [options]
+inproc_thr &lt;message-size&gt; &lt;message-count&gt;
+inproc_lat &lt;message-size&gt; &lt;roundtrip-count&gt;
+</pre></div>
 </div>
+<p>For example, run these commands in separate prompts on the same machine:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>server_thr tcp://127.0.0.1:5555 64 1000000
+client_thr tcp://127.0.0.1:5555 64 1000000
+</pre></div>
+</div>
+<p>To measure the in-process transport, run one command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>inproc_thr 64 1000000
+inproc_lat 64 100000
+</pre></div>
+</div>
+<p>Use <strong>Release</strong> builds for performance measurements. Results depend on the
+CPU, payload, queue configuration, contention, transport, and network. The
+latency tool estimates one-way latency from round trips; it does not measure
+a one-way transfer with synchronized clocks.</p>
+<section id="raw-buffer-latency">
+<h3>Raw Buffer Latency<a class="headerlink" href="#raw-buffer-latency" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">raw_lat</span></code> uses explicit, matching buffer capacities at both peers. It uses
+64 send and 64 receive buffers, performs 1,000 warmup exchanges, then measures
+the requested number of round trips. Payloads must contain at least 16 bytes
+for a sequence number and case identity. Every payload byte is checked.</p>
+<p>For example, run the server and client separately:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">raw_lat</span> <span class="n">server</span> <span class="n">tcp</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="p">:</span><span class="mi">5555</span> <span class="mi">4096</span> <span class="mi">256</span> <span class="mi">10000</span>
+<span class="n">raw_lat</span> <span class="n">client</span> <span class="n">tcp</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="p">:</span><span class="mi">5555</span> <span class="mi">4096</span> <span class="mi">256</span> <span class="mi">10000</span>
+</pre></div>
+</div>
+<p>Use the same <code class="docutils literal notranslate"><span class="pre">-case-id</span></code> value at both ends when comparing several cases.
+It is 16 hexadecimal digits; the default is zero. A mismatched case identity
+causes the test to fail.</p>
+<p>The client timer includes send-buffer acquisition, fill, send, and reply
+arrival. It excludes client reply validation and buffer disposal after the
+receive timestamp. Server reply handling is inside the round trip. Results
+include the average and p50/p95/p99 RTTs. RTT/2 estimates one-way latency
+under the assumption of similar paths in each direction.</p>
+<p>Use this tool for a direct path and a path through <code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code> with equal
+buffer capacities and comparable settings. The difference includes extra
+transport hops, copies, and scheduling as well as switch forwarding. The
+switch copies opaque raw buffers without decoding and re-encoding messages.
+See <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> and <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a> for forwarding and graph rules.</p>
+</section>
+<section id="transport-selection">
+<h3>Transport Selection<a class="headerlink" href="#transport-selection" title="Link to this heading"></a></h3>
+<p>The client/server tools support IPC, ALPC, named pipes, Unix domain sockets,
+TCP, TCP+RIO, TLS, TLS+RIO, QUIC, WS, WSS, UDP, UDP+RIO, XDP, Hyper-V sockets,
+RDMA, and LLDP. For <code class="docutils literal notranslate"><span class="pre">inproc://</span></code>, use the in-process tools. The
+client/server tools need two-way communication. So they do not support
+the one-way <code class="docutils literal notranslate"><span class="pre">mudp://</span></code>, <code class="docutils literal notranslate"><span class="pre">mudp+rio://</span></code>, and <code class="docutils literal notranslate"><span class="pre">pgm://</span></code> transports. They do
+not support <code class="docutils literal notranslate"><span class="pre">ipc+direct://</span></code>, because IPC Direct needs its own channel type.
+The help text lists the schemes and these limits. Use the WebSocket adapters
+to connect to WebSocket peers for integration. Select a path for performance
+from measurements of your workload.</p>
+<p>Use descriptors that identify the two endpoints correctly:</p>
+<ul class="simple">
+<li><p>For TCP, TLS, QUIC, UDP, and RDMA, the server binds to a local address.
+The client uses the address of that server. A server wildcard, such as
+<code class="docutils literal notranslate"><span class="pre">tcp://*:5555</span></code>, is not a client destination.</p></li>
+<li><p>For IPC, ALPC, and local named pipes, both sides use the same name.</p></li>
+<li><p>For Unix domain sockets, both sides use the same absolute socket path.
+Its parent directory must exist.</p></li>
+<li><p>For Hyper-V sockets, the descriptors depend on the roles. For example,
+a host server can use <code class="docutils literal notranslate"><span class="pre">hvsocket://children:5555</span></code> and a VM client can
+use <code class="docutils literal notranslate"><span class="pre">hvsocket://parent:5555</span></code>.</p></li>
+<li><p>For LLDP, each side names its own local adapter GUID and uses the same
+logical port. The adapter GUIDs normally differ.</p></li>
+</ul>
+<p>Check the <a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a> pages for limits and prerequisites.
+IPC peers use the same Windows account at medium integrity or higher.
+XDP needs the XDP for Windows driver;
+LLDP needs the LwMQ LLDP driver and a suitable Ethernet link. Their default
+driver access policy requires SYSTEM or an elevated administrator token.
+Explicit device/socket access can permit another account. RDMA needs a
+NetworkDirect v2 provider and an RDMA-capable network path.</p>
+<p>A message, including its encoding overhead, must fit in one transport buffer.
+This is particularly important for ALPC, UDP, XDP, and LLDP. The tools check
+message sizes against the selected transport’s limits. Packet loss can stall
+a fixed-count UDP or LLDP test because those transports do not retransmit.</p>
+</section>
+<section id="tls-and-quic-certificates">
+<h3>TLS and QUIC Certificates<a class="headerlink" href="#tls-and-quic-certificates" title="Link to this heading"></a></h3>
+<p>A TLS or QUIC server needs a certificate with an accessible private key.
+<code class="docutils literal notranslate"><span class="pre">-cert</span></code> selects its 40-digit SHA-1 thumbprint in <code class="docutils literal notranslate"><span class="pre">CurrentUser\My</span></code>.
+Add <code class="docutils literal notranslate"><span class="pre">-machine</span></code> to use <code class="docutils literal notranslate"><span class="pre">LocalMachine\My</span></code>. On the client, use
+<code class="docutils literal notranslate"><span class="pre">-servername</span></code> to specify the name to validate against the certificate:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>server_lat tls://*:5555 64 100000 -cert &lt;thumbprint&gt;
+client_lat tls://server.example.com:5555 64 100000 -servername server.example.com
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">tls+rio://</span></code> in place of <code class="docutils literal notranslate"><span class="pre">tls://</span></code> for TLS with Registered I/O,
+<code class="docutils literal notranslate"><span class="pre">wss://server.example.com:5555/path</span></code> for WebSocket over TLS, or
+<code class="docutils literal notranslate"><span class="pre">quic://</span></code> for QUIC. Both WebSocket peers must use the same path. The client option
+<code class="docutils literal notranslate"><span class="pre">-novalidate</span></code> accepts any server certificate. Use it only for tests.
+See <a class="reference internal" href="../transports/quic.html#transport-certificates"><span class="std std-ref">Getting a Certificate</span></a> for certificate setup and error codes.</p>
+</section>
+</section>
+<section id="lldp-driver-probe">
+<h2>LLDP Driver Probe<a class="headerlink" href="#lldp-driver-probe" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">lldpprobe.exe</span></code> is built from <code class="docutils literal notranslate"><span class="pre">tools\lldpprobe</span></code> in the source tree.
+The SDK installer does not install it. It tests the LLDP driver directly,
+without the LwMQ messaging layer.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>Shows the driver’s interface version and limits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
+<td><p>Lists bound adapters, GUIDs, MTUs, and frame limits.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recv</span></code></p></td>
+<td><p>Receives and decodes LLDP frames.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">send</span></code></p></td>
+<td><p>Sends probe frames.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selftest</span></code></p></td>
+<td><p>Checks the driver interface. Add <code class="docutils literal notranslate"><span class="pre">-w</span></code> to send frames too.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">framecheck</span></code></p></td>
+<td><p>Checks the probe frame builder and decoder without a driver.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Run driver commands from an elevated prompt with the default device ACL:
+that ACL permits SYSTEM and Administrators. An explicitly configured device
+ACL can permit another account. <code class="docutils literal notranslate"><span class="pre">framecheck</span></code> and help do not open the
+driver and need no elevation. Querying the driver
+service with <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">query</span> <span class="pre">LwMqLldp</span></code> also normally needs no elevation.
+Use <code class="docutils literal notranslate"><span class="pre">list</span></code> to select an
+adapter, then use <code class="docutils literal notranslate"><span class="pre">-a</span></code> with its interface index, GUID, MAC address, or a
+part of its name. Run <code class="docutils literal notranslate"><span class="pre">lldpprobe</span></code> without arguments for all options.</p>
+<p>For example, receive for 60 seconds and decode the TLVs:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lldpprobe list
+lldpprobe recv -a 12 -v -t 60
+</pre></div>
+</div>
+<p>On the peer, select its own adapter and send 1,000 frames at 10 ms intervals:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lldpprobe send -a 7 -s max -i 10 -c 1000
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-s</span></code> includes the 14-byte Ethernet header. Sends are not looped back to the
+same host. Use two hosts or two suitably connected ports. Most switches do
+not forward the nearest-bridge LLDP group. Probe frames use a different
+format from the <code class="docutils literal notranslate"><span class="pre">lldp://</span></code> transport; use the probe to test the driver,
+not as a messaging peer.</p>
+</section>
+<section id="file-and-cache-tools">
+<h2>File and Cache Tools<a class="headerlink" href="#file-and-cache-tools" title="Link to this heading"></a></h2>
+<p>The separate X-Utils installer contains <code class="docutils literal notranslate"><span class="pre">xdel.exe</span></code>, <code class="docutils literal notranslate"><span class="pre">xff.exe</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">xhash.exe</span></code>. They are not part of the messaging SDK tool set.
+<code class="docutils literal notranslate"><span class="pre">xff</span></code> searches for files that match a pattern. <code class="docutils literal notranslate"><span class="pre">xhash</span></code> computes file
+checksums or hashes; use <code class="docutils literal notranslate"><span class="pre">-sha256</span></code> to select SHA-256, for example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xff C:\Windows\Temp\*.log
+xhash -sha256 C:\Data\*.bin
+</pre></div>
+</div>
+<p>Run a file utility with <code class="docutils literal notranslate"><span class="pre">-?</span></code> for its options. The source tree also contains
+<code class="docutils literal notranslate"><span class="pre">Cache.Tester</span></code> and <code class="docutils literal notranslate"><span class="pre">Cache.Stress</span></code> under <code class="docutils literal notranslate"><span class="pre">tools\testers</span></code>. They are
+separate from the installed messaging performance tools. Use Release builds
+for performance measurements.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xdel.exe</span></code> deletes files through <code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code>. By default, it
+leaves directory junctions, directory symbolic links, and volume mount
+points in place and does not access their targets. The <code class="docutils literal notranslate"><span class="pre">-f</span></code> option follows
+them (<code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS</span></code>), which can delete files
+outside the selected folder. Neither <code class="docutils literal notranslate"><span class="pre">-x</span></code> nor <code class="docutils literal notranslate"><span class="pre">-z</span></code> implies <code class="docutils literal notranslate"><span class="pre">-f</span></code>.
+Run <code class="docutils literal notranslate"><span class="pre">xdel</span> <span class="pre">-?</span></code> for all options.</p>
+</section>
+<section id="buffer-switch-command">
+<h2>Buffer Switch Command<a class="headerlink" href="#buffer-switch-command" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> forwards opaque buffers from a console or an own-process
+Windows service. Use <code class="docutils literal notranslate"><span class="pre">-in</span></code>, <code class="docutils literal notranslate"><span class="pre">-out</span></code>, and <code class="docutils literal notranslate"><span class="pre">-inout</span></code> to define its ports.</p>
+<p>The runtime and SDK installers place <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> and its
+<code class="docutils literal notranslate"><span class="pre">LmqSwitch.md</span></code> guide together in <code class="docutils literal notranslate"><span class="pre">%SystemRoot%\System32\LwMQ</span></code>. They
+register the Application Event Log source. They do not create a switch
+service or its saved topology.</p>
+<p>See <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for role defaults, buffer limits, saved configuration,
+service deployment, and flow diagrams. Its examples include a host IPC
+control channel connected to isolated VMs through Hyper-V sockets; those
+VMs do not need IP networking for the channel.</p>
+</section>
+<section id="service-discovery">
+<h2>Service Discovery<a class="headerlink" href="#service-discovery" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code> hosts a replicated service directory in a console or as
+a Windows service. Its client commands register an instance, query services,
+and print route monikers. The runtime installs the executable and its
+<code class="docutils literal notranslate"><span class="pre">LmqLocator.md</span></code> guide in <code class="docutils literal notranslate"><span class="pre">%SystemRoot%\System32\LwMQ</span></code>. See
+<a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a> for mesh links, VMs, containers, access, and deployment.</p>
+</section>
 </section>
 
 
@@ -136,7 +373,7 @@ the <a class="reference internal" href="../transports/ipc.html"><span class="doc
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

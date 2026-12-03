@@ -1,0 +1,982 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queues, Tags, and Priorities &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Message Barrier Workflows" href="barriers.html" />
+    <link rel="prev" title="Message Ownership, Limits, and Close" href="messaging-lifecycle.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Queues, Tags, and Priorities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ipc-direct-queues">IPC Direct Queues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#several-inputs-one-channel">Several Inputs, One Channel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choose-the-producer-contract">Choose the Producer Contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choose-capacity-and-overflow-behavior">Choose Capacity and Overflow Behavior</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tags-last-pending-value-per-key">Tags: Last Pending Value per Key</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#current-prices-over-pub-sub">Current Prices over Pub/Sub</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#queue-priorities">Queue Priorities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#one-receive-queue-one-or-several-consumers">One Receive Queue, One or Several Consumers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#budgeting-queue-memory">Budgeting Queue Memory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#combine-queues-with-barriers">Combine Queues with Barriers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#patterns-to-adapt">Patterns to Adapt</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Queues, Tags, and Priorities</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/queues.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="queues-tags-and-priorities">
+<h1>Queues, Tags, and Priorities<a class="headerlink" href="#queues-tags-and-priorities" title="Link to this heading"></a></h1>
+<p>A channel can have several application <strong>send queues</strong>. These are inputs
+to the channel: producer threads post messages to them, and the channel
+sends those messages through its writable transports. The channel’s one
+application <strong>receive queue</strong> serves the opposite direction. It holds
+received messages until consumer threads take them.</p>
+<p>Use separate send queues to give different traffic classes their own
+producer rules, capacity policies, tags, and priorities. This is independent
+of transport selection. A current-state feed, an ordered command stream,
+and background diagnostics can share a channel without sharing a queue
+policy. Select a transport to reach the intended processes or machines.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ipc-direct-queues" id="id1">IPC Direct Queues</a></p></li>
+<li><p><a class="reference internal" href="#several-inputs-one-channel" id="id2">Several Inputs, One Channel</a></p></li>
+<li><p><a class="reference internal" href="#choose-the-producer-contract" id="id3">Choose the Producer Contract</a></p></li>
+<li><p><a class="reference internal" href="#choose-capacity-and-overflow-behavior" id="id4">Choose Capacity and Overflow Behavior</a></p></li>
+<li><p><a class="reference internal" href="#tags-last-pending-value-per-key" id="id5">Tags: Last Pending Value per Key</a></p></li>
+<li><p><a class="reference internal" href="#current-prices-over-pub-sub" id="id6">Current Prices over Pub/Sub</a></p></li>
+<li><p><a class="reference internal" href="#queue-priorities" id="id7">Queue Priorities</a></p></li>
+<li><p><a class="reference internal" href="#one-receive-queue-one-or-several-consumers" id="id8">One Receive Queue, One or Several Consumers</a></p></li>
+<li><p><a class="reference internal" href="#budgeting-queue-memory" id="id9">Budgeting Queue Memory</a></p></li>
+<li><p><a class="reference internal" href="#combine-queues-with-barriers" id="id10">Combine Queues with Barriers</a></p></li>
+<li><p><a class="reference internal" href="#patterns-to-adapt" id="id11">Patterns to Adapt</a></p></li>
+</ul>
+</nav>
+<section id="ipc-direct-queues">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">IPC Direct Queues</a><a class="headerlink" href="#ipc-direct-queues" title="Link to this heading"></a></h2>
+<p>For IPC Direct, add one <code class="docutils literal notranslate"><span class="pre">LMQ_SENDQUEUETYPE_IPC_DIRECT</span></code> queue per
+producer thread, up to eight queues. Use normal priority and
+<code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_NA</span></code>. The receiver uses one thread. See
+<a class="reference internal" href="../transports/ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a> for configuration, ownership, and backpressure.</p>
+</section>
+<section id="several-inputs-one-channel">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Several Inputs, One Channel</a><a class="headerlink" href="#several-inputs-one-channel" title="Link to this heading"></a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    C[&quot;Control thread&quot;] --&gt; Q1[&quot;Send queue: commands&lt;br/&gt;Single producer / bounded blocking&quot;]
+    W1[&quot;Worker A&quot;] --&gt; Q2[&quot;Send queue: current state&lt;br/&gt;Multiple producers / tagged&quot;]
+    W2[&quot;Worker B&quot;] --&gt; Q2
+    D[&quot;Diagnostic producers&quot;] --&gt; Q3[&quot;Send queue: diagnostics&lt;br/&gt;Bounded / discard oldest / lower priority&quot;]
+    Q1 --&gt; CH[&quot;Message channel&quot;]
+    Q2 --&gt; CH
+    Q3 --&gt; CH
+    CH --&gt; T[&quot;Writable transport or transports&lt;br/&gt;Subject to channel cardinality&quot;]
+    T --&gt; P[&quot;Peers&quot;]
+    </pre><p>Create queues with <code class="docutils literal notranslate"><span class="pre">LmqAddSendQueue()</span></code> before <code class="docutils literal notranslate"><span class="pre">LmqOpenChannel()</span></code>.
+The message 1:1 and n:1 endpoint types accept send queues. A message n:m
+forwarder also accepts queues for local broadcasts. A 1:n forwarder and
+all raw channel types reject send queues. See <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a>.</p>
+<p>On an n:m forwarder, send-queue tags and priorities apply to locally posted
+messages. They do not classify, prioritize, or replace traffic received
+and forwarded from an ingress transport. See <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> for that flow.</p>
+<p>Queues on one channel share its outgoing transports and their backpressure.
+For traffic that must continue when another path is blocked, use separate
+channels. Define the coordination rules between them in the application.</p>
+</section>
+<section id="choose-the-producer-contract">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Choose the Producer Contract</a><a class="headerlink" href="#choose-the-producer-contract" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Single producer:</strong> use <code class="docutils literal notranslate"><span class="pre">LMQ_SENDQUEUETYPE_MONOPRODUCER_UNBOUNDED</span></code>
+when one producer thread posts to that queue. Several threads on the
+same channel can each own a separate single-producer queue.</p></li>
+<li><p><strong>Multiple producers:</strong> use a <code class="docutils literal notranslate"><span class="pre">MULTIPRODUCER</span></code> type when threads share
+one queue. Use this contract for work posted by different thread-pool
+threads, even if the tasks belong to one logical component.</p></li>
+</ul>
+<p>Concurrent producers do not establish an application order between their
+calls. Add an application sequence or coordinate producers when that order
+matters. Do not infer a total order across separate send queues from the
+order in which application threads call the API.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">SendQueues</span></code> sample demonstrates both contracts on one channel and
+checks order within each producer’s sequence. See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>.</p>
+</section>
+<section id="choose-capacity-and-overflow-behavior">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Choose Capacity and Overflow Behavior</a><a class="headerlink" href="#choose-capacity-and-overflow-behavior" title="Link to this heading"></a></h2>
+<p>The following names use the <code class="docutils literal notranslate"><span class="pre">LMQ_SENDQUEUETYPE_</span></code> prefix. Capacity is a
+message-entry count. Account for payload bytes separately. Barriers are queue entries too.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Queue type suffix</p></th>
+<th class="head"><p>Capacity</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MONOPRODUCER_UNBOUNDED</span></code></p></td>
+<td><p>Zero or positive</p></td>
+<td><p>One producer; zero is unbounded, positive is bounded blocking.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MULTIPRODUCER_UNBOUNDED</span></code></p></td>
+<td><p>Zero or positive</p></td>
+<td><p>Multiple producers; zero is unbounded, positive is bounded blocking.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MULTIPRODUCER_UNBOUNDED_TAGGED</span></code></p></td>
+<td><p>Zero or positive</p></td>
+<td><p>Multiple producers with tag replacement; positive capacity adds blocking.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MULTIPRODUCER_BOUNDED_DISCARD_OLDEST</span></code></p></td>
+<td><p>Positive</p></td>
+<td><p>On overflow, remove the oldest pending entry and accept the new entry.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MULTIPRODUCER_BOUNDED_DISCARD_NEWEST</span></code></p></td>
+<td><p>Positive</p></td>
+<td><p>On overflow, discard the incoming entry and keep the existing entries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MULTIPRODUCER_BOUNDED_TAGGED_DISCARD_OLDEST</span></code></p></td>
+<td><p>Positive</p></td>
+<td><p>Replace a matching pending tag; otherwise discard the oldest entry if full.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MULTIPRODUCER_BOUNDED_TAGGED_DISCARD_NEWEST</span></code></p></td>
+<td><p>Positive</p></td>
+<td><p>Replace a matching pending tag; otherwise discard the incoming entry if full.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Despite the first three enum names, a positive <code class="docutils literal notranslate"><span class="pre">Capacity</span></code> selects a
+bounded blocking queue. Pass <code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_UNBOUNDED</span></code> (zero) for
+unbounded behavior. Do not pass a negative capacity.</p>
+<p>For a bounded blocking queue, <code class="docutils literal notranslate"><span class="pre">TimeoutMs</span></code> in the posting call controls
+the wait for room. Zero requests an immediate attempt. A timeout returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code> and leaves the message owned by the
+caller. Retry it or call <code class="docutils literal notranslate"><span class="pre">LmqDestroyUnpostedMessage()</span></code>. The message has
+already been sealed by the posting attempt; do not modify its frames. When
+another thread closes the channel during the wait, the post returns
+<code class="docutils literal notranslate"><span class="pre">E_UNEXPECTED</span></code> and the caller still owns the message.</p>
+<p>An unbounded queue has no configured entry limit. It still consumes memory
+and can fail when resources are exhausted. It is suitable only when the
+application controls its backlog or accepts that memory exposure.</p>
+<p>Discarding queues do not wait for capacity. Use a zero posting timeout. A
+successful post consumes the message, also when a discard policy removes
+it. The post does not report whether this message will reach a peer. Do
+not destroy or post again a message after its handle was cleared. The queue
+releases the discarded message (the oldest one, or the one posted) inside
+the posting call. The release callbacks of its external frames run on the
+posting thread before the post returns.</p>
+<pre  class="mermaid">
+        flowchart TB
+    A[&quot;Full queue: A, B&lt;br/&gt;Incoming: C&quot;] --&gt; B[&quot;Blocking&lt;br/&gt;Wait for room or return timeout&quot;]
+    A --&gt; C[&quot;Discard oldest&lt;br/&gt;Keep B, C&quot;]
+    A --&gt; D[&quot;Discard newest&lt;br/&gt;Keep A, B&quot;]
+    </pre><p>The <code class="docutils literal notranslate"><span class="pre">QueuePolicies</span></code> sample holds sending at a local barrier so the
+backlog is controlled. It verifies blocking timeouts and both discard
+policies, including their tagged forms. It uses <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> and needs no
+elevation or network configuration.</p>
+</section>
+<section id="tags-last-pending-value-per-key">
+<span id="queue-tags"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">Tags: Last Pending Value per Key</a><a class="headerlink" href="#tags-last-pending-value-per-key" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqPostMessageWithTag()</span></code> adds a local <code class="docutils literal notranslate"><span class="pre">LONG_PTR</span></code> tag when posting to
+a tagged queue. A nonzero tag replaces the still-pending entry with the
+same tag in that <strong>same queue</strong>. The new entry goes to the tail. Zero means
+no tag: entries posted with zero do not replace each other. The queue
+releases the replaced entry inside the posting call, like a discarded entry.</p>
+<p>The useful rule is <strong>last pending message counts</strong>. A tag cannot recall a
+message that has left the queue, retract a delivered message, or change a
+peer’s state. Tags from different queues do not interact. The tag is not
+transmitted; put the topic or object identifier in the message if peers
+need it.</p>
+<pre  class="mermaid">
+        flowchart LR
+    P[&quot;Posts&lt;br/&gt;Topic A: revision 1&lt;br/&gt;Topic B: revision 1&lt;br/&gt;Topic A: revision 2&quot;]
+    Q[&quot;Pending tagged queue&lt;br/&gt;Topic B: revision 1&lt;br/&gt;Topic A: revision 2&quot;]
+    R[&quot;Peer&lt;br/&gt;Topic ID and revision are message data&quot;]
+    P --&gt;|&quot;Tag A replaces pending Tag A&quot;| Q
+    Q --&gt;|&quot;Send when serviced&quot;| R
+    </pre><p>Replacement is appropriate for absolute current state: a price, a viewer
+position, a target setpoint, or a worker’s current status. It is generally
+inappropriate for trades, relative movements, increments, audit records,
+or commands that must each execute. Removing an intermediate update must
+leave the remaining update meaningful on its own.</p>
+<p>In the bounded <strong>blocking</strong> tagged variant, a post must first get room. As
+a result, a full queue can time out even when a matching tag is pending. In
+a bounded <strong>discarding</strong> tagged queue, a matching pending tag is replaced
+even when the queue is full. If there is no match, the configured overflow
+policy applies. Give the queue capacity for the active tags and for the
+untagged entries. Tags do not create a slot for every possible topic.</p>
+<p>Use stable, nonzero identifiers that fit <code class="docutils literal notranslate"><span class="pre">LONG_PTR</span></code>. Do not use a truncated
+hash as an identity unless the application resolves collisions. With
+concurrent writers, local posting order does not necessarily match a
+source’s revision order. Coordinate updates or reject stale revisions
+before posting where required.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TaggedTopics</span></code> is a runnable example. It puts the topic ID and the
+revision in message frames. It replaces several pending updates for each
+topic, and keeps two untagged events in the same bounded queue. Its local
+barrier makes the replacement observable without a dependency on thread
+timing.</p>
+</section>
+<section id="current-prices-over-pub-sub">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Current Prices over Pub/Sub</a><a class="headerlink" href="#current-prices-over-pub-sub" title="Link to this heading"></a></h2>
+<p>A publisher can use an instrument’s topic ID as its local queue tag. Put
+the topic in frame 0 and an absolute value plus revision in later frames.
+Subscribers filter frame 0 and retain the newest applicable revision.
+Use MUDP or PGM for multicast distribution as described in <a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a>.</p>
+<pre  class="mermaid">
+        flowchart LR
+    S[&quot;Price sources&quot;] --&gt; Q[&quot;Publisher's tagged send queue&lt;br/&gt;Pending current value per instrument&quot;]
+    Q --&gt; M[&quot;MUDP or PGM feed&lt;br/&gt;Topic frame + value + revision&quot;]
+    M --&gt; A[&quot;Terminal A&lt;br/&gt;Filter topics; keep current revision&quot;]
+    M --&gt; B[&quot;Terminal B&lt;br/&gt;Filter topics; keep current revision&quot;]
+    M --&gt; C[&quot;Risk engine&lt;br/&gt;Filter topics; check freshness&quot;]
+    X[&quot;Application snapshot / recovery service&quot;] -.-&gt; A
+    X -.-&gt; C
+    </pre><p>Coalescing reduces obsolete pending updates at the publisher. It does not
+provide a retained-topic store, a snapshot for late joiners, or per-topic
+replay. Keep trade and order events on an event-preserving path. Define
+freshness checks and a snapshot/recovery protocol when a missed update
+would leave a subscriber with stale state. PGM packet repair does not
+recover an update deliberately replaced before it was transmitted.</p>
+<p>Receive queues do not have tagged variants. A subscriber that needs one
+current value per topic can maintain an application map or cache after
+filtering. Do not describe send-queue tags as a wire-level subscription or
+receive-side replacement service.</p>
+</section>
+<section id="queue-priorities">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Queue Priorities</a><a class="headerlink" href="#queue-priorities" title="Link to this heading"></a></h2>
+<p>Priorities are relative to other send queues on the same channel. The
+levels, from highest to lowest, use the <code class="docutils literal notranslate"><span class="pre">LMQ_SENDQUEUEPRIORITY_</span></code> prefix:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">TIME_CRITICAL</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HIGHEST</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ABOVE_NORMAL</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NORMAL</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BELOW_NORMAL</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LOWEST</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IDLE</span></code></p></li>
+</ul>
+<p>Start with <code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>. Use higher levels for traffic that should receive
+more service than other queues. Reserve <code class="docutils literal notranslate"><span class="pre">TIME_CRITICAL</span></code> for rare,
+important traffic; sustained use can delay the other queues and reduce
+overall throughput. <code class="docutils literal notranslate"><span class="pre">IDLE</span></code> is serviced only when other work is absent
+and can starve under sustained traffic.</p>
+<p>Queue priority controls the relative service of local send queues.
+An in-progress send finishes before the scheduler selects more work, and
+transport backpressure applies to all queues on that channel. Consumer
+scheduling and network conditions also affect when a peer acts on a message.</p>
+<p>For example, use a bounded command queue at <code class="docutils literal notranslate"><span class="pre">ABOVE_NORMAL</span></code>, a tagged
+state queue at <code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>, and a discarding diagnostic queue at
+<code class="docutils literal notranslate"><span class="pre">BELOW_NORMAL</span></code>. Confirm that the command volume and diagnostic losses
+fit the application requirements. Do not put commands in a discarding
+queue when each command must be preserved.</p>
+</section>
+<section id="one-receive-queue-one-or-several-consumers">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">One Receive Queue, One or Several Consumers</a><a class="headerlink" href="#one-receive-queue-one-or-several-consumers" title="Link to this heading"></a></h2>
+<p>For a receiving 1:1 or n:1 message endpoint, select the receive queue in
+<code class="docutils literal notranslate"><span class="pre">LmqOpenChannel()</span></code>. Its producer side is supplied by receiving transports;
+the application selects how many consumer threads can call receive.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_</span></code> suffix</p></th>
+<th class="head"><p>Application behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MONOCONSUMER_UNBOUNDED</span></code></p></td>
+<td><p>One consumer; pass zero capacity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MULTICONSUMER_UNBOUNDED</span></code></p></td>
+<td><p>Multiple consumers share the queue; pass zero capacity.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MULTICONSUMER_BOUNDED_DISCARD_OLDEST</span></code></p></td>
+<td><p>Positive capacity; favor more recent arrivals when full.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MULTICONSUMER_BOUNDED_DISCARD_NEWEST</span></code></p></td>
+<td><p>Positive capacity; preserve queued arrivals when full.</p></td>
+</tr>
+</tbody>
+</table>
+<p>A shared multiple-consumer queue assigns each message to one consumer. Processing can complete
+out of order. Use application sequencing if completion order matters.
+<code class="docutils literal notranslate"><span class="pre">ReceiveWorkers</span></code> demonstrates two consumers, per-task validation, and
+ordered stop markers. The work split can vary between runs. See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>.</p>
+<p>Unbounded receive queues require zero capacity. Bounded receive queues use
+one of the discard policies listed above.</p>
+<pre  class="mermaid">
+        flowchart LR
+    T1[&quot;Receiving transport A&quot;] --&gt; Q[&quot;One application receive queue&quot;]
+    T2[&quot;Receiving transport B&lt;br/&gt;n:1 endpoint&quot;] --&gt; Q
+    Q --&gt; W1[&quot;Consumer A&quot;]
+    Q --&gt; W2[&quot;Consumer B&lt;br/&gt;Multiple-consumer policy&quot;]
+    </pre><p>Pass <code class="docutils literal notranslate"><span class="pre">NA</span></code> and zero capacity when the channel has no application receive
+queue. Forwarding and raw channel rules are in <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a>.
+Dispose every received message with <code class="docutils literal notranslate"><span class="pre">LmqDisposeReceivedMessage()</span></code>.
+Do not use <code class="docutils literal notranslate"><span class="pre">LmqDestroyUnpostedMessage()</span></code> for a received message.
+A received message stays valid after the channel is closed, opened again,
+or destroyed. A worker can dispose of it at any later time, on any thread.</p>
+</section>
+<section id="budgeting-queue-memory">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Budgeting Queue Memory</a><a class="headerlink" href="#budgeting-queue-memory" title="Link to this heading"></a></h2>
+<p>Account for payload sizes as well as entry counts. Also account for
+messages being built, message references, external frame data, transport
+buffers, received messages held by application workers, and other queues.
+An entry limit bounds only that queue’s pending entries.</p>
+<p>A slow or absent peer can create backlog. Decide which data to preserve,
+which data can be replaced, which data can be discarded, and when to stop
+producers. Size the queue for a bounded burst that the application can
+process. Set a separate policy for sustained overload. Use sequence
+and revision fields to distinguish intended coalescing from missing data.</p>
+<p>A successful post clears the caller’s handle and transfers ownership.
+Use application acknowledgments and storage when peer confirmation or durable
+records are required. A failed post retains ownership. External-frame callbacks must respect their own
+data-lifetime contract even when a queue replaces or discards the message.
+See <a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a> for those contracts.</p>
+</section>
+<section id="combine-queues-with-barriers">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Combine Queues with Barriers</a><a class="headerlink" href="#combine-queues-with-barriers" title="Link to this heading"></a></h2>
+<p>Barriers are local queue entries. A signal-and-wait barrier can announce a
+phase boundary and pause local message sending from <strong>all send queues</strong> on
+that channel. Use it to stage simulation work, to coordinate a viewer
+update, or to pause new jobs when a controller changes the configuration.</p>
+<p>Keep barriers and must-preserve control entries on a nondiscarding queue.
+Use no tag for a barrier unless replacement is deliberate. A barrier in
+a discarding queue can itself be discarded. A barrier that a queue replaces
+or discards is released without being executed: no signal, no wait, and no
+callback. A wait timeout resumes sending.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BarrierPhases</span></code> demonstrates a reached event, a finite wait, and release
+of two send queues. It posts the next phase only after local approval and
+checks that the other queue is paused too. See <a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a> for remote
+acknowledgments, independent control paths, shutdown, and callback caveats.</p>
+</section>
+<section id="patterns-to-adapt">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Patterns to Adapt</a><a class="headerlink" href="#patterns-to-adapt" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 42.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Workload</p></th>
+<th class="head"><p>Queue choice</p></th>
+<th class="head"><p>Application responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Current prices or sensor state</p></td>
+<td><p>Tagged queue; topic or sensor ID as tag.</p></td>
+<td><p>Absolute values, revisions, freshness, and recovery.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Image viewers or robot target positions</p></td>
+<td><p>Tagged queue for each object’s latest target.</p></td>
+<td><p>Distinguish replaceable targets from required relative moves.</p></td>
+</tr>
+<tr class="row-even"><td><p>Commands to isolated VM workers</p></td>
+<td><p>Bounded blocking queue; separate tagged status and lower-priority logs.</p></td>
+<td><p>Authorization, command IDs, replies, and retry rules.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulation phases</p></td>
+<td><p>Ordered work queue with local barriers.</p></td>
+<td><p>Participant completion replies and simulation time management.</p></td>
+</tr>
+<tr class="row-even"><td><p>Diagnostics under overload</p></td>
+<td><p>Bounded discard-oldest queue at a lower priority.</p></td>
+<td><p>Decide acceptable loss and retain critical records elsewhere.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parallel application processing</p></td>
+<td><p>Multiple-consumer receive queue.</p></td>
+<td><p>Resource limits and completion ordering.</p></td>
+</tr>
+</tbody>
+</table>
+<p>These policies can be combined with framed payloads, application
+authentication, compression, caches, and storage. They are explicit
+application choices. See
+<a class="reference internal" href="supporting-features.html"><span class="doc">Supporting Features</span></a>, <a class="reference internal" href="scenarios.html"><span class="doc">Application Scenarios</span></a>, and the runnable
+<a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for examples across those API areas.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="messaging-lifecycle.html" class="btn btn-neutral float-left" title="Message Ownership, Limits, and Close" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="barriers.html" class="btn btn-neutral float-right" title="Message Barrier Workflows" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

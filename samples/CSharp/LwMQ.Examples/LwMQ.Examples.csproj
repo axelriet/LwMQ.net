@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><Platforms>x64</Platforms><IsPackable>false</IsPackable><ActiveDebugProfile>IPC Direct - 1 Sender</ActiveDebugProfile></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../../projections/CSharp/src/LwMQ/LwMQ.csproj" /></ItemGroup>
+</Project>

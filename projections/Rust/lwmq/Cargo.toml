@@ -1,0 +1,28 @@
+[package]
+name = "lwmq"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+description = "Rust interfaces for LwMQ messaging, caching, storage, and utilities"
+
+[dependencies]
+lwmq-sys = { path = "../lwmq-sys", version = "0.1.0", default-features = false }
+
+[features]
+default = ["hash", "cache", "storage", "compression", "files", "time", "messaging", "locator"]
+hash = ["lwmq-sys/hash"]
+cache = ["hash", "lwmq-sys/cache"]
+storage = ["hash", "lwmq-sys/storage"]
+compression = ["lwmq-sys/compression"]
+files = ["hash", "lwmq-sys/files"]
+time = ["lwmq-sys/time"]
+messaging = ["lwmq-sys/messaging"]
+locator = ["lwmq-sys/locator"]
+runtime-tests = []
+
+[lints]
+workspace = true

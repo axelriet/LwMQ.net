@@ -1,0 +1,387 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locator and Routing &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Locator Wire Contracts" href="locator-wire.html" />
+    <link rel="prev" title="LwMQ Messaging API" href="messaging.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Locator and Routing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#lifetime-and-concurrency">Lifetime and concurrency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connections">Connections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#service-records">Service records</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#queries-and-change-notification">Queries and change notification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#directed-links">Directed links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#route-resolution-and-inspection">Route resolution and inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#monikers-messages-and-raw-buffers">Monikers, messages, and raw buffers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#api-conventions">API Conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ API Reference</a></li>
+      <li class="breadcrumb-item active">Locator and Routing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/locator.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="locator-and-routing">
+<h1>Locator and Routing<a class="headerlink" href="#locator-and-routing" title="Link to this heading"></a></h1>
+<p>Include <code class="docutils literal notranslate"><span class="pre">api-lwmq-locator.h</span></code> and link <code class="docutils literal notranslate"><span class="pre">api-lwmq-locator-1-0.lib</span></code>.
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-routing.h</span></code> defines the shared route records. The client DLL uses
+local authenticated Windows RPC. A running <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code> supplies the
+directory. See <a class="reference internal" href="../guide/locator.html"><span class="doc">Service Discovery and Routing</span></a> for deployment and
+<a class="reference internal" href="locator-wire.html"><span class="doc">Locator Wire Contracts</span></a> for the interoperable byte layouts.</p>
+<section id="lifetime-and-concurrency">
+<h2>Lifetime and concurrency<a class="headerlink" href="#lifetime-and-concurrency" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR</span></code> owns one client connection and its registrations. Each
+connection serializes its calls. Closing the connection or ending its client
+process withdraws its services and links. Complete active calls before
+closing the connection. Use a separate connection for a concurrent change
+wait. Query and route handles own snapshots and can outlive the connection.
+Complete all uses of those handles before closing them.</p>
+<p>Close functions accept a pointer to the handle, release its resources, and
+set it to null. A null handle value is accepted. <code class="docutils literal notranslate"><span class="pre">LmqLocatorClose</span></code>
+releases the connection and sets the handle to null. It then returns the
+result of the server notification. Do not close the handle again after a
+failed return. Return values are <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code>: use <code class="docutils literal notranslate"><span class="pre">SUCCEEDED</span></code> and
+<code class="docutils literal notranslate"><span class="pre">FAILED</span></code>. <code class="docutils literal notranslate"><span class="pre">LmqRouteGetNextHop</span></code> returns the success value <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code>
+for the destination.</p>
+</section>
+<section id="connections">
+<h2>Connections<a class="headerlink" href="#connections" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorConnect</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Endpoint</span><span class="p">,</span><span class="w"> </span><span class="n">UINT32</span><span class="w"> </span><span class="n">TimeoutMs</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_LOCATOR</span><span class="o">*</span><span class="w"> </span><span class="n">Locator</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorConnectEx</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Endpoint</span><span class="p">,</span><span class="w"> </span><span class="n">UINT32</span><span class="w"> </span><span class="n">TimeoutMs</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">PSID</span><span class="w"> </span><span class="n">ExpectedServerSid</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_LOCATOR</span><span class="o">*</span><span class="w"> </span><span class="n">Locator</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorConnectNamespace</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Endpoint</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">NamespaceId</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">UINT32</span><span class="w"> </span><span class="n">TimeoutMs</span><span class="p">,</span><span class="w"> </span><span class="n">PSID</span><span class="w"> </span><span class="n">ExpectedServerSid</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">LMQ_LOCATOR</span><span class="o">*</span><span class="w"> </span><span class="n">Locator</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorClose</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="o">*</span><span class="w"> </span><span class="n">Locator</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorGetNodeInfo</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">LMQ_LOCATOR_NODE_INFO</span><span class="o">*</span><span class="w"> </span><span class="n">NodeInfo</span><span class="p">,</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">NamespaceId</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> is a local RPC endpoint name. Null selects <code class="docutils literal notranslate"><span class="pre">LwMQ.Locator</span></code>.
+The host accepts names of up to 53 ASCII letters, digits, dots, underscores,
+and hyphens. <code class="docutils literal notranslate"><span class="pre">TimeoutMs</span></code> bounds each RPC call; zero selects 30,000 ms.
+<code class="docutils literal notranslate"><span class="pre">Connect</span></code> accepts the calling process’s account or LocalSystem as the
+server identity. <code class="docutils literal notranslate"><span class="pre">ConnectEx</span></code> accepts an explicit expected account or
+service SID; the function copies it. Passing a null SID selects the default
+policy. Successful calls return an owned connection handle.</p>
+<p>A locator serves 4,096 connections, with 256 reserved for accounts with
+locator administration rights: the locator account, LocalSystem, and enabled
+Administrators. An account without these rights can hold 256 connections,
+256 registered service instances across those connections, and 64 active
+change-wait calls. Administrative callers use the host-wide limits. A call above a
+limit returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_ENOUGH_QUOTA)</span></code>.</p>
+<p>A namespace GUID identifies one mesh and its directory of services, nodes,
+and links. Each connection uses one namespace. Registrations, queries,
+route resolution, links, and change waits on a connection apply to that
+namespace. The locator looks up a service GUID in the namespace of the
+connection. <code class="docutils literal notranslate"><span class="pre">ConnectNamespace</span></code> selects a namespace that the locator
+serves. A null <code class="docutils literal notranslate"><span class="pre">NamespaceId</span></code> or <code class="docutils literal notranslate"><span class="pre">GUID_NULL</span></code> selects the first namespace
+of the locator, as <code class="docutils literal notranslate"><span class="pre">Connect</span></code> and <code class="docutils literal notranslate"><span class="pre">ConnectEx</span></code> do. A namespace that the
+locator does not serve returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code>. Use
+one connection for each namespace.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GetNodeInfo</span></code> returns the local node GUID, current incarnation GUID, durable
+epoch, local revision, silence age, and service/link counts. <code class="docutils literal notranslate"><span class="pre">NamespaceId</span></code>
+is optional and receives the namespace GUID of the connection. Keep the node identity file across restarts. Use a distinct identity
+for each running locator.</p>
+</section>
+<section id="service-records">
+<h2>Service records<a class="headerlink" href="#service-records" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_SERVICE_INFO</span></code> contains:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ServiceId</span></code>: nonzero GUID for the service type.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InstanceId</span></code>: nonzero GUID for this running instance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HostingNodeId</span></code>: hosting locator node; zero selects the local node on input.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PublisherNodeId</span></code>, <code class="docutils literal notranslate"><span class="pre">RegistrationId</span></code>, and <code class="docutils literal notranslate"><span class="pre">Revision</span></code>: assigned by the locator.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">State</span></code>: nonzero bit mask. Supplied bits are <code class="docutils literal notranslate"><span class="pre">READY</span></code> (1), <code class="docutils literal notranslate"><span class="pre">DRAINING</span></code> (2),
+and <code class="docutils literal notranslate"><span class="pre">STOPPED</span></code> (4), each with the <code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_STATE_</span></code> prefix. Other bits
+are invalid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Load</span></code>: application-reported unsigned load. Lower values have preference
+when route costs are equal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaximumPayloadBytes</span></code>: positive maximum complete routed payload accepted
+by the instance, including the route envelope and application data. Zero
+on registration or update selects 65,536 bytes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PublisherFlags</span></code>: zero on input. The locator sets
+<code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_PUBLISHER_TRUSTED</span></code> (0x00000001) for an instance that an
+account with locator administration rights registered. It also sets the
+flag for an account that the publisher policy of the service names. When
+a service has both kinds of instances, route resolution uses the
+instances with the flag.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ApplicationFlags</span></code>: application-defined 64-bit value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Endpoint</span></code>: nonempty, terminated UTF-16 application endpoint or connection
+moniker; capacity 512 code units, including the terminator.</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorRegisterService</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span>
+<span class="w">                                 </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_LOCATOR_SERVICE_INFO</span><span class="o">*</span><span class="w"> </span><span class="n">Service</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">RegistrationId</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorUpdateService</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">RegistrationId</span><span class="p">,</span>
+<span class="w">                               </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_LOCATOR_SERVICE_INFO</span><span class="o">*</span><span class="w"> </span><span class="n">Service</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorUnregisterService</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span>
+<span class="w">                                   </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">RegistrationId</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Register after the application endpoint is ready. The locator copies the
+record and returns its registration GUID. The connection owns the
+registration. Update identifies an existing registration owned by that
+connection; the service and instance GUIDs retain their identities. Publish
+changes in endpoint, state, load, payload capacity, or application flags through
+this operation. Unregister withdraws the specified registration. Registration
+of a service and instance GUID pair that this locator already publishes
+returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_ALREADY_EXISTS)</span></code>.</p>
+<p>An ordinary authenticated caller can publish services on its local node.
+Publishing for another hosting node requires the locator’s owning account,
+LocalSystem, or an enabled administrator token. Proxy registrations follow
+the publisher connection’s lifetime. A remote hosting node must be live for
+its service to appear in an eligible query or route.</p>
+</section>
+<section id="queries-and-change-notification">
+<h2>Queries and change notification<a class="headerlink" href="#queries-and-change-notification" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorQueryServices</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">ServiceId</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">ULONG</span><span class="w"> </span><span class="n">RequiredState</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_LOCATOR_QUERY</span><span class="o">*</span><span class="w"> </span><span class="n">Query</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorGetQueryCount</span><span class="p">(</span><span class="n">LMQ_LOCATOR_QUERY</span><span class="w"> </span><span class="n">Query</span><span class="p">,</span><span class="w"> </span><span class="n">ULONG</span><span class="o">*</span><span class="w"> </span><span class="n">Count</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorGetQueryService</span><span class="p">(</span><span class="n">LMQ_LOCATOR_QUERY</span><span class="w"> </span><span class="n">Query</span><span class="p">,</span><span class="w"> </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Index</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">LMQ_LOCATOR_SERVICE_INFO</span><span class="o">*</span><span class="w"> </span><span class="n">Service</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorCloseQuery</span><span class="p">(</span><span class="n">LMQ_LOCATOR_QUERY</span><span class="o">*</span><span class="w"> </span><span class="n">Query</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorGetGeneration</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64</span><span class="o">*</span><span class="w"> </span><span class="n">Generation</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorWaitForChange</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64</span><span class="w"> </span><span class="n">PreviousGeneration</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">UINT32</span><span class="w"> </span><span class="n">TimeoutMs</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64</span><span class="o">*</span><span class="w"> </span><span class="n">Generation</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A null <code class="docutils literal notranslate"><span class="pre">ServiceId</span></code> selects all services. A nonzero <code class="docutils literal notranslate"><span class="pre">RequiredState</span></code> mask
+selects records with at least one matching bit; zero accepts every advertised
+state. Successful empty queries have zero entries. <code class="docutils literal notranslate"><span class="pre">GetQueryService</span></code> copies
+one entry by zero-based index; an index at or beyond the count returns
+<code class="docutils literal notranslate"><span class="pre">E_BOUNDS</span></code>. Publisher and registration GUIDs identify each advertisement;
+applications can group records by service and instance GUID.</p>
+<p>The generation identifies changes in the local directory. Capture it before
+querying, then wait on that value to avoid losing a change between a query
+and a wait. A successful wait returns a changed generation. An unchanged
+generation returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code>. Zero timeout polls;
+<code class="docutils literal notranslate"><span class="pre">INFINITE</span></code> waits until a change or an RPC/server failure. Compact heartbeat
+renewal preserves the directory generation.</p>
+</section>
+<section id="directed-links">
+<h2>Directed links<a class="headerlink" href="#directed-links" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorRegisterLink</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_LOCATOR_LINK_INFO</span><span class="o">*</span><span class="w"> </span><span class="n">Link</span><span class="p">,</span>
+<span class="w">                              </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">RegistrationId</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorUnregisterLink</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span>
+<span class="w">                                </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">RegistrationId</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The locator owner, LocalSystem, and enabled administrator tokens can manage
+links. A connection owns its links. <code class="docutils literal notranslate"><span class="pre">LinkId</span></code> identifies an egress mapping
+at <code class="docutils literal notranslate"><span class="pre">SourceNodeId</span></code>; a zero source selects the local node. An explicit
+source must identify that same local node.
+<code class="docutils literal notranslate"><span class="pre">DestinationNodeId</span></code> identifies a different node. <code class="docutils literal notranslate"><span class="pre">Generation</span></code> is positive
+and must increase when the link configuration changes. <code class="docutils literal notranslate"><span class="pre">Cost</span></code> is in
+1..1,000,000. <code class="docutils literal notranslate"><span class="pre">MaximumPayloadBytes</span></code> is positive. <code class="docutils literal notranslate"><span class="pre">Reserved</span></code> is zero.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Flags</span></code> combines <code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_LINK_SEND</span></code> (1), <code class="docutils literal notranslate"><span class="pre">RECEIVE</span></code> (2),
+<code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code> (4), and <code class="docutils literal notranslate"><span class="pre">AUTHENTICATED</span></code> (8). A forward edge requires <code class="docutils literal notranslate"><span class="pre">SEND</span></code>.
+Advertise a reverse edge to describe reverse reachability, including for a
+duplex transport. Applications report capabilities that their configured
+data transports and forwarding policy provide.</p>
+</section>
+<section id="route-resolution-and-inspection">
+<h2>Route resolution and inspection<a class="headerlink" href="#route-resolution-and-inspection" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqLocatorResolveRoute</span><span class="p">(</span><span class="n">LMQ_LOCATOR</span><span class="w"> </span><span class="n">Locator</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">ServiceId</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">InstanceId</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_LOCATOR_ROUTE_OPTIONS</span><span class="o">*</span><span class="w"> </span><span class="n">Options</span><span class="p">,</span>
+<span class="w">                              </span><span class="n">LMQ_ROUTE</span><span class="o">*</span><span class="w"> </span><span class="n">Route</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteGetInfo</span><span class="p">(</span><span class="n">LMQ_ROUTE</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_ROUTE_INFO</span><span class="o">*</span><span class="w"> </span><span class="n">Info</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteGetHop</span><span class="p">(</span><span class="n">LMQ_ROUTE</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span><span class="w"> </span><span class="n">BOOL</span><span class="w"> </span><span class="n">ReplyPath</span><span class="p">,</span><span class="w"> </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Index</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">LMQ_ROUTE_HOP</span><span class="o">*</span><span class="w"> </span><span class="n">Hop</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteGetNextHop</span><span class="p">(</span><span class="n">LMQ_ROUTE</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">NodeId</span><span class="p">,</span><span class="w"> </span><span class="n">BOOL</span><span class="w"> </span><span class="n">ReplyPath</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">LMQ_ROUTE_HOP</span><span class="o">*</span><span class="w"> </span><span class="n">Hop</span><span class="p">,</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">NextNodeId</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteClose</span><span class="p">(</span><span class="n">LMQ_ROUTE</span><span class="o">*</span><span class="w"> </span><span class="n">Route</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ServiceId</span></code> identifies the destination service. A null <code class="docutils literal notranslate"><span class="pre">InstanceId</span></code> lets
+the locator select an instance. Null <code class="docutils literal notranslate"><span class="pre">Options</span></code> selects READY instances
+and a forward route. Otherwise set <code class="docutils literal notranslate"><span class="pre">Options.Size</span></code> to its structure size,
+<code class="docutils literal notranslate"><span class="pre">RequiredState</span></code> to the desired state mask, and <code class="docutils literal notranslate"><span class="pre">MinimumPayloadBytes</span></code> to
+the required complete routed payload size. A different <code class="docutils literal notranslate"><span class="pre">Size</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. Zero state mask accepts every advertised state. Supported
+option flags are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_ROUTE_REQUIRE_REPLY</span></code>: resolve a reverse path to the local
+READY instance named by <code class="docutils literal notranslate"><span class="pre">ReplyServiceId</span></code> and <code class="docutils literal notranslate"><span class="pre">ReplyInstanceId</span></code>. Register
+that instance through this locator with the local node as its host.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_ROUTE_REQUIRE_RELIABLE</span></code>: require the reported reliable
+capability on each selected edge.</p></li>
+</ul>
+<p>The locator considers directed links, live nodes, payload limits, combined
+forward/reply cost, reported load, and GUIDs. Each path has up to 32 node
+records. A local destination has one terminal record. An unknown service, an
+unknown instance, an instance on a node that is not live, or an unavailable
+path returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NETWORK_UNREACHABLE)</span></code>. A missing
+required local reply service returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Info</span></code> identifies the endpoints, reply service, flags, hop counts, and
+complete payload limits. <code class="docutils literal notranslate"><span class="pre">GetHop</span></code> copies a zero-based record from the
+forward or reply path; an index at or beyond the hop count returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NO_MORE_ITEMS)</span></code>. Each record includes node
+identity, incarnation, epoch, outgoing link GUID, link generation,
+capabilities, and payload limit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GetNextHop</span></code> locates <code class="docutils literal notranslate"><span class="pre">NodeId</span></code> in the selected path and returns that
+record plus the next node GUID. At the terminal node it returns <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code>
+and a null next-node GUID. An absent node returns <code class="docutils literal notranslate"><span class="pre">ERROR_NOT_FOUND</span></code> as an
+HRESULT. A router checks identity and link generation against its active
+configuration before sending. Resolve again after a path becomes unusable.</p>
+</section>
+<section id="monikers-messages-and-raw-buffers">
+<h2>Monikers, messages, and raw buffers<a class="headerlink" href="#monikers-messages-and-raw-buffers" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteFormatMoniker</span><span class="p">(</span><span class="n">LMQ_ROUTE</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span><span class="w"> </span><span class="n">PWSTR</span><span class="w"> </span><span class="n">Buffer</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">BufferCch</span><span class="p">,</span><span class="w"> </span><span class="n">SIZE_T</span><span class="o">*</span><span class="w"> </span><span class="n">RequiredCch</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteParseMoniker</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Moniker</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_ROUTE</span><span class="o">*</span><span class="w"> </span><span class="n">Route</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteWriteEnvelope</span><span class="p">(</span><span class="n">LMQ_ROUTE</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span><span class="w"> </span><span class="n">BOOL</span><span class="w"> </span><span class="n">ReplyPath</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">MessageId</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">CorrelationId</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="p">,</span><span class="w"> </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Capacity</span><span class="p">,</span><span class="w"> </span><span class="n">ULONG</span><span class="o">*</span><span class="w"> </span><span class="n">RequiredBytes</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqRouteParseEnvelope</span><span class="p">(</span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="p">,</span><span class="w"> </span><span class="n">ULONG</span><span class="w"> </span><span class="n">BufferSize</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_ROUTE</span><span class="o">*</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">BOOL</span><span class="o">*</span><span class="w"> </span><span class="n">ReplyPath</span><span class="p">,</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">MessageId</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">CorrelationId</span><span class="p">,</span><span class="w"> </span><span class="n">ULONG</span><span class="o">*</span><span class="w"> </span><span class="n">PayloadOffset</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqCreateRoutedMessage</span><span class="p">(</span><span class="n">LMQ_ROUTE</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span><span class="w"> </span><span class="n">BOOL</span><span class="w"> </span><span class="n">ReplyPath</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">const</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">CorrelationId</span><span class="p">,</span><span class="w"> </span><span class="n">USHORT</span><span class="w"> </span><span class="n">FrameCountHint</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">LMQ_MESSAGE</span><span class="o">*</span><span class="w"> </span><span class="n">Message</span><span class="p">);</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="nf">LmqGetMessageRoute</span><span class="p">(</span><span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_ROUTE</span><span class="o">*</span><span class="w"> </span><span class="n">Route</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">BOOL</span><span class="o">*</span><span class="w"> </span><span class="n">ReplyPath</span><span class="p">,</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">MessageId</span><span class="p">,</span><span class="w"> </span><span class="n">GUID</span><span class="o">*</span><span class="w"> </span><span class="n">CorrelationId</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Formatting with a null buffer and zero capacity returns the required size
+successfully. <code class="docutils literal notranslate"><span class="pre">RequiredCch</span></code> includes the string terminator. Envelope sizes
+are in bytes. Short supplied buffers return an insufficient-buffer HRESULT.
+The caller retains the supplied storage. Parse functions copy validated
+routes into owned handles.</p>
+<p>An envelope contains a complete route, message GUID, correlation GUID, and
+direction. A null <code class="docutils literal notranslate"><span class="pre">MessageId</span></code> generates a GUID when the envelope is written.
+A null correlation GUID selects zero. Raw payload starts at <code class="docutils literal notranslate"><span class="pre">PayloadOffset</span></code>
+or the size returned by <code class="docutils literal notranslate"><span class="pre">WriteEnvelope</span></code>. Optional parse outputs can be null;
+the route and payload-offset outputs are required.</p>
+<p>Initialize messaging before using the message helpers. <code class="docutils literal notranslate"><span class="pre">FrameCountHint</span></code>
+counts application frames. <code class="docutils literal notranslate"><span class="pre">CreateRoutedMessage</span></code> adds an owned routing
+envelope as frame zero; append application frames and post through a send
+queue. Follow the normal message ownership rules. <code class="docutils literal notranslate"><span class="pre">GetMessageRoute</span></code> copies
+the route from frame zero. Select <code class="docutils literal notranslate"><span class="pre">ReplyPath</span></code> and use the request’s message
+GUID as the correlation GUID when constructing a reply. Reply direction
+requires a route with a reply path; <code class="docutils literal notranslate"><span class="pre">WriteEnvelope</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CreateRoutedMessage</span></code> return <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code> for a
+route without one.</p>
+<p>An application router maps link GUIDs to data egress transports and forwards
+the envelope with its payload. Mesh peer options configure directory
+replication. See <a class="reference internal" href="../guide/locator.html"><span class="doc">Service Discovery and Routing</span></a> for router responsibilities and
+<a class="reference internal" href="locator-wire.html"><span class="doc">Locator Wire Contracts</span></a> for frame and raw-buffer encoding.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="messaging.html" class="btn btn-neutral float-left" title="LwMQ Messaging API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="locator-wire.html" class="btn btn-neutral float-right" title="Locator Wire Contracts" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

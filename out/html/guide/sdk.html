@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -28,8 +29,8 @@
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="LwMQ SDK Samples" href="samples.html" />
-    <link rel="prev" title="Runtime Requirements" href="requirements.html" /> 
+    <link rel="next" title="Coding with LwMQ and an AI Assistant" href="coding-assistants.html" />
+    <link rel="prev" title="Cleaning Up and Hashing Files" href="tutorial-files.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,14 +56,23 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ SDK</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#installation-folder">Installation Folder</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#environment-variables">Environment Variables</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#subfolders">Subfolders</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#windows-metadata">Windows Metadata</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#running-tests">Running Tests</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#language-projections">Language Projections</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
 <li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
 </ul>
@@ -104,11 +114,11 @@
 <p>The LwMQ SDK contains the files necessary for development.</p>
 <section id="installation-folder">
 <h2>Installation Folder<a class="headerlink" href="#installation-folder" title="Link to this heading"></a></h2>
-<p>By default, the SDK install itself at <code class="docutils literal notranslate"><span class="pre">%ProgramFiles%\LwMQ.SDK</span></code></p>
+<p>By default, the SDK is installed in <code class="docutils literal notranslate"><span class="pre">%ProgramFiles%\LwMQ.SDK</span></code>.</p>
 </section>
 <section id="environment-variables">
 <h2>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
-<p>The LwMQ SDK installer creates the following environment variables:</p>
+<p>The LwMQ SDK installer creates these environment variables:</p>
 <table class="docutils align-left" style="width: 95%">
 <colgroup>
 <col style="width: 33.3%" />
@@ -132,21 +142,24 @@
 <tr class="row-odd"><td><p>LMQ_SDK_SYMBOLS</p></td>
 <td><p>Points to the debug symbols (PDB)</p></td>
 </tr>
+<tr class="row-even"><td><p>LMQ_SDK_WINMD</p></td>
+<td><p>Points to the native API Windows metadata</p></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>The SDK installer modifies the environment variables.</p>
-<p>You must restart any command prompt or Visual Studio
-instance to see the new environment variables after the
-SDK installation.</p>
-<p>The environment variables are referenced from the build
-files to find the ‘include’ and ‘lib’ subfolders.</p>
+<p>The SDK installer changes the environment variables.</p>
+<p>After the SDK installation, restart all command prompts
+and Visual Studio instances to see the new environment
+variables.</p>
+<p>The build files use the environment variables to find
+the <code class="docutils literal notranslate"><span class="pre">inc</span></code> and <code class="docutils literal notranslate"><span class="pre">lib</span></code> subfolders.</p>
 </div>
 </section>
 <section id="subfolders">
 <h2>Subfolders<a class="headerlink" href="#subfolders" title="Link to this heading"></a></h2>
-<p>The LwMQ SDK installer creates the following subfolders within the SDK root:</p>
+<p>The LwMQ SDK installer creates these subfolders in the SDK root:</p>
 <table class="docutils align-left" style="width: 95%">
 <colgroup>
 <col style="width: 33.3%" />
@@ -176,39 +189,166 @@ files to find the ‘include’ and ‘lib’ subfolders.</p>
 <tr class="row-odd"><td><p>tools</p></td>
 <td><p>Command-line test tools, and unit + scenario tests</p></td>
 </tr>
+<tr class="row-even"><td><p>winmd</p></td>
+<td><p>Windows metadata for the public native DLL APIs</p></td>
+</tr>
 </tbody>
 </table>
 </section>
+<section id="windows-metadata">
+<h2>Windows Metadata<a class="headerlink" href="#windows-metadata" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">winmd</span></code> directory is a sibling of <code class="docutils literal notranslate"><span class="pre">lib</span></code>. It contains one metadata
+file for each public API DLL, with <code class="docutils literal notranslate"><span class="pre">.winmd</span></code> in place of <code class="docutils literal notranslate"><span class="pre">.dll</span></code>, plus a
+consumer README. These files describe the native C-style APIs for binding
+generation. The locator metadata includes service discovery, route records,
+and routed message and raw-buffer helpers.</p>
+<p>Load the common types from the hashing metadata and the referenced Windows
+Win32 metadata when generating a projection. The locator metadata also
+references messaging types; supply both assemblies when generating locator
+bindings. Follow the published headers for buffer alignment, ownership, and
+callback lifetimes. Install the matching native runtime to execute the APIs.
+The metadata is part of the proprietary SDK. The open-source language
+projections have their own licenses.</p>
+</section>
 <section id="running-tests">
 <h2>Running Tests<a class="headerlink" href="#running-tests" title="Link to this heading"></a></h2>
-<p>The LwMQ SDK ships with the comprehensive unit-test suite and scenario tests
-to validate the functionality of the SDK on developer’s and build machines.</p>
-<p>Our internal test suite comprises more tests, notably long-running stress tests
-and debug-only tests that calls API functions that aren’t part of the public API.</p>
-<p>Remember to point your debugger to the SDK’s PDB folder (<code class="docutils literal notranslate"><span class="pre">%LMQ_SDK_SYMBOLS%</span></code>)
-which contains PDBs matching the redistributable binaries.</p>
-<p>You can also use our symbol server at <code class="docutils literal notranslate"><span class="pre">https://www.lwmq.net/symbols</span></code> which also
-contains symbols for the SDK tools.</p>
-<p>See the ‘tools’ subfolder for more details, in particular RunningTests.txt</p>
-<table class="docutils align-left" style="width: 95%">
-<colgroup>
-<col style="width: 33.3%" />
-<col style="width: 66.7%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>File</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>LwMQ.UnitTests.dll</p></td>
-<td><p>Unit-test suite for LwMQ (Visual Studio Test)</p></td>
-</tr>
-<tr class="row-odd"><td><p>LwMQ.ScenarioTests.exe</p></td>
-<td><p>Scenario test suite for LwMQ (GoogleTest)</p></td>
-</tr>
-</tbody>
-</table>
+<p>The SDK’s <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory includes <code class="docutils literal notranslate"><span class="pre">LmqLocator.ScenarioHost.exe</span></code> for
+multi-node locator scenarios. It simulates isolated test realms on one
+Windows instance. The production locator serves one Windows realm; its
+singleton scenario requires an idle realm and the matching runtime.</p>
+<p>The SDK includes <code class="docutils literal notranslate"><span class="pre">LwMQ.UnitTests.dll</span></code> and <code class="docutils literal notranslate"><span class="pre">LwMQ.ScenarioTests.dll</span></code> in
+its <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory. Both use the x64 Test Authoring and Execution
+Framework (TAEF). The unit suite covers individual APIs and contracts. The
+scenario suite tests the public APIs end to end. It covers message and
+raw-buffer exchange, mixed transports, switch chains and trees, idle
+receivers, bursts, buffer pressure, reconnection, and shutdown.</p>
+<section id="get-the-runner">
+<h3>Get the runner<a class="headerlink" href="#get-the-runner" title="Link to this heading"></a></h3>
+<p>Install the <a class="reference external" href="https://learn.microsoft.com/windows-hardware/drivers/download-the-wdk">Windows Driver Kit (WDK)</a>
+to obtain TAEF. The usual x64 runner location is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">C</span><span class="p">:</span>\<span class="n">Program</span> <span class="n">Files</span> <span class="p">(</span><span class="n">x86</span><span class="p">)</span>\<span class="n">Windows</span> <span class="n">Kits</span>\<span class="mi">10</span>\<span class="n">Testing</span>\<span class="n">Runtimes</span>\<span class="n">TAEF</span>\<span class="n">x64</span>\<span class="n">TE</span><span class="o">.</span><span class="n">exe</span>
+</pre></div>
+</div>
+<p>Keep the matching runtime files together, including <code class="docutils literal notranslate"><span class="pre">TE.ProcessHost.exe</span></code>
+and the framework DLLs. For a separate test machine, follow Microsoft’s
+<a class="reference external" href="https://learn.microsoft.com/windows-hardware/drivers/taef/getting-started">TAEF installation instructions</a>.
+Run <code class="docutils literal notranslate"><span class="pre">TE.exe</span></code> directly from the complete x64 runtime using the current account.
+Visual Studio Test Explorer requires a TAEF test adapter to run these DLLs.</p>
+</section>
+<section id="unattended-test-setup">
+<h3>Unattended test setup<a class="headerlink" href="#unattended-test-setup" title="Link to this heading"></a></h3>
+<p>From the SDK’s <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory, run this once in PowerShell with
+<strong>Run as administrator</strong>:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-InstallCertificate</span>
+</pre></div>
+</div>
+<p>The script saves the Windows Firewall notification flags and disables
+listen notifications for all profiles. Windows protects these machine
+settings. Packet filtering and network-access rules remain in effect.
+A managed build agent can apply the equivalent notification policy.
+Keep the printed backup path. To restore those flags, run:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Restore</span> <span class="n">-BackupFile</span> <span class="p">&lt;</span><span class="n">saved-json-path</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>Both test modules check the active firewall notification policy before
+execution. If that policy can display a prompt, module setup reports the
+required configuration. To check all enabled profiles before a build job:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Check</span>
+</pre></div>
+</div>
+<p>CRT diagnostics go to standard error and the TAEF log. Assertions and aborts
+retain their failure results. Windows error reporting uses the process’s
+noninteractive reporting mode. Configure scoped firewall access rules for
+external network peers separately.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-InstallCertificate</span></code> option creates or reuses one dedicated self-signed
+ECDSA certificate with an exportable software key in <code class="docutils literal notranslate"><span class="pre">CurrentUser\My</span></code>.
+It sets <code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_CERTIFICATE_SHA1</span></code> for that terminal and prints the
+thumbprint. For subsequent jobs, set it in the account that runs the tests:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:LWMQ_TESTS_CERTIFICATE_SHA1</span> <span class="p">=</span> <span class="s1">&#39;&lt;40-hex-digit-test-thumbprint&gt;&#39;</span>
+</pre></div>
+</div>
+<p>TLS and QUIC fixtures read the selected certificate and export in-memory
+credentials. The installed certificate and its original key stay in place.
+Keep this test certificate untrusted: the suite includes certificate-validation
+rejection tests. Use a dedicated test account and keep its certificate separate
+from production and EV signing identities.</p>
+<p>Alternatively, <code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_CREATE_CERTIFICATES=1</span></code> selects temporary
+in-memory credentials. Certificate-persistence regressions use ephemeral
+keys. Transport imports can create owned temporary software-key
+containers, and the tests also cover their cleanup. Fixture key acquisition
+uses silent mode.</p>
+</section>
+<section id="discover-and-run">
+<h3>Discover and run<a class="headerlink" href="#discover-and-run" title="Link to this heading"></a></h3>
+<p>Open 64-bit PowerShell in the <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory of the SDK. <strong>For full
+scenario coverage, use Run as administrator.</strong> <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> lists the
+protected operations and the necessary rights.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$Te</span> <span class="p">=</span> <span class="s2">&quot;${env:ProgramFiles(x86)}\Windows Kits\10\Testing\Runtimes\TAEF\x64\TE.exe&quot;</span>
+<span class="nb">Remove-Item</span> <span class="n">Env</span><span class="p">:</span><span class="n">TE_CMD</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">list</span>
+<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">list</span>
+<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">TE_CMD</span></code> can append runner options. Clearing it selects the commands as
+written. Discovery counts depend on the build: Debug builds include tests
+for Debug-only APIs. Compare the summary with discovery from the same DLL.</p>
+<p>To run selected scenarios, use a name filter:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">TE</span><span class="o">.</span><span class="n">exe</span> <span class="n">LwMQ</span><span class="o">.</span><span class="n">ScenarioTests</span><span class="o">.</span><span class="n">dll</span> <span class="o">/</span><span class="n">name</span><span class="p">:</span><span class="o">*</span><span class="n">Npipe</span><span class="o">*</span>
+</pre></div>
+</div>
+<p>To save output in a writable directory:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$Results</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:TEMP</span> <span class="p">(</span><span class="s1">&#39;LwMQ-scenarios-&#39;</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">::</span><span class="n">NewGuid</span><span class="p">().</span><span class="n">ToString</span><span class="p">(</span><span class="s1">&#39;N&#39;</span><span class="p">))</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$Results</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span> <span class="n">2</span><span class="p">&gt;&amp;</span><span class="n">1</span> <span class="p">|</span>
+    <span class="nb">Tee-Object</span> <span class="n">-FilePath</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$Results</span> <span class="s1">&#39;scenarios.log&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">/parallel</span></code> to run eligible cases concurrently. Messaging tests use
+per-test endpoints and method-level process isolation. Each peer pair shares
+its selected address, including plain and RIO transport interoperability cases.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">parallel</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">parallel</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+</pre></div>
+</div>
+<p>Read the <code class="docutils literal notranslate"><span class="pre">Total</span></code>, <code class="docutils literal notranslate"><span class="pre">Passed</span></code>, <code class="docutils literal notranslate"><span class="pre">Failed</span></code>, <code class="docutils literal notranslate"><span class="pre">Blocked</span></code>, <code class="docutils literal notranslate"><span class="pre">Not</span> <span class="pre">Run</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">Skipped</span></code> counts. Each prerequisite skip includes its reason. Install or
+configure the named prerequisite to exercise that path. For example, an
+LLDP scenario reports a skip when its separately installed driver is absent.
+The runtime and SDK installers leave LLDP driver installation to the operator.</p>
+<p>Some scenarios launch an owned peer process, stop it, and start a replacement
+to check recovery. Run the suite in a test environment and retain its logs
+when investigating a failure. See the SDK’s <code class="docutils literal notranslate"><span class="pre">RunningTests.txt</span></code> and
+Microsoft’s <a class="reference external" href="https://learn.microsoft.com/windows-hardware/drivers/taef/te-exe-command-line-parameters">TE.exe command options</a>
+for more details. Use <code class="docutils literal notranslate"><span class="pre">%LMQ_SDK_SYMBOLS%</span></code> for the matching SDK PDBs, or the
+symbol server at <code class="docutils literal notranslate"><span class="pre">https://www.lwmq.net/symbols</span></code>.</p>
+<p>QUIC certificate tests use the installed test certificate that
+<code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_CERTIFICATE_SHA1</span></code> selects, or the in-memory fixture that
+<code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_CREATE_CERTIFICATES=1</span></code> selects. Scenario tests report a skip
+when this certificate prerequisite is missing.</p>
+<p>Scenario prerequisites that are not met produce explicit skips with their
+reasons. Some unit tests also print <em>INCONCLUSIVE</em> for an unavailable live
+path. Check both test results and prerequisite messages before claiming full
+transport coverage. In particular:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The PGM tests need the MSMQ <em>Multicasting Support</em> Windows feature, and the PGM sender tests need elevation.</p></li>
+<li><p>The RDMA tests need an RDMA adapter with a NetworkDirect v2 provider.</p></li>
+<li><p>The Hyper-V socket tests need Hyper-V sockets (<code class="docutils literal notranslate"><span class="pre">AF_HYPERV</span></code>) through the Hyper-V loopback.</p></li>
+<li><p>The QUIC tests need <code class="docutils literal notranslate"><span class="pre">msquic.dll</span></code>, which the LwMQ runtime setup installs (see <a class="reference internal" href="../transports/quic.html"><span class="doc">LwMQ QUIC Transport</span></a>), and Schannel with TLS 1.3. Select the dedicated test certificate or the in-memory fixture as described above.</p></li>
+<li><p>The LLDP transport and probe need <code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.sys</span></code> installed and started: the <code class="docutils literal notranslate"><span class="pre">lldp://</span></code> transport, and the <code class="docutils literal notranslate"><span class="pre">lldpprobe</span></code> tool.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">xdp://</span></code> transport needs the XDP for Windows runtime (the <code class="docutils literal notranslate"><span class="pre">xdp</span></code> driver) and administrator rights.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="language-projections">
+<h2>Language Projections<a class="headerlink" href="#language-projections" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="rust.html"><span class="doc">LwMQ from Rust</span></a>, <a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a>, and <a class="reference internal" href="csharp.html"><span class="doc">LwMQ from C#</span></a> for the language projections,
+examples, ownership rules, and tests. Their source and the first-party
+samples use the MIT license. The native runtime and SDK retain their
+proprietary terms. See <a class="reference internal" href="licensing.html"><span class="doc">Licensing</span></a>.</p>
 </section>
 </section>
 
@@ -216,14 +356,14 @@ contains symbols for the SDK tools.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="requirements.html" class="btn btn-neutral float-left" title="Runtime Requirements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="samples.html" class="btn btn-neutral float-right" title="LwMQ SDK Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tutorial-files.html" class="btn btn-neutral float-left" title="Cleaning Up and Hashing Files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="coding-assistants.html" class="btn btn-neutral float-right" title="Coding with LwMQ and an AI Assistant" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

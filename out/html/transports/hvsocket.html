@@ -1,0 +1,757 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LwMQ Hyper-V Socket Transport &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ RDMA Transport" href="rdma.html" />
+    <link rel="prev" title="LwMQ PGM Transport" href="pgm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ Hyper-V Socket Transport</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#communication-without-networking">Communication Without Networking</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#linux-guest-interoperability">Linux Guest Interoperability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#container-deployments">Container Deployments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uri-format">URI Format</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#service-registration-and-roles">Service Registration and Roles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-a-hyper-v-socket-transport">Adding a Hyper-V Socket Transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-codes">Control Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#peer-loss">Peer Loss</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ Transports</a></li>
+      <li class="breadcrumb-item active">LwMQ Hyper-V Socket Transport</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transports/hvsocket.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lwmq-hyper-v-socket-transport">
+<h1>LwMQ Hyper-V Socket Transport<a class="headerlink" href="#lwmq-hyper-v-socket-transport" title="Link to this heading"></a></h1>
+<p>The Hyper-V socket transport connects a Hyper-V host and its guests, or
+processes in the same partition through loopback. It supports message
+channels and raw buffer access.</p>
+<pre  class="mermaid">
+        flowchart LR
+    H[&quot;Host process&lt;br/&gt;hvsocket://&quot;] &lt;--&gt;|&quot;VMBus&quot;| G1[&quot;Process in guest VM 1&quot;]
+    H &lt;--&gt;|&quot;VMBus&quot;| G2[&quot;Process in guest VM 2&quot;]
+    </pre><p>The host and each guest communicate through VMBus. The guest needs no IP
+network.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<p>The host and Windows guest need Hyper-V sockets (<code class="docutils literal notranslate"><span class="pre">AF_HYPERV</span></code>), available
+on Windows 10 and Windows Server 2016 or later, and working Hyper-V
+integration support. Register the service ID on the host for host-to-guest
+or guest-to-host use. Peers must implement the Hyper-V socket envelope in
+<a class="reference internal" href="transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a> and agree on their buffer contents. They can use
+the LwMQ API or an independent client implementation.</p>
+<p>Resolving a VM name or index uses Host Compute Service (HCS), which
+requires administrator or Hyper-V Administrator access. Use the VM GUID
+when name lookup is unavailable. A GUID does not require HCS lookup.
+Endpoint access and host registration have separate permissions; not all
+applications need elevation. See <a class="reference internal" href="../guide/permissions.html"><span class="doc">Permissions and Elevation</span></a>.</p>
+</section>
+<section id="communication-without-networking">
+<span id="hvsocket-without-networking"></span><h2>Communication Without Networking<a class="headerlink" href="#communication-without-networking" title="Link to this heading"></a></h2>
+<p>A VM does not need a network adapter, IP address, DNS configuration, or
+Hyper-V virtual switch for a Hyper-V socket connection. It uses VMBus
+independently of guest IP networking.</p>
+<p>A host <a class="reference internal" href="../guide/lmqswitch.html"><span class="doc">LmqSwitch instance</span></a> can receive a local
+<code class="docutils literal notranslate"><span class="pre">ipc://</span></code> connection and forward to one <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code> port per VM.
+See <a class="reference internal" href="../guide/switch.html"><span class="doc">Buffer Switches</span></a> for send-only control distribution and duplex
+bus topologies. Protocols can differ across the forwarding channel.</p>
+</section>
+<section id="linux-guest-interoperability">
+<h2>Linux Guest Interoperability<a class="headerlink" href="#linux-guest-interoperability" title="Link to this heading"></a></h2>
+<p>A Linux guest with the Hyper-V <code class="docutils literal notranslate"><span class="pre">hv_sock</span></code> driver uses <code class="docutils literal notranslate"><span class="pre">AF_VSOCK</span></code> for
+the same host/guest socket path. Its numeric port maps to the service GUID
+described below. The POSIX proof-of-concept peer implements the HvSocket
+preamble and buffer framing for message exchange and replies. See
+<a class="reference internal" href="../guide/linux-interop.html"><span class="doc">Linux Interoperability Samples</span></a> for the sample, setup, and platform scope.</p>
+</section>
+<section id="container-deployments">
+<h2>Container Deployments<a class="headerlink" href="#container-deployments" title="Link to this heading"></a></h2>
+<p>A Windows container deployment requires a runtime that exposes a Hyper-V
+socket endpoint to the container and permits the required host connection.
+The runtime’s service configuration and endpoint access policy apply.
+Microsoft’s <a class="reference external" href="https://learn.microsoft.com/en-us/virtualization/api/hcs/schemareference#container_hvsocket">HCS schema reference</a>
+describes container HvSocket configuration.</p>
+<p>The descriptor accepts container IDs and the <code class="docutils literal notranslate"><span class="pre">silohost</span></code> alias. A descriptor
+identifies an endpoint; it does not create that endpoint or grant access to
+it. Choose the container isolation mode for the workload’s trust boundary.
+See <a class="reference internal" href="../guide/scenarios.html#scenario-render-workers"><span class="std std-ref">HTML and Document Rendering Workers</span></a> for a renderer topology.</p>
+</section>
+<section id="uri-format">
+<h2>URI Format<a class="headerlink" href="#uri-format" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">hvsocket://vm:service</span></code>. The VM part can be:</p>
+<ul class="simple">
+<li><p>A VM or container GUID.</p></li>
+<li><p>A compute-system name, or its index, resolved through HCS.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*</span></code> or <code class="docutils literal notranslate"><span class="pre">any</span></code>: wildcard partition, for a listener.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">children</span></code>: guests of this host, for a listener.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">local</span></code>, <code class="docutils literal notranslate"><span class="pre">localhost</span></code>, or <code class="docutils literal notranslate"><span class="pre">loopback</span></code>: this partition.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parent</span></code>: the host from a guest or container.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">silohost</span></code>: the host of a container.</p></li>
+</ul>
+<p>Aliases are lowercase. A client cannot connect to the wildcard or to
+<code class="docutils literal notranslate"><span class="pre">children</span></code>. <code class="docutils literal notranslate"><span class="pre">*</span></code> is resolved first. The other forms are resolved in the
+order of the list: a GUID, then a compute-system name or index through HCS,
+then the aliases. A compute system that has the name of an alias other than
+<code class="docutils literal notranslate"><span class="pre">*</span></code> takes precedence over the alias.</p>
+<p>The service part is a GUID, a locally registered service name, or a numeric
+VSOCK port from 0 to <code class="docutils literal notranslate"><span class="pre">0x7fffffff</span></code>. For example, port 5000 identifies
+service <code class="docutils literal notranslate"><span class="pre">00001388-facb-11e6-bd58-64006a7986d3</span></code>. A wildcard service is
+not accepted.</p>
+<p>Examples: <code class="docutils literal notranslate"><span class="pre">hvsocket://loopback:5000</span></code>, <code class="docutils literal notranslate"><span class="pre">hvsocket://parent:5000</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hvsocket://children:5000</span></code>, and <code class="docutils literal notranslate"><span class="pre">hvsocket://MyVm:5000</span></code>.</p>
+</section>
+<section id="service-registration-and-roles">
+<h2>Service Registration and Roles<a class="headerlink" href="#service-registration-and-roles" title="Link to this heading"></a></h2>
+<p>LwMQ does not register services. Create the service GUID key, with a string
+value <code class="docutils literal notranslate"><span class="pre">ElementName</span></code>, using an account with write access to the protected
+registry path below. This normally requires an elevated administrator:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Virtualization\GuestCommunicationServices
+</pre></div>
+</div>
+<p>Loopback does not require this registration. See
+<a class="reference external" href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/make-integration-service">Microsoft’s Hyper-V socket guide</a>
+for the platform setup.</p>
+<p>For host-to-guest use, the host client names the VM GUID and the guest
+server can listen on <code class="docutils literal notranslate"><span class="pre">*</span></code>. For guest-to-host use, the host server can
+listen on <code class="docutils literal notranslate"><span class="pre">children</span></code> and the guest client connects to <code class="docutils literal notranslate"><span class="pre">parent</span></code>. Each
+transport has one peer at a time. Send, receive, and duplex directions are
+independent of listening and connecting roles.</p>
+</section>
+<section id="adding-a-hyper-v-socket-transport">
+<h2>Adding a Hyper-V Socket Transport<a class="headerlink" href="#adding-a-hyper-v-socket-transport" title="Link to this heading"></a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
+<span class="w">                             </span><span class="sa">L</span><span class="s">&quot;hvsocket://loopback:5000&quot;</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">65536</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">nullptr</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> to get the limits for the
+descriptor before creating the transport. The selected size and counts must
+also fit the memory and provider resources available at runtime. Each
+encoded message must fit in a transport buffer, including its metadata.
+See <a class="reference internal" href="index.html"><span class="doc">LwMQ Transports</span></a> for buffer configuration.</p>
+</section>
+<section id="control-codes">
+<h2>Control Codes<a class="headerlink" href="#control-codes" title="Link to this heading"></a></h2>
+<p>Set options before opening the channel. Query an open transport with
+<code class="docutils literal notranslate"><span class="pre">LmqTransportControl()</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> (<code class="docutils literal notranslate"><span class="pre">ULONG</span></code>):
+client retry interval, in milliseconds; at least 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSERVICETHREAD</span></code> (<code class="docutils literal notranslate"><span class="pre">HANDLE</span></code>): I/O service thread.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETLOCALADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">LMQ_ADDRESSINFO</span></code>): local
+endpoint. A server can query it after opening; a client must be connected.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSTATISTICS</span></code> (<code class="docutils literal notranslate"><span class="pre">UINT64[8]</span></code>): transport counters.</p></li>
+</ul>
+<p>The local-address query returns an <code class="docutils literal notranslate"><span class="pre">LMQ_ADDRESS_FORMAT_HYPERV</span></code> address;
+its <code class="docutils literal notranslate"><span class="pre">Port</span></code> field is not used. Statistics report received buffers, sent
+buffers, invalid input, rejected connections, receive errors, send errors,
+received bytes, and connection attempts.</p>
+</section>
+<section id="peer-loss">
+<h2>Peer Loss<a class="headerlink" href="#peer-loss" title="Link to this heading"></a></h2>
+<p>The transport waits for a new peer after a connection is lost. A server
+accepts another client, and a client retries its connection. Access errors
+and other permanent failures are reported to the application.</p>
+<p>Data in flight can be lost. Applications use acknowledgments, sequence
+checks, and retry policy to establish which earlier sends were processed
+and which require recovery after reconnection. Complete data already in a channel’s
+receive queue can remain available. Check send, receive, and disposal
+results, and follow the raw-channel buffer ownership rules when using raw
+access.</p>
+<p>A VM pause, shutdown, saved state, or migration can interrupt the
+connection. Applications must handle interrupted communication. A VM
+lifecycle transition does not confirm delivery.</p>
+</section>
+<section id="performance-tips">
+<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Compare transport buffer sizes and counts for the host/guest workload.
+Include both sides’ CPU use and raw-buffer hold times.</p></li>
+<li><p>Assess guest vCPU allocation, host scheduling pressure, and NUMA placement.
+Include competing VM workloads and idle-to-first-message latency.</p></li>
+<li><p>Reuse connections where appropriate. HvSocket uses VMBus; tune the Hyper-V
+and application resources described here and in <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a>.</p></li>
+</ul>
+<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pgm.html" class="btn btn-neutral float-left" title="LwMQ PGM Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rdma.html" class="btn btn-neutral float-right" title="LwMQ RDMA Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

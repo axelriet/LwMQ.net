@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -56,11 +57,23 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -68,17 +81,19 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Installation</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#installers">Installers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#machine-specific-installation">Machine-specific installation</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
@@ -114,12 +129,12 @@
              
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
-<p>LwMQ is deployed through standard Windows Installer (MSI) packages, which
-can be easily installed and managed on any Windows system.</p>
+<p>LwMQ provides Windows Installer (MSI) packages for the SDK and runtime.
+Use an elevated installation process or the organization’s deployment system.</p>
 <section id="installers">
 <h2>Installers<a class="headerlink" href="#installers" title="Link to this heading"></a></h2>
-<p>LwMQ is packaged in two distinct MSIs: one for the SDK, and one
-for the redistributable runtime components.</p>
+<p>LwMQ has two MSIs: one for the SDK, and one for the redistributable
+runtime components.</p>
 <table class="docutils align-left" style="width: 95%">
 <colgroup>
 <col style="width: 33.3%" />
@@ -137,14 +152,15 @@ for the redistributable runtime components.</p>
 </tbody>
 </table>
 <p>This MSI installation database deploys the development files (headers,
-libraries, debug symbols, samples) needed to develop applications that use LwMQ.</p>
-<p>The SDK <em>also</em> deploys the runtime components, so installing the SDK
-is a one-stop solution for development and CI/CD build machines. However,
-the SDK is not meant to be deployed on production systems.</p>
-<p>Finally, the SDK includes the redistributable <strong>lwmq.setup.msi</strong> package
-so the application being built, and in particular its setup system, can
-reference the runtime from a well-known location and include it with
-the application.</p>
+import libraries, Windows metadata, debug symbols, tests, and tools).
+Get the MIT-licensed samples and language projections from the
+<a class="reference external" href="https://github.com/axelriet/LwMQ.net">public repository</a>.</p>
+<p>The SDK <em>also</em> deploys the runtime components. As a result, the SDK alone
+is sufficient for development and CI/CD build machines. Do not deploy the
+SDK on production systems.</p>
+<p>The SDK also includes the redistributable <strong>lwmq.setup.msi</strong> package.
+The application, and in particular its setup system, can reference the
+runtime from a well-known location and include it with the application.</p>
 <table class="docutils align-left" style="width: 95%">
 <colgroup>
 <col style="width: 33.3%" />
@@ -161,21 +177,62 @@ the application.</p>
 </tr>
 </tbody>
 </table>
-<p>This MSI installation database deploys the runtime components of LwMQ to
-the target computer. Every application <em>should</em> deploy the runtime package
-to ensure the correct version of the runtime components. The LwMQ installer
-takes care of counting references and to make sure the latest version of
-the runtime components is present on the system.</p>
-<p>Similarly, applications <em>should</em> uninstall the runtime package when they
-are uninstalled: the Windows Installer subsystem takes care of removing
-the components when they are no longer needed after the last application
-that installed them gets uninstalled.</p>
-<p>Alternatively, system administrators can also install the runtime package
-in their system image or application layer and manage it through their
-standard fleet update and maintenance process, for example through
-<a class="reference external" href="https://learn.microsoft.com/en-us/intune/configmgr/">Microsoft Configuration Manager</a> or other endpoint management system.</p>
-<p>The installer and all binary files it contains are digitally signed
-using our DigiCert Extended Validation (EV) code signing certificate.</p>
+<p>The runtime MSI installs the LwMQ runtime DLLs and the private MsQuic DLL
+used by QUIC. Include the appropriate runtime version in the application’s
+deployment process. The SDK installer also installs these runtime components
+on development machines.</p>
+<p>Both packages place <code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code>, <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code>, their guides, and
+counter manifests in <code class="docutils literal notranslate"><span class="pre">%SystemRoot%\System32\LwMQ</span></code>. They register the
+hosts’ Application Event Log sources and performance-counter descriptions.
+Administrators create each required service and supply its deployment
+configuration. See <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> and <a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a> for the SCM commands.
+Stop configured services before replacing or removing these executables.</p>
+<p>Windows Installer manages installed products, components, repair, and
+upgrades. Do not assume that installing the runtime MSI records a dependency
+for each application that uses it. The application’s deployment system must
+manage that dependency. Remove the shared runtime only when no installed
+application needs it.</p>
+<p>The XDP for Windows driver and the LwMQ LLDP protocol driver are separate
+prerequisites. The runtime and SDK installers do not install them. The LLDP
+kernel driver remains a separate driver installation. See <a class="reference internal" href="../transports/xdp.html"><span class="doc">LwMQ XDP Transport</span></a>
+and <a class="reference internal" href="../transports/lldp.html"><span class="doc">LwMQ LLDP Transport</span></a> for setup. TLS and QUIC servers also need a
+certificate and access to its private key.</p>
+<p>System administrators can also deploy the runtime package with their
+standard fleet update and maintenance process, for example with
+<a class="reference external" href="https://learn.microsoft.com/en-us/intune/configmgr/">Microsoft Configuration Manager</a> or another endpoint management system
+that runs the installer on each target machine. A system image or
+application layer that contains the runtime must follow the rules in
+<a class="reference internal" href="#machine-specific-installation"><span class="std std-ref">Machine-specific installation</span></a>.</p>
+<p>Check the package’s digital signature and publisher before installation.</p>
+</section>
+<section id="machine-specific-installation">
+<span id="id1"></span><h2>Machine-specific installation<a class="headerlink" href="#machine-specific-installation" title="Link to this heading"></a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The runtime installer performs a machine-specific installation: it adapts
+the installed LwMQ binaries to the processor of the target machine. The
+SDK installer installs the runtime components in the same way.</p>
+<p>Do not copy the installed LwMQ binaries to other machines, and do not
+redistribute them. Always deploy the LwMQ runtime with the official,
+digitally signed runtime installer, <strong>lwmq.setup.msi</strong>.</p>
+</div>
+<p>Run the runtime installer on each target machine. This is the preferred
+deployment method in all cases.</p>
+<p>There is one exception. An OS image that is deployed only on machines with
+one processor family can get its runtime layer from one machine of that
+family: run the runtime installer on that machine, produce the baseline
+layer of the image from it, and replicate the image only to machines that
+have identical processors. Do not deploy such an image on machines with
+other processors. When the target machines do not all have identical
+processors, run the runtime installer on each target machine.</p>
+<p>The installer adapts the binaries when it installs or reinstalls them. A
+machine can lose processor features after the installation, for example a
+virtual machine that moves to a host with an older processor. On such a
+machine, a normal repair keeps the installed binaries. Run a full repair,
+which reinstalls all files, to adapt the binaries to the new processor:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">msiexec</span><span class="p">.</span><span class="n">exe</span> <span class="p">/</span><span class="n">fa</span> <span class="n">lwmq</span><span class="p">.</span><span class="n">setup</span><span class="p">.</span><span class="n">msi</span>
+</pre></div>
+</div>
 </section>
 </section>
 
@@ -190,7 +247,7 @@ using our DigiCert Extended Validation (EV) code signing certificate.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

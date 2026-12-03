@@ -1,0 +1,102 @@
+******************
+LwMQ UDP Transport
+******************
+
+The UDP transport connects LwMQ endpoints over IP unicast. It supports
+message channels and raw buffer access. UDP and :doc:`udp+rio` can be
+peers; :doc:`xdp` can also be a peer within its packet limits.
+
+This transport does not provide multicast or broadcast. Use :doc:`mudp`
+for IP multicast. UDP does not encrypt traffic or authenticate senders.
+
+URI and Roles
+=============
+
+Use ``udp://address:port``. Address and port syntax follow :doc:`tcp`,
+including IPv4, bracketed IPv6, host names, and wildcard server addresses.
+A server binds the local endpoint and a client names its destination.
+The creation flags select send, receive, or both.
+
+Adding a UDP Transport
+======================
+
+.. code:: cpp
+
+   HRESULT hr = LmqAddTransport(Channel,
+                                L"udp://127.0.0.1:5555",
+                                1400,
+                                8,
+                                8,
+                                LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE,
+                                nullptr);
+
+Use ``LmqQueryTransportBufferLimits()`` to get the limits for the
+descriptor before creating the transport. The selected size and counts must
+also fit the memory and provider resources available at runtime. Each
+encoded message must fit in a transport buffer, including its metadata.
+See :doc:`index` for buffer configuration.
+
+Each transport buffer is sent as one datagram. IP fragmentation can occur
+when the datagram exceeds the path MTU. A receiver needs every fragment;
+loss of one fragment loses the datagram. Avoid relying on fragmentation
+where the network or firewall does not support it.
+
+Control Codes
+=============
+
+Set options before opening; query an open transport:
+
+- ``LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS`` (``ULONG``):
+  client retry interval in milliseconds; at least 1.
+- ``LMQ_TRANSPORTCONTROL_SETHEARTBEATINTERVALMS`` (``ULONG``): heartbeat
+  interval in milliseconds.
+- ``LMQ_TRANSPORTCONTROL_SETPEERTIMEOUTMS`` (``ULONG``): peer timeout in
+  milliseconds.
+- ``LMQ_TRANSPORTCONTROL_GETSERVICETHREAD`` (``HANDLE``): I/O service thread.
+- ``LMQ_TRANSPORTCONTROL_GETLOCALADDRESS`` (``LMQ_ADDRESSINFO``): bound
+  address and assigned port.
+- ``LMQ_TRANSPORTCONTROL_GETSTATISTICS`` (``UINT64[8]``): transport counters.
+
+Heartbeat and peer-timeout values range from 1 to 86,400,000 milliseconds.
+The heartbeat interval must be smaller than the peer timeout. If it is not,
+``LmqOpenChannel()`` fails with ``E_INVALIDARG``. Make the timeout longer
+than several heartbeat intervals and the scheduling or network pauses that
+you expect.
+
+Statistics report received data buffers, sent data buffers, invalid input,
+foreign input, receive errors, send errors, estimated losses, and peer
+connection activity, in that order.
+
+Peer Loss and Delivery
+======================
+
+The transport waits for a peer at startup and after peer loss. A timeout
+can indicate a stopped peer, interrupted network, or delayed traffic.
+Receive and raw-buffer waits honor the caller's timeout.
+
+A server accepts the most recent client handshake: a new client replaces
+the current peer, and the previous session ends. The handshake is not
+authenticated; restrict the server port to trusted senders with firewall
+policy.
+
+UDP does not provide flow control or retransmission. Input can be lost when
+the network drops it or receive resources are unavailable. Complete buffers
+already received can remain queued. Delivery follows receive-queue order;
+late or duplicate datagrams are not reordered or suppressed. Loss counters
+are estimates, not proof that all other data arrived. Reconnection does not
+replay lost data.
+
+See :doc:`addressing` for host-name retries, address changes, certificate
+names, and the listener or adapter limits that apply during recovery.
+
+Performance Tips
+================
+
+* Select a payload size that fits the path MTU after all headers when the
+  application can do so. Compare this with larger datagrams under packet loss.
+* Experiment with receive-buffer counts and sender pacing in the application.
+  Track receive errors, estimated losses, and the receiver's processing capacity.
+* Compare RSS, interrupt moderation, and CPU placement using the settings in
+  :doc:`performance`. Include bursts and competing traffic.
+
+See :doc:`performance` for assessment methods and shared tuning guidance.

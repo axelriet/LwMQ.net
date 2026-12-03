@@ -1,0 +1,782 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compressed Data and the Key-Value Store &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Keys, Message Authentication and Encodings" href="tutorial-keys-and-authentication.html" />
+    <link rel="prev" title="Encrypted, Compressed and Bounded Cache Entries" href="tutorial-secure-cache.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#tutorials">Tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Compressed Data and the Key-Value Store</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#before-you-start">Before You Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compress-and-restore-a-buffer">Compress and Restore a Buffer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#when-the-data-does-not-get-smaller">When the Data Does Not Get Smaller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-blob-that-records-its-sizes">A BLOB That Records Its Sizes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#read-a-blob-back">Read a BLOB Back</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#open-a-store">Open a Store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add-entries-with-lz4-and-deflate">Add Entries with LZ4 and DEFLATE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#one-process-at-a-time">One Process at a Time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#look-up-retrieve-and-delete">Look Up, Retrieve, and Delete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reopen-in-read-only-mode">Reopen in Read-Only Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-the-samples">Run the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-to-go-next">Where to Go Next</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Compressed Data and the Key-Value Store</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/tutorial-compressed-storage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="compressed-data-and-the-key-value-store">
+<h1>Compressed Data and the Key-Value Store<a class="headerlink" href="#compressed-data-and-the-key-value-store" title="Link to this heading"></a></h1>
+<p>This tutorial builds a program in two parts:</p>
+<ul class="simple">
+<li><p>The first part uses the compression functions of the storage component as
+a library. It compresses application buffers with a reusable workspace,
+serializes a compressed BLOB, and reads the BLOB back with the checks that
+a receiver needs.</p></li>
+<li><p>The second part keeps values in a persistent key-value store. It adds LZ4
+and DEFLATE entries, looks them up, retrieves and deletes them, shows the
+single-process rule, and opens the store again in read-only mode.</p></li>
+</ul>
+<p>The snippets come from these samples of the samples repository:
+<code class="docutils literal notranslate"><span class="pre">Compression\CompressionRoundTrip</span></code>, <code class="docutils literal notranslate"><span class="pre">Compression\CompressedBlobs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Storage\StoreMaintenance</span></code>, and <code class="docutils literal notranslate"><span class="pre">Storage\KeyValueStore</span></code>. See
+<a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for the build instructions.</p>
+<p>Read <a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a> first: it describes the store, its size limit, and the
+caveat for values added with <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_NONE</span></code>. The signatures,
+parameters, and return codes of every function are in
+<a class="reference internal" href="../api/compression.html"><span class="doc">LwMQ Compression API</span></a> and <a class="reference internal" href="../api/storage.html"><span class="doc">LwMQ Storage API</span></a>.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#before-you-start" id="id1">Before You Start</a></p></li>
+<li><p><a class="reference internal" href="#compress-and-restore-a-buffer" id="id2">Compress and Restore a Buffer</a></p></li>
+<li><p><a class="reference internal" href="#when-the-data-does-not-get-smaller" id="id3">When the Data Does Not Get Smaller</a></p></li>
+<li><p><a class="reference internal" href="#a-blob-that-records-its-sizes" id="id4">A BLOB That Records Its Sizes</a></p></li>
+<li><p><a class="reference internal" href="#read-a-blob-back" id="id5">Read a BLOB Back</a></p></li>
+<li><p><a class="reference internal" href="#open-a-store" id="id6">Open a Store</a></p></li>
+<li><p><a class="reference internal" href="#add-entries-with-lz4-and-deflate" id="id7">Add Entries with LZ4 and DEFLATE</a></p></li>
+<li><p><a class="reference internal" href="#one-process-at-a-time" id="id8">One Process at a Time</a></p></li>
+<li><p><a class="reference internal" href="#look-up-retrieve-and-delete" id="id9">Look Up, Retrieve, and Delete</a></p></li>
+<li><p><a class="reference internal" href="#reopen-in-read-only-mode" id="id10">Reopen in Read-Only Mode</a></p></li>
+<li><p><a class="reference internal" href="#run-the-samples" id="id11">Run the Samples</a></p></li>
+<li><p><a class="reference internal" href="#where-to-go-next" id="id12">Where to Go Next</a></p></li>
+</ul>
+</nav>
+<section id="before-you-start">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Before You Start</a><a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<p>Both parts use the storage header. The key generation and random data
+functions come from the hashing component:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-storage.h&gt;</span><span class="c1"> // Compression functions and the key-value store.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-hash.h&gt;</span><span class="c1">    // LmqMakeRfc4122Key() and LmqMakeEntropy().</span>
+</pre></div>
+</div>
+<p>Each header links its import library: <code class="docutils literal notranslate"><span class="pre">api-lwmq-storage-1-0.lib</span></code> and
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-hash-1-0.lib</span></code>. At run time, the program needs
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-storage-1-0.dll</span></code> and <code class="docutils literal notranslate"><span class="pre">api-lwmq-hash-1-0.dll</span></code>. See
+<a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a> for the SDK include and library directories.</p>
+<p>Every function returns an <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code>. The snippets check each result as the
+samples do. <code class="docutils literal notranslate"><span class="pre">CHECK()</span></code> prints a failed result and exits the program.
+<code class="docutils literal notranslate"><span class="pre">RETURN_IF_FAILED()</span></code> returns a failed result from a helper function, and
+<code class="docutils literal notranslate"><span class="pre">LOG_IF_FAILED()</span></code> logs a failure during cleanup. <code class="docutils literal notranslate"><span class="pre">SampleAllocate()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SampleFree()</span></code> allocate and free memory on the process heap. They come from
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-samples-common.h</span></code> in the samples repository, which includes the
+Windows Implementation Libraries (WIL). In your own program, replace them
+with your error handling and your allocator.</p>
+</section>
+<section id="compress-and-restore-a-buffer">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Compress and Restore a Buffer</a><a class="headerlink" href="#compress-and-restore-a-buffer" title="Link to this heading"></a></h2>
+<p>The buffer functions write into buffers that you supply.
+<code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code> compresses <code class="docutils literal notranslate"><span class="pre">Count</span></code> bytes into an output buffer and
+reports the compressed size. <code class="docutils literal notranslate"><span class="pre">LmqDecompressBuffer()</span></code> restores the data into
+an output buffer and reports the decompressed size. Both accept
+<code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_LZ4</span></code> or <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_DEFLATE</span></code>.
+<code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_DEFLATE</span></code> produces a raw DEFLATE stream, without a zlib or
+gzip header. The compression functions do not accept
+<code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_NONE</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code> takes an optional workspace. With a null workspace,
+the function allocates and frees one for the call. For a sequence of
+compressions of the same type, allocate one workspace with
+<code class="docutils literal notranslate"><span class="pre">LmqAllocateCompressionWorkspace()</span></code> and pass it to every call. The
+workspace and the call must use the same compression type; a mismatch returns
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. A workspace serves one compression at a time: threads that
+compress at the same time each need a workspace, or pass null. Free the
+workspace with <code class="docutils literal notranslate"><span class="pre">LmqFreeCompressionWorkspace()</span></code>, which sets the handle to
+null. <code class="docutils literal notranslate"><span class="pre">LmqDecompressBuffer()</span></code> takes no workspace.</p>
+<p>The first part of the program compresses 4,096 identical bytes with LZ4 and
+with DEFLATE, restores them, and compares the result with the input. This is
+the body of the <code class="docutils literal notranslate"><span class="pre">CompressionRoundTrip</span></code> sample:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">BYTE</span><span class="w"> </span><span class="n">Input</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span>
+<span class="n">BYTE</span><span class="w"> </span><span class="n">Compressed</span><span class="p">[</span><span class="mi">8192</span><span class="p">];</span>
+<span class="n">BYTE</span><span class="w"> </span><span class="n">Restored</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span>
+<span class="n">LMQ_COMPRESSIONTYPE</span><span class="w"> </span><span class="n">Types</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_COMPRESSION_DEFLATE</span><span class="w"> </span><span class="p">};</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">CompressedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">RestoredSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+
+<span class="n">RtlFillMemory</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Input</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Input</span><span class="p">),</span><span class="w"> </span><span class="sc">&#39;A&#39;</span><span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LMQ_COMPRESSIONWORKSPACE</span><span class="w"> </span><span class="n">Workspace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">LmqAllocateCompressionWorkspace</span><span class="p">(</span><span class="n">Types</span><span class="p">[</span><span class="n">Index</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Workspace</span><span class="p">));</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// A workspace belongs to one caller. Reuse it for sequential calls.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">LmqCompressBuffer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Input</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                            </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Input</span><span class="p">),</span>
+<span class="w">                            </span><span class="o">&amp;</span><span class="n">Compressed</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                            </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Compressed</span><span class="p">),</span>
+<span class="w">                            </span><span class="n">Types</span><span class="p">[</span><span class="n">Index</span><span class="p">],</span>
+<span class="w">                            </span><span class="o">&amp;</span><span class="n">CompressedSize</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">Workspace</span><span class="p">));</span>
+
+<span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">LmqDecompressBuffer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Compressed</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                              </span><span class="n">CompressedSize</span><span class="p">,</span>
+<span class="w">                              </span><span class="o">&amp;</span><span class="n">Restored</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                              </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Restored</span><span class="p">),</span>
+<span class="w">                              </span><span class="n">Types</span><span class="p">[</span><span class="n">Index</span><span class="p">],</span>
+<span class="w">                              </span><span class="o">&amp;</span><span class="n">RestoredSize</span><span class="p">));</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">RestoredSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Input</span><span class="p">))</span><span class="w"> </span><span class="o">||</span>
+<span class="w">        </span><span class="p">(</span><span class="n">RtlCompareMemory</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Restored</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Input</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Input</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Input</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PRINT_HR</span><span class="p">(</span><span class="n">E_UNEXPECTED</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">LmqFreeCompressionWorkspace</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Workspace</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The output buffer is twice the size of the input. Data that does not
+compress has a compressed form that is larger than the input.
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-storage.h</span></code> documents the maximum for N bytes:</p>
+<ul class="simple">
+<li><p>LZ4: N + N / 255 + 16 bytes.</p></li>
+<li><p>DEFLATE: N + 5 bytes for each started block of 65,535 bytes.</p></li>
+</ul>
+<p>For inputs of 16 bytes or more, a buffer of twice the input size holds the
+largest output of both compressors. When the compressed data does not fit,
+<code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code> returns <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code>.</p>
+</section>
+<section id="when-the-data-does-not-get-smaller">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">When the Data Does Not Get Smaller</a><a class="headerlink" href="#when-the-data-does-not-get-smaller" title="Link to this heading"></a></h2>
+<p>Random, encrypted, and already compressed data usually does not get smaller.
+With an output buffer of the input size, <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code> from
+<code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code> means that the compressed form is larger than the
+input. The normal response is to keep the data as it is, and to record that
+it is not compressed. The <code class="docutils literal notranslate"><span class="pre">CompressedBlobs</span></code> sample shows this with 4,096
+random bytes; here they come from <code class="docutils literal notranslate"><span class="pre">LmqMakeEntropy()</span></code>, which fills 16 bytes
+per call:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_ENTROPY</span><span class="w"> </span><span class="n">Random</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span><span class="w"> </span><span class="c1">// 4,096 random bytes.</span>
+<span class="n">BYTE</span><span class="w"> </span><span class="n">Scratch</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">ScratchSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">256</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">LmqMakeEntropy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Random</span><span class="p">[</span><span class="n">Index</span><span class="p">]));</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCompressBuffer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Random</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                       </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Random</span><span class="p">),</span>
+<span class="w">                       </span><span class="o">&amp;</span><span class="n">Scratch</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                       </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Scratch</span><span class="p">),</span>
+<span class="w">                       </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&amp;</span><span class="n">ScratchSize</span><span class="p">,</span>
+<span class="w">                       </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="c1">// No workspace: the call allocates one.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_NOT_SUFFICIENT_BUFFER</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// The compressed form is larger than the input. Keep the data as it is.</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">CHECK</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The bytes that <code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code> writes record neither the compression
+type nor the original size. Keep both with the compressed data: the type
+selects the decoder, and the original size is the size of the output buffer
+that <code class="docutils literal notranslate"><span class="pre">LmqDecompressBuffer()</span></code> needs. A smaller buffer returns
+<code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code>, and a corrupted stream that announces more data
+than the buffer holds fails in the same way. Data that is not a valid stream
+of the selected type returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INVALID_DATA)</span></code>. On
+success, compare <code class="docutils literal notranslate"><span class="pre">FinalDecompressedSize</span></code> with the original size: a
+truncated stream can decompress to fewer bytes than the original data. The
+sample shows the undersized buffer with half of the original size. Here,
+<code class="docutils literal notranslate"><span class="pre">Compressed</span></code> holds the DEFLATE output of the last loop iteration:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">OutputSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDecompressBuffer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Compressed</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                         </span><span class="n">CompressedSize</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">Restored</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                         </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Restored</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="c1">// Half of the original size.</span>
+<span class="w">                         </span><span class="n">LMQ_COMPRESSION_DEFLATE</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">OutputSize</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_NOT_SUFFICIENT_BUFFER</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PRINT_HR</span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="a-blob-that-records-its-sizes">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">A BLOB That Records Its Sizes</a><a class="headerlink" href="#a-blob-that-records-its-sizes" title="Link to this heading"></a></h2>
+<p>The BLOB functions allocate the compressed representation.
+<code class="docutils literal notranslate"><span class="pre">LmqCompressData()</span></code> compresses the data into one block of memory that
+holds a header and the compressed data. The header records the compression
+type, the original size, and the compressed size. You can store or send the
+block as it is, and restore it without other information. The optional
+<code class="docutils literal notranslate"><span class="pre">CompressedDataSize</span></code> receives the size of the block, header included.
+<code class="docutils literal notranslate"><span class="pre">LmqGetCompressedDataSize()</span></code> reads both sizes from the handle. The block
+has space for the compressed form of data that does not get smaller, which
+is larger than the input. Only data that does not compress, and whose size
+is within a few MB of <code class="docutils literal notranslate"><span class="pre">LMQ_MAX_UNCOMPRESSED_DATA_SIZE</span></code>, does not fit. The
+function then returns <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code>. Free the block with
+<code class="docutils literal notranslate"><span class="pre">LmqFreeCompressedData()</span></code>, which sets the handle to null.</p>
+<p>The program compresses a paragraph of text, repeated four times:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#define PARAGRAPH &quot;A key-value store keeps each value under a 16-byte key. &quot; \</span>
+<span class="cp">                  &quot;LZ4 and DEFLATE make a text value smaller. &quot;                \</span>
+<span class="cp">                  &quot;Random bytes stay as they are. &quot;</span>
+
+<span class="n">CHAR</span><span class="w"> </span><span class="n">Text</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PARAGRAPH</span><span class="w"> </span><span class="n">PARAGRAPH</span><span class="w"> </span><span class="n">PARAGRAPH</span><span class="w"> </span><span class="n">PARAGRAPH</span><span class="p">;</span>
+<span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">Blob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">BlobSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">RecordedBlobSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">RecordedDataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqCompressData</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                      </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Text</span><span class="p">),</span>
+<span class="w">                      </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">Blob</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">BlobSize</span><span class="p">));</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqGetCompressedDataSize</span><span class="p">(</span><span class="n">Blob</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RecordedBlobSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RecordedDataSize</span><span class="p">));</span>
+
+<span class="c1">//</span>
+<span class="c1">// RecordedBlobSize equals BlobSize, and RecordedDataSize equals sizeof(Text).</span>
+<span class="c1">//</span>
+</pre></div>
+</div>
+<p>The handle is the address of the first byte of the block. To serialize the
+BLOB, write <code class="docutils literal notranslate"><span class="pre">BlobSize</span></code> bytes from that address to a file, or copy them
+into a message frame. The <code class="docutils literal notranslate"><span class="pre">CompressedBlobs</span></code> sample writes them to a file
+with its <code class="docutils literal notranslate"><span class="pre">WriteFileBytes()</span></code> helper, then frees the BLOB:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">ULONG</span><span class="w"> </span><span class="n">BlobLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">SizeTToULong</span><span class="p">(</span><span class="n">BlobSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">BlobLength</span><span class="p">));</span>
+<span class="n">CHECK</span><span class="p">(</span><span class="n">WriteFileBytes</span><span class="p">(</span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">Blob</span><span class="p">,</span><span class="w"> </span><span class="n">BlobLength</span><span class="p">));</span><span class="w"> </span><span class="c1">// File: a handle open for writing.</span>
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqFreeCompressedData</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Blob</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+<section id="read-a-blob-back">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Read a BLOB Back</a><a class="headerlink" href="#read-a-blob-back" title="Link to this heading"></a></h2>
+<p>The receiver holds a pointer to the bytes and knows how many bytes it
+received: the size of the file, or the size of the frame.
+<code class="docutils literal notranslate"><span class="pre">LmqPointerToCompressedData()</span></code> converts the pointer to a BLOB handle. It is
+an inline function of the header and does not check the data. Use the
+handle only with <code class="docutils literal notranslate"><span class="pre">LmqGetCompressedDataSize()</span></code> and <code class="docutils literal notranslate"><span class="pre">LmqDecompressData()</span></code>.
+Release the memory with the allocator that owns it.
+<code class="docutils literal notranslate"><span class="pre">LmqFreeCompressedData()</span></code> frees only BLOBs from <code class="docutils literal notranslate"><span class="pre">LmqCompressData()</span></code>.</p>
+<p>The functions cannot verify the sizes recorded in a BLOB. A BLOB that
+announces more bytes than you received is truncated, and decompressing it
+would read beyond your buffer. Before anything else, call
+<code class="docutils literal notranslate"><span class="pre">LmqGetCompressedDataSize()</span></code> and compare the BLOB size with the number of
+bytes received. A block that does not start with the header signature of a
+BLOB returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INVALID_DATA)</span></code> from this call.</p>
+<p>Then get the size of the original data. <code class="docutils literal notranslate"><span class="pre">LmqDecompressData()</span></code> with a null
+buffer and a size variable set to zero returns <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code>
+and the necessary size, which is the <code class="docutils literal notranslate"><span class="pre">UncompressedDataSize</span></code> of
+<code class="docutils literal notranslate"><span class="pre">LmqGetCompressedDataSize()</span></code>. Allocate a buffer of that size, set the
+variable to the buffer size, and call again. On success, the variable holds
+the number of bytes written. A buffer that is smaller than the original data
+returns <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code> with the necessary size. A damaged BLOB,
+whose data does not decode or decodes to a size other than the recorded
+size, returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INVALID_DATA)</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
+<span class="nf">DecompressReceivedBlob</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Received</span><span class="p">,</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">ReceivedSize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="o">*</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">DataSize</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">Blob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqPointerToCompressedData</span><span class="p">(</span><span class="n">Received</span><span class="p">);</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">BlobSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">OriginalSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="o">*</span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Reject a truncated BLOB before any decompression.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqGetCompressedDataSize</span><span class="p">(</span><span class="n">Blob</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">BlobSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">OriginalSize</span><span class="p">));</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">BlobSize</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ReceivedSize</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_INVALID_DATA</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Size query: a null buffer and a size of zero. Count receives</span>
+<span class="w">    </span><span class="c1">// OriginalSize.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDecompressData</span><span class="p">(</span><span class="n">Blob</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Count</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_NOT_SUFFICIENT_BUFFER</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">SampleAllocate</span><span class="p">(</span><span class="n">Count</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">));</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDecompressData</span><span class="p">(</span><span class="n">Blob</span><span class="p">,</span><span class="w"> </span><span class="n">Buffer</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Count</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LOG_IF_FAILED</span><span class="p">(</span><span class="n">SampleFree</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">));</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">*</span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Buffer</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Count</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The sample calls this function twice: with the bytes read from the file, and
+with the same bytes and a <code class="docutils literal notranslate"><span class="pre">ReceivedSize</span></code> one byte smaller. The second call
+fails with <code class="docutils literal notranslate"><span class="pre">ERROR_INVALID_DATA</span></code> from the size comparison, before any
+decompression. These checks reject truncation and data that does not decode.
+They are not authentication: to detect deliberate changes, add an HMAC as
+described in <a class="reference internal" href="supporting-features.html"><span class="doc">Supporting Features</span></a>.</p>
+</section>
+<section id="open-a-store">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Open a Store</a><a class="headerlink" href="#open-a-store" title="Link to this heading"></a></h2>
+<p>The second part of the program keeps values in a persistent key-value store.
+<code class="docutils literal notranslate"><span class="pre">LmqOpenKvStore()</span></code> opens the store, or creates the backing file if it does
+not exist. The <code class="docutils literal notranslate"><span class="pre">StoreMaintenance</span></code> sample opens its store with the
+sparse-file flag and a maximum size of 1 GB:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_KVSTORE</span><span class="w"> </span><span class="n">Store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqOpenKvStore</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">catalog.db&quot;</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">LMQ_KVSTORE_USE_NTFS_SPARSE_FILE</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">LMQ_KVSTORE_1GB_MAX_SIZE</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="c1">// Read and write.</span>
+<span class="w">                     </span><span class="o">&amp;</span><span class="n">Store</span><span class="p">));</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MaximumSizeBytes</span></code> is the maximum size of the memory map of the store, and
+the limit of the backing file. The store rounds it up to a multiple of the
+page size. The minimum is two pages. The <code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE_1MB_MAX_SIZE</span></code> to
+<code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE_64GB_MAX_SIZE</span></code> macros give powers of two. The store does not
+reserve this size on disk. The backing file grows as entries are written,
+with or without the sparse-file flag. Select a maximum with space for the
+data of the store. When an entry does not fit in the memory map,
+<code class="docutils literal notranslate"><span class="pre">LmqAddKvStoreEntry()</span></code> returns an error. When the sample closes its store,
+it prints the size of the backing file, the size allocated on disk, and
+whether the sparse attribute is set. The file is much smaller than the 1 GB
+maximum.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE_USE_NTFS_SPARSE_FILE</span></code> marks the backing file as an NTFS sparse
+file. The flag needs a volume that supports sparse files, such as NTFS or
+ReFS; on another volume, the open fails. The sample checks the volume first
+with <code class="docutils literal notranslate"><span class="pre">GetVolumeInformationW()</span></code> and <code class="docutils literal notranslate"><span class="pre">FILE_SUPPORTS_SPARSE_FILES</span></code>, and
+prints an error that names the fix. The flag has no effect on a read-only
+open. <code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE_NORMAL</span></code> selects no flag, and
+<code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE_USE_NTFS_STREAMS</span></code> is accepted and has no effect.</p>
+</section>
+<section id="add-entries-with-lz4-and-deflate">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Add Entries with LZ4 and DEFLATE</a><a class="headerlink" href="#add-entries-with-lz4-and-deflate" title="Link to this heading"></a></h2>
+<p>Keys are 128-bit <code class="docutils literal notranslate"><span class="pre">LMQ_KEY</span></code> values. <code class="docutils literal notranslate"><span class="pre">LmqMakeRfc4122Key()</span></code> creates a
+random key. The application keeps the keys it used: the API has no function
+that enumerates them. The key derivation functions and their collision
+considerations in <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> apply to the store as well; see
+<a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a> for the functions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqAddKvStoreEntry()</span></code> selects the compression for each entry:
+<code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_LZ4</span></code>, <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_DEFLATE</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_NONE</span></code>. A new entry replaces the entry with the same key.
+The compressed form can be equal to or larger than the data, for random or
+already compressed data and for tiny values. The store then keeps the
+original data, flagged as uncompressed, and <code class="docutils literal notranslate"><span class="pre">LmqRetrieveKvStoreEntry()</span></code>
+returns it as it is. In both cases, the size reported for the entry is the
+size of the original data. With compression, a value can have up to
+<code class="docutils literal notranslate"><span class="pre">LMQ_MAX_UNCOMPRESSED_DATA_SIZE</span></code> bytes. Without compression, it can have
+up to <code class="docutils literal notranslate"><span class="pre">ULONG_MAX</span></code> bytes, subject to the capacity of the store. A larger
+value returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> and stores nothing. An empty value is stored
+without compression.</p>
+<p>The program adds the text with DEFLATE and the random bytes with LZ4:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">TextKey</span><span class="p">;</span>
+<span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">RandomKey</span><span class="p">;</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">TextKey</span><span class="p">));</span>
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RandomKey</span><span class="p">));</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqAddKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">TextKey</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                         </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Text</span><span class="p">),</span>
+<span class="w">                         </span><span class="n">LMQ_COMPRESSION_DEFLATE</span><span class="p">));</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqAddKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">RandomKey</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">Random</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                         </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Random</span><span class="p">),</span>
+<span class="w">                         </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>The sample adds the text and the random bytes with both compression types.
+It compresses each value a second time with <code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code> to show
+the outcome:</p>
+<ul class="simple">
+<li><p>The output for the text is smaller than the text, and the entry is stored
+compressed.</p></li>
+<li><p>The output for the random bytes is larger, and the entry keeps the
+original bytes.</p></li>
+</ul>
+</section>
+<section id="one-process-at-a-time">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">One Process at a Time</a><a class="headerlink" href="#one-process-at-a-time" title="Link to this heading"></a></h2>
+<p>A store holds its backing file from the open until <code class="docutils literal notranslate"><span class="pre">LmqCloseKvStore()</span></code> or
+the end of the process. A second <code class="docutils literal notranslate"><span class="pre">LmqOpenKvStore()</span></code> of the same file, from
+the same process or from another process, read-only or not, fails at once
+with <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_SHARING_VIOLATION)</span></code>. The open does not wait
+for the first store to close, and the store keeps no lock file. The sample
+shows this with a second, read-only open when the first store is open:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_KVSTORE</span><span class="w"> </span><span class="n">Second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqOpenKvStore</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">catalog.db&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">LMQ_KVSTORE_USE_NTFS_SPARSE_FILE</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">LMQ_KVSTORE_1GB_MAX_SIZE</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="c1">// Read-only.</span>
+<span class="w">                    </span><span class="o">&amp;</span><span class="n">Second</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_SHARING_VIOLATION</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PRINT_HR</span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Several threads of the owning process can share the handle. When several
+processes need the data, put the store under one owning process and let the
+others reach it through a channel, as in <a class="reference internal" href="scenarios.html#scenario-local-data-service"><span class="std std-ref">A Local Data Service for Desktop Applications</span></a>.</p>
+</section>
+<section id="look-up-retrieve-and-delete">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Look Up, Retrieve, and Delete</a><a class="headerlink" href="#look-up-retrieve-and-delete" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqLookupKvStoreEntry()</span></code> tests for an entry and reports the size of its
+original data. A missing key returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code>
+and a size of zero; the size pointer is optional.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqRetrieveKvStoreEntry()</span></code> copies the original data of an entry and
+decompresses compressed entries. Its size variable holds the buffer size on
+input, and the number of bytes written on output. That number can be less
+than the buffer size. Set the variable to the buffer size again before the
+next call. With a null buffer and a size of zero, the function returns
+<code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code> and the necessary size, and writes nothing. A
+buffer that is too small gets the same result. A size query for an empty
+entry returns <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> and a size of zero. A damaged entry returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INVALID_DATA)</span></code>. The helper function of the
+program looks up an entry, asks for its size, and retrieves it into a
+buffer of that size:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
+<span class="nf">RetrieveEntry</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">LMQ_KVSTORE</span><span class="w"> </span><span class="n">Store</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="o">*</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">DataSize</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="o">*</span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">LmqLookupKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Found</span><span class="p">));</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Size query: a null buffer and a size of zero. Size receives the</span>
+<span class="w">    </span><span class="c1">// size of the original data, the same value as Found. An empty</span>
+<span class="w">    </span><span class="c1">// entry returns S_OK and a size of zero: there is nothing to copy.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_NOT_SUFFICIENT_BUFFER</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">RETURN_IF_FAILED</span><span class="p">(</span><span class="n">SampleAllocate</span><span class="p">(</span><span class="n">Size</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">));</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Buffer</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LOG_IF_FAILED</span><span class="p">(</span><span class="n">SampleFree</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">));</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">*</span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Buffer</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Size</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LmqDeleteKvStoreEntry()</span></code> removes an entry. It returns <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> also when
+the store has no entry with the key. The program retrieves the text,
+deletes it, and confirms that it is gone. Then it closes the store with
+<code class="docutils literal notranslate"><span class="pre">LmqCloseKvStore()</span></code>, which releases the backing file and sets the handle
+to null. Make sure that no other thread uses the store during and after the
+close:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">PVOID</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">RetrieveEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">TextKey</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">));</span>
+
+<span class="c1">//</span>
+<span class="c1">// DataSize equals sizeof(Text), and Data holds the text.</span>
+<span class="c1">//</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">SampleFree</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Data</span><span class="p">));</span>
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqDeleteKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">TextKey</span><span class="p">));</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">LmqLookupKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">TextKey</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_NOT_FOUND</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PRINT_HR</span><span class="p">(</span><span class="n">E_UNEXPECTED</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">//</span>
+<span class="c1">// A second delete of the same key returns S_OK.</span>
+<span class="c1">//</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqDeleteKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">TextKey</span><span class="p">));</span>
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqCloseKvStore</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Store</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+<section id="reopen-in-read-only-mode">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Reopen in Read-Only Mode</a><a class="headerlink" href="#reopen-in-read-only-mode" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ReadOnly</span></code> set to <code class="docutils literal notranslate"><span class="pre">TRUE</span></code> opens an existing store for reading. The
+backing file must exist. A read-only open of a missing file returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)</span></code> and does not create the file.
+<code class="docutils literal notranslate"><span class="pre">MaximumSizeBytes</span></code> is ignored, but it must be greater than zero. The
+sparse-file flag has no effect. <code class="docutils literal notranslate"><span class="pre">LmqAddKvStoreEntry()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LmqDeleteKvStoreEntry()</span></code> return <code class="docutils literal notranslate"><span class="pre">E_ACCESSDENIED</span></code> on a read-only store.
+The <code class="docutils literal notranslate"><span class="pre">KeyValueStore</span></code> sample stores one value with LZ4 selected, and closes
+the store. It opens the store again read-only, and retrieves the value into
+a buffer of the original size:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
+<span class="n">CHAR</span><span class="w"> </span><span class="n">Value</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;A persistent LwMQ value.&quot;</span><span class="p">;</span>
+<span class="n">CHAR</span><span class="w"> </span><span class="n">Retrieved</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">)];</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Retrieved</span><span class="p">);</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">));</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqOpenKvStore</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">settings.db&quot;</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">LMQ_KVSTORE_NORMAL</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">LMQ_KVSTORE_1MB_MAX_SIZE</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">                     </span><span class="o">&amp;</span><span class="n">Store</span><span class="p">));</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqAddKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                         </span><span class="o">&amp;</span><span class="n">Value</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                         </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">),</span>
+<span class="w">                         </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">));</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqCloseKvStore</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Store</span><span class="p">));</span>
+
+<span class="c1">//</span>
+<span class="c1">// The value survives the close. Reopen the store for read access.</span>
+<span class="c1">//</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqOpenKvStore</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;C:</span><span class="se">\\</span><span class="s">ProgramData</span><span class="se">\\</span><span class="s">Contoso</span><span class="se">\\</span><span class="s">settings.db&quot;</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">LMQ_KVSTORE_NORMAL</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">LMQ_KVSTORE_1MB_MAX_SIZE</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">                     </span><span class="o">&amp;</span><span class="n">Store</span><span class="p">));</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqRetrieveKvStoreEntry</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Retrieved</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">));</span>
+
+<span class="c1">//</span>
+<span class="c1">// Size equals sizeof(Value), and Retrieved holds the value.</span>
+<span class="c1">//</span>
+
+<span class="n">CHECK</span><span class="p">(</span><span class="n">LmqCloseKvStore</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Store</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+<section id="run-the-samples">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Run the Samples</a><a class="headerlink" href="#run-the-samples" title="Link to this heading"></a></h2>
+<p>The four samples verify their results and return a nonzero exit code on
+failure. None of them needs elevation.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CompressionRoundTrip</span></code> takes no arguments.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CompressedBlobs</span> <span class="pre">[-deflate]</span> <span class="pre">[-file</span> <span class="pre">&lt;file&gt;]</span></code> uses LZ4 by default and
+DEFLATE with <code class="docutils literal notranslate"><span class="pre">-deflate</span></code>. The BLOB goes to a temporary file that the
+sample deletes, or to the file given with <code class="docutils literal notranslate"><span class="pre">-file</span></code>, which it keeps.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StoreMaintenance</span> <span class="pre">[-path</span> <span class="pre">&lt;file&gt;]</span> <span class="pre">[-keep]</span></code> uses a backing file in the
+temporary folder, or the file given with <code class="docutils literal notranslate"><span class="pre">-path</span></code>. It deletes the
+temporary file unless <code class="docutils literal notranslate"><span class="pre">-keep</span></code> is given, and keeps a file given with
+<code class="docutils literal notranslate"><span class="pre">-path</span></code>. The file must be on a volume that supports sparse files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KeyValueStore</span></code> takes no arguments and deletes its temporary backing
+file.</p></li>
+</ul>
+</section>
+<section id="where-to-go-next">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Where to Go Next</a><a class="headerlink" href="#where-to-go-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a> and <a class="reference internal" href="../api/storage.html"><span class="doc">LwMQ Storage API</span></a> for the store, and
+<a class="reference internal" href="../api/compression.html"><span class="doc">LwMQ Compression API</span></a> for the compression functions.</p></li>
+<li><p><a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> for the in-memory caches, which use the same 128-bit keys
+and have compression options of their own.</p></li>
+<li><p><a class="reference internal" href="supporting-features.html"><span class="doc">Supporting Features</span></a> for checksums and HMACs that protect stored or
+transmitted data.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial-secure-cache.html" class="btn btn-neutral float-left" title="Encrypted, Compressed and Bounded Cache Entries" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorial-keys-and-authentication.html" class="btn btn-neutral float-right" title="Keys, Message Authentication and Encodings" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

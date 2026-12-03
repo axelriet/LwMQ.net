@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <LMQ_WIL_INCLUDE Condition="'$(LMQ_WIL_INCLUDE)' == '' And Exists('$(LMQ_SDK_INCLUDE)\wil\result.h')">$(LMQ_SDK_INCLUDE)</LMQ_WIL_INCLUDE>
+    <LMQ_WIL_INCLUDE Condition="'$(LMQ_WIL_INCLUDE)' == '' And Exists('$(ProgramFiles)\LwMQ.SDK\inc\wil\result.h')">$(ProgramFiles)\LwMQ.SDK\inc</LMQ_WIL_INCLUDE>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(LMQ_SDK_INCLUDE);$(LMQ_WIL_INCLUDE);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Target Name="CheckSampleWilHeaders" BeforeTargets="ClCompile">
+    <Error Condition="!Exists('$(LMQ_WIL_INCLUDE)\wil\result.h')" Text="Set LMQ_WIL_INCLUDE to the WIL include directory that contains wil\result.h." />
+  </Target>
+</Project>

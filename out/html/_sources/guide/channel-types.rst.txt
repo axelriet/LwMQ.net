@@ -1,0 +1,274 @@
+##########################
+Channel Types and Topology
+##########################
+
+LwMQ has four channel cardinalities, each with a message variant and a raw
+buffer variant. Cardinality counts the directions that the creation flags of
+the **local transport instances** select. A duplex transport counts in both
+directions. One multicast send transport can serve many remote receivers.
+
+Standard channels can use transports of the same protocol or different
+protocols. Select
+each port's descriptor and send/receive flags independently. Client/server
+roles are also independent: a listener or connector can send, receive,
+or do both according to its direction flags.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 10 24 28 38
+
+   * - Shape
+     - Message type
+     - Raw buffer type
+     - Local transport limits
+   * - 1:1
+     - ``ONE_TO_ONE``
+     - ``RAW_ONE_TO_ONE``
+     - At most one receive-capable port and one send-capable port.
+   * - 1:n
+     - ``ONE_TO_MANY``
+     - ``RAW_ONE_TO_MANY``
+     - At most one receive-capable port; multiple send-capable ports.
+   * - n:1
+     - ``MANY_TO_ONE``
+     - ``RAW_MANY_TO_ONE``
+     - Multiple receive-capable ports; at most one send-capable port.
+   * - n:m
+     - ``MANY_TO_MANY``
+     - ``RAW_MANY_TO_MANY``
+     - Multiple receive-capable ports and multiple send-capable ports.
+
+All type names have the ``LMQ_CHANNELTYPE_`` prefix. ``LmqOpenChannel()``
+checks the limits before it starts the transports. A duplex port counts
+once in **each** direction. As a result, two duplex ports need n:m.
+
+Application endpoints, 1:1 and n:1, can send only, receive only, or do both.
+They must contain at least one transport. Forwarders, 1:n and n:m, need
+at least one receive-capable port and one send-capable port. Excluding the
+ingress means that a lone duplex forwarding port has no destination.
+
+.. mermaid::
+
+   flowchart LR
+       P["Peer"] <-->|"one duplex transport"| C["1:1 endpoint<br/>receive count = 1<br/>send count = 1"]
+
+Application Endpoints: 1:1 and n:1
+==================================
+
+Message endpoints deliver messages to the application's receive queue.
+The application decides whether to post an output message. Raw endpoints
+expose individual transport buffers; the application drains each receiving
+transport handle and controls its own output.
+
+The examples below show possible directions. An output arrow from an
+application endpoint represents a message or buffer sent by the application.
+
+1:1 with the Same Protocol
+--------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Input peer"] -->|"TCP: receive-only port"| C["1:1 application endpoint"]
+       C -->|"TCP: send-only port"| B["Output peer"]
+
+There are two transport instances, but only one port in each direction.
+This is a valid 1:1 channel. One duplex connection, as shown above, is
+another valid layout.
+
+1:1 with Different Protocols
+----------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Local producer"] -->|"IPC: receive-only port"| C["1:1 application endpoint"]
+       C -->|"TCP: send-only port"| B["Network consumer"]
+
+Protocol choice does not change the counts. The application receives from
+IPC and can post its own output to TCP.
+
+n:1 with the Same Protocol
+--------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Producer A"] -->|"named pipe: receive-only port"| C["n:1 application endpoint"]
+       B["Producer B"] -->|"named pipe: receive-only port"| C
+       C -.->|"optional named-pipe output"| D["Consumer"]
+
+Each input has its own receiving transport. Message inputs share the
+application receive queue. Raw inputs retain separate transport handles.
+An optional output is limited to one send-capable transport.
+
+n:1 with Different Protocols
+----------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Local producer"] -->|"named pipe"| C["n:1 application endpoint"]
+       B["Network producer"] -->|"TCP"| C
+       C -.->|"optional IPC output"| D["Local consumer"]
+
+The input protocols can differ from each other and from the output.
+The message form decodes each input transport's message buffers. With raw
+buffers, the application must understand the data received on each handle.
+
+IPC Direct Application Endpoints
+================================
+
+Use ``LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE`` for single-frame messages
+between trusted processes in the same Windows session. Attach one
+``ipc+direct://`` port. Match the endpoints' directions. A duplex port
+carries messages in both directions. See :doc:`../transports/ipc-direct`.
+
+.. mermaid::
+
+   flowchart LR
+       A["Windows process A"] <-->|"One duplex IPC Direct connection"| B["Windows process B"]
+
+Buffer Forwarders: 1:n and n:m
+==============================
+
+Forwarders copy opaque transport buffers and preserve the enclosed
+message encoding. A received buffer goes to every send-capable port except its
+ingress. This applies to both message and raw variants.
+
+Every port on a forwarder must have the same nonzero buffer capacity and
+support raw buffer access. ``inproc://`` cannot be a forwarding port.
+It can be used by message 1:1 and n:1 endpoints.
+Protocols can differ when they meet these constraints. The switch does not
+translate the application payload format.
+
+1:n with the Same Protocol
+--------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Producer"] -->|"TCP: receive-only"| C["1:n buffer forwarder"]
+       C -->|"TCP: send-only"| B["Consumer A"]
+       C -->|"TCP: send-only"| D["Consumer B"]
+
+Each input buffer is copied to both outputs. Use this topology when both
+consumers need the same input. A duplex ingress is also valid. It stays the
+only receive-capable port, and its own input never goes back through it.
+Every other port must be send-only.
+
+1:n with Different Protocols
+----------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Host producer"] -->|"IPC: receive-only"| C["1:n buffer forwarder"]
+       C -->|"TCP: send-only"| B["Network worker"]
+       C -->|"Hyper-V socket: send-only"| D["Isolated VM<br/>no guest networking needed"]
+
+The input and output protocols need not match. The buffer contents remain
+unchanged. See :ref:`switch-ipc-vm-control` for a command channel that sends
+from host IPC to several isolated VMs without a return path.
+
+Use 1:n for Small Routing and Dispatch Groups
+---------------------------------------------
+
+The 1:n channel is intended for relatively small values of n in
+routing and dispatch paths. Each output is a separate transport, and every
+input buffer requires a copy to every eligible output. More destinations
+increase replication work and expose the path to more downstream pressure.
+
+For large multicast groups with no receiver count fixed in the channel
+configuration, use :doc:`UDP multicast <../transports/mudp>`, including
+``mudp+rio://``, or :doc:`PGM <../transports/pgm>`. One multicast send
+transport can serve many receivers without adding one local transport per
+receiver. Their loss and recovery behavior differs; check the transport
+pages. Capacity depends on the network, protocol, and available resources.
+
+n:m with the Same Protocol
+--------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Peer A"] <-->|"TCP: duplex"| C["n:m buffer forwarder"]
+       B["Peer B"] <-->|"TCP: duplex"| C
+       C -->|"TCP: send-only"| D["Observer"]
+
+A buffer from A is forwarded to B and the observer. A buffer from B is
+forwarded to A and the observer. Neither is reflected to its ingress. The observer
+has no receive direction on the forwarder, so it cannot inject traffic.
+
+n:m with Different Protocols
+----------------------------
+
+.. mermaid::
+
+   flowchart LR
+       A["Host application"] <-->|"IPC: duplex"| C["n:m buffer forwarder"]
+       B["VM: no guest networking"] <-->|"Hyper-V socket: duplex"| C
+       C -->|"TCP: send-only"| D["Audit collector"]
+
+The same forwarding rule applies across protocols. A host buffer is
+forwarded to the VM and audit collector. A VM buffer is forwarded to the
+host and audit collector.
+The message n:m type can also have local message send queues; local posts
+go to every writable port. Its raw variant has no message send queues.
+The 1:n variants also have no local send queues.
+
+Transport Compatibility
+=======================
+
+Transports have capabilities; channels have requirements for each direction.
+``LmqAddTransport()`` checks the selected adapter against those requirements.
+The creation flags select the directions of that instance. A 1:n channel can
+have one receive-only ingress and several send-only egress transports.
+
+Raw channels and message 1:n/n:m forwarders require transport buffers. Inproc
+uses direct message handover for message 1:1 and n:1 application channels.
+PGM, MUDP, and MUDP+RIO support one direction per instance; duplex exchange
+uses separate sending and receiving instances under a suitable channel policy.
+
+See :ref:`transport-channel-compatibility` for valid examples, rejected pairs,
+and the errors returned at add time. Open-time checks apply to the complete
+configuration as described below.
+
+Invalid Cardinalities
+=====================
+
+These limits are based on capabilities, even if a port has not yet carried
+traffic. Adding transports does not prove the topology valid; open checks
+the complete configuration.
+
+.. mermaid::
+
+   flowchart LR
+       C["Invalid 1:1<br/>two send-capable ports"] --> A["Output A"]
+       C --> B["Output B"]
+       style C fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+
+.. mermaid::
+
+   flowchart LR
+       A["Input A"] --> C["Invalid 1:n<br/>two receive-capable ports"]
+       B["Input B"] <--> C
+       C --> D["Output"]
+       style C fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+
+The duplex port above is a second receiver, even if its peer is expected
+to stay silent. Use n:m when more than one input must be forwarded.
+
+.. mermaid::
+
+   flowchart LR
+       A["Input A"] --> C["Invalid n:1<br/>two send-capable ports"]
+       B["Input B"] --> C
+       C --> D["Output A"]
+       C --> E["Output B"]
+       style C fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+
+Local cardinality checks do not validate a graph of several forwarders.
+The operator must also ensure connectivity and prevent forwarding cycles;
+see :doc:`switch-graphs`. See :doc:`switch` for buffer ownership, ordering,
+and pressure, and :doc:`samples` for standard channel examples.

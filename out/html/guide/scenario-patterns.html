@@ -1,0 +1,899 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Application Architecture Patterns &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Service Discovery and System Design" href="distributed-systems.html" />
+    <link rel="prev" title="Application Scenarios" href="scenarios.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Advanced Application Architecture Patterns</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#choose-a-pattern">Choose a Pattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#isolated-agents-renderers-and-risk-workers">Isolated Agents, Renderers, and Risk Workers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#acquisition-to-analysis-with-ipc-and-rdma">Acquisition to Analysis with IPC and RDMA</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#current-state-feeds-with-snapshot-recovery">Current-State Feeds with Snapshot Recovery</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#simulation-phases-and-synchronized-displays">Simulation Phases and Synchronized Displays</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rolling-replacement-and-alternate-routes">Rolling Replacement and Alternate Routes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fleet-diagnostics-and-artifact-collection">Fleet Diagnostics and Artifact Collection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deployment-checklist">Deployment Checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Advanced Application Architecture Patterns</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/scenario-patterns.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="advanced-application-architecture-patterns">
+<h1>Advanced Application Architecture Patterns<a class="headerlink" href="#advanced-application-architecture-patterns" title="Link to this heading"></a></h1>
+<p>Combine service discovery, channel policies, and transports to build a
+distributed Windows application. This page develops six patterns with distinct
+data and control paths. See <a class="reference internal" href="scenarios.html"><span class="doc">Application Scenarios</span></a> for the broader scenario catalog
+and <a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a> for namespace and nested-realm commands.</p>
+<p>The diagrams show application architectures. Solid lines carry work and data;
+dashed lines carry discovery or control traffic. Each application defines its
+payload, authorization, acknowledgment, and recovery rules. Each Windows realm
+has one locator; a locator can serve several configured namespaces.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#choose-a-pattern" id="id1">Choose a Pattern</a></p></li>
+<li><p><a class="reference internal" href="#isolated-agents-renderers-and-risk-workers" id="id2">Isolated Agents, Renderers, and Risk Workers</a></p></li>
+<li><p><a class="reference internal" href="#acquisition-to-analysis-with-ipc-and-rdma" id="id3">Acquisition to Analysis with IPC and RDMA</a></p></li>
+<li><p><a class="reference internal" href="#current-state-feeds-with-snapshot-recovery" id="id4">Current-State Feeds with Snapshot Recovery</a></p></li>
+<li><p><a class="reference internal" href="#simulation-phases-and-synchronized-displays" id="id5">Simulation Phases and Synchronized Displays</a></p></li>
+<li><p><a class="reference internal" href="#rolling-replacement-and-alternate-routes" id="id6">Rolling Replacement and Alternate Routes</a></p></li>
+<li><p><a class="reference internal" href="#fleet-diagnostics-and-artifact-collection" id="id7">Fleet Diagnostics and Artifact Collection</a></p></li>
+<li><p><a class="reference internal" href="#deployment-checklist" id="id8">Deployment Checklist</a></p></li>
+</ul>
+</nav>
+<section id="choose-a-pattern">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Choose a Pattern</a><a class="headerlink" href="#choose-a-pattern" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 39.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Workload</p></th>
+<th class="head"><p>LwMQ capabilities to combine</p></th>
+<th class="head"><p>Application policy to define</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Isolated worker fleet</p></td>
+<td><p>Locator, private HvSocket channels, one-way switch feed</p></td>
+<td><p>Job assignment, deadlines, worker permissions</p></td>
+</tr>
+<tr class="row-odd"><td><p>Acquisition and analysis pipeline</p></td>
+<td><p>Raw IPC, raw RDMA, locator, optional switch branch</p></td>
+<td><p>Chunk format, buffer ownership, slow-consumer handling</p></td>
+</tr>
+<tr class="row-even"><td><p>Market data and current state</p></td>
+<td><p>MUDP or PGM, tagged queues, a discovery-backed snapshot service</p></td>
+<td><p>Topic IDs, sequence gaps, snapshot consistency</p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulation and synchronized viewers</p></td>
+<td><p>Shared feed, private replies, local barriers</p></td>
+<td><p>Phase completion, late participants, timeout action</p></td>
+</tr>
+<tr class="row-even"><td><p>Rolling service replacement</p></td>
+<td><p>Service state/load, directory change waits, fresh route resolution</p></td>
+<td><p>In-flight request completion and duplicate handling</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fleet diagnostics and archive collection</p></td>
+<td><p>Locator, small control messages, raw transfer channels, files/hashes</p></td>
+<td><p>Access policy, retention, chunk verification and retry</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="isolated-agents-renderers-and-risk-workers">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Isolated Agents, Renderers, and Risk Workers</a><a class="headerlink" href="#isolated-agents-renderers-and-risk-workers" title="Link to this heading"></a></h2>
+<p>Run a host orchestrator and several headless Windows VMs. Each VM publishes
+its worker service through its locator. HvSocket carries directory traffic,
+private jobs, and results across the host boundary. The VMs can have no
+network adapter or guest IP configuration. Register the required Hyper-V
+service GUIDs on the host and permit only the intended endpoints.</p>
+<pre  class="mermaid">
+        flowchart TB
+    subgraph H[&quot;Windows host&quot;]
+        O[&quot;Orchestrator: select READY instance&quot;]
+        L[&quot;Host locator&quot;]
+        S[&quot;LmqSwitch: shared commands&quot;]
+        O -.-&gt;|&quot;Local query&quot;| L
+        O --&gt;|&quot;IPC: same account, or named pipe&quot;| S
+    end
+    subgraph A[&quot;VM A: no NIC&quot;]
+        LA[&quot;VM locator&quot;]
+        WA[&quot;Worker A&quot;]
+        WA -.-&gt; LA
+    end
+    subgraph B[&quot;VM B: no NIC&quot;]
+        LB[&quot;VM locator&quot;]
+        WB[&quot;Worker B&quot;]
+        WB -.-&gt; LB
+    end
+    L &lt;-.-&gt;|&quot;HvSocket: directory&quot;| LA
+    L &lt;-.-&gt;|&quot;HvSocket: directory&quot;| LB
+    O &lt;--&gt;|&quot;Private HvSocket: job and result&quot;| WA
+    O &lt;--&gt;|&quot;Private HvSocket: job and result&quot;| WB
+    S --&gt;|&quot;Send-only HvSocket: drain or reload&quot;| WA
+    S --&gt;|&quot;Send-only HvSocket: drain or reload&quot;| WB
+    </pre><p>Use one channel per private worker connection. The orchestrator queries
+READY instances and chooses a worker using the application’s capacity and
+placement rules. A shared switch feed distributes control messages to the
+VMs; each worker reports completion on its private connection. Keep private
+data off a shared bus when other participants must not receive it.</p>
+<p>The same topology supports document rendering, file inspection, model tools,
+and a finance risk engine that accepts a bounded calculation request and
+returns a result. Validate every request, cap payload and frame count, and
+limit outstanding work per worker. VM isolation and endpoint policy define
+the boundary; application code validates data received through that boundary.</p>
+<p>A container inside a VM can use a named pipe mapped by its container runtime
+to a VM-side router. That router can use HvSocket toward the host. Select the
+container boundary transport from what the runtime exposes. See the
+<code class="docutils literal notranslate"><span class="pre">NamespaceGateway</span></code> and <code class="docutils literal notranslate"><span class="pre">NestedRealmRouting</span></code> samples for explicit forwarding
+and per-namespace connections.</p>
+</section>
+<section id="acquisition-to-analysis-with-ipc-and-rdma">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Acquisition to Analysis with IPC and RDMA</a><a class="headerlink" href="#acquisition-to-analysis-with-ipc-and-rdma" title="Link to this heading"></a></h2>
+<p>An acquisition process produces image tiles, measurements, or batches of
+samples. A local stage exchanges raw buffers through true shared-memory IPC.
+A network stage uses RDMA to reach an analysis service on another Windows
+machine. The locators advertise service instances and their buffer limits;
+application channels carry the actual data.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph A[&quot;Acquisition node&quot;]
+        Q[&quot;Acquisition process&quot;] --&gt;|&quot;Raw IPC: same account&quot;| F[&quot;Local preparation stage&quot;]
+        LA[&quot;Locator A&quot;]
+        F -.-&gt;|&quot;Find analysis service&quot;| LA
+    end
+    subgraph B[&quot;Analysis node&quot;]
+        LB[&quot;Locator B&quot;]
+        P[&quot;Analysis service&quot;] --&gt;|&quot;IPC or private channel&quot;| V[&quot;Viewer or result service&quot;]
+        P -.-&gt; LB
+    end
+    LA &lt;-.-&gt;|&quot;Directory over configured network link&quot;| LB
+    F --&gt;|&quot;Raw RDMA: bounded chunks&quot;| P
+    P -.-&gt;|&quot;Private control: results and flow policy&quot;| F
+    </pre><p>The local IPC link shares its payload memory between its peers. RDMA requires
+compatible NetworkDirect v2 providers and an enabled fabric: InfiniBand,
+RoCEv2, or iWARP as supported by the adapters and drivers. Each link has its
+own acquired buffers and ownership rules. Use explicit adapter addresses when
+the node has more than one network path.</p>
+<p>Define a chunk header with an object identifier, sequence, byte count, and
+format version. Query buffer limits and split an object larger than one
+transport buffer. Release received buffers promptly. For IPC, check disposal
+validity before committing data derived from a received raw buffer.</p>
+<p>An LmqSwitch branch can feed analysis and an archive consumer when all ports
+use the same capacity and payload format. Account for replication bandwidth
+and each consumer’s rate: a slow archive consumer can delay the entire branch.
+Use separate acquisition paths when the consumers need independent progress.
+See <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> and the <code class="docutils literal notranslate"><span class="pre">RawChannels</span></code> sample.</p>
+</section>
+<section id="current-state-feeds-with-snapshot-recovery">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Current-State Feeds with Snapshot Recovery</a><a class="headerlink" href="#current-state-feeds-with-snapshot-recovery" title="Link to this heading"></a></h2>
+<p>Publish market prices, instrument status, object positions, or plant state
+through a multicast group. Network multicast replicates one group feed to
+receivers. Use MUDP for a lossy feed or PGM for repair within its configured
+window. Each subscriber filters the topic or object identifier in the
+application payload.</p>
+<pre  class="mermaid">
+        flowchart TB
+    P[&quot;Publisher: topic, revision, value&quot;] --&gt; N[&quot;MUDP or PGM multicast group&quot;]
+    N --&gt; A[&quot;Subscriber A&quot;]
+    N --&gt; B[&quot;Subscriber B&quot;]
+    N --&gt; C[&quot;Subscriber C&quot;]
+    P --&gt; K[&quot;Application snapshot service: cache / storage&quot;]
+    K -.-&gt; L[&quot;Locator: snapshot service GUID&quot;]
+    B -.-&gt;|&quot;Discover on join or sequence gap&quot;| L
+    B &lt;--&gt;|&quot;Private snapshot request and response&quot;| K
+    </pre><p>Use a tagged send queue when only the newest pending value for a topic is
+needed. Queue tags act locally. Put the topic ID and revision into the
+message as well, so subscribers can filter and detect gaps. Preserve every
+event that matters on a queue whose policy retains each entry.</p>
+<p>The snapshot service is application code. It can use the cache for current
+values and storage for retained data. Define how a snapshot revision relates
+to live updates. A joining subscriber obtains a snapshot and merges later
+revisions according to that protocol. A sequence gap triggers the same
+recovery path. This also covers gaps beyond a PGM repair window.</p>
+<p>Use an authenticated private channel for access-controlled recovery. Keep
+the multicast scope and network configuration appropriate to the deployment.
+See <a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a>, <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a>, and <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a>.</p>
+</section>
+<section id="simulation-phases-and-synchronized-displays">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Simulation Phases and Synchronized Displays</a><a class="headerlink" href="#simulation-phases-and-synchronized-displays" title="Link to this heading"></a></h2>
+<p>A coordinator distributes a scenario update to simulation services, operator
+stations, or image viewers. Each participant acknowledges the phase after its
+own work is complete. The coordinator releases the next phase according to
+the application policy.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant C as Coordinator
+    participant Q as Local send channel
+    participant F as Switch or multicast feed
+    participant A as Participant A
+    participant B as Participant B
+    C-&gt;&gt;Q: Phase 42 data, then signal-and-wait barrier
+    Q-&gt;&gt;F: Phase 42 data
+    F-&gt;&gt;A: Phase 42
+    F-&gt;&gt;B: Phase 42
+    Q--&gt;&gt;C: Local barrier signal
+    A--&gt;&gt;C: Private reply: phase 42 completed
+    B--&gt;&gt;C: Private reply: phase 42 completed
+    C-&gt;&gt;Q: Release barrier after application decision
+    Q-&gt;&gt;F: Phase 43
+    </pre><p>The barrier orders local sending and signals that local processing reached
+the barrier. The replies establish participant completion. Use a queue that
+keeps the barrier. Send the replies on a channel that stays active when
+sending is paused. A timeout on the barrier resumes the queue. Post
+approval-dependent work only after the approval arrives.</p>
+<p>Put phase IDs, source IDs, and data versions in the payload. Define the
+required participants, how to handle a late or restarted participant, and
+whether a missed deadline cancels or degrades the phase. Different hosts
+have different arrival and execution times; the application supplies any
+clock synchronization and presentation schedule it needs.</p>
+<p>See <a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a> for maintenance, calibration, and timed release patterns.
+The same controls can coordinate a robotics calibration batch or an
+industrial recipe change with explicit participant replies.</p>
+</section>
+<section id="rolling-replacement-and-alternate-routes">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Rolling Replacement and Alternate Routes</a><a class="headerlink" href="#rolling-replacement-and-alternate-routes" title="Link to this heading"></a></h2>
+<p>Publish each running instance under a stable service GUID and a distinct
+instance GUID. A new instance opens its data endpoint, then advertises READY.
+An old instance changes to DRAINING, and the application completes its
+accepted work. Clients resolve READY instances for new work.</p>
+<pre  class="mermaid">
+        flowchart LR
+    C[&quot;Client: new requests&quot;] -.-&gt; L[&quot;Local locator: READY query or route&quot;]
+    L -.-&gt; A[&quot;Instance A: DRAINING&quot;]
+    L -.-&gt; B[&quot;Instance B: READY&quot;]
+    C --&gt;|&quot;Previously accepted requests finish&quot;| A
+    C --&gt;|&quot;Newly selected path&quot;| B
+    B --&gt; R[&quot;Reply service at client&quot;]
+    A --&gt; R
+    </pre><p>Use a separate locator connection for <code class="docutils literal notranslate"><span class="pre">LmqLocatorWaitForChange()</span></code>. Refresh
+the query or route after a change. Existing query and route handles remain
+snapshots. Register reverse links and a local READY reply service when using
+<code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_ROUTE_REQUIRE_REPLY</span></code>; one-way forward and reply links can use
+different paths and protocols.</p>
+<p>A router maps each registered link GUID to a configured egress transport.
+It validates the route and link generation before forwarding. LmqSwitch
+can form a buffer-carrying segment on that path. Its ports mirror traffic
+according to their directions; the router selects the directed next hop.
+See <a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a> for concrete alternate-link examples.</p>
+<p>Keep request identifiers across retries and decide how the service detects
+duplicates. Report instance state and load from application readiness and
+capacity. Authenticate the resolved endpoint. Publisher policy on each node
+controls which local accounts may register selected service GUIDs.</p>
+</section>
+<section id="fleet-diagnostics-and-artifact-collection">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Fleet Diagnostics and Artifact Collection</a><a class="headerlink" href="#fleet-diagnostics-and-artifact-collection" title="Link to this heading"></a></h2>
+<p>An operations service discovers diagnostic agents across hosts and isolated
+VMs. Small command messages request a trace session, crash dump, or log range.
+Agents send status and results on private channels. Bulk artifacts use
+separate raw-buffer transfers so that a large dump has its own resource budget.</p>
+<pre  class="mermaid">
+        flowchart TB
+    O[&quot;Operations coordinator&quot;] -.-&gt; L[&quot;Locator: diagnostic agent instances&quot;]
+    O --&gt; S[&quot;Command switch: selected nodes&quot;]
+    S --&gt;|&quot;HvSocket&quot;| A[&quot;Agent: isolated VM&quot;]
+    S --&gt;|&quot;TCP or TLS&quot;| B[&quot;Agent: another host&quot;]
+    A --&gt;|&quot;Private status / command reply&quot;| O
+    B --&gt;|&quot;Private status / command reply&quot;| O
+    A --&gt;|&quot;Raw HvSocket: chunks&quot;| C[&quot;Artifact collector&quot;]
+    B --&gt;|&quot;Raw RDMA or TLS: chunks&quot;| C
+    C --&gt; F[&quot;Application files and retention policy&quot;]
+    </pre><p>Use an explicit target set for a command switch. Every writable egress
+receives each input buffer. So separate the groups by topology, or
+validate target IDs in the application. Include command IDs, permitted
+operations, and deadlines. The agent checks authorization before it starts
+a protected Windows operation. Give the service account only the access it
+needs.</p>
+<p>The transfer protocol supplies artifact IDs, chunk offsets, total size,
+integrity checks, and retry or resume rules. LwMQ hashing, compression, and file
+APIs can support those application operations. Keep paths within an approved
+destination, bound allocations and outstanding chunks, and release raw
+buffers after use. Define completion as an application result after the
+collector has verified and retained the artifact.</p>
+</section>
+<section id="deployment-checklist">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Deployment Checklist</a><a class="headerlink" href="#deployment-checklist" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Configure directory peer links separately from application data channels.
+Use port 21057 for locator network examples and a distinct application port.</p></li>
+<li><p>Choose a namespace and key for each directory administration domain.
+Local clients can select namespaces served by their locator. Endpoint ACLs,
+publisher policies, and application authorization control access.</p></li>
+<li><p>Use equal buffer capacities along each switch path. Include route-envelope
+space when forwarding routed payloads, and query every transport’s limits.</p></li>
+<li><p>Keep switch graphs connected and free of forwarding cycles. Directory meshes
+can have alternate links. See <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a>.</p></li>
+<li><p>Match IPC accounts, register HvSocket service GUIDs, and configure provider,
+driver, certificate, and firewall prerequisites for each selected transport.</p></li>
+<li><p>Exercise slow receivers, link loss, process restart, resource limits, and
+shutdown. Inspect channel statistics, host performance counters, and events.</p></li>
+</ul>
+<p>Use <a class="reference internal" href="coding-assistants.html"><span class="doc">Coding with LwMQ and an AI Assistant</span></a> to find the matching API and complete sample for
+each part of an implementation. The <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> includes end-to-end scenario
+tests for discovery, routed payloads, and mixed-protocol switch trees.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scenarios.html" class="btn btn-neutral float-left" title="Application Scenarios" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="distributed-systems.html" class="btn btn-neutral float-right" title="Service Discovery and System Design" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

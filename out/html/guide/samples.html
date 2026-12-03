@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -29,7 +30,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="LwMQ SDK Tools" href="tools.html" />
-    <link rel="prev" title="LwMQ SDK" href="sdk.html" /> 
+    <link rel="prev" title="LwMQ from C#" href="csharp.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,12 +56,21 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ SDK Samples</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#getting-the-samples">Getting the samples</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#building-the-samples">Building the samples</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#running-the-samples">Running the samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#getting-the-samples">Getting the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-the-samples">Building the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sample-programs">Sample Programs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#running-the-samples">Running the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#language-projection-examples">Language Projection Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
@@ -101,36 +111,58 @@
   <section id="lwmq-sdk-samples">
 <h1>LwMQ SDK Samples<a class="headerlink" href="#lwmq-sdk-samples" title="Link to this heading"></a></h1>
 <section id="getting-the-samples">
-<h2>Getting the samples<a class="headerlink" href="#getting-the-samples" title="Link to this heading"></a></h2>
-<p>Sample programs demonstrating various aspects of
-LwMQ are available on the <a class="reference external" href="https://github.com/axelriet/LwMQ.net">GitHub page</a>.</p>
-<p>Supposing you are in a <code class="docutils literal notranslate"><span class="pre">D:\GIT</span></code> folder on your computer, run:</p>
+<h2>Getting the Samples<a class="headerlink" href="#getting-the-samples" title="Link to this heading"></a></h2>
+<p>The <a class="reference external" href="https://github.com/axelriet/LwMQ.net">GitHub page</a> has sample programs that show different
+aspects of LwMQ.</p>
+<p>For example, in a <code class="docutils literal notranslate"><span class="pre">D:\GIT</span></code> folder on your computer, run:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">axelriet</span><span class="o">/</span><span class="n">LwMQ</span><span class="o">.</span><span class="n">net</span><span class="o">.</span><span class="n">git</span>
 </pre></div>
 </div>
-<p>This command clones the GitHub repository in a subfolder named <code class="docutils literal notranslate"><span class="pre">LwMQ.net</span></code></p>
+<p>This command clones the GitHub repository into a subfolder named <code class="docutils literal notranslate"><span class="pre">LwMQ.net</span></code>.</p>
 </section>
 <section id="building-the-samples">
-<h2>Building the samples<a class="headerlink" href="#building-the-samples" title="Link to this heading"></a></h2>
-<p>All samples use a Visual Studio 2022 or later solution file and are ready to be built and run.</p>
-<p>You can download Visual Studio Community Edition for free from:</p>
+<h2>Building the Samples<a class="headerlink" href="#building-the-samples" title="Link to this heading"></a></h2>
+<p>Open <code class="docutils literal notranslate"><span class="pre">samples/LwMQ.Samples.sln</span></code> in Visual Studio. The <code class="docutils literal notranslate"><span class="pre">Native</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">CSharp</span></code>, <code class="docutils literal notranslate"><span class="pre">Python</span></code>, and <code class="docutils literal notranslate"><span class="pre">Rust</span></code> solution folders match the
+source directories. <strong>Build Solution</strong> builds Native, Cpp, and CSharp.
+The C++ projects use C++20 and the MSVC v145 toolset. Install that toolset
+and the Windows SDK. C# requires .NET 8 or later. Use the Python workload
+to run Python samples. Build and run Rust samples with Cargo.</p>
+<p>You can download Visual Studio Community Edition free of charge from:</p>
 <blockquote>
 <div><p><a class="reference external" href="https://visualstudio.microsoft.com/downloads/">https://visualstudio.microsoft.com/downloads/</a></p>
 </div></blockquote>
-<p>You also need the latest LwMQ SDK to build the samples, which you can download from:</p>
+<p>To build the samples, you also need the latest LwMQ SDK. Download it from:</p>
 <blockquote>
 <div><p><a class="reference external" href="https://www.lwmq.net">https://www.lwmq.net</a></p>
 </div></blockquote>
-<p>To install the SDK, double-click the <code class="docutils literal notranslate"><span class="pre">lwmq.sdk.setup.msi</span></code> installer and follow the prompts.</p>
-<p>You can build the samples from the VS IDE or from the command line:</p>
-<ol class="arabic simple">
-<li><p>Start a “<strong class="command">x64 Native Tools Command Prompt for VS 2022</strong>” (from your start menu)</p></li>
-<li><p>Go to the samples folder (e.g. <code class="docutils literal notranslate"><span class="pre">D:\GIT\LwMQ.net\samples</span></code>) where <code class="docutils literal notranslate"><span class="pre">LwMQ.Samples.sln</span></code> resides.</p></li>
-<li><p>Run:</p></li>
-</ol>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">msbuild</span> <span class="o">/</span><span class="nb">property</span><span class="p">:</span><span class="n">Configuration</span><span class="o">=</span><span class="n">Release</span> <span class="n">LwMQ</span><span class="o">.</span><span class="n">Samples</span><span class="o">.</span><span class="n">sln</span>
+<p>To install the SDK, double-click the <code class="docutils literal notranslate"><span class="pre">lwmq.sdk.setup.msi</span></code> installer and
+follow the prompts. The SDK installs the runtime used by all Windows
+samples, including the language projections.</p>
+<p>The samples use the Windows Implementation Libraries (WIL) to check HRESULT
+results. Get the headers and set <code class="docutils literal notranslate"><span class="pre">LMQ_WIL_INCLUDE</span></code> to the directory that contains
+<code class="docutils literal notranslate"><span class="pre">wil\result.h</span></code>. For example, from a command prompt in <code class="docutils literal notranslate"><span class="pre">D:\GIT</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">microsoft</span><span class="o">/</span><span class="n">wil</span><span class="o">.</span><span class="n">git</span>
+<span class="nb">set</span> <span class="n">LMQ_WIL_INCLUDE</span><span class="o">=</span><span class="n">D</span><span class="p">:</span>\<span class="n">GIT</span>\<span class="n">wil</span>\<span class="n">include</span>
 </pre></div>
 </div>
+<p>Set this variable before you start Visual Studio, or pass
+<code class="docutils literal notranslate"><span class="pre">/property:LMQ_WIL_INCLUDE=D:\GIT\wil\include</span></code> to MSBuild. You can also set
+<code class="docutils literal notranslate"><span class="pre">LMQ_SDK_INCLUDE</span></code> and <code class="docutils literal notranslate"><span class="pre">LMQ_SDK_LIB</span></code> to use an SDK outside the default install
+folder. An explicit SDK include directory takes precedence over the installed SDK.</p>
+<p>You can build the samples from the VS IDE or from the command line:</p>
+<ol class="arabic simple">
+<li><p>Start the “<strong class="command">x64 Native Tools Command Prompt</strong>” for your Visual Studio installation (from your start menu).</p></li>
+<li><p>Go to the samples folder that contains <code class="docutils literal notranslate"><span class="pre">LwMQ.Samples.sln</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">D:\GIT\LwMQ.net\samples</span></code>).</p></li>
+<li><p>Run:</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;%VSINSTALLDIR%MSBuild\Current\Bin</span><span class="se">\a</span><span class="s2">md64\MSBuild.exe&quot;</span> <span class="o">^</span>
+    <span class="o">/</span><span class="nb">property</span><span class="p">:</span><span class="n">Configuration</span><span class="o">=</span><span class="n">Release</span> <span class="o">/</span><span class="nb">property</span><span class="p">:</span><span class="n">Platform</span><span class="o">=</span><span class="n">x64</span> <span class="o">^</span>
+    <span class="o">/</span><span class="nb">property</span><span class="p">:</span><span class="n">PreferredToolArchitecture</span><span class="o">=</span><span class="n">x64</span> <span class="n">LwMQ</span><span class="o">.</span><span class="n">Samples</span><span class="o">.</span><span class="n">sln</span>
+</pre></div>
+</div>
+<p>Use the 64-bit MSBuild executable shown above. The target platform and the
+compiler tool architecture do not select the architecture of MSBuild itself.</p>
 <p>Output:</p>
 <table class="docutils align-left" style="width: 66%">
 <colgroup>
@@ -147,49 +179,289 @@ LwMQ are available on the <a class="reference external" href="https://github.com
 <td><p><code class="docutils literal notranslate"><span class="pre">.\bin</span></code> subfolder</p></td>
 </tr>
 <tr class="row-odd"><td><p>Temporary build artifacts</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.\obj</span></code> subfolder (can be deleted)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.\.obj</span></code> subfolder (can be deleted)</p></td>
 </tr>
 </tbody>
 </table>
+<p>See <a class="reference internal" href="coding-assistants.html"><span class="doc">Coding with LwMQ and an AI Assistant</span></a> for a task-to-guide-and-source index.</p>
+</section>
+<section id="sample-programs">
+<h2>Sample Programs<a class="headerlink" href="#sample-programs" title="Link to this heading"></a></h2>
+<p>The solution groups the samples by API area. The benchmark programs measure
+performance; use a Release build for those measurements.</p>
+<section id="messaging">
+<h3>Messaging<a class="headerlink" href="#messaging" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ServiceDiscovery</span></code> - Publish a local named-pipe endpoint, query its
+instance, resolve a route, and send a message with a route envelope. Start
+<code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code> first, or start your configured locator service. An
+optional positional argument selects its local RPC endpoint.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NamespaceDiscovery</span></code> - Take part in several locator namespaces from one
+process. Publish the same service GUID in each namespace, find a
+separate instance in each one, and exchange a routed message inside each
+namespace. Start <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code> with one <code class="docutils literal notranslate"><span class="pre">-namespace</span></code> option for
+each namespace. Options: <code class="docutils literal notranslate"><span class="pre">-locator</span> <span class="pre">NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">-namespace</span> <span class="pre">GUID</span></code> (repeat).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NamespaceGateway</span></code> - A gateway that takes part in two namespaces. The
+<code class="docutils literal notranslate"><span class="pre">client</span></code> role finds the gateway in the front namespace. The <code class="docutils literal notranslate"><span class="pre">gateway</span></code>
+role finds the <code class="docutils literal notranslate"><span class="pre">backend</span></code> role in the back namespace, and forwards each
+work item with a route of that namespace. Options: <code class="docutils literal notranslate"><span class="pre">-locator</span> <span class="pre">NAME</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-front</span> <span class="pre">GUID</span></code>, <code class="docutils literal notranslate"><span class="pre">-back</span> <span class="pre">GUID</span></code>, <code class="docutils literal notranslate"><span class="pre">-count</span> <span class="pre">N</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NestedRealmRouting</span></code> - Send routed raw buffers from a container inside
+one VM to a service in a container inside another VM. An <code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code>
+instance on the host is between the two VM routers. The <code class="docutils literal notranslate"><span class="pre">client</span></code>,
+<code class="docutils literal notranslate"><span class="pre">router</span></code>, and <code class="docutils literal notranslate"><span class="pre">service</span></code> roles register the directed links, resolve the
+four-node route, and check each hop before forwarding.
+<code class="docutils literal notranslate"><span class="pre">Run-Loopback.ps1</span></code> runs the complete path on one Windows instance with
+five locator hosts. See <a class="reference internal" href="locator-switch-scenarios.html#scenario-nested-realms"><span class="std std-ref">Nested realms and a host switch</span></a> for the deployment
+commands.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniChat</span></code> - Chat with copied message frames.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniChatEx</span></code> - Chat with precise frame timestamps and per-message latency output.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniChatHMAC</span></code> - Chat with application-level message authentication.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniChatHMACCompressed</span></code> - Chat with authentication and LZ4 compression.</p></li>
+</ul>
+</div></blockquote>
+<p>The <code class="docutils literal notranslate"><span class="pre">Native/Messaging/Advanced</span></code> group contains:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RawChannels</span></code> - Interactive raw buffer exchanges, with a timestamp and bounded UTF-16 text.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code> - A finite request/reply exchange with explicit server and client roles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code> - Copied and static frames, per-frame size queries, and message references.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code> - Relay opaque buffers between ports. Each port has a client or server role and send or receive flags. Select one-to-many fan-out with <code class="docutils literal notranslate"><span class="pre">-one-to-many</span></code> and raw payload intent with <code class="docutils literal notranslate"><span class="pre">-raw</span></code>. The <code class="docutils literal notranslate"><span class="pre">-send</span></code> and <code class="docutils literal notranslate"><span class="pre">-receive</span></code> modes supply finite one-way endpoints. See <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> for examples.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code> - Exchange multipart request/reply messages through a switch and verify their frames and timestamps. <code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code> provides the raw buffer counterpart.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IpcDirect</span></code> - Two processes exchange single-frame IPC Direct messages. Run one producer with a borrowed receive callback or eight producer threads with one retained-message reader.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SendQueues</span></code> - Concurrent producers sharing an input queue, plus a separate single-producer queue.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ReceiveWorkers</span></code> - Two consumer threads share a receive queue. The sample verifies every task and stops both workers. It does not assume equal work or a completion order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QueuePolicies</span></code> - Bounded blocking timeouts and discard-oldest/discard-newest behavior, including tagged queues, with deterministic backlog checks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TaggedTopics</span></code> - Two topic IDs, several revisions, and untagged events. The sample verifies last-pending-value replacement and puts the topic and revision in the payload.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BarrierPhases</span></code> - Local signal-and-wait coordination, two paused send queues, explicit approval, and finite waits.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FanInMessages</span></code> - Two independent in-process producers feed one n:1 application receive queue.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FanInBuffers</span></code> - Two named-pipe inputs feed one raw n:1 endpoint. The application drains each transport handle and validates every buffer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BufferLimits</span></code> - Query <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> for <code class="docutils literal notranslate"><span class="pre">inproc://</span></code>, <code class="docutils literal notranslate"><span class="pre">npipe://</span></code>, <code class="docutils literal notranslate"><span class="pre">tcp://</span></code>, and <code class="docutils literal notranslate"><span class="pre">udp://</span></code> descriptors. Size the buffers of a TCP loopback channel from the limits, and show <code class="docutils literal notranslate"><span class="pre">LmqQueryMaxInlineFrameSize()</span></code>. The post rejects a message larger than a buffer, and the caller keeps the message. The sample builds a multipart message and enumerates its frames with an enumeration hint. It sends the message over TCP loopback, and verifies the frame count and contents on receipt. Options: <code class="docutils literal notranslate"><span class="pre">-frames</span> <span class="pre">COUNT</span></code>, <code class="docutils literal notranslate"><span class="pre">-bytes</span> <span class="pre">SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">-port</span> <span class="pre">PORT</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExternalFrames</span></code> - Zero-copy external frames with an acquire and release callback. The application lends one large buffer to each message with <code class="docutils literal notranslate"><span class="pre">LmqAppendExternalFrame()</span></code>, and keeps it valid until <code class="docutils literal notranslate"><span class="pre">RELEASE_DATA</span></code>. The sample shows a refused <code class="docutils literal notranslate"><span class="pre">ACQUIRE_DATA</span></code> and counts every callback. A server channel and a client channel run on two threads over TCP loopback. Options: <code class="docutils literal notranslate"><span class="pre">-count</span></code>, <code class="docutils literal notranslate"><span class="pre">-size</span></code>, <code class="docutils literal notranslate"><span class="pre">-port</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span></code> - <code class="docutils literal notranslate"><span class="pre">LmqChannelControl()</span></code> over TCP loopback and <code class="docutils literal notranslate"><span class="pre">inproc://</span></code>. The sample sets a receive size limit before the open. It shows every counter of a channel, and the share of one of its transports, after dropped and discarded messages. It shows the placement of the send service thread. It shows the failure status of a healthy channel, and after a permanent send failure. A second server on the same port shows the open failure. Option: <code class="docutils literal notranslate"><span class="pre">-port</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CallbackBarriers</span></code> - Signal and wait barriers, direct callback, APC, and thread-pool work-item barriers, and a tagged barrier that replaces a pending one. Each run queues messages before and after one barrier on a paused channel. It verifies the order that the barrier gives, the thread that ran the callback, and whether later messages waited for it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BoundedReceiveQueues</span></code> - A fast producer posts a burst over <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> when the consumer is paused. The sample verifies which messages a discard-oldest and a discard-newest receive queue keep. It verifies that an unbounded receive queue keeps all of them. It also verifies that <code class="docutils literal notranslate"><span class="pre">LmqOpenChannel()</span></code> rejects a zero capacity for a discarding queue, and any capacity other than <code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_NA</span></code> for an unbounded queue. Options: <code class="docutils literal notranslate"><span class="pre">-capacity</span> <span class="pre">N</span></code>, <code class="docutils literal notranslate"><span class="pre">-burst</span> <span class="pre">N</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RouteEnvelopes</span></code> - Build a route record with the published wire layout, and parse it from a routing envelope on a raw buffer. The sample prints the route information and hop records, and walks the forward and reply paths with <code class="docutils literal notranslate"><span class="pre">LmqRouteGetNextHop()</span></code>. It round-trips the <code class="docutils literal notranslate"><span class="pre">lmqroute:1:</span></code> moniker, rejects a changed moniker, and writes a correlated reply envelope. It needs no locator host. Option: <code class="docutils literal notranslate"><span class="pre">-moniker</span> <span class="pre">TEXT</span></code>. <code class="docutils literal notranslate"><span class="pre">ServiceDiscovery</span></code> shows live route resolution with a running <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code>.</p></li>
+</ul>
+</div></blockquote>
+<p>The samples cover the eight standard channel types. <code class="docutils literal notranslate"><span class="pre">IpcDirect</span></code> also
+demonstrates the IPC Direct application endpoint. See
+<a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> for direction limits and topology diagrams.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Channel type</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ONE_TO_ONE</span></code></p></td>
+<td><p>The chat samples, <code class="docutils literal notranslate"><span class="pre">SendQueues</span></code>, <code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code>, and <code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code> endpoints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ONE_TO_MANY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TransportSwitch</span> <span class="pre">-one-to-many</span></code> forwards one ingress to its egress ports.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MANY_TO_ONE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FanInMessages</span></code> receives and checks messages from two independent in-process producers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MANY_TO_MANY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code> forwards between ports; add <code class="docutils literal notranslate"><span class="pre">-post</span> <span class="pre">TEXT</span></code> for a local message broadcast.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RAW_ONE_TO_ONE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RawChannels</span></code>, <code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code>, and finite <code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code> peer helpers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RAW_ONE_TO_MANY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TransportSwitch</span> <span class="pre">-one-to-many</span> <span class="pre">-raw</span></code>. One egress is valid, giving a 1:1 buffer forwarder.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_ONE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FanInBuffers</span></code> receives and checks buffers from two same-protocol inputs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TransportSwitch</span> <span class="pre">-raw</span></code> forwards opaque buffers between all eligible ports.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The finite peer helpers fill or verify endpoint buffers. The forwarding
+modes use the forwarding channel types. <code class="docutils literal notranslate"><span class="pre">MANY_TO_MANY</span></code> and
+<code class="docutils literal notranslate"><span class="pre">RAW_MANY_TO_MANY</span></code> have the same transit behavior. Only the message switch
+has optional local message send queues.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code> demonstrates the channel API and uses its own positional
+command line. For an installed console tool or Windows service with
+<code class="docutils literal notranslate"><span class="pre">-in</span></code>, <code class="docutils literal notranslate"><span class="pre">-out</span></code>, and <code class="docutils literal notranslate"><span class="pre">-inout</span></code> options, use <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a>. That guide
+includes host IPC and Hyper-V socket topologies for isolated VM workloads.</p>
+<p>The chat programs and <code class="docutils literal notranslate"><span class="pre">RawChannels</span></code> need two instances. <code class="docutils literal notranslate"><span class="pre">MultipartMessages</span></code>
+and <code class="docutils literal notranslate"><span class="pre">SendQueues</span></code> run both endpoints within one process. <code class="docutils literal notranslate"><span class="pre">QueuePolicies</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TaggedTopics</span></code>, <code class="docutils literal notranslate"><span class="pre">BarrierPhases</span></code>, <code class="docutils literal notranslate"><span class="pre">ReceiveWorkers</span></code>, <code class="docutils literal notranslate"><span class="pre">CallbackBarriers</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">BoundedReceiveQueues</span></code> also run both endpoints in one process over <code class="docutils literal notranslate"><span class="pre">inproc://</span></code>;
+<code class="docutils literal notranslate"><span class="pre">BufferLimits</span></code>, <code class="docutils literal notranslate"><span class="pre">ExternalFrames</span></code>, and <code class="docutils literal notranslate"><span class="pre">ChannelStatistics</span></code> do the same over
+<code class="docutils literal notranslate"><span class="pre">tcp://127.0.0.1</span></code>. They require no command-line arguments or elevation.
+They verify their results and return a nonzero exit code on failure.
+See <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a> for how to adapt their policies to other transports. For <code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code>,
+start a server and a client with the same URI:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RawPingPong server ipc://RawPingPong-v1
+RawPingPong client ipc://RawPingPong-v1
+</pre></div>
+</div>
+<p>You can also use a bidirectional transport such as <code class="docutils literal notranslate"><span class="pre">tcp://</span></code>, <code class="docutils literal notranslate"><span class="pre">npipe://</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">unix://</span></code>. The program sends requests, verifies the replies, and exits.</p>
+<p>For a WebSocket compatibility example, run these in separate terminals:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RawPingPong server ws://127.0.0.1:5555/raw
+RawPingPong client ws://127.0.0.1:5555/raw
+</pre></div>
+</div>
+<p>Each binary WebSocket message carries one four-byte counter buffer. The
+sample verifies every reply. A standard binary WebSocket echo peer can
+return those bytes without decoding LwMQ messages. This is a raw-channel
+example; message channels still use the LwMQ message encoding. See
+<a class="reference internal" href="../transports/ws.html"><span class="doc">LwMQ WebSocket Transport</span></a> for compatibility requirements and limits.
+<code class="docutils literal notranslate"><span class="pre">RawPingPong</span></code>, <code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code>, and the finite <code class="docutils literal notranslate"><span class="pre">TransportSwitch</span></code> peer
+helpers use 256-byte buffers. Use that common capacity on relay ports when
+connecting these examples through a switch.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Native/Messaging/Interop/Posix</span></code> folder contains <code class="docutils literal notranslate"><span class="pre">lwmq-posix-peer</span></code>, a minimal
+C proof of concept for Linux message exchange and replies. It connects to
+<code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code> over TCP or UDP. On a Linux Hyper-V guest, its
+<code class="docutils literal notranslate"><span class="pre">AF_VSOCK</span></code> mode uses the Windows <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code> wire protocol. The peer
+uses one blocking connection and implements message framing and decoding.
+The LwMQ runtime, queue APIs, Locator, and Switch remain Windows components.
+Build with <code class="docutils literal notranslate"><span class="pre">make</span></code> on Linux. See <a class="reference internal" href="linux-interop.html"><span class="doc">Linux Interoperability Samples</span></a> for commands, WSL and
+VM topologies, the implemented subset, and limits.</p>
+</section>
+<section id="caching">
+<h3>Caching<a class="headerlink" href="#caching" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniCache</span></code> - LRU data-cache insertion and retrieval timing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SegCache</span></code> - A segmented cache used by concurrent callers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExpiringCache</span></code> - Relative time-to-live and normal cache-miss handling after expiry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CacheCallbacks</span></code> - Read-through and write-behind callbacks on a small LRU cache. The cache-miss callback fills an entry from a backing store with <code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntryFromCallback()</span></code>. Before the cache destroys an evicted value, the eviction callback copies it back to the store with <code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code>. The sample also shows lookups, removal, clearing, and the cache metrics. Options: <code class="docutils literal notranslate"><span class="pre">-records</span> <span class="pre">N</span></code>, <code class="docutils literal notranslate"><span class="pre">-slots</span> <span class="pre">N</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SecureCache</span></code> - Encrypted and compressed entries with per-entry entropy. A retrieval with another entropy fails with <code class="docutils literal notranslate"><span class="pre">STATUS_AUTH_TAG_MISMATCH</span></code> for an entry above the inline capacity. For an inline entry, it returns other bytes. The sample also shows a <code class="docutils literal notranslate"><span class="pre">MaxCacheDataSizeGB</span></code> quota that evicts entries when slots are free, and an added extent with <code class="docutils literal notranslate"><span class="pre">LmqAdvAddCacheExtent()</span></code>. It shows sliding and relative TTL, and the <code class="docutils literal notranslate"><span class="pre">AllocatedBytes</span></code> and <code class="docutils literal notranslate"><span class="pre">AvgCompressedSizeFactor</span></code> metrics. Option: <code class="docutils literal notranslate"><span class="pre">-deflate</span></code>.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="compression">
+<h3>Compression<a class="headerlink" href="#compression" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CompressionBenchmark</span></code> - Compression measurements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CompressionRoundTrip</span></code> - LZ4 and DEFLATE round trips with reusable workspaces and byte-for-byte verification.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CompressedBlobs</span></code> - Compressed data BLOBs. The sample compresses text into a BLOB, reads the sizes that it records, and writes it to a file. It decompresses the loaded copy after the size check that the BLOB functions need. The same run shows the <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code> results of <code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code>, <code class="docutils literal notranslate"><span class="pre">LmqDecompressBuffer()</span></code>, and <code class="docutils literal notranslate"><span class="pre">LmqDecompressData()</span></code> with one reused workspace. Options: <code class="docutils literal notranslate"><span class="pre">-deflate</span></code>, <code class="docutils literal notranslate"><span class="pre">-file</span> <span class="pre">PATH</span></code>.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="hashing-authentication-and-encoding">
+<h3>Hashing, Authentication, and Encoding<a class="headerlink" href="#hashing-authentication-and-encoding" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HashingBenchmark</span></code> - Hashing and authentication measurements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Base64Benchmark</span></code> - Base64 encoding and decoding measurements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AuthenticatedPayload</span></code> - A reusable HMAC context, successful verification, rejection of changed data, and key cleanup.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KeyProtection</span></code> - Keys from text, from bytes, and from the random generator. A key is protected in memory, used through the HMAC functions and through an unprotected copy, then erased. The sample compares hashes and HMACs with the functions and the C++ operators. It shows GUID text, hexadecimal text, and Base64 with the needed-size query. The program prints the HMAC caveat: the LwMQ construction is not a standard HMAC. Option: <code class="docutils literal notranslate"><span class="pre">-name</span> <span class="pre">TEXT</span></code>.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="storage-files-and-time">
+<h3>Storage, Files, and Time<a class="headerlink" href="#storage-files-and-time" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Storage/KeyValueStore</span></code> - Store a compressed value, close the temporary database, reopen it read-only, and retrieve the value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Storage/StoreMaintenance</span></code> - Look up entries, and query a value size with a null buffer. Delete an entry, then a missing key. Store LZ4, DEFLATE, and incompressible values in a sparse backing file. Show that a second open of the same file fails with a sharing violation. The sample prints the file size, the allocated size, and the sparse attribute of the backing file. Options: <code class="docutils literal notranslate"><span class="pre">-path</span> <span class="pre">&lt;file&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">-keep</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Files/HashFile</span></code> - Read a file’s size and SHA-256 digest. Supply the pathname on the command line: <code class="docutils literal notranslate"><span class="pre">HashFile</span> <span class="pre">&lt;file&gt;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Files/CleanupFiles</span></code> - Create a temporary folder tree. Delete files by name and age, remove empty subfolders and the root, and keep or follow a directory junction. Read the cleanup counters, also for a zero timeout and a read-only file. The sample also reads file sizes, and prints the CRC-32C, ZIP CRC-32, Adler-32, and SHA-256 values of a file. It measures the elapsed time between two <code class="docutils literal notranslate"><span class="pre">FILETIME</span></code> values. Option: <code class="docutils literal notranslate"><span class="pre">-root</span> <span class="pre">&lt;folder&gt;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Time/Stopwatch</span></code> - Monotonic tick counts, elapsed time, and reversed timestamps.</p></li>
+</ul>
+</div></blockquote>
+</section>
 </section>
 <section id="running-the-samples">
-<h2>Running the samples<a class="headerlink" href="#running-the-samples" title="Link to this heading"></a></h2>
+<h2>Running the Samples<a class="headerlink" href="#running-the-samples" title="Link to this heading"></a></h2>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>The ipc:// transport used in some of the samples has security requirements, see the <a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a> section for details.</p>
+<p>IPC samples run under the same Windows account at medium integrity or
+higher. Ordinary TCP, IPC, and in-process samples can run from a normal
+terminal. Samples that use protected drivers or PGM senders need their
+documented access rights. See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> and
+<a class="reference internal" href="../transports/ipc.html"><span class="doc">LwMQ IPC Transport</span></a> for details.</p>
 </div>
-<p>To run a sample, for example the MiniChat sample, do the following:</p>
+<p>To run a sample, for example the MiniChat sample:</p>
 <ol class="arabic simple">
 <li><p>Go to the <code class="docutils literal notranslate"><span class="pre">.\bin\MiniChat\x64\Release</span></code> subfolder.</p></li>
-<li><p>Run two copies of the sample executable (if your command prompt runs elevated):</p></li>
+<li><p>Run two copies of the sample executable under the same Windows account:</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="n">MiniChat</span>
 <span class="n">start</span> <span class="n">MiniChat</span>
 </pre></div>
 </div>
-<p>If the command prompt does not run under an account that has the necessary
-permissions to use the <code class="docutils literal notranslate"><span class="pre">ipc://</span></code> transport yet, you can start the sample elevated
-using powershell (Windows may prompt you for permission):</p>
+<p>The account of the command prompt can lack the permissions to use the
+<code class="docutils literal notranslate"><span class="pre">ipc://</span></code> transport. In that case, start the sample elevated with
+PowerShell (Windows can prompt you for permission):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">powershell</span> <span class="o">-</span><span class="n">Command</span> <span class="s2">&quot;Start-Process MiniChat -Verb RunAs&quot;</span>
 <span class="n">powershell</span> <span class="o">-</span><span class="n">Command</span> <span class="s2">&quot;Start-Process MiniChat -Verb RunAs&quot;</span>
 </pre></div>
 </div>
-<p>You are encouraged to modify the sample code and experiment with it
-to learn how to use LwMQ.</p>
-<p>If you made some experiment that you think is worth sharing, please consider
-contributing it back to the samples repository on GitHub.</p>
-<p>The samples are provided as-is and are not intended to be used as production code.</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>The samples are designed to be simple and easy to understand, and may not follow best practices for production code. They are intended for educational purposes only.</p>
-<p>If you run into <em>any</em> issue while working with LwMQ, always run your code in a debugger, for example the Visual Studio debugger, WinDbg, or WinDbgX.</p>
-<p>If you suspect a crash when running outside a debugger, install WinDbg as the default post-mortem crash debugger by running <code class="docutils literal notranslate"><span class="pre">windbg</span> <span class="pre">/I</span></code> (or <code class="docutils literal notranslate"><span class="pre">WinDbgX</span> <span class="pre">/I</span></code>) from an elevated command prompt (the switch is forward slash immediately followed by a CAPITAL i letter, the casing is important!) and the debugger will pop up when any process crashes on your system.</p>
-<p>If you use Visual Studio, you can configure the debugger for post-mortem crash debugging from the Tools | Options | Debugging | Just-In-Time dialog. Then make sure to check Native plus any other relevant modes.</p>
-<p>You can only have one post-mortem debugger installed at any given time.</p>
-<p>Remember that our symbols are at <a class="reference external" href="http://www.lwmq.net/symbols">http://www.lwmq.net/symbols</a> and that you can configure your debugger to use this symbol server to get the best debugging experience.</p>
-<p>LwMQ’s APIs return errors often accompanied with elaborate diagnostic messages that are <em>only</em> visible from inside a debugger.</p>
-<p>These messages can be very helpful to understand what went wrong and how to fix it. LwMQ goes to great lengths to provide useful diagnostics to help developers build robust applications.</p>
-</div>
+<p>Change the sample code and experiment with it to learn how to use LwMQ.</p>
+<p>If you made an experiment that is worth sharing, you can contribute it
+back to the samples repository on GitHub.</p>
+<p>The samples demonstrate API use. Review error handling, permissions,
+shutdown, and resource limits before adapting them for deployment.</p>
+<p>For a reproducible failure, run the sample under Visual Studio, WinDbg, or
+WinDbgX and capture its diagnostic output. For a crash outside a debugger,
+configure crash-dump collection or a post-mortem debugger. Debugger
+registration changes system settings and needs elevation.</p>
+<p>Use the matching symbols from the SDK or the symbol server described in
+<a class="reference internal" href="debugging.html"><span class="doc">Debug Symbols</span></a>. See <a class="reference internal" href="tracelogging.html"><span class="doc">Tracing and Logging</span></a> for diagnostic collection.</p>
+</section>
+<section id="language-projection-examples">
+<h2>Language Projection Examples<a class="headerlink" href="#language-projection-examples" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="cpp.html"><span class="doc">LwMQ for C++20</span></a>, <a class="reference internal" href="csharp.html"><span class="doc">LwMQ from C#</span></a>, <a class="reference internal" href="rust.html"><span class="doc">LwMQ from Rust</span></a>, and <a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a> guides explain
+projection setup and ownership. All four include an IPC Direct sample with
+one or eight producer threads. See <a class="reference internal" href="../transports/ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a> for
+commands and diagrams.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Projection</p></th>
+<th class="head"><p>Build or run</p></th>
+<th class="head"><p>Examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="cpp.html"><span class="doc">LwMQ for C++20</span></a></p></td>
+<td><p>Build <code class="docutils literal notranslate"><span class="pre">CppProjection</span></code> under <code class="docutils literal notranslate"><span class="pre">Cpp</span></code> in <code class="docutils literal notranslate"><span class="pre">LwMQ.Samples.sln</span></code>.</p></td>
+<td><p>The default run covers caching, segmented caching, hashing,
+authentication, compression, time, messages, raw buffers, wire
+headers, and routing. Use <code class="docutils literal notranslate"><span class="pre">-store</span></code>, <code class="docutils literal notranslate"><span class="pre">-file</span></code>, and <code class="docutils literal notranslate"><span class="pre">-locator</span></code>
+for the store, file, and discovery examples. Use the IPC Direct
+modes for two-process exchanges.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="csharp.html"><span class="doc">LwMQ from C#</span></a></p></td>
+<td><p>Build <code class="docutils literal notranslate"><span class="pre">LwMQ.Examples</span></code> under <code class="docutils literal notranslate"><span class="pre">CSharp</span></code> in the solution. Use the
+<code class="docutils literal notranslate"><span class="pre">Messages</span></code>, <code class="docutils literal notranslate"><span class="pre">IPC</span> <span class="pre">Direct</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">Sender</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">IPC</span> <span class="pre">Direct</span> <span class="pre">-</span> <span class="pre">8</span> <span class="pre">Senders</span></code> launch profile.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">messages</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_buffers</span></code>, <code class="docutils literal notranslate"><span class="pre">cache</span></code>, <code class="docutils literal notranslate"><span class="pre">hashing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">compression</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span></code>, <code class="docutils literal notranslate"><span class="pre">files</span></code>, <code class="docutils literal notranslate"><span class="pre">timing</span></code>, <code class="docutils literal notranslate"><span class="pre">peer</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">ipc_direct</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="rust.html"><span class="doc">LwMQ from Rust</span></a></p></td>
+<td><p>In <code class="docutils literal notranslate"><span class="pre">samples/Rust</span></code>, run <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">run</span> <span class="pre">--release</span> <span class="pre">--example</span> <span class="pre">NAME</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">messages</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_buffers</span></code>, <code class="docutils literal notranslate"><span class="pre">cache</span></code>, <code class="docutils literal notranslate"><span class="pre">hashing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">compression</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span></code>, <code class="docutils literal notranslate"><span class="pre">file_hash</span></code>, <code class="docutils literal notranslate"><span class="pre">timing</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">ipc_direct</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a></p></td>
+<td><p>Start <code class="docutils literal notranslate"><span class="pre">LwMQ.Python.Samples</span></code> in Visual Studio. Select
+<code class="docutils literal notranslate"><span class="pre">ipc_direct_one_sender.py</span></code> or <code class="docutils literal notranslate"><span class="pre">ipc_direct_eight_senders.py</span></code>
+as the startup item for IPC Direct.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">messages</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_buffers</span></code>, <code class="docutils literal notranslate"><span class="pre">cache</span></code>, <code class="docutils literal notranslate"><span class="pre">hashing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">compression_example</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span></code>, <code class="docutils literal notranslate"><span class="pre">files</span></code>, <code class="docutils literal notranslate"><span class="pre">timing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">peer</span></code>, <code class="docutils literal notranslate"><span class="pre">ipc_direct</span></code>, and <a class="reference internal" href="locator-switch-scenarios.html#directed-switch-local-sample"><span class="std std-ref">directed_switch</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>First-party sample and projection source uses the MIT license. The native
+runtime and SDK use the terms described in <a class="reference internal" href="licensing.html"><span class="doc">Licensing</span></a>.</p>
 </section>
 </section>
 
@@ -197,14 +469,14 @@ contributing it back to the samples repository on GitHub.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="sdk.html" class="btn btn-neutral float-left" title="LwMQ SDK" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="csharp.html" class="btn btn-neutral float-left" title="LwMQ from C#" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="tools.html" class="btn btn-neutral float-right" title="LwMQ SDK Tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

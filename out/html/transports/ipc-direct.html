@@ -1,0 +1,902 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LwMQ IPC Direct Transport &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ ALPC Transport" href="alpc.html" />
+    <link rel="prev" title="LwMQ IPC Transport" href="ipc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ IPC Direct Transport</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#endpoint-configuration">Endpoint Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-the-public-sample">Run the Public Sample</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-the-language-samples">Run the Language Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#one-producer-and-a-borrowed-read">One Producer and a Borrowed Read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#several-producers-and-a-retained-read">Several Producers and a Retained Read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#peer-restart-with-a-retained-message">Peer Restart with a Retained Message</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#receive-waits">Receive Waits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ Transports</a></li>
+      <li class="breadcrumb-item active">LwMQ IPC Direct Transport</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transports/ipc-direct.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lwmq-ipc-direct-transport">
+<h1>LwMQ IPC Direct Transport<a class="headerlink" href="#lwmq-ipc-direct-transport" title="Link to this heading"></a></h1>
+<p>IPC Direct exchanges single-frame messages between two trusted processes in
+the same Windows session. Each sending thread publishes directly to shared
+memory. The receiver can read the payload in place.</p>
+<p>Regular shared-memory IPC (<a class="reference internal" href="ipc.html"><span class="doc">LwMQ IPC Transport</span></a>) supplies the full channel feature
+set. Use this chart to select one of the two transports:</p>
+<pre  class="mermaid">
+        flowchart LR
+    Q1{&quot;Barriers, priorities,&lt;br/&gt;tags, discard policies,&lt;br/&gt;or forwarding?&quot;} --&gt;|&quot;No&quot;| Q2{&quot;Several frames,&lt;br/&gt;raw buffers, or&lt;br/&gt;several sessions?&quot;}
+    Q2 --&gt;|&quot;No&quot;| Q3{&quot;Every process that&lt;br/&gt;can open the endpoint&lt;br/&gt;is trusted?&quot;}
+    Q3 --&gt;|&quot;Yes&quot;| Direct[&quot;IPC Direct&lt;br/&gt;ipc+direct://&quot;]
+    Q1 --&gt;|&quot;Yes&quot;| IPC[&quot;Regular shared-memory IPC&lt;br/&gt;ipc://&quot;]
+    Q2 --&gt;|&quot;Yes&quot;| IPC
+    Q3 --&gt;|&quot;No&quot;| IPC
+    </pre><table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Regular shared-memory IPC (<code class="docutils literal notranslate"><span class="pre">ipc://</span></code>)</p></th>
+<th class="head"><p>IPC Direct (<code class="docutils literal notranslate"><span class="pre">ipc+direct://</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Frames in a message</p></td>
+<td><p>One or more</p></td>
+<td><p>One</p></td>
+</tr>
+<tr class="row-odd"><td><p>Raw buffers</p></td>
+<td><p>Yes, on a raw channel</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Send queues</p></td>
+<td><p>All send queue types</p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">LMQ_SENDQUEUETYPE_IPC_DIRECT</span></code> queue for each producer
+thread, up to eight</p></td>
+</tr>
+<tr class="row-odd"><td><p>Barriers, priorities, tags, and discard policies</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Forwarding and <code class="docutils literal notranslate"><span class="pre">LmqSwitch</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows sessions</p></td>
+<td><p>Same account, one or more sessions</p></td>
+<td><p>Same account, one session</p></td>
+</tr>
+<tr class="row-even"><td><p>Receive</p></td>
+<td><p>Receive queue</p></td>
+<td><p>Read in place in a callback, or retain the message</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum payload</p></td>
+<td><p>Transport buffer size</p></td>
+<td><p>524,288 bytes</p></td>
+</tr>
+</tbody>
+</table>
+<section id="endpoint-configuration">
+<h2>Endpoint Configuration<a class="headerlink" href="#endpoint-configuration" title="Link to this heading"></a></h2>
+<p>Run both processes under the same Windows account. Use matching LwMQ runtimes
+and the same descriptor, such as <code class="docutils literal notranslate"><span class="pre">ipc+direct://image-tiles</span></code>. Use 1 to 80
+characters after the scheme. Use lowercase ASCII letters, digits, and hyphens.</p>
+<p>Use IPC Direct only if every process that can open the endpoint is trusted
+to follow the protocol. Windows object permissions control access to the
+shared memory and endpoint. See <a class="reference internal" href="../guide/permissions.html"><span class="doc">Permissions and Elevation</span></a>.</p>
+<ol class="arabic simple">
+<li><p>Create each channel with <code class="docutils literal notranslate"><span class="pre">LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE</span></code>.</p></li>
+<li><p>Add one <code class="docutils literal notranslate"><span class="pre">ipc+direct://</span></code> transport. Set
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER</span></code> and complementary
+directions on the peers. For duplex, set send and receive on both. To
+select the low-latency wait of a receiving endpoint, also set
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_LOW_LATENCY</span></code> (see Receive Waits).</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">BufferSizeBytes</span></code> to the maximum payload, from 1 through 524,288
+bytes. Each receiver’s maximum must accommodate its peer’s configured
+send maximum. Pass zero for both pending-buffer arguments. The API also
+accepts 64 for either argument.</p></li>
+<li><p>On each sending endpoint, add one <code class="docutils literal notranslate"><span class="pre">LMQ_SENDQUEUETYPE_IPC_DIRECT</span></code> queue
+per producer thread, up to eight queues. Use
+<code class="docutils literal notranslate"><span class="pre">LMQ_SENDQUEUEPRIORITY_NORMAL</span></code> and <code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_NA</span></code>.</p></li>
+<li><p>Open one endpoint as server and the other as client. Either can start
+first. Use <code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_MONOCONSUMER_UNBOUNDED</span></code> on a
+receiving endpoint and <code class="docutils literal notranslate"><span class="pre">LMQ_RECEIVEQUEUETYPE_NA</span></code> on a send-only
+endpoint. Use <code class="docutils literal notranslate"><span class="pre">LMQ_QUEUECAPACITY_NA</span></code> in both cases.</p></li>
+</ol>
+<p>The transport supplies bounded shared storage. The receive queue type
+selects one consumer. Configure the transport when you add it.
+<a class="reference internal" href="../api/messaging.html#c.LmqTransportControl" title="LmqTransportControl"><code class="xref c c-func docutils literal notranslate"><span class="pre">LmqTransportControl()</span></code></a> returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)</span></code> for IPC Direct. For barriers,
+queue priorities, tag replacement, or several transports, use regular
+shared-memory IPC (<a class="reference internal" href="ipc.html"><span class="doc">LwMQ IPC Transport</span></a>) on a standard message channel. For raw
+buffers, use a raw channel.</p>
+</section>
+<section id="run-the-public-sample">
+<h2>Run the Public Sample<a class="headerlink" href="#run-the-public-sample" title="Link to this heading"></a></h2>
+<p>Build <code class="docutils literal notranslate"><span class="pre">IpcDirect</span></code> in the <a class="reference internal" href="../guide/samples.html"><span class="doc">LwMQ SDK Samples</span></a> solution. Run the peers
+in separate terminals under the same Windows account and session. Start
+the second peer within 15 seconds. Use an unused endpoint name for each run.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Receiver terminal</p></th>
+<th class="head"><p>Sender terminal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One producer and a borrowed read</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IpcDirect.exe</span> <span class="pre">-receive</span> <span class="pre">direct-one</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IpcDirect.exe</span> <span class="pre">-send</span> <span class="pre">direct-one</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Eight producers and a retained read</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IpcDirect.exe</span> <span class="pre">-receive-many</span> <span class="pre">direct-eight</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IpcDirect.exe</span> <span class="pre">-send-many</span> <span class="pre">direct-eight</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Each producer sends 128 messages. The receiver verifies each producer’s
+sequence and releases each payload. It acknowledges the total to the
+sender. The diagrams below show both receive paths.</p>
+</section>
+<section id="run-the-language-samples">
+<h2>Run the Language Samples<a class="headerlink" href="#run-the-language-samples" title="Link to this heading"></a></h2>
+<section id="run-from-visual-studio">
+<h3>Run from Visual Studio<a class="headerlink" href="#run-from-visual-studio" title="Link to this heading"></a></h3>
+<p>Install the LwMQ SDK and open <code class="docutils literal notranslate"><span class="pre">samples/LwMQ.Samples.sln</span></code> in Visual Studio.
+The SDK installs the runtime used by both projects.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Startup project</p></th>
+<th class="head"><p>One sender</p></th>
+<th class="head"><p>Eight senders</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LwMQ.Examples</span></code></p></td>
+<td><p>Launch profile <code class="docutils literal notranslate"><span class="pre">IPC</span> <span class="pre">Direct</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">Sender</span></code></p></td>
+<td><p>Launch profile <code class="docutils literal notranslate"><span class="pre">IPC</span> <span class="pre">Direct</span> <span class="pre">-</span> <span class="pre">8</span> <span class="pre">Senders</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LwMQ.Python.Samples</span></code></p></td>
+<td><p>Startup item <code class="docutils literal notranslate"><span class="pre">ipc_direct_one_sender.py</span></code></p></td>
+<td><p>Startup item <code class="docutils literal notranslate"><span class="pre">ipc_direct_eight_senders.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Press F5. The sender starts the receiver in a separate process on a new
+endpoint. Both peers report the message total. Use the two-terminal
+commands below to start a specific peer on an endpoint you choose.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Select[&quot;Select a profile or startup item&quot;] --&gt; Start[&quot;Press F5&quot;]
+    Start --&gt; Sender[&quot;Start sender under the debugger&quot;]
+    Sender --&gt; Receiver[&quot;Start receiver on a new endpoint&quot;]
+    Receiver --&gt; Check[&quot;Validate and acknowledge the message total&quot;]
+    </pre></section>
+<section id="run-from-two-terminals">
+<h3>Run from Two Terminals<a class="headerlink" href="#run-from-two-terminals" title="Link to this heading"></a></h3>
+<p>The C++20, C#, Rust, and Python samples accept the same mode and endpoint arguments
+as the native sample. Use matching runtime DLLs in both processes. Run the
+Rust and Python commands from the repository root.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Projection</p></th>
+<th class="head"><p>Command prefix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../guide/cpp.html"><span class="doc">C++20</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CppProjection.exe</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../guide/csharp.html"><span class="doc">C#</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LwMQ.Examples.exe</span> <span class="pre">ipc_direct</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../guide/rust.html"><span class="doc">Rust</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">run</span> <span class="pre">--manifest-path</span> <span class="pre">samples/Rust/Cargo.toml</span> <span class="pre">--release</span> <span class="pre">--example</span> <span class="pre">ipc_direct</span> <span class="pre">--</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../guide/python.html"><span class="doc">Python</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">samples/Python/ipc_direct.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Append <code class="docutils literal notranslate"><span class="pre">-receive</span> <span class="pre">direct-one</span></code> and <code class="docutils literal notranslate"><span class="pre">-send</span> <span class="pre">direct-one</span></code> in two terminals
+for the one-producer run. Use <code class="docutils literal notranslate"><span class="pre">-receive-many</span> <span class="pre">direct-eight</span></code> and
+<code class="docutils literal notranslate"><span class="pre">-send-many</span> <span class="pre">direct-eight</span></code> for the eight-producer run. C++20, C#, and Python use
+borrowed callbacks in both runs. Rust uses a borrowed visitor for one
+producer and a retained receive for eight. The C# and Python projections
+also provide owned-copy reads.</p>
+</section>
+</section>
+<section id="one-producer-and-a-borrowed-read">
+<h2>One Producer and a Borrowed Read<a class="headerlink" href="#one-producer-and-a-borrowed-read" title="Link to this heading"></a></h2>
+<p>Call <a class="reference internal" href="../api/messaging.html#c.LmqWriteIpcDirectMessage" title="LmqWriteIpcDirectMessage"><code class="xref c c-func docutils literal notranslate"><span class="pre">LmqWriteIpcDirectMessage()</span></code></a> with the payload and its timestamp.
+Keep the source readable and unchanged until the call returns. On
+<code class="docutils literal notranslate"><span class="pre">S_OK</span></code>, the transport has copied and published the message. The source
+can then be reused.</p>
+<p>Call <a class="reference internal" href="../api/messaging.html#c.LmqReadIpcDirectMessage" title="LmqReadIpcDirectMessage"><code class="xref c c-func docutils literal notranslate"><span class="pre">LmqReadIpcDirectMessage()</span></code></a> on the receiving thread. It calls the
+callback once with read-only data. Use those bytes before the callback
+returns. Copy them in the callback if they must outlive it. The callback
+must return normally and must not call into the same channel.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant P as Producer thread
+    participant M as Shared memory
+    participant R as Receiver thread
+    P-&gt;&gt;M: Copy and publish one message
+    M--&gt;&gt;P: Write returns S_OK
+    R-&gt;&gt;M: Read next message
+    M--&gt;&gt;R: LwMQ passes a read-only view to the callback
+    R-&gt;&gt;M: Callback returns and releases the payload
+    </pre><p>A send waits for both a peer and free storage. A receive waits for a message.
+For both operations, zero polls and <code class="docutils literal notranslate"><span class="pre">INFINITE</span></code> waits until completion,
+channel close, or failure. A finite wait returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code> if it cannot complete in time.</p>
+</section>
+<section id="several-producers-and-a-retained-read">
+<h2>Several Producers and a Retained Read<a class="headerlink" href="#several-producers-and-a-retained-read" title="Link to this heading"></a></h2>
+<p>Give each producer its own send queue. Messages keep their order within
+a queue. Supply application sequence information if ordering across
+producers matters.</p>
+<p>Use <a class="reference internal" href="../api/messaging.html#c.LmqReceiveMessage" title="LmqReceiveMessage"><code class="xref c c-func docutils literal notranslate"><span class="pre">LmqReceiveMessage()</span></code></a> when the application must retain the payload.
+Use the same receiving thread for retained and borrowed reads. Dispose of
+each retained message with <a class="reference internal" href="../api/messaging.html#c.LmqDisposeReceivedMessage" title="LmqDisposeReceivedMessage"><code class="xref c c-func docutils literal notranslate"><span class="pre">LmqDisposeReceivedMessage()</span></code></a>. You can
+dispose of messages on another thread and in any order. Each message
+holds shared storage until its last reference is released.</p>
+<pre  class="mermaid">
+        flowchart LR
+    P1[&quot;Producer A&quot;] --&gt; Q1[&quot;Send queue A&quot;]
+    P2[&quot;Producer B&quot;] --&gt; Q2[&quot;Send queue B&quot;]
+    Q1 --&gt; M[&quot;Shared messages&quot;]
+    Q2 --&gt; M
+    M --&gt; R[&quot;One receiving thread&quot;]
+    R --&gt; H[&quot;Retained message&quot;]
+    H --&gt; D[&quot;Dispose after use&quot;]
+    </pre><p>You can also build a single-frame <code class="docutils literal notranslate"><span class="pre">LMQ_MESSAGE</span></code> and use
+<a class="reference internal" href="../api/messaging.html#c.LmqPostMessage" title="LmqPostMessage"><code class="xref c c-func docutils literal notranslate"><span class="pre">LmqPostMessage()</span></code></a>. The call copies and publishes the payload before
+consuming the handle on success. On failure, the caller still owns the
+handle.</p>
+</section>
+<section id="peer-restart-with-a-retained-message">
+<h2>Peer Restart with a Retained Message<a class="headerlink" href="#peer-restart-with-a-retained-message" title="Link to this heading"></a></h2>
+<p>Leave the surviving channel open. It can resume communication when a
+replacement peer opens the same endpoint with compatible settings. Messages
+already retained by the application remain valid across peer loss, local
+close, and channel destruction. Release each retained message after use.
+Holding messages through repeated restarts can exhaust the storage available
+for new connections.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant A as Original sender
+    participant R as Surviving receiver
+    participant B as Replacement sender
+    A-&gt;&gt;R: Publish a message
+    R-&gt;&gt;R: Retain the received message
+    Note over A,R: Original sender exits
+    B-&gt;&gt;R: Open the same endpoint and publish
+    R-&gt;&gt;R: Read the new message
+    R-&gt;&gt;R: Dispose of the retained message
+    </pre><p>A successful write confirms local publication. For delivery confirmation,
+send a reply in the application protocol. If an acknowledgment is missing
+after peer loss, use application request IDs to decide what to retry.</p>
+<p>Close the channel from a thread outside its send and receive calls. Close
+wakes blocked calls and waits for active calls to return. Flush reports
+local publication. IPC Direct ignores the close linger interval.</p>
+</section>
+<section id="receive-waits">
+<h2>Receive Waits<a class="headerlink" href="#receive-waits" title="Link to this heading"></a></h2>
+<p>A receiver that has no message waits for the next one. By default, the
+receiver forecasts the next message from the recent gap between messages,
+sleeps until shortly before that time, and then waits on the processor. A
+message that arrives earlier wakes the receiver from its sleep. The
+receiving thread uses little processor time between messages.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_LOW_LATENCY</span></code> on the transport of the
+receiving endpoint to make the receiver wait on the processor right away,
+for up to 125 ms per wait. The receiver sleeps only when the messages
+arrive more than 125 ms apart. It picks up each message as soon as it is
+published, also at irregular rates. The receiving thread keeps one
+processor busy while messages arrive at least every 125 ms. Other
+transports return <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> for this flag.</p>
+</section>
+<section id="performance-tips">
+<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">BufferSizeBytes</span></code> to the largest payload that you send. A smaller
+maximum gives each lane more message slots.</p></li>
+<li><p>Give each producer thread its own send queue. Each queue is a separate
+lane in shared memory.</p></li>
+<li><p>Use <a class="reference internal" href="../api/messaging.html#c.LmqReadIpcDirectMessage" title="LmqReadIpcDirectMessage"><code class="xref c c-func docutils literal notranslate"><span class="pre">LmqReadIpcDirectMessage()</span></code></a> to read the payload in place. Keep
+the callback short: the payload slot and the receive thread stay in use
+until the callback returns.</p></li>
+<li><p>Dispose of retained messages soon. Each retained message holds a payload
+slot.</p></li>
+<li><p>A send or receive that must wait polls for a short time before it blocks.
+For the lowest request/reply latency, keep both threads ready to run, for
+example on separate processor cores, and set
+<code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCREATIONFLAGS_LOW_LATENCY</span></code> on the receiving endpoints
+(see Receive Waits).</p></li>
+<li><p>Measure with your own payload sizes and thread placement.</p></li>
+</ul>
+<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ipc.html" class="btn btn-neutral float-left" title="LwMQ IPC Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="alpc.html" class="btn btn-neutral float-right" title="LwMQ ALPC Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

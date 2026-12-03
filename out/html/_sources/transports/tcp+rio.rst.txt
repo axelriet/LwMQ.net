@@ -1,0 +1,73 @@
+**********************
+LwMQ TCP+RIO Transport
+**********************
+
+TCP+RIO uses Windows Registered I/O (RIO) for TCP connections. It can be a
+peer of :doc:`tcp`; either endpoint can use either adapter.
+
+URI and Requirements
+====================
+
+Use ``tcp+rio://address:port``. Address syntax, channel roles, security,
+and one-peer behavior follow :doc:`tcp`.
+
+The Winsock provider must support Registered I/O. There is no fallback to
+the TCP adapter; select ``tcp://`` if RIO is unavailable. RIO support does
+not determine which adapter suits a workload; measure the intended use.
+
+Adding a TCP+RIO Transport
+==========================
+
+.. code:: cpp
+
+   HRESULT hr = LmqAddTransport(Channel,
+                                L"tcp+rio://127.0.0.1:5555",
+                                65536,
+                                8,
+                                8,
+                                LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE,
+                                nullptr);
+
+Use ``LmqQueryTransportBufferLimits()`` to get the limits for the
+descriptor before creating the transport. The selected size and counts must
+also fit the memory and provider resources available at runtime. Each
+encoded message must fit in a transport buffer, including its metadata.
+See :doc:`index` for buffer configuration.
+
+Control Codes
+=============
+
+The controls and statistics layout are the same as :doc:`tcp`. Set options
+before opening the channel and query an open transport.
+
+Peer Loss
+=========
+
+The transport waits for a new peer after a connection is lost. A server
+accepts another client, and a client retries its connection. Access errors
+and other permanent failures are reported to the application.
+
+Data in flight can be lost. Applications use acknowledgments, sequence
+checks, and retry policy to establish which earlier sends were processed
+and which require recovery after reconnection. Complete data already in a channel's
+receive queue can remain available. Check send, receive, and disposal
+results, and follow the raw-channel buffer ownership rules when using raw
+access.
+
+See :doc:`addressing` for host-name retries, address changes, certificate
+names, and the listener or adapter limits that apply during recovery.
+
+Performance Tips
+================
+
+* Evaluate DCTCP on a managed data-center path with compatible endpoints and
+  ECN marking enabled on the switches. TCP+RIO uses the Windows TCP congestion
+  controls. ``New-NetTransportFilter -SettingName Datacenter -DestinationPrefix 10.0.0.0/24``
+  selects that template; verify its DCTCP provider and ECN settings first.
+  See :ref:`tcp-dctcp-tuning` for configuration, administrator rights, and cleanup.
+* Compare ``tcp://`` and ``tcp+rio://`` with the same payloads, buffer counts,
+  recipient set, and CPU budget. Include RIO buffer-registration resource costs.
+* The adapter requests ``TCP_NODELAY``. Compare application batching, receive
+  capacity, RSS, and interrupt moderation under the target load.
+
+See :doc:`performance` for assessment methods and shared tuning guidance.

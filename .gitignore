@@ -6,3 +6,8 @@
 /samples/bin
 /samples/obj
 /samples/.obj
+
+/samples/Python/__pycache__/
+/samples/Python/*.pyproj.user
+/samples/CSharp/LwMQ.Examples/*.csproj.user
+/samples/Rust/target/

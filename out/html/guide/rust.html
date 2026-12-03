@@ -1,0 +1,190 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LwMQ from Rust &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ from Python" href="python.html" />
+    <link rel="prev" title="LwMQ for C++20" href="cpp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ from Rust</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#licensing">Licensing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">LwMQ from Rust</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/rust.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lwmq-from-rust">
+<h1>LwMQ from Rust<a class="headerlink" href="#lwmq-from-rust" title="Link to this heading"></a></h1>
+<p>The <a class="reference external" href="https://github.com/axelriet/LwMQ.net/tree/main/projections/Rust">Rust projection</a>
+uses the native LwMQ runtime. It provides an ownership-oriented <code class="docutils literal notranslate"><span class="pre">lwmq</span></code> crate and
+a <code class="docutils literal notranslate"><span class="pre">lwmq-sys</span></code> crate for the messaging, cache, storage/compression, hashing,
+files, and time C APIs. The raw crate retains native names, constants,
+structures, wire headers, callbacks, and HRESULT values.</p>
+<p>Use Rust 1.85 or later with the <code class="docutils literal notranslate"><span class="pre">x86_64-pc-windows-msvc</span></code> target, the x64 MSVC
+linker, and matching x64 LwMQ SDK import libraries and runtime DLLs. Bindings are
+included in the repository, so consumer builds do not need Clang or the C headers.
+See <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> for the SDK and <a class="reference internal" href="requirements.html"><span class="doc">Runtime Requirements</span></a> for runtime requirements.</p>
+<p>The workspace README explains library and DLL discovery, Cargo features,
+ownership, errors, and unsafe native calls. The examples cover messages, raw
+buffers, byte and segmented caches, storage, compression, hashing, file hashes,
+and time utilities. The file-hash API can reuse an owned CryptoAPI provider or
+borrow a provider that the application already owns.</p>
+<p>For <a class="reference internal" href="../transports/ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a>, use <code class="docutils literal notranslate"><span class="pre">ChannelType::IpcDirectOneToOne</span></code>
+and one <code class="docutils literal notranslate"><span class="pre">IpcDirectSender</span></code> per producer thread. The unsafe transport
+configuration requires a trusted peer. Use one receiver. Its
+<code class="docutils literal notranslate"><span class="pre">read_ipc_direct</span></code> visitor borrows the payload until the visitor returns.
+The transport guide lists the commands.</p>
+<p>The examples have a Cargo package under <code class="docutils literal notranslate"><span class="pre">samples/Rust</span></code>. From that
+directory, with the SDK and runtime paths configured, run:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cargo</span> <span class="n">run</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-example</span> <span class="n">messages</span>
+<span class="n">cargo</span> <span class="n">run</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-example</span> <span class="n">raw_buffers</span>
+</pre></div>
+</div>
+<p>Run the projection tests from <code class="docutils literal notranslate"><span class="pre">projections/Rust</span></code>:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-workspace</span> <span class="p">-</span><span class="n">-release</span>
+<span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-workspace</span> <span class="p">-</span><span class="n">-all-features</span> <span class="p">-</span><span class="n">-release</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">runtime-tests</span></code> feature turns on the native integration tests.
+<code class="docutils literal notranslate"><span class="pre">--all-features</span></code> includes it. These checks use local InProc, TCP, and
+named-pipe paths. They do not cover every transport. Other transports keep
+their Windows feature, driver, hardware, and access requirements. See
+<a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a>.</p>
+<p>Messages and raw buffers use separate ownership types. Posting consumes an
+outgoing message on success. A posting error returns the message to the caller.
+Received frame slices borrow their message. Raw-buffer guards borrow their
+transport and return the buffer when disposed or dropped. Forwarding channels
+retain the buffer-level routing described in <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> and
+<a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a>.</p>
+<p>Advanced callbacks, native allocation transfer, COM entries, static/external
+frames, barriers, and transport controls are available through the unsafe raw
+API. Follow the native lifetime and threading contracts. A Rust callback must
+not unwind into native code.</p>
+<section id="licensing">
+<h2>Licensing<a class="headerlink" href="#licensing" title="Link to this heading"></a></h2>
+<p>The projection, examples, and tests use the MIT license. Both Rust crates
+include the license text. The native runtime and SDK remain proprietary
+and are installed separately. See <a class="reference internal" href="licensing.html"><span class="doc">Licensing</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cpp.html" class="btn btn-neutral float-left" title="LwMQ for C++20" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python.html" class="btn btn-neutral float-right" title="LwMQ from Python" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

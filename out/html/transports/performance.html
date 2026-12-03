@@ -1,0 +1,282 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transport Performance Tuning &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ Wire Format" href="wire-format.html" />
+    <link rel="prev" title="Network Names and Connection Recovery" href="addressing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Transport Performance Tuning</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#application-settings">Application Settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tcp-dctcp-and-ecn">TCP, DCTCP, and ECN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#network-adapter-and-fabric-settings">Network Adapter and Fabric Settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-center-bridging-and-rdma">Data Center Bridging and RDMA</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ Transports</a></li>
+      <li class="breadcrumb-item active">Transport Performance Tuning</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transports/performance.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="transport-performance-tuning">
+<h1>Transport Performance Tuning<a class="headerlink" href="#transport-performance-tuning" title="Link to this heading"></a></h1>
+<p>Choose settings for the application’s payloads, traffic pattern, and resource
+budget. Measure in Release. Keep a record of the configuration and change one
+setting at a time. Compare throughput, latency distribution, CPU use, memory,
+errors, and loss under steady traffic, bursts, idle periods, and slow receivers.</p>
+<section id="application-settings">
+<h2>Application Settings<a class="headerlink" href="#application-settings" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Query <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> before selecting buffer sizes and
+counts. Keep space for message and transport metadata. Give receivers
+capacity for the buffers that senders use.</p></li>
+<li><p>Experiment with send and receive buffer counts. More buffers can absorb
+bursts and keep work in flight. They also consume memory and can increase
+queued work. RIO and RDMA paths have registration and provider resource costs.</p></li>
+<li><p>Select send-queue capacity, producer type, tags, and priority for each traffic
+class. Use bounded policies when the application needs a defined queue limit.
+Track payload memory as well as entry counts. See <a class="reference internal" href="../guide/queues.html"><span class="doc">Queues, Tags, and Priorities</span></a>.</p></li>
+<li><p>Compare small messages with application-level batches where latency permits.
+Measure complete application work. <code class="docutils literal notranslate"><span class="pre">LmqFlushChannel()</span></code> waits for local
+handover to transports; use application replies to measure peer processing.</p></li>
+<li><p>Return raw buffers promptly and check disposal results. Follow the IPC
+validity rules when disposal returns <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code>. See <a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a>.</p></li>
+<li><p>Compare channel worker placement with the default scheduler behavior when
+CPU or NUMA placement affects the workload. <code class="docutils literal notranslate"><span class="pre">LmqChannelControl()</span></code> exposes
+service-thread ideal-processor and group-affinity controls. Include other
+applications and VM workloads in the assessment.</p></li>
+</ul>
+</section>
+<section id="tcp-dctcp-and-ecn">
+<span id="tcp-dctcp-tuning"></span><h2>TCP, DCTCP, and ECN<a class="headerlink" href="#tcp-dctcp-and-ecn" title="Link to this heading"></a></h2>
+<p>Data Center TCP (DCTCP) uses Explicit Congestion Notification (ECN) feedback to
+adjust TCP sending under congestion. On a configured data-center path, it can
+reduce queueing delay. Configure compatible endpoints and ECN marking on the
+network switches along that path. Coordinate marking thresholds and traffic
+classes with the network operator. RFC 8257 describes DCTCP deployment and
+traffic-separation requirements; include competing flows in the assessment.</p>
+<p>This tuning applies to <a class="reference internal" href="tcp.html"><span class="doc">LwMQ TCP Transport</span></a>, <a class="reference internal" href="tcp%2Brio.html"><span class="doc">LwMQ TCP+RIO Transport</span></a>, <a class="reference internal" href="tls.html"><span class="doc">LwMQ TLS Transport</span></a>, <a class="reference internal" href="tls%2Brio.html"><span class="doc">LwMQ TLS+RIO Transport</span></a>,
+<a class="reference internal" href="ws.html"><span class="doc">LwMQ WebSocket Transport</span></a>, and <a class="reference internal" href="wss.html"><span class="doc">LwMQ Secure WebSocket Transport</span></a>. These transports use Windows TCP. RIO changes
+the I/O API. The connection continues to use the TCP stack.</p>
+<p>First inspect the local settings and existing filters:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Get-NetTCPSetting</span> <span class="n">-SettingName</span> <span class="n">Datacenter</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">SettingName</span><span class="p">,</span> <span class="n">CongestionProvider</span><span class="p">,</span> <span class="n">EcnCapability</span>
+<span class="nb">Get-NetTransportFilter</span>
+</pre></div>
+</div>
+<p>The template name selects a set of settings. Check that its congestion provider
+is DCTCP and that ECN is enabled. Windows versions and administrator policies
+can supply different defaults, including CUBIC. The fields that can be changed
+also depend on the Windows version. <code class="docutils literal notranslate"><span class="pre">Set-NetTCPSetting</span></code> documents those limits.
+On systems that permit these changes, an administrator can prepare a custom
+template with:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Set-NetTCPSetting</span> <span class="n">-SettingName</span> <span class="n">DatacenterCustom</span> <span class="p">`</span>
+    <span class="n">-CongestionProvider</span> <span class="n">DCTCP</span> <span class="n">-EcnCapability</span> <span class="n">Enabled</span>
+</pre></div>
+</div>
+<p>Run configuration commands from PowerShell with <strong>Run as administrator</strong>.
+They change protected, machine-wide TCP policy. Record the prior template
+settings before changing them. Coordinate changes with the network operator.</p>
+<p>For example, after verifying the <code class="docutils literal notranslate"><span class="pre">Datacenter</span></code> template, this filter selects
+it for connections to peers in <code class="docutils literal notranslate"><span class="pre">10.0.0.0/24</span></code>:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$LwMqTcpFilter</span> <span class="p">=</span> <span class="nb">New-NetTransportFilter</span> <span class="n">-SettingName</span> <span class="n">Datacenter</span> <span class="p">`</span>
+    <span class="n">-DestinationPrefix</span> <span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">/</span><span class="n">24</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">-SettingName</span> <span class="pre">DatacenterCustom</span></code> when selecting the prepared custom
+template. Inspect existing filters first and choose a scope that matches the
+test. Port-range parameters can narrow that scope. The filter affects matching
+TCP applications on the machine. Reconnect the test endpoints to assess new
+connections. Verify the effective connection settings and ECN behavior with
+Windows diagnostics or packet capture.</p>
+<p>After the experiment, remove the filter created in that PowerShell session:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="p">(</span><span class="nv">$null</span> <span class="o">-ne</span> <span class="nv">$LwMqTcpFilter</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$LwMqTcpFilter</span> <span class="p">|</span> <span class="nb">Remove-NetTransportFilter</span> <span class="n">-Confirm</span><span class="p">:</span><span class="nv">$false</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Restore any template settings that the experiment changed. Retain existing
+filters owned by other applications or administrators.</p>
+<p>See <a class="reference external" href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/new-nettransportfilter">New-NetTransportFilter</a>, <a class="reference external" href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-nettcpsetting">Set-NetTCPSetting</a>,
+<a class="reference external" href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/remove-nettransportfilter">Remove-NetTransportFilter</a>, and <a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc8257">RFC 8257</a>.</p>
+</section>
+<section id="network-adapter-and-fabric-settings">
+<h2>Network Adapter and Fabric Settings<a class="headerlink" href="#network-adapter-and-fabric-settings" title="Link to this heading"></a></h2>
+<p>For network transports, assess the settings that the selected adapter, driver,
+and Windows version support:</p>
+<ul class="simple">
+<li><p>Receive Side Scaling (RSS), receive-queue count, and processor placement.</p></li>
+<li><p>Interrupt moderation: compare its CPU cost and latency under the target load.</p></li>
+<li><p>Checksum and segmentation offloads, using the vendor’s recommended baseline.</p></li>
+<li><p>Receive resources and ring sizes. Monitor drops and memory use.</p></li>
+<li><p>MTU, with the same value along the path. UDP payloads that need IP
+fragmentation increase the risk of loss. Query adapter limits and keep
+space for all headers.</p></li>
+<li><p>NIC, CPU, and memory placement on NUMA systems, including VM placement.</p></li>
+</ul>
+<p>Use <a class="reference external" href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics">Microsoft’s network adapter tuning guide</a> and the hardware vendor’s
+instructions. Retain a known working configuration and compare each change
+under load. Administrator rights are needed to change protected adapter,
+driver, QoS, and switch configuration. Such changes can interrupt other traffic.</p>
+</section>
+<section id="data-center-bridging-and-rdma">
+<h2>Data Center Bridging and RDMA<a class="headerlink" href="#data-center-bridging-and-rdma" title="Link to this heading"></a></h2>
+<p>Data Center Bridging (DCB) supplies Ethernet traffic-class controls. Priority-based
+Flow Control (PFC) pauses traffic by priority. Enhanced Transmission Selection
+(ETS) allocates link bandwidth among traffic classes. DCB Exchange (DCBX)
+exchanges configuration between adjacent devices. These controls can help manage
+shared Ethernet fabrics, especially RoCE deployments that use them.</p>
+<p>For RoCEv2, follow the congestion-control and flow-control instructions of
+the adapter and switch vendors. ECN and Data Center Quantized Congestion
+Notification (DCQCN) can control RoCE sending when congestion occurs.
+Apply the same priority mappings and any necessary PFC/ETS settings on all
+endpoints and on the fabric. Monitor congestion, pause, discard, and retry
+counters when you test mixed traffic. Pause traffic and bandwidth
+allocation have an effect on other users of the same links.</p>
+<p>For iWARP, use the adapter/provider’s TCP and RDMA settings. For InfiniBand,
+use its fabric-management and congestion controls. Verify the scope of Windows
+TCP settings with the RDMA vendor; hardware-offloaded paths have their own
+configuration. The selected provider determines the effective RDMA path.</p>
+<p>DCB configuration belongs to the network administrator’s Windows, adapter, and
+switch tools. The LwMQ LLDP transport carries application traffic through its
+separate driver; use the network vendor’s tools to administer DCBX.</p>
+<p>See <a class="reference external" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/network/overview-of-data-center-bridging">Microsoft’s DCB overview</a> and <a class="reference external" href="https://networking-docs.nvidia.com/winof2driverum/251050020/ethernet-network">NVIDIA’s Ethernet and RoCE configuration guide</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="addressing.html" class="btn btn-neutral float-left" title="Network Names and Connection Recovery" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="wire-format.html" class="btn btn-neutral float-right" title="LwMQ Wire Format" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

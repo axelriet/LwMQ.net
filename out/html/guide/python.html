@@ -1,0 +1,183 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LwMQ from Python &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ from C#" href="csharp.html" />
+    <link rel="prev" title="LwMQ from Rust" href="rust.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">LwMQ from Python</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/python.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lwmq-from-python">
+<h1>LwMQ from Python<a class="headerlink" href="#lwmq-from-python" title="Link to this heading"></a></h1>
+<p>The Python projection provides ownership wrappers and <code class="docutils literal notranslate"><span class="pre">ctypes</span></code> bindings
+for messaging, cache, storage/compression, hashing, files, and time. It loads
+the native LwMQ runtime on Windows x64. Use 64-bit CPython 3.13 or later.
+Install the LwMQ SDK to run the samples. The SDK installs the native
+runtime. Use the matching LwMQ runtime installer on application target
+systems.</p>
+<p>Projection source, installation steps, and tests are in
+<a class="reference external" href="https://github.com/axelriet/LwMQ.net/tree/main/projections/Python">projections/Python</a>.
+Install that directory with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code>. Windows finds the
+installed runtime in its system directory. See <a class="reference internal" href="requirements.html"><span class="doc">Runtime Requirements</span></a> and
+<a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a> for deployment rules.</p>
+<p>The modules cover messaging, raw buffers, caching, segmented caching,
+persistent storage, compression, checksums, keys, authentication, file
+utilities, and timing. <code class="docutils literal notranslate"><span class="pre">lwmq.raw.NativeLibrary</span></code> exposes the native declarations
+included for these modules, including advanced callbacks, barriers, and control
+functions. Match the projection’s declarations to the SDK version in use.</p>
+<p>Use context managers to close resources. A successful post transfers an
+outgoing message; a failed post retains caller ownership. Received frames
+are copied into Python-owned bytes before their native message is disposed.
+Raw guards provide checked copy methods and return their native buffers
+through the matching API. Native HRESULT failures raise <code class="docutils literal notranslate"><span class="pre">LwMQError</span></code>;
+successful statuses retain the distinction between <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> and <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code>.</p>
+<p>For <a class="reference internal" href="../transports/ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a>, use
+<code class="docutils literal notranslate"><span class="pre">ChannelType.IPC_DIRECT_ONE_TO_ONE</span></code>, <code class="docutils literal notranslate"><span class="pre">add_ipc_direct_transport</span></code>, and
+one <code class="docutils literal notranslate"><span class="pre">add_ipc_direct_sender</span></code> per producer thread. Use one receiving
+thread. <code class="docutils literal notranslate"><span class="pre">visit_ipc_direct</span></code> passes a read-only view and a timestamp to a
+synchronous callback. Read bytes by index or decode fields with
+<code class="docutils literal notranslate"><span class="pre">payload.unpack_from(format,</span> <span class="pre">offset)</span></code>. The view expires when the
+callback returns and has no buffer interface. Keep channel operations
+outside the callback. <code class="docutils literal notranslate"><span class="pre">read_ipc_direct</span></code> returns Python-owned bytes.
+The transport guide lists the sample commands.</p>
+<p>Open <code class="docutils literal notranslate"><span class="pre">samples/LwMQ.Samples.sln</span></code> with the Visual Studio Python workload.
+Set <code class="docutils literal notranslate"><span class="pre">LwMQ.Python.Samples</span></code> as the startup project and select an x64
+CPython 3.13 or later environment. The project starts <code class="docutils literal notranslate"><span class="pre">messages.py</span></code>
+with the local projection on its search path. To run IPC Direct,
+right-click <code class="docutils literal notranslate"><span class="pre">ipc_direct_one_sender.py</span></code> or
+<code class="docutils literal notranslate"><span class="pre">ipc_direct_eight_senders.py</span></code> in Solution Explorer. Select
+<strong>Set as Startup Item</strong> or <strong>Set as Startup File</strong>. Clear <strong>Script
+Arguments</strong> in the project debug settings and press F5.</p>
+<p>Examples include in-process messages, raw TCP buffers, caches, persistent
+values, compression, hashes, reusable or caller-owned CryptoAPI providers,
+and elapsed intervals. The peer example exchanges messages or raw buffers
+with another Python or C# process using a compatible transport.</p>
+<p>The projection README gives the developer test commands for value layouts
+and native operations.
+The projection and its examples/tests use the MIT license. The native runtime
+and SDK retain their proprietary terms; see <a class="reference internal" href="licensing.html"><span class="doc">Licensing</span></a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rust.html" class="btn btn-neutral float-left" title="LwMQ from Rust" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="csharp.html" class="btn btn-neutral float-right" title="LwMQ from C#" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

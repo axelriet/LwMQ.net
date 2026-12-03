@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="_static/ga.js?v=3f0458de"></script>
@@ -83,30 +84,43 @@
              
   <section id="lwmq-documentation">
 <h1>LwMQ Documentation<a class="headerlink" href="#lwmq-documentation" title="Link to this heading"></a></h1>
-<p>Welcome to LwMQ’s technical documentation pages. Here you can find guides, API reference, and more information about LwMQ.</p>
+<p>LwMQ provides Windows APIs for messaging, in-memory caching, persistent
+key-value storage, and related utilities. This documentation covers setup,
+application use, transport selection, and API reference material.</p>
+<p>Use <a class="reference internal" href="guide/distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> to combine service discovery, direct
+channels, and buffer switches. See <a class="reference internal" href="guide/scenarios.html"><span class="doc">Application Scenarios</span></a> for AI workers in
+VMs without guest networking, multicast distribution, and data pipelines.</p>
+<p>For code examples by task, use <a class="reference internal" href="guide/coding-assistants.html"><span class="doc">Coding with LwMQ and an AI Assistant</span></a>. It links API
+contracts, tutorials, language projections, and complete sample programs.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="guide/index.html">LwMQ User Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="guide/index.html#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/common-types.html">Common Types and Pointer Aliases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/locator-wire.html">Locator Wire Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/caching.html">LwMQ Caching API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/storage.html">LwMQ Storage API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/compression.html">LwMQ Compression API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/index.html#api-conventions">API Conventions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="transports/index.html">LwMQ Transports</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="transports/ipc.html">LwMQ IPC Transport</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transports/rdma.html">LwMQ RDMA Transport</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transports/tli.html">LwMQ Transport Layer Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transports/index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transports/index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transports/index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transports/index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transports/index.html#access-and-deployment">Access and Deployment</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="about.html">About LwMQ</a></li>
@@ -124,7 +138,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

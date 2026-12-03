@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/LwMQ/LwMQ.csproj" />
+    <None Include="../../api-surface.json" Link="api-surface.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -2,17 +2,21 @@
 Supporting Features
 ###################
 
-Supporting features such as ultrafast 32/64/128-bit hashing, HMACs,
-and key generation, hyperfast LZ4 data compression and other utility
-features complete the offering and enables platform architects to
-build their solutions with the best possible performance and
-reliability, for example by adding checksums or HMACs to messages
-to detect and prevent data corruption or tampering, or by
-compressing large messages to reduce the amount of data
-that needs to be transferred, all with the least possible impact on
-performance.
+LwMQ provides :doc:`../api/hashing`, :doc:`../api/compression`, and
+:doc:`../api/utilities/index` APIs that can be used with messaging or on
+their own.
 
-Depending on the data link speed and congestions, it is sometimes
-advantageous to use some CPU time to compress/decompress data and
-reduce the bandwidth requirements for improved overall throughput.
+- Use a checksum to detect accidental data corruption.
+- Select cryptographic authentication for sender verification and deliberate
+  changes. LwMQ's HMAC-named functions use the LwMQ-specific format. See
+  :doc:`../api/hashing` before using them. The application must manage the
+  key and verify the authentication value.
+- Compress data when the reduction in storage or transfer size justifies
+  the CPU cost. Measure with representative payloads; encrypted or already
+  compressed data often gains little from compression.
+- Use the key generation and hashing functions to produce 128-bit cache and
+  storage keys. Account for possible hash collisions.
 
+These features are explicit API operations. Adding a checksum, HMAC, or
+compressed frame to a message is an application protocol decision; selecting
+a transport does not apply them automatically.

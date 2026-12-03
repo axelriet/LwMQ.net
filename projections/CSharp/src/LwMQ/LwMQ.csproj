@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Platforms>AnyCPU;x64</Platforms>
+    <PackageId>LwMQ</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Axel Rietschin Software Development, LLC</Authors>
+    <Description>C# bindings and ownership wrappers for the LwMQ native Windows API.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/axelriet/LwMQ.net</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,850 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Message Barrier Workflows &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Pub/Sub with Network Multicast" href="pub-sub.html" />
+    <link rel="prev" title="Queues, Tags, and Priorities" href="queues.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Message Barrier Workflows</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#local-coordination-and-remote-completion">Local Coordination and Remote Completion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choose-a-barrier-operation">Choose a Barrier Operation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c2-maintenance-and-configuration-changes">C2 Maintenance and Configuration Changes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#calibration-followed-by-acquisition">Calibration Followed by Acquisition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#simulation-steps-across-several-participants">Simulation Steps Across Several Participants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prepare-content-then-release-presentation">Prepare Content, Then Release Presentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#callback-based-follow-up-work">Callback-Based Follow-Up Work</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Message Barrier Workflows</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/barriers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="message-barrier-workflows">
+<h1>Message Barrier Workflows<a class="headerlink" href="#message-barrier-workflows" title="Link to this heading"></a></h1>
+<p>Message barriers put local coordination operations in a message send queue.
+At a point in that queue, an application can signal a coordinator, pause
+channel sending on an event or a timer, and release another phase of work.
+Barriers can connect application events to command and control (C2),
+industrial sequences, simulation steps, and presentation updates.</p>
+<p>A barrier controls local message sending. Use it on a message channel with
+a local send queue. Peers receive the application messages before and after
+the barrier. Coordinate raw-buffer exchanges in the application.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#local-coordination-and-remote-completion" id="id1">Local Coordination and Remote Completion</a></p></li>
+<li><p><a class="reference internal" href="#choose-a-barrier-operation" id="id2">Choose a Barrier Operation</a></p></li>
+<li><p><a class="reference internal" href="#c2-maintenance-and-configuration-changes" id="id3">C2 Maintenance and Configuration Changes</a></p></li>
+<li><p><a class="reference internal" href="#calibration-followed-by-acquisition" id="id4">Calibration Followed by Acquisition</a></p></li>
+<li><p><a class="reference internal" href="#simulation-steps-across-several-participants" id="id5">Simulation Steps Across Several Participants</a></p></li>
+<li><p><a class="reference internal" href="#prepare-content-then-release-presentation" id="id6">Prepare Content, Then Release Presentation</a></p></li>
+<li><p><a class="reference internal" href="#callback-based-follow-up-work" id="id7">Callback-Based Follow-Up Work</a></p></li>
+</ul>
+</nav>
+<section id="local-coordination-and-remote-completion">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Local Coordination and Remote Completion</a><a class="headerlink" href="#local-coordination-and-remote-completion" title="Link to this heading"></a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Earlier messages&lt;br/&gt;One local send queue&quot;] --&gt; B[&quot;Signal-and-wait barrier&quot;]
+    B --&gt; C[&quot;Later messages&lt;br/&gt;Same queue&quot;]
+    B -.-&gt;|&quot;Signal: local position reached&quot;| O[&quot;Application coordinator&quot;]
+    O -.-&gt;|&quot;Release event&quot;| B
+    R[&quot;Peer completion replies&lt;br/&gt;Independent receive path&quot;] --&gt; O
+    </pre><p>The channel processes a barrier according to its queue’s order and priority.
+A wait pauses local message sending from all send queues on that channel
+until the wait completes or times out. Other channels and incoming-buffer
+forwarding on an n:m channel continue independently. Use application
+coordination when several queues or channels must reach the same phase.</p>
+<p>Reaching a signal barrier means the channel has processed earlier entries
+from that queue. It does not prove successful delivery to every destination,
+remote processing, or durable storage. The channel hands the messages that
+it processed before the barrier, including the earlier entries of that
+queue, to its transports before the barrier executes.</p>
+<p>Use application replies when the next action depends on remote completion.
+Before a wait that depends on those replies, finish the required outgoing
+transfer with <code class="docutils literal notranslate"><span class="pre">LmqFlushChannel()</span></code> and check its result. Perform that
+operation before posting the wait barrier. A flush still does not confirm remote
+receipt or processing. Collect replies through an independent control path
+that does not depend on further sends from the paused channel.</p>
+</section>
+<section id="choose-a-barrier-operation">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Choose a Barrier Operation</a><a class="headerlink" href="#choose-a-barrier-operation" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 39.0%" />
+<col style="width: 39.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Local action</p></th>
+<th class="head"><p>Application use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Signal</p></td>
+<td><p>Set an event and continue sending.</p></td>
+<td><p>Notify a coordinator that a queue position was reached.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wait</p></td>
+<td><p>Wait for an object or a timeout, then continue sending.</p></td>
+<td><p>Gate a sending phase on an event or waitable timer.</p></td>
+</tr>
+<tr class="row-even"><td><p>Signal and wait</p></td>
+<td><p>Set an event, then wait for another object or a timeout.</p></td>
+<td><p>Announce a phase boundary and wait for local release.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Create these with <code class="docutils literal notranslate"><span class="pre">LmqCreateMessageBarrier()</span></code> and post them with
+<code class="docutils literal notranslate"><span class="pre">LmqPostMessageBarrier()</span></code>. Signal barriers require an event handle, no
+wait handle, and a zero wait timeout. Wait barriers require a wait handle
+and no signal handle. Signal-and-wait barriers require both handles.
+Waitable timers let the application release sending at a chosen time.
+They do not establish an upper bound on scheduling or delivery delay.</p>
+<p>Keep these rules in the application design:</p>
+<ul class="simple">
+<li><p>A wait timeout resumes processing. It does not cancel later messages or
+report a failed prerequisite to the posting call. If approval is mandatory,
+keep dependent commands out of the queue until the application approves
+them. Do not use a timeout as a safety or authorization interlock.</p></li>
+<li><p>An operation that fails after the barrier was posted is logged, and the
+channel continues. A successful post confirms that the queue accepted the
+barrier. The barrier operation can still fail later.</p></li>
+<li><p>Use finite waits and supply a release path during shutdown.
+<code class="docutils literal notranslate"><span class="pre">LmqCloseChannel()</span></code> ends the wait of a wait barrier, and of a
+signal-and-wait barrier whose signal handle is an event. A
+signal-and-wait barrier whose signal handle is a semaphore or a mutex
+keeps its wait. That wait ends when the wait handle is signaled or the
+wait times out, and the close returns after it. The channel releases the
+barriers that it did not execute before the close, without executing
+them. Do not depend on a send from that paused channel to release its own
+wait.</p></li>
+<li><p>Keep signal and wait handles valid until the barrier can no longer use
+them. The application owns these handles. Reset and reuse events only
+after coordinating with the previous operation; separate events per phase
+can make this simpler.</p></li>
+<li><p>A successful post transfers the barrier to LwMQ and clears the caller’s
+handle. After a failed post, the caller still owns it and must retry or
+call <code class="docutils literal notranslate"><span class="pre">LmqDestroyUnpostedMessageBarrier()</span></code>.</p></li>
+</ul>
+<p>Keep coordination barriers on a nondiscarding queue. A queue’s discard or
+tag-replacement policy also applies to its barrier entries; removing a
+barrier removes that local coordination operation. The queue releases a
+barrier that it replaces or discards without executing it: no signal, no
+wait, and no callback.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">BarrierPhases</span></code> sample runs a finite local phase gate with two send
+queues and verifies that both are paused. See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> and
+<a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a> for the related queue-policy examples.</p>
+<p>See <a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a> for signatures, tagged posting, and callback forms.</p>
+</section>
+<section id="c2-maintenance-and-configuration-changes">
+<span id="barrier-c2-maintenance"></span><h2><a class="toc-backref" href="#id3" role="doc-backlink">C2 Maintenance and Configuration Changes</a><a class="headerlink" href="#c2-maintenance-and-configuration-changes" title="Link to this heading"></a></h2>
+<p>A host controller can coordinate a maintenance phase for services or
+isolated VM workers. It stops new job assignments, requests diagnostics,
+installs the configuration, and authorizes the return to service. Use
+separate work and control channels, so that a paused work stream does not
+block diagnostic requests or completion replies.</p>
+<pre  class="mermaid">
+        flowchart TB
+    Q[&quot;Work channel&lt;br/&gt;Current jobs, then signal-and-wait barrier&quot;]
+    C[&quot;Host coordinator&lt;br/&gt;Stop producers and collect completion replies&quot;]
+    W[&quot;Windows service or isolated VM workers&quot;]
+    D[&quot;Independent control channels&lt;br/&gt;Diagnostics, configuration, completion replies&quot;]
+    Q --&gt;|&quot;Work messages; barrier stays local&quot;| W
+    Q -.-&gt;|&quot;Local phase reached&quot;| C
+    C &lt;--&gt;|&quot;Application commands and replies&quot;| D
+    D &lt;--&gt; W
+    C -.-&gt;|&quot;Approve new jobs, then release work channel&quot;| Q
+    </pre><ol class="arabic simple">
+<li><p>Stop producers from adding work to the affected queues. Finish the
+outgoing batch before posting a barrier if remote completion is needed.</p></li>
+<li><p>Use a signal-and-wait barrier to notify the local coordinator and pause
+further work-channel sending. Keep dependent jobs out of the queue.</p></li>
+<li><p>Collect worker completion replies, perform the maintenance protocol, and
+verify the configuration revision through the independent control path.</p></li>
+<li><p>After approval, post the next work phase and release the gate. If the wait
+already timed out, these commands are still posted only after approval.</p></li>
+</ol>
+<p>For several work channels, use one reached event and one release event per
+channel. The controller decides which participants must report completion
+and how to handle an absent participant. Use an application reply to confirm
+that a remote worker has completed its task.
+See <a class="reference internal" href="scenarios.html#scenario-command-distribution"><span class="std std-ref">Shared Commands for Isolated Workers</span></a> and <a class="reference internal" href="scenarios.html#scenario-node-management"><span class="std std-ref">Node Management and Diagnostic Collection</span></a>.</p>
+</section>
+<section id="calibration-followed-by-acquisition">
+<span id="barrier-industrial-phases"></span><h2><a class="toc-backref" href="#id4" role="doc-backlink">Calibration Followed by Acquisition</a><a class="headerlink" href="#calibration-followed-by-acquisition" title="Link to this heading"></a></h2>
+<p>An industrial application can separate device configuration, calibration,
+acquisition, analysis, and presentation. A barrier connects local queue
+progress to the coordinator. Telemetry continues on its own path.</p>
+<pre  class="mermaid">
+        flowchart LR
+    C[&quot;Sequence coordinator&quot;] --&gt; Q[&quot;Command channel&lt;br/&gt;Configure, then local barrier&quot;]
+    Q --&gt; D[&quot;Device service&lt;br/&gt;Calibration and acquisition&quot;]
+    D --&gt;|&quot;Status, calibration result, revision&quot;| R[&quot;Independent result channel&quot;]
+    R --&gt; C
+    D --&gt;|&quot;Measurement data&quot;| P[&quot;IPC or RDMA pipeline&lt;br/&gt;Analysis and display&quot;]
+    C -.-&gt;|&quot;Validate result; post capture commands; release&quot;| Q
+    </pre><p>The device service reports calibration success and the active configuration
+revision. The coordinator checks these results before it posts acquisition
+commands. A gate can hold channel sending during the local phase change;
+it does not stop the physical device or replace its control logic.</p>
+<p>Keep bulk measurements and status on paths that remain usable during the
+gate. Correlate commands and results with a run identifier and revision.
+On timeout or failure, the application decides whether to retry, reconfigure,
+or stop the sequence. Device interlocks and operational safety controls
+remain separate from message scheduling. See <a class="reference internal" href="scenarios.html#scenario-local-pipeline"><span class="std std-ref">Acquisition, Analysis, and Display on One Machine</span></a>
+and <a class="reference internal" href="scenarios.html#scenario-robotics"><span class="std std-ref">Robotics and Distributed Perception Services</span></a>.</p>
+</section>
+<section id="simulation-steps-across-several-participants">
+<span id="barrier-simulation-steps"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">Simulation Steps Across Several Participants</a><a class="headerlink" href="#simulation-steps-across-several-participants" title="Link to this heading"></a></h2>
+<p>A simulation coordinator can use a barrier on each participant’s outgoing
+work channel. Each participant reports the completion of step K through an
+independent result path. The coordinator checks the required reports before
+it posts step K+1 and releases the relevant gates.</p>
+<pre  class="mermaid">
+        flowchart LR
+    C[&quot;Step coordinator&lt;br/&gt;Collect step K reports; approve K+1&quot;]
+    C --&gt; A[&quot;Work channel A&lt;br/&gt;Local phase gate&quot;]
+    C --&gt; B[&quot;Work channel B&lt;br/&gt;Local phase gate&quot;]
+    A --&gt; P[&quot;Simulation participant A&quot;]
+    B --&gt; Q[&quot;Simulation participant B&quot;]
+    P --&gt;|&quot;Step K result&quot;| R[&quot;Independent result paths&quot;]
+    Q --&gt;|&quot;Step K result&quot;| R
+    R --&gt; C
+    </pre><p>This supports application-defined lockstep simulation, distributed test
+phases, and wargaming turns. The application defines the participant set,
+step identifiers, completion conditions, and recovery for a missing report.
+Each participant rejects stale or duplicate commands according to that
+protocol.</p>
+<p>When the model needs a common execution time, synchronize the clocks and
+include an explicit target time in the messages. Use barriers to coordinate
+local message release. See
+<a class="reference internal" href="scenarios.html#scenario-test-bench"><span class="std std-ref">Hardware-in-the-Loop and Simulation Test Benches</span></a>.</p>
+</section>
+<section id="prepare-content-then-release-presentation">
+<span id="barrier-coordinated-viewers"></span><h2><a class="toc-backref" href="#id6" role="doc-backlink">Prepare Content, Then Release Presentation</a><a class="headerlink" href="#prepare-content-then-release-presentation" title="Link to this heading"></a></h2>
+<p>For a display wall or several image viewers, separate content preparation
+from presentation. Send each viewer the content identifier and view state.
+Collect application replies that confirm the required revision is loaded.
+Only then post the presentation commands.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant C as Presentation coordinator
+    participant Q as Local message channel
+    participant V as Viewer applications
+    C-&gt;&gt;Q: Prepare content and view revision
+    Q-&gt;&gt;V: Preparation messages
+    V-&gt;&gt;C: Loaded revision replies on independent path
+    C-&gt;&gt;Q: Post timer wait barrier, then approved presentation commands
+    Note over Q: Wait for local timer or timeout
+    Q-&gt;&gt;V: Presentation commands with target time
+    </pre><p>A waitable-timer barrier can defer local transmission. Set its wait timeout
+to match the application’s policy for late release; expiration also resumes
+sending. Use a separate channel for traffic that must continue during the
+wait. Display refresh synchronization still requires suitable application,
+clock, and display support. Command arrival alone does not synchronize pixels.
+See <a class="reference internal" href="scenarios.html#scenario-image-viewers"><span class="std std-ref">Synchronized Image Viewers Across Computers</span></a>.</p>
+</section>
+<section id="callback-based-follow-up-work">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Callback-Based Follow-Up Work</a><a class="headerlink" href="#callback-based-follow-up-work" title="Link to this heading"></a></h2>
+<p>Callback barriers offer three execution contexts. A direct callback runs
+on the channel’s sending thread and blocks sending until it returns. Keep
+it short and do not wait for work that needs that channel. An APC is queued
+to a designated thread and follows that thread’s APC delivery requirements.
+A user-work-item barrier queues work to the process thread pool; sending can
+continue before that work finishes, and multiple work items can overlap.</p>
+<pre  class="mermaid">
+        flowchart LR
+    Q[&quot;Channel reaches barrier&quot;] --&gt; D[&quot;Direct callback on sending thread&quot;]
+    Q --&gt; A[&quot;APC queued to designated thread&quot;]
+    Q --&gt; P[&quot;Work item queued to thread pool&quot;]
+    A -.-&gt; C[&quot;Application tracks completion&quot;]
+    P -.-&gt; C
+    </pre><p>These forms can notify a local state machine or schedule bookkeeping at a
+queue position. Completion of queued APC or thread-pool work needs separate
+coordination. Keep the callback context alive until the execution is
+complete. A successful post is not sufficient. For a coordinator that needs
+no callback, use an event signal, and let an application thread do the
+follow-up.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="queues.html" class="btn btn-neutral float-left" title="Queues, Tags, and Priorities" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pub-sub.html" class="btn btn-neutral float-right" title="Pub/Sub with Network Multicast" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

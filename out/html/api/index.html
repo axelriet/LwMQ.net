@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -28,7 +29,7 @@
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="LwMQ Messaging API" href="messaging.html" />
+    <link rel="next" title="Common Types and Pointer Aliases" href="common-types.html" />
     <link rel="prev" title="LwMQ SDK Tools" href="../guide/tools.html" /> 
 </head>
 
@@ -54,13 +55,22 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caching.html">LwMQ Caching API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="storage.html">LwMQ Storage API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compression.html">LwMQ Compression API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api-conventions">API Conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#c.LMQAPI"><code class="docutils literal notranslate"><span class="pre">LMQAPI</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.LMQAPI_BOOL"><code class="docutils literal notranslate"><span class="pre">LMQAPI_BOOL</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c.LMQAPI_VOID"><code class="docutils literal notranslate"><span class="pre">LMQAPI_VOID</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
@@ -93,13 +103,19 @@
              
   <section id="lwmq-api-reference">
 <h1>LwMQ API Reference<a class="headerlink" href="#lwmq-api-reference" title="Link to this heading"></a></h1>
-<p>The LwMQ API reference sections provide detailed information about
-the various function families and types that make up the LwMQ API,
-including their parameters, return values, and usage notes.</p>
+<p>The LwMQ API reference gives detailed information about the function
+families and types of the LwMQ API: their parameters, return values,
+and usage notes.</p>
 <div class="toctree-wrapper compound">
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="common-types.html#keys-hashes-and-authentication">Keys, Hashes, and Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="common-types.html#cache-parameters-and-results">Cache Parameters and Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="common-types.html#storage-and-compression">Storage and Compression</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="messaging.html#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html#header-file">Header File</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html#binaries">Binaries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html#dependencies">Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html#overview">Overview</a></li>
@@ -109,41 +125,73 @@ including their parameters, return values, and usage notes.</p>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html#send-queues">Send Queues</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html#id9">Transports</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html#posting-and-receiving">Posting and Receiving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html#ipc-direct-messages">IPC Direct Messages</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="locator.html">Locator and Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="locator.html#lifetime-and-concurrency">Lifetime and concurrency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html#connections">Connections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html#service-records">Service records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html#queries-and-change-notification">Queries and change notification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html#directed-links">Directed links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html#route-resolution-and-inspection">Route resolution and inspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html#monikers-messages-and-raw-buffers">Monikers, messages, and raw buffers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html#mesh-packet-header">Mesh packet header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html#owner-snapshot">Owner snapshot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html#route-and-moniker">Route and moniker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html#routing-envelope">Routing envelope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html#directed-switch-raw-envelope">Directed-switch raw envelope</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="caching.html">LwMQ Caching API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="caching.html#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html#header-file">Header File</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caching.html#binaries">Binaries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caching.html#dependencies">Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caching.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html#constants">Constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html#id1">Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html#functions">Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#header-file">Header File</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#binaries">Binaries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#dependencies">Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#constants">Constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#id1">Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html#functions">Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="hashing.html#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hashing.html#header-file">Header File</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashing.html#binaries">Binaries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashing.html#dependencies">Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashing.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hashing.html#functions">Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="storage.html">LwMQ Storage API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="storage.html#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html#header-file">Header File</a></li>
 <li class="toctree-l2"><a class="reference internal" href="storage.html#binaries">Binaries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="storage.html#dependencies">Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="storage.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html#constants">Constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html#id1">Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html#functions">Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="compression.html">LwMQ Compression API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="compression.html#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compression.html#header-file">Header File</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compression.html#binaries">Binaries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compression.html#dependencies">Dependencies</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compression.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compression.html#constants">Constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compression.html#id1">Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compression.html#functions">Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a><ul>
@@ -153,6 +201,40 @@ including their parameters, return values, and usage notes.</p>
 </li>
 </ul>
 </div>
+<section id="api-conventions">
+<h2>API Conventions<a class="headerlink" href="#api-conventions" title="Link to this heading"></a></h2>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.LMQAPI">
+<span class="sig-name descname"><span class="n"><span class="pre">LMQAPI</span></span></span><a class="headerlink" href="#c.LMQAPI" title="Link to this definition"></a><br /></dt>
+<dd><p>Declares an exported C-linkage function that returns <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code> and uses
+the Windows calling convention. The published headers support C and
+C++17 or later. Other languages can use the binary interface through
+bindings. <code class="docutils literal notranslate"><span class="pre">LMQ_NOEXCEPT</span></code> supplies the C++ exception specification and
+expands to nothing in C.</p>
+</dd></dl>
+
+<p>Check return values with <code class="docutils literal notranslate"><span class="pre">SUCCEEDED()</span></code> and <code class="docutils literal notranslate"><span class="pre">FAILED()</span></code>. Some functions
+return <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code> to indicate a distinct successful result, so read each
+function’s usage notes. A timeout is normally
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code>.</p>
+<p>Function prototypes below omit SAL annotations. The installed headers give
+the declarations, annotations, types, and flags for the installed SDK.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.LMQAPI_BOOL">
+<span class="sig-name descname"><span class="n"><span class="pre">LMQAPI_BOOL</span></span></span><a class="headerlink" href="#c.LMQAPI_BOOL" title="Link to this definition"></a><br /></dt>
+<dd><p>Declares an exported C-linkage function that returns <code class="docutils literal notranslate"><span class="pre">BOOL</span></code> and uses
+the Windows calling convention. Read the function’s contract for the
+meaning of its result.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.LMQAPI_VOID">
+<span class="sig-name descname"><span class="n"><span class="pre">LMQAPI_VOID</span></span></span><a class="headerlink" href="#c.LMQAPI_VOID" title="Link to this definition"></a><br /></dt>
+<dd><p>Declares an exported C-linkage function that returns <code class="docutils literal notranslate"><span class="pre">VOID</span></code> and uses
+the Windows calling convention.</p>
+</dd></dl>
+
+</section>
 </section>
 
 
@@ -160,13 +242,13 @@ including their parameters, return values, and usage notes.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../guide/tools.html" class="btn btn-neutral float-left" title="LwMQ SDK Tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="messaging.html" class="btn btn-neutral float-right" title="LwMQ Messaging API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="common-types.html" class="btn btn-neutral float-right" title="Common Types and Pointer Aliases" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

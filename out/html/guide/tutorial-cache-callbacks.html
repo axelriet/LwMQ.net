@@ -1,0 +1,1021 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read-Through and Write-Behind Caching &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Encrypted, Compressed and Bounded Cache Entries" href="tutorial-secure-cache.html" />
+    <link rel="prev" title="Buffer Limits, Frames and Channel Statistics" href="tutorial-buffers-and-frames.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#tutorials">Tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Read-Through and Write-Behind Caching</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#before-you-start">Before You Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#a-cache-miss-and-an-eviction">A Cache Miss and an Eviction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-backing-store">The Backing Store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-callback">The Callback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rules-inside-the-callback">Rules Inside the Callback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#create-the-cache">Create the Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#read-through-the-cache">Read Through the Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#look-up-without-filling">Look Up Without Filling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#write-behind">Write Behind</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#read-the-metrics">Read the Metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clear-and-destroy">Clear and Destroy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-the-sample">Run the Sample</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#refresh-values-with-a-ttl">Refresh Values with a TTL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cache-a-failed-read">Cache a Failed Read</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Read-Through and Write-Behind Caching</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/tutorial-cache-callbacks.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="read-through-and-write-behind-caching">
+<h1>Read-Through and Write-Behind Caching<a class="headerlink" href="#read-through-and-write-behind-caching" title="Link to this heading"></a></h1>
+<p>This tutorial builds a small C program that keeps the records of a backing
+store in an LwMQ data cache. The cache reads a missing record from the store
+through its cache-miss callback (read-through), and writes a cached value to
+the store when the value leaves the cache, through its eviction callback
+(write-behind). The program also looks up, replaces, and removes entries,
+reads the cache metrics, and clears and destroys the cache. It is the
+<code class="docutils literal notranslate"><span class="pre">CacheCallbacks</span></code> sample reduced to its API calls. The <code class="docutils literal notranslate"><span class="pre">MiniCache</span></code> sample
+shows the same lifecycle without callbacks, and the <code class="docutils literal notranslate"><span class="pre">ExpiringCache</span></code> sample
+shows an entry with a time-to-live (TTL). See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for build and
+run instructions.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#before-you-start" id="id1">Before You Start</a></p></li>
+<li><p><a class="reference internal" href="#a-cache-miss-and-an-eviction" id="id2">A Cache Miss and an Eviction</a></p></li>
+<li><p><a class="reference internal" href="#the-backing-store" id="id3">The Backing Store</a></p></li>
+<li><p><a class="reference internal" href="#the-callback" id="id4">The Callback</a></p></li>
+<li><p><a class="reference internal" href="#rules-inside-the-callback" id="id5">Rules Inside the Callback</a></p></li>
+<li><p><a class="reference internal" href="#create-the-cache" id="id6">Create the Cache</a></p></li>
+<li><p><a class="reference internal" href="#read-through-the-cache" id="id7">Read Through the Cache</a></p></li>
+<li><p><a class="reference internal" href="#look-up-without-filling" id="id8">Look Up Without Filling</a></p></li>
+<li><p><a class="reference internal" href="#write-behind" id="id9">Write Behind</a></p></li>
+<li><p><a class="reference internal" href="#read-the-metrics" id="id10">Read the Metrics</a></p></li>
+<li><p><a class="reference internal" href="#clear-and-destroy" id="id11">Clear and Destroy</a></p></li>
+<li><p><a class="reference internal" href="#run-the-sample" id="id12">Run the Sample</a></p></li>
+<li><p><a class="reference internal" href="#refresh-values-with-a-ttl" id="id13">Refresh Values with a TTL</a></p></li>
+<li><p><a class="reference internal" href="#cache-a-failed-read" id="id14">Cache a Failed Read</a></p></li>
+</ul>
+</nav>
+<section id="before-you-start">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Before You Start</a><a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<p>Include <code class="docutils literal notranslate"><span class="pre">api-lwmq-cache.h</span></code> and set the SDK include and library directories
+as described in <a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a>. The header selects the import library
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-cache-1-0.lib</span></code>, and the <code class="docutils literal notranslate"><span class="pre">api-lwmq-hash.h</span></code> header that it
+includes selects <code class="docutils literal notranslate"><span class="pre">api-lwmq-hash-1-0.lib</span></code> for the key functions. At run
+time, the program needs <code class="docutils literal notranslate"><span class="pre">api-lwmq-cache-1-0.dll</span></code> and the DLLs listed under
+Dependencies in <a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a>, which also has the signatures and
+return codes of every function used here.</p>
+<p><a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> describes the regular cache, its keys, its memory options, and
+how to size it. This tutorial does not repeat that page. Cache keys are
+128-bit <code class="docutils literal notranslate"><span class="pre">LMQ_KEY</span></code> values. The program derives each key from a record name
+with <code class="docutils literal notranslate"><span class="pre">LmqStringToKeyA()</span></code>. Hash-derived keys can collide:
+<code class="docutils literal notranslate"><span class="pre">LmqMakeRfc4122Key()</span></code> makes unique keys. See <a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a> for the
+key functions.</p>
+<p>The samples check every result with the <code class="docutils literal notranslate"><span class="pre">CHECK</span></code> macro of
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-samples-common.h</span></code>, which prints a failure and exits. The code on
+this page returns the <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code> to the caller instead.</p>
+</section>
+<section id="a-cache-miss-and-an-eviction">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">A Cache Miss and an Eviction</a><a class="headerlink" href="#a-cache-miss-and-an-eviction" title="Link to this heading"></a></h2>
+<p>One callback function of type <code class="docutils literal notranslate"><span class="pre">PLMQ_CACHECALLBACK</span></code> serves both cases. Its
+<code class="docutils literal notranslate"><span class="pre">IsCacheEviction</span></code> parameter tells the function which case it handles:</p>
+<ul class="simple">
+<li><p>A cache miss. <code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntry()</span></code> does not find the key, or the
+entry expired. With <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS</span></code>, the cache
+calls the callback with <code class="docutils literal notranslate"><span class="pre">IsCacheEviction</span></code> set to FALSE. The callback
+reads the value from its source and fills the entry with
+<code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntryFromCallback()</span></code>. The retrieval then returns the value
+to its caller. A lookup never calls the cache-miss callback.</p></li>
+<li><p>An eviction. A value leaves the cache: a least recently used (LRU)
+eviction when the cache is full, a replacement by an addition with the
+same key, a removal with <code class="docutils literal notranslate"><span class="pre">LmqRemoveCacheEntry()</span></code>, the removal of an
+expired entry, <code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code>, and <code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION</span></code>, the cache calls the callback with
+<code class="docutils literal notranslate"><span class="pre">IsCacheEviction</span></code> set to TRUE before it destroys the entry. The callback
+copies the value with <code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code> and writes
+it to its destination.</p></li>
+</ul>
+<p>The cache calls the callback on the thread that performs the cache
+operation, and the operation waits for the callback to return.</p>
+</section>
+<section id="the-backing-store">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">The Backing Store</a><a class="headerlink" href="#the-backing-store" title="Link to this heading"></a></h2>
+<p>The store stands in for a database or a file. Each record has a key, a
+zero-terminated text, and the size of the text with its terminator. The
+store also counts the fills and the write-backs, and keeps two values of the
+last cache miss that the tutorial examines later. The program uses the cache
+from one thread. A concurrent application protects its store with a lock:
+the cache can call the callback for different keys at the same time.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-cache.h&gt;</span>
+
+<span class="cp">#define STORE_RECORDS    8</span>
+<span class="cp">#define RECORD_CAPACITY  64</span>
+<span class="cp">#define CACHE_SLOTS      4</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_STORE_RECORD</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
+<span class="w">    </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Text</span><span class="p">[</span><span class="n">RECORD_CAPACITY</span><span class="p">];</span><span class="w">     </span><span class="c1">// A zero-terminated string.</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">TextSize</span><span class="p">;</span><span class="w">                </span><span class="c1">// Includes the terminator.</span>
+<span class="p">}</span><span class="w"> </span><span class="n">STORE_RECORD</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_BACKING_STORE</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">STORE_RECORD</span><span class="w"> </span><span class="n">Records</span><span class="p">[</span><span class="n">STORE_RECORDS</span><span class="p">];</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Fills</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Entries filled on a cache miss.</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">WriteBacks</span><span class="p">;</span><span class="w">               </span><span class="c1">// Values written back on an eviction.</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">LastMissBufferSize</span><span class="p">;</span><span class="w">      </span><span class="c1">// The DataSize of the last cache miss.</span>
+<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">LastMissRequest</span><span class="p">;</span><span class="w">         </span><span class="c1">// The CacheMissContext of the last cache miss.</span>
+<span class="p">}</span><span class="w"> </span><span class="n">BACKING_STORE</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FindRecord()</span></code> compares the two 64-bit halves of a key. <code class="docutils literal notranslate"><span class="pre">SetRecordText()</span></code>
+formats the text of a record with <code class="docutils literal notranslate"><span class="pre">strsafe.h</span></code> functions, which the cache
+header includes. <code class="docutils literal notranslate"><span class="pre">InitializeStore()</span></code> gives each record a key and a text.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span>
+<span class="n">HRESULT</span>
+<span class="nf">FindRecord</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">BACKING_STORE</span><span class="o">*</span><span class="w"> </span><span class="n">Store</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_Outptr_</span><span class="w"> </span><span class="n">STORE_RECORD</span><span class="o">**</span><span class="w"> </span><span class="n">Record</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+
+<span class="w">    </span><span class="o">*</span><span class="n">Record</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">STORE_RECORDS</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">STORE_RECORD</span><span class="o">*</span><span class="w"> </span><span class="n">Candidate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">Records</span><span class="p">[</span><span class="n">Index</span><span class="p">];</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">Candidate</span><span class="o">-&gt;</span><span class="n">Key</span><span class="p">.</span><span class="n">QWord0</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Key</span><span class="o">-&gt;</span><span class="n">QWord0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">Candidate</span><span class="o">-&gt;</span><span class="n">Key</span><span class="p">.</span><span class="n">QWord1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Key</span><span class="o">-&gt;</span><span class="n">QWord1</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="o">*</span><span class="n">Record</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Candidate</span><span class="p">;</span>
+
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_NOT_FOUND</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span>
+<span class="n">HRESULT</span>
+<span class="nf">SetRecordText</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">_Inout_</span><span class="w"> </span><span class="n">STORE_RECORD</span><span class="o">*</span><span class="w"> </span><span class="n">Record</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Index</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Version</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StringCchPrintfA</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">ARRAYSIZE</span><span class="p">(</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;Record %lu, version %lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Index</span><span class="p">,</span><span class="w"> </span><span class="n">Version</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StringCchLengthA</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">ARRAYSIZE</span><span class="p">(</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Length</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">SizeTAdd</span><span class="p">(</span><span class="n">Length</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">TextSize</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span>
+<span class="n">HRESULT</span>
+<span class="nf">InitializeStore</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">_Inout_</span><span class="w"> </span><span class="n">BACKING_STORE</span><span class="o">*</span><span class="w"> </span><span class="n">Store</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">STORE_RECORDS</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">STORE_RECORD</span><span class="o">*</span><span class="w"> </span><span class="n">Record</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">Records</span><span class="p">[</span><span class="n">Index</span><span class="p">];</span>
+<span class="w">        </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Name</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+<span class="w">        </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="w">        </span><span class="c1">//</span>
+<span class="w">        </span><span class="c1">// The key is derived from the record name. Hash-derived keys can</span>
+<span class="w">        </span><span class="c1">// collide: LmqMakeRfc4122Key() makes unique keys.</span>
+<span class="w">        </span><span class="c1">//</span>
+
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StringCchPrintfA</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Name</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">ARRAYSIZE</span><span class="p">(</span><span class="n">Name</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;record-%lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Index</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqStringToKeyA</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Name</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">ARRAYSIZE</span><span class="p">(</span><span class="n">Name</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SetRecordText</span><span class="p">(</span><span class="n">Record</span><span class="p">,</span><span class="w"> </span><span class="n">Index</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="the-callback">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">The Callback</a><a class="headerlink" href="#the-callback" title="Link to this heading"></a></h2>
+<p>The callback has the prototype of <code class="docutils literal notranslate"><span class="pre">PLMQ_CACHECALLBACK</span></code>. <code class="docutils literal notranslate"><span class="pre">REENTRANT_CALLBACK</span></code>
+is the calling convention, and <code class="docutils literal notranslate"><span class="pre">LMQ_NOEXCEPT</span></code> is empty in C. The function
+finds the record of the key in the store, then writes the cached value to
+the record on an eviction, or fills the entry from the record on a cache
+miss.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span>
+<span class="n">HRESULT</span>
+<span class="n">REENTRANT_CALLBACK</span>
+<span class="n">StoreCallback</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_opt_</span><span class="w"> </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheContext</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_opt_</span><span class="w"> </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheMissContext</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">BOOL</span><span class="w"> </span><span class="n">IsCacheEviction</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_Out_opt_</span><span class="w"> </span><span class="n">PBOOL</span><span class="w"> </span><span class="n">CacheErrorOnFailure</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_Out_opt_</span><span class="w"> </span><span class="n">PWORD</span><span class="w"> </span><span class="n">FailureEntryFlags</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_Out_opt_</span><span class="w"> </span><span class="n">PFLOAT</span><span class="w"> </span><span class="n">FailureTTLSec</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="n">LMQ_NOEXCEPT</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">BACKING_STORE</span><span class="o">*</span><span class="w"> </span><span class="n">Store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">BACKING_STORE</span><span class="o">*</span><span class="p">)</span><span class="n">CacheContext</span><span class="p">;</span>
+<span class="w">    </span><span class="n">STORE_RECORD</span><span class="o">*</span><span class="w"> </span><span class="n">Record</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Store</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_INVALIDARG</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// The three failure options exist on a cache miss only. FALSE keeps</span>
+<span class="w">    </span><span class="c1">// nothing in the cache when this function fails: the next retrieval</span>
+<span class="w">    </span><span class="c1">// of the key calls it again.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CacheErrorOnFailure</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">CacheErrorOnFailure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FailureEntryFlags</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">FailureEntryFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FailureTTLSec</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">FailureTTLSec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FindRecord</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Record</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">IsCacheEviction</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//</span>
+<span class="w">        </span><span class="c1">// Write-behind. DataSize is the size of the cached value. Pass the</span>
+<span class="w">        </span><span class="c1">// same value, with a buffer of at least that size.</span>
+<span class="w">        </span><span class="c1">//</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DataSize</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">E_NOT_SUFFICIENT_BUFFER</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                               </span><span class="n">Cookie</span><span class="p">,</span>
+<span class="w">                                               </span><span class="o">&amp;</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                                               </span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                                               </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">TextSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">WriteBacks</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Read-through. DataSize is the size of the buffer of the caller of</span>
+<span class="w">    </span><span class="c1">// LmqRetrieveCacheEntry(), not the size of the value. CacheMissContext</span>
+<span class="w">    </span><span class="c1">// is the value that the caller passed. The cache copies the data.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">LastMissBufferSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CacheMissContext</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">LastMissRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">UINT64</span><span class="o">*</span><span class="p">)</span><span class="n">CacheMissContext</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                      </span><span class="n">Cookie</span><span class="p">,</span>
+<span class="w">                                      </span><span class="o">&amp;</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                                      </span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">TextSize</span><span class="p">,</span>
+<span class="w">                                      </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                                      </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                                      </span><span class="mf">0.0f</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">Fills</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The cache passes these values to the callback:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Cache</span></code> and <code class="docutils literal notranslate"><span class="pre">Cookie</span></code>: pass both back to
+<code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntryFromCallback()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code>. The cookie identifies the entry
+during this call only.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Key</span></code>: the key of the entry, by value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DataSize</span></code>: on a cache miss, the size of the buffer that the caller of
+<code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntry()</span></code> supplied. It is a hint, not the size of the
+value: the fill supplies the real size. With <code class="docutils literal notranslate"><span class="pre">MaxCacheDataSizeGB</span></code>, the
+cache uses it as the size estimate of the new entry until the fill
+completes. On an eviction, the size of the cached value, which is the
+buffer size that <code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code> needs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CacheContext</span></code>: the <code class="docutils literal notranslate"><span class="pre">CacheContext</span></code> value of <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEPARAMETERS</span></code>.
+The program passes the address of its store.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CacheMissContext</span></code>: on a cache miss, the <code class="docutils literal notranslate"><span class="pre">CacheMissContext</span></code> value of
+the retrieval that caused the call. The program passes the address of a
+request number. On an eviction, the value is null.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IsCacheEviction</span></code>: TRUE for an eviction, FALSE for a cache miss.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CacheErrorOnFailure</span></code>, <code class="docutils literal notranslate"><span class="pre">FailureEntryFlags</span></code>, <code class="docutils literal notranslate"><span class="pre">FailureTTLSec</span></code>: on a
+cache miss, the addresses of three failure options. Their use is described
+under <a class="reference internal" href="#cache-a-failed-read">Cache a failed read</a>. On an eviction, the three pointers are null.</p></li>
+</ul>
+</section>
+<section id="rules-inside-the-callback">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Rules Inside the Callback</a><a class="headerlink" href="#rules-inside-the-callback" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>On a cache miss, call only <code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntryFromCallback()</span></code>. On an
+eviction, call only <code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code>. Call no other
+cache function from the callback.</p></li>
+<li><p>Pass the <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> of the current call. Use it during the call only, and
+do not keep it. A value that is not the cookie of the current call has
+undefined behavior and can terminate the process. The cookie of the other
+callback type fails with <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> and stays valid.</p></li>
+<li><p>After a failure of either function, the entry is unchanged and the cookie
+stays valid: the callback can call the function again. For example,
+<code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code> with a <code class="docutils literal notranslate"><span class="pre">DataSize</span></code> smaller than
+the value fails with <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code>
+(<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)</span></code>), and the callback can
+call it again with a larger buffer. Pass the <code class="docutils literal notranslate"><span class="pre">DataSize</span></code> that the callback
+received: the cache writes that number of bytes, and a larger value is not
+valid.</p></li>
+<li><p>Return <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> after a successful fill. If the callback returns a failure
+on a cache miss, the retrieval that caused the miss fails with that code,
+and the threads that wait for the same key get the same code. A failure
+returned after a successful fill discards the fill. If the callback
+returns success without a fill, the retrieval fails with
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_CALLBACK_INVOKE_INLINE)</span></code>. On an eviction, the
+cache ignores the return value and evicts the entry in all cases.</p></li>
+<li><p>The callback is reentrant: the cache can call it for different keys at
+the same time, from different threads. For one key, the cache calls it
+once: other threads that retrieve the same missing key wait for the
+result, and other operations on that key wait for the fill to complete.</p></li>
+<li><p>Return quickly, and do not wait in the callback for work that needs the
+cache. The eviction callbacks of <code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code> run while the cache is locked: other threads that
+use the cache wait until the clear or the destroy completes.</p></li>
+<li><p>Do not raise exceptions. An exception that leaves the callback stops the
+process.</p></li>
+</ul>
+</section>
+<section id="create-the-cache">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Create the Cache</a><a class="headerlink" href="#create-the-cache" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEPARAMETERS</span></code> selects the callback and its two flags. The program
+also enables the metrics, which <a class="reference internal" href="#read-the-metrics">Read the metrics</a> uses. Four slots for
+eight records make the LRU evictions visible during the first read.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">BACKING_STORE</span><span class="w"> </span><span class="n">Store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">Destroyed</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InitializeStore</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Store</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;The store failed to initialize: 0x%08lx</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">hr</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// The callback flags require a callback, and a callback requires at</span>
+<span class="w">    </span><span class="c1">// least one of the flags. The cache passes CacheContext to every call.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">CacheFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS</span><span class="w"> </span><span class="o">|</span>
+<span class="w">                            </span><span class="n">LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION</span><span class="w"> </span><span class="o">|</span>
+<span class="w">                            </span><span class="n">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CACHE_SLOTS</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StoreCallback</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">CacheContext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Store</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;LmqCreateCache failed: 0x%08lx</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">hr</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>The fields have these roles:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ParametersSize</span></code> must be <code class="docutils literal notranslate"><span class="pre">sizeof(LMQ_CACHEPARAMETERS)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CacheType</span></code>: <code class="docutils literal notranslate"><span class="pre">LMQ_CACHETYPE_DATA_CACHE</span></code> stores copies of byte buffers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CacheFlags</span></code>: <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION</span></code> can be set together or alone.
+Either flag requires <code class="docutils literal notranslate"><span class="pre">Callback</span></code>, and <code class="docutils literal notranslate"><span class="pre">Callback</span></code> requires at least one
+of them: <code class="docutils literal notranslate"><span class="pre">LmqCreateCache()</span></code> returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> otherwise.
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span></code> adds work to each cache operation: set
+it during development and measurements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxCacheEntries</span></code>: the number of entries, at least 1. When all entries
+are in use, the next fill or addition evicts the least recently used
+entry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AdvMemoryDisposition</span></code>: with <code class="docutils literal notranslate"><span class="pre">LMQ_CACHE_USER_BUFFER</span></code>, the cache copies
+the data from the buffers that the program passes, and the buffers stay
+with the program.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Callback</span></code> and <code class="docutils literal notranslate"><span class="pre">CacheContext</span></code>: the function above and the value that
+the cache passes to it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxCacheDataSizeGB</span></code> stays zero: no limit on the size of the cached
+data. <code class="docutils literal notranslate"><span class="pre">ExpectedAvgCompressedSizeFactor</span></code> stays zero: the default value.</p></li>
+</ul>
+<p>On failure, <code class="docutils literal notranslate"><span class="pre">Cache</span></code> receives null. Destroy a cache exactly once with
+<code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code>, as shown under <a class="reference internal" href="#clear-and-destroy">Clear and destroy</a>.</p>
+<section id="concurrent-fills">
+<h3>Concurrent fills<a class="headerlink" href="#concurrent-fills" title="Link to this heading"></a></h3>
+<p>Requests for a key with an active fill wait for that fill. Operations on
+other keys can proceed. A failed callback reports its error to the callers
+waiting for that fill. When the error is not cached, a later request can
+start another fill. Keep the backing store and callback context valid until
+their active uses have finished. Keep fills short, and avoid waiting for
+work that needs the key currently being filled.</p>
+</section>
+</section>
+<section id="read-through-the-cache">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Read Through the Cache</a><a class="headerlink" href="#read-through-the-cache" title="Link to this heading"></a></h2>
+<p>The rest of the program is a function that receives the cache handle and the
+store. The next sections fill it in, step by step. In the source file, place
+it before <code class="docutils literal notranslate"><span class="pre">main()</span></code>, or declare it first. The first step reads every record
+through the cache. Each retrieval is a miss: the cache calls the callback,
+the callback fills the entry from the store, and the retrieval returns the
+value in the buffer of the caller.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span>
+<span class="n">HRESULT</span>
+<span class="nf">UseCache</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">_In_</span><span class="w"> </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_Inout_</span><span class="w"> </span><span class="n">BACKING_STORE</span><span class="o">*</span><span class="w"> </span><span class="n">Store</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">STORE_RECORD</span><span class="o">*</span><span class="w"> </span><span class="n">Last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">Records</span><span class="p">[</span><span class="n">STORE_RECORDS</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span>
+<span class="w">    </span><span class="n">STORE_RECORD</span><span class="w"> </span><span class="n">Updated</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LMQ_CACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Value</span><span class="p">[</span><span class="n">RECORD_CAPACITY</span><span class="p">];</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Size</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Needed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">Request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// 1. Read every record through the cache. Each retrieval is a miss:</span>
+<span class="w">    </span><span class="c1">//    the callback fills the entry, and the retrieval returns the data.</span>
+<span class="w">    </span><span class="c1">//    When the cache is full, a fill evicts the least recently used</span>
+<span class="w">    </span><span class="c1">//    entry, and the eviction callback writes that value back.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">STORE_RECORDS</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Request</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">Records</span><span class="p">[</span><span class="n">Index</span><span class="p">].</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Value</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Request</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Request %llu: </span><span class="se">\&quot;</span><span class="s">%s</span><span class="se">\&quot;</span><span class="s"> (%zu bytes). Miss buffer size %zu, context %llu.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">               </span><span class="n">Request</span><span class="p">,</span>
+<span class="w">               </span><span class="o">&amp;</span><span class="n">Value</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">               </span><span class="n">Size</span><span class="p">,</span>
+<span class="w">               </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">LastMissBufferSize</span><span class="p">,</span>
+<span class="w">               </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">LastMissRequest</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%lu fills, %lu write-backs.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">Fills</span><span class="p">,</span><span class="w"> </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">WriteBacks</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Size</span></code> holds the size of the buffer before the call and the number of bytes
+written after it. The callback receives the size of the buffer, 64 bytes
+here, as its <code class="docutils literal notranslate"><span class="pre">DataSize</span></code>, and the address of <code class="docutils literal notranslate"><span class="pre">Request</span></code> as its
+<code class="docutils literal notranslate"><span class="pre">CacheMissContext</span></code>. The fill supplies the real size of the value, 20 bytes
+for the first record.</p>
+<p>With eight records and four slots, the fifth fill evicts the first record,
+and the eviction callback writes it back to the store. After the loop, the
+store counts eight fills and four write-backs. A second retrieval of a cached
+record is a hit: the retrieval returns the value, and the callback does not
+run.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// 2. Read the last record again: a hit. The callback does not run.</span>
+<span class="c1">//</span>
+
+<span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">);</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">Last</span><span class="o">-&gt;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">Value</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                           </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Hit: </span><span class="se">\&quot;</span><span class="s">%s</span><span class="se">\&quot;</span><span class="s">. %lu fills.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Value</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">Fills</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A retrieval can fail in these ways:</p>
+<ul class="simple">
+<li><p>The buffer is too small: <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code>. <code class="docutils literal notranslate"><span class="pre">Size</span></code> receives
+the necessary size, the buffer is unchanged, and the entry stays in the
+cache. Call the function again with a larger buffer. With a null buffer
+and <code class="docutils literal notranslate"><span class="pre">Size</span></code> set to zero, the function returns this code with the
+necessary size, and the callback fills a missing entry for this size query
+too.</p></li>
+<li><p>The callback fails: the retrieval returns the code of the callback. In
+this program, a key that the store does not have fails with
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code>, the code of <code class="docutils literal notranslate"><span class="pre">FindRecord()</span></code>.</p></li>
+<li><p>The callback returns success without a fill:
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_CALLBACK_INVOKE_INLINE)</span></code>.</p></li>
+</ul>
+</section>
+<section id="look-up-without-filling">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Look Up Without Filling</a><a class="headerlink" href="#look-up-without-filling" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code> reports whether an entry is cached, and the size of
+the buffer necessary to retrieve it. It never calls the cache-miss callback:
+a lookup of a key that is not cached, or whose entry expired, returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code> and sets the size to zero. If the
+callback is filling the entry for a concurrent retrieval, the lookup waits for
+the fill.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// 3. A lookup gives the size of the buffer necessary to retrieve an</span>
+<span class="c1">//    entry. It never calls the cache-miss callback.</span>
+<span class="c1">//</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqLookupCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Last</span><span class="o">-&gt;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Needed</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Lookup: %zu bytes are necessary.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Needed</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Another thread can replace or evict the entry after the lookup. Use a buffer
+with some reserve, or call the retrieval again when it reports a buffer that
+is too small.</p>
+</section>
+<section id="write-behind">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Write Behind</a><a class="headerlink" href="#write-behind" title="Link to this heading"></a></h2>
+<p>A value reaches the store only when it leaves the cache. <code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntry()</span></code>
+with the key of a cached entry replaces the value: the old value leaves the
+cache through the eviction callback, and the new value stays in the cache.
+The store keeps the old value until the new value leaves the cache too.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// 4. Replace the cached value of the last record. The old value leaves</span>
+<span class="c1">//    the cache through the eviction callback. The store receives the</span>
+<span class="c1">//    new value when the new entry leaves the cache.</span>
+<span class="c1">//</span>
+
+<span class="n">Updated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">Last</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SetRecordText</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Updated</span><span class="p">,</span><span class="w"> </span><span class="n">STORE_RECORDS</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">Last</span><span class="o">-&gt;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">Updated</span><span class="p">.</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                      </span><span class="n">Updated</span><span class="p">.</span><span class="n">TextSize</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                      </span><span class="mf">0.0f</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Replaced. The store still has </span><span class="se">\&quot;</span><span class="s">%s</span><span class="se">\&quot;</span><span class="s">.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Last</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LmqRemoveCacheEntry()</span></code> removes an entry. The eviction callback runs during
+the call, before the cache destroys the entry, so the removal writes the new
+value back to the store. The function returns <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> when it removed the
+entry, and <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code> when the cache does not
+have the key.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// 5. Remove the last record from the cache. The eviction callback</span>
+<span class="c1">//    writes the new value back before the cache destroys the entry.</span>
+<span class="c1">//</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRemoveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Last</span><span class="o">-&gt;</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Removed. The store now has </span><span class="se">\&quot;</span><span class="s">%s</span><span class="se">\&quot;</span><span class="s">.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Last</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>The entries of a write-behind cache hold values that the store does not have
+yet. A reader that bypasses the cache sees the old values, and a process that
+ends without destroying the cache loses the new values. Destroy the cache
+before the process exits: the eviction callback then writes every cached
+value back.</p>
+</section>
+<section id="read-the-metrics">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Read the Metrics</a><a class="headerlink" href="#read-the-metrics" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span></code>, <code class="docutils literal notranslate"><span class="pre">LmqGetCacheMetrics()</span></code> fills an
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEMETRICS</span></code> structure. Set <code class="docutils literal notranslate"><span class="pre">MetricsSize</span></code> before the call.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// 6. The metrics.</span>
+<span class="c1">//</span>
+
+<span class="n">Metrics</span><span class="p">.</span><span class="n">MetricsSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Metrics</span><span class="p">);</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetCacheMetrics</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Metrics</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;%lld of %lld entries in use, %lld hits, %lld misses, %lld bytes allocated.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Metrics</span><span class="p">.</span><span class="n">EntryCount</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Metrics</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Metrics</span><span class="p">.</span><span class="n">CacheHits</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Metrics</span><span class="p">.</span><span class="n">CacheMisses</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Metrics</span><span class="p">.</span><span class="n">AllocatedBytes</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>At this point, the program prints <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">of</span> <span class="pre">4</span> <span class="pre">entries</span> <span class="pre">in</span> <span class="pre">use,</span> <span class="pre">2</span> <span class="pre">hits,</span> <span class="pre">8</span> <span class="pre">misses,</span>
+<span class="pre">0</span> <span class="pre">bytes</span> <span class="pre">allocated</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EntryCount</span></code> is the number of entries in use. The eight fills filled the
+four slots, and the removal freed one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CacheHits</span></code> and <code class="docutils literal notranslate"><span class="pre">CacheMisses</span></code> count the lookups and the retrievals. A
+retrieval that the callback fills counts as a miss. The second retrieval
+of the last record and the lookup are the two hits.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AllocatedBytes</span></code> counts the bytes allocated for values that do not fit
+in a cache entry. The cache stores a value of up to
+<code class="docutils literal notranslate"><span class="pre">InternalBufferCapacityBytes</span></code> in the entry itself, without an allocation.
+The 20-byte values of this program fit, so the value is zero.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxCacheEntries</span></code> is the total number of entries.</p></li>
+</ul>
+<p>The values can change while the function returns them. See
+<a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> for how to use the metrics when sizing a cache.</p>
+</section>
+<section id="clear-and-destroy">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Clear and Destroy</a><a class="headerlink" href="#clear-and-destroy" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code> removes every entry and keeps the cache usable. With the
+eviction callback, it calls the callback for each entry, so the clear writes
+the three remaining values back. The eviction callbacks of a clear run while
+the cache is locked. After the clear, the next retrieval of a record is a miss
+that the callback fills again. <code class="docutils literal notranslate"><span class="pre">RemoveExtents</span></code> set to FALSE keeps the
+extents that <code class="docutils literal notranslate"><span class="pre">LmqAdvAddCacheExtent()</span></code> added, if any; the clear removes
+their entries too.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// 7. Clear the cache. The eviction callback runs for each entry. The</span>
+<span class="w">    </span><span class="c1">//    cache stays usable: the next retrieval is a miss.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqClearCache</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Cleared. %lu write-backs.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Store</span><span class="o">-&gt;</span><span class="n">WriteBacks</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code> clears the cache in the same way, then destroys it and
+sets the handle to null. Call it exactly once for each cache, and make sure
+that no other thread uses the cache during and after the call. The end of
+<code class="docutils literal notranslate"><span class="pre">main()</span></code> destroys the cache in all cases, so that a failure in
+<code class="docutils literal notranslate"><span class="pre">UseCache()</span></code> does not leave cached values unwritten.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UseCache</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Store</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Destroy the cache in all cases. The eviction callback writes the</span>
+<span class="w">    </span><span class="c1">// entries that are still cached back to the store.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">Destroyed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDestroyCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Destroyed</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Operation failed: 0x%08lx</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">hr</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%lu fills and 1 addition entered the cache. %lu write-backs left it.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">           </span><span class="n">Store</span><span class="p">.</span><span class="n">Fills</span><span class="p">,</span>
+<span class="w">           </span><span class="n">Store</span><span class="p">.</span><span class="n">WriteBacks</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Nine values entered the cache: eight fills and one addition. Nine write-backs
+left it: four LRU evictions during the first read, the replacement, the
+removal, and the three entries of the clear. Every value that entered the
+cache left it through the eviction callback exactly once.</p>
+<p>The complete sequence of calls is: <code class="docutils literal notranslate"><span class="pre">LmqCreateCache()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntry()</span></code> (with the callback filling the misses),
+<code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code>, <code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntry()</span></code>, <code class="docutils literal notranslate"><span class="pre">LmqRemoveCacheEntry()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LmqGetCacheMetrics()</span></code>, <code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code>, and <code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code>.</p>
+</section>
+<section id="run-the-sample">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Run the Sample</a><a class="headerlink" href="#run-the-sample" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">CacheCallbacks</span></code> sample runs this sequence and checks each result. It
+accepts the number of records and the number of slots:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CacheCallbacks [-records N] [-slots N]
+</pre></div>
+</div>
+<p>The defaults are eight records and four slots. A store with more records than
+the cache has slots shows the LRU evictions during the first read. The sample
+also looks up an unknown key, removes the same entry twice, and reads a record
+after the clear. The output of the first five requests with the defaults is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Reading 8 records through the cache.
+  Request 1: miss. The callback filled &quot;Record 0, version 1&quot; (20 bytes) from the store.
+  Request 2: miss. The callback filled &quot;Record 1, version 1&quot; (20 bytes) from the store.
+  Request 3: miss. The callback filled &quot;Record 2, version 1&quot; (20 bytes) from the store.
+  Request 4: miss. The callback filled &quot;Record 3, version 1&quot; (20 bytes) from the store.
+  Request 5: miss. The callback filled &quot;Record 4, version 1&quot; (20 bytes) from the store.
+  The cache was full: it evicted &quot;Record 0, version 1&quot;, and the callback wrote it back.
+</pre></div>
+</div>
+</section>
+<section id="refresh-values-with-a-ttl">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">Refresh Values with a TTL</a><a class="headerlink" href="#refresh-values-with-a-ttl" title="Link to this heading"></a></h2>
+<p>A read-through cache can refresh its values after a time. Create the cache
+with <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span></code> in <code class="docutils literal notranslate"><span class="pre">CacheFlags</span></code>, and give each fill
+a TTL:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// The cache was created with LMQ_CACHEFLAGS_USE_TTL_EVICTION.</span>
+<span class="c1">//</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">Cookie</span><span class="p">,</span>
+<span class="w">                                  </span><span class="o">&amp;</span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">Text</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                                  </span><span class="n">Record</span><span class="o">-&gt;</span><span class="n">TextSize</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL</span><span class="p">,</span>
+<span class="w">                                  </span><span class="mf">30.0f</span><span class="p">);</span><span class="w"> </span><span class="c1">// Read the record again after 30 seconds.</span>
+</pre></div>
+</div>
+<p>A relative TTL starts when the entry is filled. A sliding TTL
+(<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEENTRY_FLAGS_SLIDING_TTL</span></code>) starts again at each hit. The cache
+does not return an expired entry. When a retrieval finds the entry expired,
+the cache-miss callback fills the entry with a fresh copy, and the retrieval
+returns the fresh copy. The eviction callback runs for the stale value when
+the cache removes it, before or after the fill. A lookup that finds the entry
+expired returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code> and does not fill it.
+The cache removes expired entries during cache operations, not at the moment
+of expiry.</p>
+<p>The TTL flags are valid only on a cache with <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span></code>.
+Without a TTL flag, <code class="docutils literal notranslate"><span class="pre">TTLSec</span></code> must be <code class="docutils literal notranslate"><span class="pre">0.0f</span></code>. Other combinations return
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. The <code class="docutils literal notranslate"><span class="pre">ExpiringCache</span></code> sample shows the same expiry on a
+cache without callbacks: the retrieval of the expired entry returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code>.</p>
+</section>
+<section id="cache-a-failed-read">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Cache a Failed Read</a><a class="headerlink" href="#cache-a-failed-read" title="Link to this heading"></a></h2>
+<p>When the store has no record for a key, every retrieval of that key calls the
+callback again. The three failure options of a cache miss keep the failure in
+the cache instead:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FindRecord</span><span class="p">(</span><span class="n">Store</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Record</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// The store has no such record. Keep the failure in the cache for</span>
+<span class="w">    </span><span class="c1">// five seconds: retrievals and lookups of the key during this time</span>
+<span class="w">    </span><span class="c1">// return it without a call to this function. The TTL requires</span>
+<span class="w">    </span><span class="c1">// LMQ_CACHEFLAGS_USE_TTL_EVICTION on the cache.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">CacheErrorOnFailure</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">FailureEntryFlags</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">FailureTTLSec</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">CacheErrorOnFailure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+<span class="w">        </span><span class="o">*</span><span class="n">FailureEntryFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL</span><span class="p">;</span>
+<span class="w">        </span><span class="o">*</span><span class="n">FailureTTLSec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">*CacheErrorOnFailure</span></code> set to TRUE, the cache keeps the return value
+of the callback as a cached error. Later retrievals and lookups of the key
+return that code, and the cache does not call the callback, until the cached
+error leaves the cache. On a cache with <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FailureEntryFlags</span></code> and <code class="docutils literal notranslate"><span class="pre">FailureTTLSec</span></code> give the cached error a TTL, with
+the same flag and TTL values as <code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntry()</span></code> takes. Without that
+flag, the cached error has no TTL and stays until an LRU eviction, a
+replacement by an addition with the same key, a removal, a clear, or the
+destruction of the cache. A cached error leaves the cache like a value: the
+eviction callback runs for it, and <code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code>
+returns the cached error, so there is nothing to write back. The next
+retrieval of the key calls the cache-miss callback again.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial-buffers-and-frames.html" class="btn btn-neutral float-left" title="Buffer Limits, Frames and Channel Statistics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorial-secure-cache.html" class="btn btn-neutral float-right" title="Encrypted, Compressed and Bounded Cache Entries" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

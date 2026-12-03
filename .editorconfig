@@ -1,0 +1,3 @@
+[*.{asm,bat,c,c++,cc,cmake,cmd,cpp,cppm,cs,css,cxx,def,fs,h,h++,hh,hpp,htm,html,hxx,idl,inc,inf,inl,ipp,ixx,java,js,jsx,less,mak,make,man,mc,md,mmd,mof,ps1,psd1,psm1,py,rc,rs,rst,s,scss,sh,svg,tlh,tli,ts,tsx,vb,w,wxi,wxs}]
+end_of_line = crlf
+trim_trailing_whitespace = true

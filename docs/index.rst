@@ -2,7 +2,16 @@
 LwMQ Documentation
 ##################
 
-Welcome to LwMQ's technical documentation pages. Here you can find guides, API reference, and more information about LwMQ.
+LwMQ provides Windows APIs for messaging, in-memory caching, persistent
+key-value storage, and related utilities. This documentation covers setup,
+application use, transport selection, and API reference material.
+
+Use :doc:`guide/distributed-systems` to combine service discovery, direct
+channels, and buffer switches. See :doc:`guide/scenarios` for AI workers in
+VMs without guest networking, multicast distribution, and data pipelines.
+
+For code examples by task, use :doc:`guide/coding-assistants`. It links API
+contracts, tutorials, language projections, and complete sample programs.
 
 .. toctree::
    :maxdepth: 2

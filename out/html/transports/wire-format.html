@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -28,8 +29,8 @@
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="About LwMQ" href="../about.html" />
-    <link rel="prev" title="LwMQ Transport Layer Interface" href="tli.html" /> 
+    <link rel="next" title="Transport Wire Protocols" href="transport-protocols.html" />
+    <link rel="prev" title="Transport Performance Tuning" href="performance.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,10 +56,48 @@
 <li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tli.html">LwMQ Transport Layer Interface</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ Wire Format</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#buffer-boundaries-and-byte-order">Buffer Boundaries and Byte Order</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#segment-header">Segment Header</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#variable-sizes-and-counts">Variable Sizes and Counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#messages-and-frames">Messages and Frames</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-segments">Control Segments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#validation">Validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#byte-examples">Byte Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
@@ -91,24 +130,180 @@
              
   <section id="lwmq-wire-format">
 <h1>LwMQ Wire Format<a class="headerlink" href="#lwmq-wire-format" title="Link to this heading"></a></h1>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Under construction.</p>
+<p>This page specifies the message encoding used inside transport buffers.
+Independent clients can use it to exchange messages with LwMQ endpoints.
+See <a class="reference internal" href="transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a> for connection setup, transport envelopes,
+and the distinction between message and raw-buffer peers.</p>
+<p>The definitions describe the current runtime and the published
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-messaging-wireformat.h</span></code> header. Use explicit byte operations
+when implementing another client to preserve the byte offsets and bit positions
+across compilers and languages.</p>
+<section id="buffer-boundaries-and-byte-order">
+<h2>Buffer Boundaries and Byte Order<a class="headerlink" href="#buffer-boundaries-and-byte-order" title="Link to this heading"></a></h2>
+<p>A transport buffer contains one or more complete messages, concatenated
+without padding. A message does not span transport buffers. The complete
+encoded message, including its metadata, must fit in a buffer accepted by
+the receiving endpoint. The transport envelope supplies the buffer length.</p>
+<p>All multibyte integers in this <strong>message encoding</strong> are unsigned and
+little-endian. Transport envelopes have their own rules; for example, the
+LLDP envelope uses big-endian fields.</p>
+<p>Raw channels exchange application-defined bytes. Configure both endpoints
+to use the same payload format. The message encoding below applies to
+message channels over buffered transports. The <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> transport
+moves process-local message objects. <a class="reference internal" href="ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a> exchanges
+single-frame messages through shared memory with matching LwMQ runtimes.</p>
+</section>
+<section id="segment-header">
+<h2>Segment Header<a class="headerlink" href="#segment-header" title="Link to this heading"></a></h2>
+<p>Every segment starts with one byte. Bit 0 is the least significant bit.
+Bits 0 and 1 select the segment type; bit 2 indicates an optional timestamp.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 8.0%" />
+<col style="width: 25.0%" />
+<col style="width: 67.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Remaining header bits</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Single-frame message</p></td>
+<td><p>Bits 3..4: zero. Bits 5..7: payload-size field byte count.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Message header</p></td>
+<td><p>Bits 3..4: frame-count field byte count. Bits 5..7: zero.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Data frame</p></td>
+<td><p>Bits 3..4: zero. Bits 5..7: payload-size field byte count.</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Control segment</p></td>
+<td><p>Bits 3..7: control code.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variable-sizes-and-counts">
+<h2>Variable Sizes and Counts<a class="headerlink" href="#variable-sizes-and-counts" title="Link to this heading"></a></h2>
+<p>A nonzero payload size or frame count is represented by its value minus one,
+stored least significant byte first. The header records the number of bytes
+in that field. Encode the value in the smallest number of bytes that holds
+it; even a value-minus-one of zero needs one byte.</p>
+<p>A field byte count of zero means a value of zero and has no following size
+or count bytes. It does <strong>not</strong> mean a value of one.</p>
+<p>Payload-size fields use 0..7 bytes. Frame-count fields written by the current
+encoder use 0..2 bytes, for at most 65,535 frames. The decoder also accepts
+a three-byte frame count if its decoded value is at most 65,535. Buffer
+capacity and receive-message limits apply in addition to these format limits.</p>
+<p>For example:</p>
+<ul class="simple">
+<li><p>A zero-byte frame has no size field.</p></li>
+<li><p>A one-byte frame has one size byte, <code class="docutils literal notranslate"><span class="pre">00</span></code>.</p></li>
+<li><p>A 256-byte frame has one size byte, <code class="docutils literal notranslate"><span class="pre">FF</span></code>.</p></li>
+<li><p>A 257-byte frame has two size bytes, <code class="docutils literal notranslate"><span class="pre">00</span> <span class="pre">01</span></code>.</p></li>
+</ul>
+</section>
+<section id="messages-and-frames">
+<h2>Messages and Frames<a class="headerlink" href="#messages-and-frames" title="Link to this heading"></a></h2>
+<p>A single-frame message uses type 0:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[type-0 header] [payload size - 1, if present]
+[timestamp, if present] [payload]
+</pre></div>
 </div>
+<p>A message with zero or multiple frames uses a type-1 header, then exactly
+the declared number of type-2 frames:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[type-1 header] [frame count - 1, if present] [timestamp, if present]
+[type-2 header] [payload size - 1, if present] [timestamp, if present] [payload]
+... remaining declared frames ...
+</pre></div>
+</div>
+<p>Type-2 segments are valid only as frames of a preceding message header.
+They cannot appear as top-level messages. A type-1 message with zero frames
+ends after its header and optional timestamp. No terminator or alignment
+padding follows a message.</p>
+<p>A timestamp occupies eight bytes immediately after the variable-size field.
+It is Windows NT time: 100-nanosecond intervals since January 1, 1601, UTC.
+The current encoder omits zero timestamps and does not set a timestamp on
+type-1 message headers. Timestamps are application metadata; they do not
+synchronize clocks or schedule message delivery.</p>
+</section>
+<section id="control-segments">
+<h2>Control Segments<a class="headerlink" href="#control-segments" title="Link to this heading"></a></h2>
+<p>The current format defines no control-code payloads. The decoder consumes a
+type-3 header and its optional eight-byte timestamp, then ignores that segment.
+Do not append command-specific data to it: those bytes would be interpreted
+as subsequent segments. Put application commands in ordinary message frames.</p>
+</section>
+<section id="validation">
+<h2>Validation<a class="headerlink" href="#validation" title="Link to this heading"></a></h2>
+<p>Validate the whole buffer before exposing any of its messages. A truncated
+header, size field, timestamp, or payload makes the buffer malformed. So do
+nonzero reserved bits, an invalid frame sequence, or a frame count or payload
+that cannot fit the supplied buffer. The runtime discards the whole malformed
+buffer, including otherwise valid messages earlier in it.</p>
+<p>Apply application limits before you allocate memory from sizes that a peer
+supplies. The receive-message-size option of the channel can discard a
+correctly structured message whose total frame payload is larger than that
+limit. The other correct messages in its buffer stay available for
+delivery. See <a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a> for that option and the discard
+counters.</p>
+</section>
+<section id="byte-examples">
+<h2>Byte Examples<a class="headerlink" href="#byte-examples" title="Link to this heading"></a></h2>
+<p>The following hexadecimal bytes contain no transport envelope:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Encoded bytes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Zero frames</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">01</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>One empty frame</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">00</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>One frame containing ASCII <code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">00</span> <span class="pre">41</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Two frames: ASCII <code class="docutils literal notranslate"><span class="pre">A</span></code>, then an empty frame</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">09</span> <span class="pre">01</span> <span class="pre">22</span> <span class="pre">00</span> <span class="pre">41</span> <span class="pre">02</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>For the last example, <code class="docutils literal notranslate"><span class="pre">09</span></code> selects a message header with one frame-count
+byte. <code class="docutils literal notranslate"><span class="pre">01</span></code> represents two frames. <code class="docutils literal notranslate"><span class="pre">22</span> <span class="pre">00</span> <span class="pre">41</span></code> is a type-2 frame with a
+one-byte payload, and <code class="docutils literal notranslate"><span class="pre">02</span></code> is an empty type-2 frame.</p>
+<p>A buffer can concatenate these encodings. For example, <code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">00</span> <span class="pre">41</span> <span class="pre">00</span></code>
+contains two messages: one with an <code class="docutils literal notranslate"><span class="pre">A</span></code> frame, then one with an empty frame.
+For a TCP connection, add the connection preamble and the per-buffer frame
+header specified in <a class="reference internal" href="transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a>.</p>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tli.html" class="btn btn-neutral float-left" title="LwMQ Transport Layer Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../about.html" class="btn btn-neutral float-right" title="About LwMQ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="performance.html" class="btn btn-neutral float-left" title="Transport Performance Tuning" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transport-protocols.html" class="btn btn-neutral float-right" title="Transport Wire Protocols" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

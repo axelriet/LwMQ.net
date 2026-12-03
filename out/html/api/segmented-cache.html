@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -54,15 +55,41 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caching.html">LwMQ Caching API</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ Segmented Cache API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#header-file">Header File</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#binaries">Binaries</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#dependencies">Dependencies</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#segmented-cache-functions">Segmented Cache Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#constants">Constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE"><code class="docutils literal notranslate"><span class="pre">LMQ_SEGMENTEDCACHE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE_KEYTYPE"><code class="docutils literal notranslate"><span class="pre">LMQ_SEGMENTEDCACHE_KEYTYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHEMETRICS"><code class="docutils literal notranslate"><span class="pre">LMQ_SEGMENTEDCACHEMETRICS</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqCreateSegmentedCache"><code class="docutils literal notranslate"><span class="pre">LmqCreateSegmentedCache()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqClearSegmentedCache"><code class="docutils literal notranslate"><span class="pre">LmqClearSegmentedCache()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqDestroySegmentedCache"><code class="docutils literal notranslate"><span class="pre">LmqDestroySegmentedCache()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqGetSegmentedCacheMetrics"><code class="docutils literal notranslate"><span class="pre">LmqGetSegmentedCacheMetrics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqAddSegmentedCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqAddSegmentedCacheEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqAddSegmentedCacheEntryFromCallback"><code class="docutils literal notranslate"><span class="pre">LmqAddSegmentedCacheEntryFromCallback()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqRemoveSegmentedCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqRemoveSegmentedCacheEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqLookupSegmentedCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqLookupSegmentedCacheEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqRetrieveSegmentedCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqRetrieveSegmentedCacheEntry()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqRetrieveSegmentedCacheEntryFromCallback"><code class="docutils literal notranslate"><span class="pre">LmqRetrieveSegmentedCacheEntryFromCallback()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqAdvSegmentedCacheMemAlloc"><code class="docutils literal notranslate"><span class="pre">LmqAdvSegmentedCacheMemAlloc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqAdvSegmentedCacheMemFree"><code class="docutils literal notranslate"><span class="pre">LmqAdvSegmentedCacheMemFree()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqAdvSegmentedCacheAddExtent"><code class="docutils literal notranslate"><span class="pre">LmqAdvSegmentedCacheAddExtent()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -71,6 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="storage.html">LwMQ Storage API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compression.html">LwMQ Compression API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#api-conventions">API Conventions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
@@ -104,20 +132,20 @@
              
   <section id="lwmq-segmented-cache-api">
 <h1>LwMQ Segmented Cache API<a class="headerlink" href="#lwmq-segmented-cache-api" title="Link to this heading"></a></h1>
-<p>Beyond the LwMQ in-memory cache, LwMQ provides a segmented (partitioned) cache built on top of the regular in-memory cache.</p>
-<p>The segmented cache partitions the key space and assigns each key segment to its own underlying LRU cache. The result is a composite cache that reduces contentions to enable higher insertions and lookup rate than possible with a single cache with a central LRU list.</p>
-<p>The drawback is the cache assumes a uniform distribution of keys. The API provides for indicating which bits in the key are used for partitioning, giving the caller some control.</p>
-<p>The segmented cache supports up to 1,024 segments, and each segment can hold millions of entries. By creating as many segments as available CPU cores, up to 1,024, contentions are minimized and the cache throughput can reach hundreds of millions of lookups per second, only subject to memory bandwidth, available CPU cores, and cache entry sizes.</p>
-<p>The segmented cache supports terabytes of RAM and the number of entries it holds can be extended at runtime. It implements a custom memory management scheme that requests huge blocks directly from the system’s virtual memory manager for internal data structures.</p>
-<p>The segmented cache is suitable for highly concurrent scenarios where many threads concurrently add and retrieve cache entries, and where the key distribution is reasonably uniform or can be made uniform through the choice of partitioning bits in the key.</p>
-<p>In such scenarios, LwMQ’a segmented cache is many times faster than existing popular in-memory LRU caches, easily surpassing 100 million operations/sec on common server hardware with full LRU and TTL operations, assuming uniformly distributed keys.</p>
-<p>The cache also supports an elaborate “read through” mechanism that allow applications to provide a callback for cache misses, which is invoked by the cache when a cache miss occurs.</p>
-<p>The callback can then compute the value for the missing key and add it to the cache, allowing the original cache lookup to succeed without the caller having to implement its own retry logic.</p>
-<p>This callback mechanism is designed to be efficient and to minimize latency for cache misses, making it suitable for scenarios where cache misses are expected but should be handled gracefully without significant performance degradation.</p>
-<p>The cache also ensures correctness in concurrent scenarios where exactly one thread reads through while any other thread concurrently waiting for the same key blocks until it becomes available.</p>
-<p>Optionally, the segmented cache supports data compression (LZ4, and hardware deflate through Intel QAT for very large payloads) and AES-GCM encryption.</p>
-<section id="c-and-c-header-file">
-<h2>C and C++ Header File<a class="headerlink" href="#c-and-c-header-file" title="Link to this heading"></a></h2>
+<p>The segmented cache stores keyed values in memory. It supports TTL,
+cache-miss callbacks, compression, and encryption, as described in
+<a class="reference internal" href="caching.html"><span class="doc">LwMQ Caching API</span></a>.</p>
+<p>The application selects the key bits that select a segment. Use bits with
+an approximately uniform distribution. An uneven distribution can fill
+some segments when other segments have unused capacity.</p>
+<p>The segment count must be a power of two from 2 to 1,024. The API also
+supports additional extents at runtime, subject to available memory and
+configured capacity.</p>
+<p>The encryption limitations in <a class="reference internal" href="caching.html"><span class="doc">LwMQ Caching API</span></a> also apply here. In particular,
+successful retrieval does not establish the integrity of every encrypted
+entry.</p>
+<section id="header-file">
+<h2>Header File<a class="headerlink" href="#header-file" title="Link to this heading"></a></h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-segmented-cache.h&gt;</span>
 </pre></div>
 </div>
@@ -132,6 +160,7 @@
 <h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">heap</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
 <span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">hash</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
+<span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">storage</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
 </pre></div>
 </div>
 </section>
@@ -140,7 +169,7 @@
 <section id="types">
 <h3>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h3>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_SEGMENTEDCACHE</span>
-<span class="n">LMQ_SEGMENTEDCACHE_METRICS</span>
+<span class="n">LMQ_SEGMENTEDCACHEMETRICS</span>
 <span class="n">LMQ_SEGMENTEDCACHE_KEYTYPE</span>
 </pre></div>
 </div>
@@ -172,7 +201,7 @@
 <span class="n">LMQAPI</span>
 <span class="nf">LmqGetSegmentedCacheMetrics</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">LMQ_SEGMENTEDCACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PLMQ_SEGMENTEDCACHE_METRICS</span><span class="w"> </span><span class="n">Metrics</span>
+<span class="w">    </span><span class="n">PLMQ_SEGMENTEDCACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span>
 <span class="w">    </span><span class="p">);</span>
 
 <span class="n">LMQAPI</span>
@@ -190,7 +219,7 @@
 <span class="nf">LmqAddSegmentedCacheEntryFromCallback</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
 <span class="w">    </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
 <span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
 <span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span><span class="p">,</span>
 <span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">EntryFlags</span><span class="p">,</span>
@@ -260,6 +289,432 @@
 </section>
 </section>
 </section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#define LMQ_SEGMENTEDCACHE_MAX_SEGMENTS               1024</span>
+</pre></div>
+</div>
+<p>The cache types, cache flags, entry flags, and LMQ_CACHEPARAMETERS of
+<a class="reference internal" href="caching.html"><span class="doc">LwMQ Caching API</span></a> also apply to segmented caches.</p>
+</section>
+<section id="id1">
+<h2>Types<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_SEGMENTEDCACHE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></span><a class="headerlink" href="#c.LMQ_SEGMENTEDCACHE" title="Link to this definition"></a><br /></dt>
+<dd><p>An opaque segmented cache handle. Pass only handles returned by
+LmqCreateSegmentedCache(). Do not pass it to the functions of
+<a class="reference internal" href="caching.html"><span class="doc">LwMQ Caching API</span></a>, and do not pass an LMQ_CACHE handle to the segmented
+cache functions. An invalid handle can terminate the calling process.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_SEGMENTEDCACHE_KEYTYPE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE_KEYTYPE</span></span></span><a class="headerlink" href="#c.LMQ_SEGMENTEDCACHE_KEYTYPE" title="Link to this definition"></a><br /></dt>
+<dd><p>The way the cache selects the segment of a key.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="nc">_LMQ_SEGMENTEDCACHE_KEYTYPE</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LMQ_SEGMENTEDCACHE_KEYTYPE_RFC4122</span><span class="p">,</span>
+<span class="w">    </span><span class="n">LMQ_SEGMENTEDCACHE_KEYTYPE_USER_DEFINED</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">LMQ_SEGMENTEDCACHE_KEYTYPE</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_SEGMENTEDCACHE_KEYTYPE_RFC4122</span></code>: the keys are RFC 4122 GUIDs, for
+example from <code class="docutils literal notranslate"><span class="pre">LmqMakeRfc4122Key()</span></code>, or hashes of the data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_SEGMENTEDCACHE_KEYTYPE_USER_DEFINED</span></code>: the application selects the
+16-bit word of the key that selects the segment.</p></li>
+</ul>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.LMQ_SEGMENTEDCACHEMETRICS">
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHEMETRICS</span></span></span><a class="headerlink" href="#c.LMQ_SEGMENTEDCACHEMETRICS" title="Link to this definition"></a><br /></dt>
+<dd><p>The metrics of a segmented cache, from LmqGetSegmentedCacheMetrics().
+The fields up to <code class="docutils literal notranslate"><span class="pre">CacheExtentCount</span></code> are the fields of LMQ_CACHEMETRICS,
+for the whole cache. <code class="docutils literal notranslate"><span class="pre">CacheExtentCount</span></code> is the number of extents of
+each segment, and <code class="docutils literal notranslate"><span class="pre">AvgCompressedSizeFactor</span></code> is the average of the
+segment values.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_LMQ_SEGMENTEDCACHEMETRICS</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">MetricsSize</span><span class="p">;</span>
+<span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheType</span><span class="p">;</span>
+<span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheFlags</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">InternalBufferCapacityBytes</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">MinimumSizeForCompression</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">AvgCompressedSizeFactor</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">MaxCacheDataSizeGB</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">EntryCount</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">AllocatedBytes</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">CacheHits</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">CacheMisses</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">MaxCacheEntries</span><span class="p">;</span>
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">CacheExtentCount</span><span class="p">;</span>
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">CacheSegmentCount</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">PerSegmentEntryCount</span><span class="p">[</span><span class="n">LMQ_SEGMENTEDCACHE_MAX_SEGMENTS</span><span class="p">];</span>
+
+<span class="p">}</span><span class="w"> </span><span class="n">LMQ_SEGMENTEDCACHEMETRICS</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">CacheSegmentCount</span></code> is the number of segments. <code class="docutils literal notranslate"><span class="pre">PerSegmentEntryCount</span></code>
+holds the number of entries in each segment, from index 0 to
+<code class="docutils literal notranslate"><span class="pre">CacheSegmentCount</span> <span class="pre">-</span> <span class="pre">1</span></code>. The other elements are zero. Use these counts to
+check the key distribution across the segments. The cache fills
+<code class="docutils literal notranslate"><span class="pre">EntryCount</span></code> and <code class="docutils literal notranslate"><span class="pre">PerSegmentEntryCount</span></code> only with
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span></code>.</p>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqCreateSegmentedCache">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCreateSegmentedCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PCLMQ_CACHEPARAMETERS" title="PCLMQ_CACHEPARAMETERS"><span class="n"><span class="pre">PCLMQ_CACHEPARAMETERS</span></span></a><span class="w"> </span><span class="n"><span class="pre">Parameters</span></span>, <a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE_KEYTYPE" title="LMQ_SEGMENTEDCACHE_KEYTYPE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE_KEYTYPE</span></span></a><span class="w"> </span><span class="n"><span class="pre">KeyType</span></span>, <span class="n"><span class="pre">BYTE</span></span><span class="w"> </span><span class="n"><span class="pre">KeyWordOffset</span></span>, <span class="n"><span class="pre">WORD</span></span><span class="w"> </span><span class="n"><span class="pre">Segments</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_SEGMENTEDCACHE" title="PLMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">PLMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqCreateSegmentedCache" title="Link to this definition"></a><br /></dt>
+<dd><p>Creates a segmented cache. Each segment has its own capacity and
+replacement policy. The selected key bits distribute entries across
+those capacities, as specified by KeyWordOffset and Segments below.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Parameters</strong> – An optional pointer to an LMQ_CACHEPARAMETERS structure. MaxCacheEntries must be at least Segments. The cache divides MaxCacheEntries and MaxCacheDataSizeGB equally among the segments; the last segment also receives the remainder of the entries. If null, each segment uses the default values of LmqCreateCache(), with 1,024 entries for each segment.</p></li>
+<li><p><strong>KeyType</strong> – LMQ_SEGMENTEDCACHE_KEYTYPE_RFC4122 or LMQ_SEGMENTEDCACHE_KEYTYPE_USER_DEFINED.</p></li>
+<li><p><strong>KeyWordOffset</strong> – The index of the 16-bit word of the key that selects the segment, from 0 to 7. With LMQ_SEGMENTEDCACHE_KEYTYPE_RFC4122, it must be 0.</p></li>
+<li><p><strong>Segments</strong> – The number of segments, a power of two from 2 to LMQ_SEGMENTEDCACHE_MAX_SEGMENTS (1,024). A value that is not a power of two, or that is above the maximum, returns E_INVALIDARG. The cache uses log2(Segments) low bits of the selected word.</p></li>
+<li><p><strong>Cache</strong> – A pointer to a variable that receives the cache handle. On failure, the variable receives null. Destroy the cache with LmqDestroySegmentedCache().</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success. It returns E_INVALIDARG in these conditions:</p>
+<ul class="simple">
+<li><p>The KeyType, KeyWordOffset, or Segments value is incorrect.</p></li>
+<li><p>The MaxCacheEntries value is smaller than Segments.</p></li>
+<li><p>A parameter has one of the incorrect values listed for LmqCreateCache().</p></li>
+</ul>
+<p>It can also return the other errors of LmqCreateCache().</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The selected bits must have a uniform distribution. If they do not, some segments evict entries when other segments have free entries. Bytes 7 and 8 of an RFC 4122 key contain fixed bits.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
+
+<span class="n">LMQ_SEGMENTEDCACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateSegmentedCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">LMQ_SEGMENTEDCACHE_KEYTYPE_RFC4122</span><span class="p">,</span>
+<span class="w">                                     </span><span class="mi">0</span><span class="p">,</span><span class="w">  </span><span class="c1">// Must be 0 for RFC 4122 keys.</span>
+<span class="w">                                     </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="c1">// Segments.</span>
+<span class="w">                                     </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqClearSegmentedCache">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqClearSegmentedCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">BOOL</span></span><span class="w"> </span><span class="n"><span class="pre">RemoveExtents</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqClearSegmentedCache" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all entries from all segments. The cache stays available.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache to clear. The function releases the data as LmqClearCache() does.</p></li>
+<li><p><strong>RemoveExtents</strong> – TRUE to remove the extents added with LmqAdvSegmentedCacheAddExtent(). FALSE keeps all extents.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The eviction callback rules of LmqClearCache() apply.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqClearSegmentedCache</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                    </span><span class="n">FALSE</span><span class="p">);</span><span class="w"> </span><span class="c1">// Keep the extents.</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqDestroySegmentedCache">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqDestroySegmentedCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PLMQ_SEGMENTEDCACHE" title="PLMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">PLMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqDestroySegmentedCache" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes all entries from all segments, then destroys the cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – A pointer to the cache handle. The function sets the handle to null.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Call this function exactly once for each cache. Make sure that no other thread uses the cache during and after the call.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDestroySegmentedCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqGetSegmentedCacheMetrics">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqGetSegmentedCacheMetrics</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_SEGMENTEDCACHEMETRICS" title="PLMQ_SEGMENTEDCACHEMETRICS"><span class="n"><span class="pre">PLMQ_SEGMENTEDCACHEMETRICS</span></span></a><span class="w"> </span><span class="n"><span class="pre">Metrics</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqGetSegmentedCacheMetrics" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the metrics of a segmented cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache to query.</p></li>
+<li><p><strong>Metrics</strong> – A pointer to an LMQ_SEGMENTEDCACHEMETRICS structure that receives the metrics. Set MetricsSize to sizeof(LMQ_SEGMENTEDCACHEMETRICS) before the call. Another value returns E_INVALIDARG.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_SEGMENTEDCACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">Metrics</span><span class="p">.</span><span class="n">MetricsSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Metrics</span><span class="p">);</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetSegmentedCacheMetrics</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                         </span><span class="o">&amp;</span><span class="n">Metrics</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqAddSegmentedCacheEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAddSegmentedCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">WORD</span></span><span class="w"> </span><span class="n"><span class="pre">EntryFlags</span></span>, <span class="n"><span class="pre">FLOAT</span></span><span class="w"> </span><span class="n"><span class="pre">TTLSec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAddSegmentedCacheEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds an entry to the segment of its key. The new entry replaces an entry
+with the same key. If the segment is full, the cache evicts the least
+recently used entry of that segment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache to add the entry to.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry.</p></li>
+<li><p><strong>Data</strong> – The data or object pointer, as for LmqAddCacheEntry().</p></li>
+<li><p><strong>DataSize</strong> – The size of the data, as for LmqAddCacheEntry(). In an IUnknown cache, sizeof(IUnknown*).</p></li>
+<li><p><strong>AdditionalEntropy</strong> – An optional pointer to 16 bytes of entropy for an encrypted data cache.</p></li>
+<li><p><strong>EntryFlags</strong> – LMQ_CACHEENTRY_FLAGS_NONE, LMQ_CACHEENTRY_FLAGS_SLIDING_TTL, or LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL. The TTL flags require LMQ_CACHEFLAGS_USE_TTL_EVICTION.</p></li>
+<li><p><strong>TTLSec</strong> – The time-to-live of the entry in seconds, as for LmqAddCacheEntry().</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns the codes of LmqAddCacheEntry().</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddSegmentedCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                       </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">Data</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                                       </span><span class="mf">0.0f</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqAddSegmentedCacheEntryFromCallback">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAddSegmentedCacheEntryFromCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="caching.html#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="caching.html#c.LMQ_CACHECOOKIE" title="LMQ_CACHECOOKIE"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cookie</span></span>, <span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">WORD</span></span><span class="w"> </span><span class="n"><span class="pre">EntryFlags</span></span>, <span class="n"><span class="pre">FLOAT</span></span><span class="w"> </span><span class="n"><span class="pre">TTLSec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAddSegmentedCacheEntryFromCallback" title="Link to this definition"></a><br /></dt>
+<dd><p>Fills the missing entry from a cache-miss callback of a segmented cache.
+Call this function only from the callback, and only when IsCacheEviction
+is FALSE.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The Cache value that the callback received. It is the LMQ_CACHE handle of the segment, not the LMQ_SEGMENTEDCACHE handle.</p></li>
+<li><p><strong>Cookie</strong> – The Cookie value that the callback received.</p></li>
+<li><p><strong>Data</strong> – The data of the entry, as for LmqAddCacheEntry().</p></li>
+<li><p><strong>DataSize</strong> – The size of the data, as for LmqAddCacheEntry().</p></li>
+<li><p><strong>AdditionalEntropy</strong> – An optional pointer to 16 bytes of entropy for an encrypted data cache.</p></li>
+<li><p><strong>EntryFlags</strong> – The entry flags, as for LmqAddCacheEntry(). The TTL flags require LMQ_CACHEFLAGS_USE_TTL_EVICTION.</p></li>
+<li><p><strong>TTLSec</strong> – The time-to-live of the entry in seconds.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns the codes of LmqAddCacheEntryFromCallback(). If the function fails, the cookie stays valid.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// In the callback, when IsCacheEviction is FALSE.</span>
+<span class="c1">//</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddSegmentedCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="c1">// From the callback.</span>
+<span class="w">                                                   </span><span class="n">Cookie</span><span class="p">,</span>
+<span class="w">                                                   </span><span class="n">Record</span><span class="p">,</span>
+<span class="w">                                                   </span><span class="n">RecordSize</span><span class="p">,</span>
+<span class="w">                                                   </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                                                   </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                                                   </span><span class="mf">0.0f</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqRemoveSegmentedCacheEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRemoveSegmentedCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRemoveSegmentedCacheEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Removes an entry from a segmented cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache to remove the entry from.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK if it removed the entry, and HRESULT_FROM_WIN32(ERROR_NOT_FOUND) if the cache does not have the key.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRemoveSegmentedCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqLookupSegmentedCacheEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqLookupSegmentedCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqLookupSegmentedCacheEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Finds an entry and gets the buffer size necessary to retrieve it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache to search.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry.</p></li>
+<li><p><strong>DataSize</strong> – An optional pointer to a variable that receives the necessary buffer size, as for LmqLookupCacheEntry().</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns the codes of LmqLookupCacheEntry().</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqLookupSegmentedCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                                          </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqRetrieveSegmentedCacheEntry">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRetrieveSegmentedCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">CacheMissContext</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRetrieveSegmentedCacheEntry" title="Link to this definition"></a><br /></dt>
+<dd><p>Finds an entry and copies its data. With
+LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS, the cache calls the callback to
+fill a missing or expired entry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache to search.</p></li>
+<li><p><strong>Key</strong> – A pointer to the 16-byte key of the entry.</p></li>
+<li><p><strong>Data</strong> – A pointer to the output buffer, or null to get the necessary size, as for LmqRetrieveCacheEntry().</p></li>
+<li><p><strong>DataSize</strong> – A pointer to the size variable, as for LmqRetrieveCacheEntry(). On a miss, it holds zero.</p></li>
+<li><p><strong>AdditionalEntropy</strong> – An optional pointer to the 16 bytes of entropy that were supplied when the entry was added.</p></li>
+<li><p><strong>CacheMissContext</strong> – An optional value that the cache passes to the cache-miss callback.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns the codes of LmqRetrieveCacheEntry(), and supports the same size query.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">BYTE</span><span class="w"> </span><span class="n">Buffer</span><span class="p">[</span><span class="mi">1024</span><span class="p">];</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Buffer</span><span class="p">);</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveSegmentedCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                            </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                                            </span><span class="n">Buffer</span><span class="p">,</span>
+<span class="w">                                            </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                                            </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                                            </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="c1">// No cache-miss context.</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqRetrieveSegmentedCacheEntryFromCallback">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRetrieveSegmentedCacheEntryFromCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="caching.html#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="caching.html#c.LMQ_CACHECOOKIE" title="LMQ_CACHECOOKIE"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cookie</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRetrieveSegmentedCacheEntryFromCallback" title="Link to this definition"></a><br /></dt>
+<dd><p>Copies the data of an entry from an eviction callback of a segmented
+cache. Call this function only from the callback, and only when
+IsCacheEviction is TRUE.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The Cache value that the callback received. It is the LMQ_CACHE handle of the segment, not the LMQ_SEGMENTEDCACHE handle.</p></li>
+<li><p><strong>Cookie</strong> – The Cookie value that the callback received.</p></li>
+<li><p><strong>Data</strong> – A pointer to the buffer that receives the data, as for LmqRetrieveCacheEntryFromCallback().</p></li>
+<li><p><strong>DataSize</strong> – The size of the buffer in bytes. Pass the DataSize value that the callback received.</p></li>
+<li><p><strong>AdditionalEntropy</strong> – An optional pointer to the 16 bytes of entropy that were supplied when the entry was added.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns the codes of LmqRetrieveCacheEntryFromCallback(). If the function fails, the cookie stays valid.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// In the callback, when IsCacheEviction is TRUE.</span>
+<span class="c1">//</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveSegmentedCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="c1">// From the callback.</span>
+<span class="w">                                                        </span><span class="n">Cookie</span><span class="p">,</span>
+<span class="w">                                                        </span><span class="n">SaveBuffer</span><span class="p">,</span>
+<span class="w">                                                        </span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                                                        </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqAdvSegmentedCacheMemAlloc">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvSegmentedCacheMemAlloc</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">DataPointerAddress</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvSegmentedCacheMemAlloc" title="Link to this definition"></a><br /></dt>
+<dd><p>Allocates a buffer to carry data to a segmented cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache that receives the data.</p></li>
+<li><p><strong>DataPointerAddress</strong> – A pointer to a variable that receives the buffer pointer, or null on failure.</p></li>
+<li><p><strong>DataSize</strong> – The size of the buffer in bytes.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success, or an out-of-memory error. The ownership rules of LmqAdvCacheMemAlloc() apply.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">PVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvSegmentedCacheMemAlloc</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                          </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">,</span>
+<span class="w">                                          </span><span class="n">DataSize</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqAdvSegmentedCacheMemFree">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvSegmentedCacheMemFree</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">DataPointerAddress</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvSegmentedCacheMemFree" title="Link to this definition"></a><br /></dt>
+<dd><p>Frees a buffer allocated with LmqAdvSegmentedCacheMemAlloc().</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache that was given to LmqAdvSegmentedCacheMemAlloc().</p></li>
+<li><p><strong>DataPointerAddress</strong> – A pointer to the variable that holds the buffer pointer. The function frees the buffer and sets the variable to null.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Do not free a buffer that a successful addition transferred to the cache with LMQ_CACHE_TRANSFER_CACHE_MEMORY_OWNERSHIP.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvSegmentedCacheMemFree</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                         </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqAdvSegmentedCacheAddExtent">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvSegmentedCacheAddExtent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_SEGMENTEDCACHE" title="LMQ_SEGMENTEDCACHE"><span class="n"><span class="pre">LMQ_SEGMENTEDCACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">ULONG</span></span><span class="w"> </span><span class="n"><span class="pre">NewExtentSizeEntries</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvSegmentedCacheAddExtent" title="Link to this definition"></a><br /></dt>
+<dd><p>Adds entries to each segment of a segmented cache and keeps the existing
+entries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Cache</strong> – The cache to extend.</p></li>
+<li><p><strong>NewExtentSizeEntries</strong> – The total number of entries to add. It must be a multiple of the number of segments. The cache adds an equal part to each segment.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success, E_INVALIDARG if NewExtentSizeEntries is not a nonzero multiple of the number of segments, or an out-of-memory error. If the extension of a segment fails, the segments extended before it keep their new extents.</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvSegmentedCacheAddExtent</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                                           </span><span class="mi">16</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span><span class="w"> </span><span class="c1">// 4,096 entries for each of 16 segments.</span>
+</pre></div>
+</div>
+</section>
 </section>
 
 
@@ -273,7 +728,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

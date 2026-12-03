@@ -2,9 +2,7 @@
 LwMQ Utility APIs
 #################
 
-LwMQ includes a few utility features that are not part of
-the core functionality of the platform but are still useful
-for many applications.
+Utilities for elapsed-time measurement and file cleanup.
 
 .. toctree::
    :maxdepth: 1

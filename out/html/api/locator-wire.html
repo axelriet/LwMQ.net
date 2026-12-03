@@ -1,0 +1,517 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locator Wire Contracts &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ Caching API" href="caching.html" />
+    <link rel="prev" title="Locator and Routing" href="locator.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Locator and Routing</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Locator Wire Contracts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mesh-packet-header">Mesh packet header</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#packet-kinds">Packet kinds</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#owner-snapshot">Owner snapshot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#service-record-1136-bytes">Service record, 1136 bytes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#link-record-72-bytes">Link record, 72 bytes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#route-and-moniker">Route and moniker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#routing-envelope">Routing envelope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#directed-switch-raw-envelope">Directed-switch raw envelope</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#api-conventions">API Conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ API Reference</a></li>
+      <li class="breadcrumb-item active">Locator Wire Contracts</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/locator-wire.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="locator-wire-contracts">
+<h1>Locator Wire Contracts<a class="headerlink" href="#locator-wire-contracts" title="Link to this heading"></a></h1>
+<p>These layouts describe locator mesh replication and immutable routed
+payloads. All integers are unsigned little endian. GUIDs use the Windows
+<code class="docutils literal notranslate"><span class="pre">GUID</span></code> byte layout: little-endian <code class="docutils literal notranslate"><span class="pre">Data1</span></code>, <code class="docutils literal notranslate"><span class="pre">Data2</span></code>, and <code class="docutils literal notranslate"><span class="pre">Data3</span></code>, then
+eight <code class="docutils literal notranslate"><span class="pre">Data4</span></code> bytes in order. UTF-16 strings use little-endian code units.
+Offsets and sizes below are in bytes. Reserved fields are zero.</p>
+<p>Mesh packets travel as complete raw LwMQ transport buffers. Use each
+transport’s published connection and raw-buffer contract. Message routing
+uses the existing LwMQ message wire contract with an envelope in frame zero.
+See <a class="reference internal" href="../guide/locator.html"><span class="doc">Service Discovery and Routing</span></a> for trust, configuration, and deployment.</p>
+<section id="mesh-packet-header">
+<h2>Mesh packet header<a class="headerlink" href="#mesh-packet-header" title="Link to this heading"></a></h2>
+<p>Every mesh buffer starts with this 104-byte header and its payload:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Offset</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>4</p></td>
+<td><p>Magic = <code class="docutils literal notranslate"><span class="pre">0x4d6c714c</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>2</p></td>
+<td><p>Version = 2</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>2</p></td>
+<td><p>Kind</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>8</p></td>
+<td><p>SentTime: UTC system time of the sender, in 100 ns units since
+1601-01-01 (Windows <code class="docutils literal notranslate"><span class="pre">FILETIME</span></code> value)</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>4</p></td>
+<td><p>Total: complete logical payload size</p></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p>4</p></td>
+<td><p>Offset: this fragment’s logical payload offset</p></td>
+</tr>
+<tr class="row-even"><td><p>24</p></td>
+<td><p>16</p></td>
+<td><p>MeshId: namespace GUID of the mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p>40</p></td>
+<td><p>16</p></td>
+<td><p>SenderId: transmitting locator node GUID</p></td>
+</tr>
+<tr class="row-even"><td><p>56</p></td>
+<td><p>16</p></td>
+<td><p>TransferId</p></td>
+</tr>
+<tr class="row-odd"><td><p>72</p></td>
+<td><p>32</p></td>
+<td><p>HMAC-SHA256</p></td>
+</tr>
+</tbody>
+</table>
+<p>The HMAC uses the shared 32-byte binary mesh key. Its input is bytes 0..71
+of the header followed by the payload bytes; the MAC field is excluded.
+The payload of a packet is the rest of its transport buffer: the payload size
+is the buffer size minus 104. Validate the namespace GUID, lengths, and MAC
+before accepting a payload. A locator accepts the packets of the namespaces
+that it serves. Sender and transfer GUIDs are nonzero. Each fragment has at
+most 1,024 payload bytes. A mesh link must support raw buffers of at least
+1,128 bytes.</p>
+<p>A sender sets <code class="docutils literal notranslate"><span class="pre">SentTime</span></code> from its clock for each packet. A receiver discards
+an authentic packet whose <code class="docutils literal notranslate"><span class="pre">SentTime</span></code> differs from its own clock by more than
+120 seconds. Keep the clocks of the mesh members synchronized. A locator
+discards version 1 packets; all members of a mesh use the same version.</p>
+<section id="packet-kinds">
+<h3>Packet kinds<a class="headerlink" href="#packet-kinds" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>1, HELLO</strong>: payload is the sender’s positive 64-bit durable epoch.
+<code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">=</span> <span class="pre">8</span></code>, <code class="docutils literal notranslate"><span class="pre">Offset</span> <span class="pre">=</span> <span class="pre">0</span></code>, and the payload has 8 bytes. <code class="docutils literal notranslate"><span class="pre">TransferId</span></code> is the
+sender’s current incarnation GUID. A peer responds with its known owner
+state. Repeated HELLO packets identify the same sender incarnation.</p></li>
+<li><p><strong>2, snapshot</strong>: payload fragments form one complete owner snapshot.
+<code class="docutils literal notranslate"><span class="pre">TransferId</span></code> is a fresh GUID for this transmission. <code class="docutils literal notranslate"><span class="pre">Total</span></code> is in
+104..2,097,152. Offsets are multiples of 1,024 and are less than <code class="docutils literal notranslate"><span class="pre">Total</span></code>.
+The payload has <code class="docutils literal notranslate"><span class="pre">min(1024,</span> <span class="pre">Total</span> <span class="pre">-</span> <span class="pre">Offset)</span></code> bytes. Fragments with the same sender
+and transfer GUID identify one assembly and must agree on <code class="docutils literal notranslate"><span class="pre">Total</span></code>.</p></li>
+<li><p><strong>3, heartbeat</strong>: payload is one 104-byte snapshot header.
+<code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">=</span> <span class="pre">104</span></code>, <code class="docutils literal notranslate"><span class="pre">Offset</span> <span class="pre">=</span> <span class="pre">0</span></code>, and the payload has 104 bytes. The embedded header’s
+<code class="docutils literal notranslate"><span class="pre">Size</span></code> describes the full owner snapshot, including its advertised
+record counts. The matching owner revision and counts identify the state
+renewed by this heartbeat.</p></li>
+<li><p><strong>4, snapshot request</strong>: payload is the 16-byte owner node GUID whose full
+snapshot is requested. <code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">=</span> <span class="pre">16</span></code>, <code class="docutils literal notranslate"><span class="pre">Offset</span> <span class="pre">=</span> <span class="pre">0</span></code>, and the payload has
+16 bytes.
+A peer with that owner state sends its snapshot.</p></li>
+</ul>
+<p>LmqLocator sends HELLO and local heartbeats at intervals of about one
+second. It sends changed owner snapshots, and sends the full state again at
+intervals of about 30 seconds. Receivers can request missing revisions.
+Applications set owner leases that are longer than the expected delays and
+backpressure.</p>
+</section>
+</section>
+<section id="owner-snapshot">
+<h2>Owner snapshot<a class="headerlink" href="#owner-snapshot" title="Link to this heading"></a></h2>
+<p>The 104-byte header is followed by <code class="docutils literal notranslate"><span class="pre">ServiceCount</span></code> service records and then
+<code class="docutils literal notranslate"><span class="pre">LinkCount</span></code> link records, with no padding between records.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Offset</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>4</p></td>
+<td><p>Version = 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>4</p></td>
+<td><p>Size = 104 + ServiceCount * 1136 + LinkCount * 72</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>16</p></td>
+<td><p>MeshId: namespace GUID of the mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p>24</p></td>
+<td><p>16</p></td>
+<td><p>NodeId: publisher/owner</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>16</p></td>
+<td><p>IncarnationId</p></td>
+</tr>
+<tr class="row-odd"><td><p>56</p></td>
+<td><p>8</p></td>
+<td><p>Epoch</p></td>
+</tr>
+<tr class="row-even"><td><p>64</p></td>
+<td><p>8</p></td>
+<td><p>Revision</p></td>
+</tr>
+<tr class="row-odd"><td><p>72</p></td>
+<td><p>8</p></td>
+<td><p>Sequence</p></td>
+</tr>
+<tr class="row-even"><td><p>80</p></td>
+<td><p>8</p></td>
+<td><p>AgeMs</p></td>
+</tr>
+<tr class="row-odd"><td><p>88</p></td>
+<td><p>4</p></td>
+<td><p>LeaseMs</p></td>
+</tr>
+<tr class="row-even"><td><p>92</p></td>
+<td><p>4</p></td>
+<td><p>ServiceCount, maximum 1024</p></td>
+</tr>
+<tr class="row-odd"><td><p>96</p></td>
+<td><p>4</p></td>
+<td><p>LinkCount, maximum 512</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>4</p></td>
+<td><p>Reserved</p></td>
+</tr>
+</tbody>
+</table>
+<p>Mesh, node, and incarnation GUIDs are nonzero. Epoch, revision, and sequence
+are positive. Persist the node GUID and increase its epoch across restarts;
+each process incarnation has a fresh GUID. Revision changes when owned
+records change. Sequence advances for newly emitted owner state and
+heartbeats. Compare the owner epoch first, then its incarnation and sequence.
+An equal epoch with a different incarnation is an identity conflict.</p>
+<p>The maximum service and link counts produce a 1,200,232-byte owner snapshot.
+It is carried in 1,173 fragments with 1,024 payload bytes per full fragment.
+Each owner has its own snapshot and transfer GUID.</p>
+<p>A newer accepted snapshot replaces that owner’s services and links together.
+A heartbeat renews a known matching revision and record counts. Unknown or
+different state requires a complete snapshot. Relays preserve epoch,
+incarnation, revision, and sequence. <code class="docutils literal notranslate"><span class="pre">AgeMs</span></code> accumulates owner silence,
+including time spent queued and being reassembled. An owner is expired when
+its age reaches its lease. Replaying an older sequence retains the existing
+freshness decision. An expired empty snapshot represents owner departure.</p>
+<p>The receiver accepts wire leases in 100..3,600,000 ms; the executable’s
+<code class="docutils literal notranslate"><span class="pre">-lease</span></code> setting accepts 3,000..3,600,000 ms. Limits are per owner and per
+received snapshot. A receiver can enforce its documented local capacity.</p>
+<section id="service-record-1136-bytes">
+<h3>Service record, 1136 bytes<a class="headerlink" href="#service-record-1136-bytes" title="Link to this heading"></a></h3>
+<p>Fields appear in this order:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Offset</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0, 16, 32, 48, 64</p></td>
+<td><p>16 each</p></td>
+<td><p>ServiceId, InstanceId, HostingNodeId, PublisherNodeId, RegistrationId</p></td>
+</tr>
+<tr class="row-odd"><td><p>80, 84, 88, 92</p></td>
+<td><p>4 each</p></td>
+<td><p>State, Load, MaximumPayloadBytes, PublisherFlags</p></td>
+</tr>
+<tr class="row-even"><td><p>96, 104</p></td>
+<td><p>8 each</p></td>
+<td><p>ApplicationFlags, Revision</p></td>
+</tr>
+<tr class="row-odd"><td><p>112</p></td>
+<td><p>1024</p></td>
+<td><p>Endpoint: 512 UTF-16 code units</p></td>
+</tr>
+</tbody>
+</table>
+<p>GUIDs are nonzero. <code class="docutils literal notranslate"><span class="pre">PublisherNodeId</span></code> equals the snapshot owner.
+<code class="docutils literal notranslate"><span class="pre">PublisherFlags</span></code> is zero or <code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_PUBLISHER_TRUSTED</span></code> (0x00000001);
+a receiver discards a snapshot with any other bit set. The owner sets the
+flag for an instance that an account with locator administration rights, or
+an account that its publisher policy names, registered.
+<code class="docutils literal notranslate"><span class="pre">Revision</span></code> and <code class="docutils literal notranslate"><span class="pre">MaximumPayloadBytes</span></code> are positive. <code class="docutils literal notranslate"><span class="pre">State</span></code> is a
+nonzero combination of the bits 1 (ready), 2 (draining), and 4 (stopped);
+a receiver discards a snapshot with any other bit set. Endpoint is nonempty
+and terminated within its array. Emit zero bytes after the terminator. The
+record matches <code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_SERVICE_INFO</span></code>.</p>
+</section>
+<section id="link-record-72-bytes">
+<h3>Link record, 72 bytes<a class="headerlink" href="#link-record-72-bytes" title="Link to this heading"></a></h3>
+<p>Offsets 0, 16, and 32 contain <code class="docutils literal notranslate"><span class="pre">LinkId</span></code>, <code class="docutils literal notranslate"><span class="pre">SourceNodeId</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">DestinationNodeId</span></code>. Offset 48 contains the 8-byte generation. Offsets 56,
+60, 64, and 68 contain 4-byte cost, flags, maximum complete payload size,
+and reserved value. The source equals the snapshot owner and differs from
+the destination. GUIDs, generation, cost, and payload capacity are positive.
+Cost is at most 1,000,000. Flags use SEND=1, RECEIVE=2, RELIABLE=4, and
+AUTHENTICATED=8. The record matches <code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_LINK_INFO</span></code>.</p>
+</section>
+</section>
+<section id="route-and-moniker">
+<h2>Route and moniker<a class="headerlink" href="#route-and-moniker" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_ROUTE_WIRE</span></code> starts with four 4-byte values: magic <code class="docutils literal notranslate"><span class="pre">0x52716d4c</span></code>,
+version 1, total route size, and reserved zero. Its 136-byte
+<code class="docutils literal notranslate"><span class="pre">LMQ_ROUTE_INFO</span></code> follows at offset 16:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Offset within Info</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0, 16, 32, 48, 64, 80, 96</p></td>
+<td><p>16 each</p></td>
+<td><p>MeshId, ServiceId, InstanceId, SourceNodeId, DestinationNodeId, ReplyServiceId, ReplyInstanceId</p></td>
+</tr>
+<tr class="row-odd"><td><p>112, 116, 120, 124, 128, 132</p></td>
+<td><p>4 each</p></td>
+<td><p>Flags, MaximumPayloadBytes, ReplyMaximumPayloadBytes, ForwardHopCount, ReplyHopCount, Reserved</p></td>
+</tr>
+</tbody>
+</table>
+<p>MeshId holds the namespace GUID of the route.
+Flags use REQUIRE_REPLY=1 and REQUIRE_RELIABLE=2. Forward count is in 1..32;
+reply count is in 0..32. The corresponding 72-byte hop records follow at
+offset 152, forward path first, then reply path. Route size is
+<code class="docutils literal notranslate"><span class="pre">152</span> <span class="pre">+</span> <span class="pre">72</span> <span class="pre">*</span> <span class="pre">(ForwardHopCount</span> <span class="pre">+</span> <span class="pre">ReplyHopCount)</span></code>, at most 4,760 bytes.</p>
+<p>A hop has these fields:</p>
+<ul class="simple">
+<li><p>Offset 0: node GUID.</p></li>
+<li><p>Offset 16: incarnation GUID.</p></li>
+<li><p>Offset 32: outgoing link GUID.</p></li>
+<li><p>Offset 48: 8-byte node epoch.</p></li>
+<li><p>Offset 56: 8-byte link generation.</p></li>
+<li><p>Offset 64: 4-byte link flags.</p></li>
+<li><p>Offset 68: 4-byte maximum complete payload size.</p></li>
+</ul>
+<p>The node GUID, the incarnation GUID, and the epoch are nonzero. Each path
+has different node GUIDs. The link GUID, generation, flags, and payload size
+of the terminal hop are zero. Each hop before it identifies a SEND link with
+a positive generation. A reliable route needs RELIABLE on each such link.
+Each route payload limit is positive and not larger than the limit of each
+selected link.</p>
+<p>The forward path begins at SourceNodeId and ends at DestinationNodeId.
+A reply path begins at DestinationNodeId and ends at SourceNodeId. It has
+nonzero reply service and instance GUIDs and a positive reply payload limit.
+With zero reply hops those three reply fields are zero. REQUIRE_REPLY
+requires a reply path. A local route consists of a single terminal hop.</p>
+<p>A text moniker is <code class="docutils literal notranslate"><span class="pre">lmqroute:1:</span></code> followed by standard Base64 of the complete
+route bytes, including <code class="docutils literal notranslate"><span class="pre">=</span></code> padding and with no line breaks. Parsers
+validate the route after decoding. The C API returns the moniker as a
+terminated UTF-16 string; its Base64 characters are ASCII.</p>
+</section>
+<section id="routing-envelope">
+<h2>Routing envelope<a class="headerlink" href="#routing-envelope" title="Link to this heading"></a></h2>
+<p>The 48-byte <code class="docutils literal notranslate"><span class="pre">LMQ_ROUTING_ENVELOPE</span></code> header contains 4-byte magic
+<code class="docutils literal notranslate"><span class="pre">0x456c714c</span></code> at offset 0, version 1 at 4, total envelope size at 8, and
+flags at 12. Message GUID and correlation GUID follow at offsets 16 and 32.
+Flags value 1 selects the reply path; zero selects the forward path.
+Message GUID is nonzero. A zero correlation GUID starts an exchange.</p>
+<p>One complete route follows at offset 48. Envelope size is
+<code class="docutils literal notranslate"><span class="pre">48</span> <span class="pre">+</span> <span class="pre">Route.Size</span></code>, at most 4,808 bytes. Raw application bytes start at that
+size. For a LwMQ message, frame zero contains exactly the envelope;
+application frames follow. A reply can retain the same complete route,
+select its reply flag, generate a fresh message GUID, and correlate with
+the request’s message GUID.</p>
+<p>Forwarding preserves the encoded route and envelope. A router finds its
+node in the selected path and validates its incarnation, epoch, link GUID,
+and link generation against its active forwarding configuration. It then
+sends through that egress. The terminal node delivers to the selected
+service instance. Applications apply endpoint authorization, payload bounds,
+duplicate-handling policy, and transport ownership rules at their boundaries.</p>
+</section>
+<section id="directed-switch-raw-envelope">
+<span id="directed-switch-envelope"></span><h2>Directed-switch raw envelope<a class="headerlink" href="#directed-switch-raw-envelope" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">LmqSwitch</span> <span class="pre">-directed</span></code> console mode accepts a version 2 envelope.
+Configure both endpoints and the intervening switches for this format.
+The version 1 locator API reads and writes the version 1 envelope. The
+<a class="reference internal" href="../guide/locator-switch-scenarios.html#directed-switch-local-sample"><span class="std std-ref">Putting it all together</span></a> adapts it to and from the raw switch
+format.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Offset</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>4</p></td>
+<td><p>Envelope magic <code class="docutils literal notranslate"><span class="pre">0x456c714c</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>4</p></td>
+<td><p>Envelope version <code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>4</p></td>
+<td><p>Envelope size. The payload begins at this byte offset</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>4</p></td>
+<td><p>Flags. Bit 0 selects the reply path. All other bits are zero</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>16</p></td>
+<td><p>Message GUID</p></td>
+</tr>
+<tr class="row-odd"><td><p>32</p></td>
+<td><p>16</p></td>
+<td><p>Correlation GUID</p></td>
+</tr>
+<tr class="row-even"><td><p>48</p></td>
+<td><p>4</p></td>
+<td><p>Zero-based index of the receiving node in the selected path</p></td>
+</tr>
+<tr class="row-odd"><td><p>52</p></td>
+<td><p>Variable</p></td>
+<td><p>Complete version 1 route, including both path lists</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use a complete raw buffer. The source sends index 1. A switch verifies the
+ingress and its own entry, then increments the index once on the outgoing
+buffer. The receiver accepts the last index. The reply starts a new traversal
+at index 1 of its own path. Each path can contain at most 32 entries,
+including endpoints. A path cannot name a node twice. The switch’s configured
+buffer capacity includes the envelope and payload. See
+<a class="reference internal" href="../guide/locator-switch-scenarios.html#directed-switch-two-hosts"><span class="std std-ref">Directed request and reply across two hosts</span></a> for the deployment sequence.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="locator.html" class="btn btn-neutral float-left" title="Locator and Routing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="caching.html" class="btn btn-neutral float-right" title="LwMQ Caching API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

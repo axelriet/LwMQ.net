@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,16 +20,453 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
       <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
     <script src="../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="LwMQ RDMA Transport" href="rdma.html" />
-    <link rel="prev" title="LwMQ Transports" href="index.html" /> 
+    <link rel="next" title="LwMQ IPC Direct Transport" href="ipc-direct.html" />
+    <link rel="prev" title="LwMQ In-Process Transport" href="inproc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,19 +492,48 @@
 <li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ IPC Transport</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#uri-format">Uri Format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#adding-an-ipc-transport">Adding an IPC Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#control-codes">Control Codes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#remarks">Remarks</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#application-crashes">Application Crashes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ IPC Transport</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uri-and-roles">URI and Roles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-codes">Control Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#peer-loss">Peer Loss</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#raw-buffer-ownership">Raw Buffer Ownership</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tli.html">LwMQ Transport Layer Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
@@ -100,186 +566,106 @@
              
   <section id="lwmq-ipc-transport">
 <h1>LwMQ IPC Transport<a class="headerlink" href="#lwmq-ipc-transport" title="Link to this heading"></a></h1>
-<p>LwMQ’s IPC transport is a high-performance inter-process
-communication transport based on shared memory. It is designed
-for low latency and high throughput communication between
-processes on the same machine, and can achieve multi-millions
-messages per second with low microsecond latency or better
-on modern hardware.</p>
-<section id="uri-format">
-<h2>Uri Format<a class="headerlink" href="#uri-format" title="Link to this heading"></a></h2>
-<p>The Uri format for the IPC transport is: <code class="docutils literal notranslate"><span class="pre">ipc://address[:port]</span></code></p>
-<p>Where:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">address</span></code> is the name of the shared memory section to use for communication. It can be any string, but it is recommended to use a unique name to avoid conflicts with other applications. The recommended format is company/product/channel_name. Keep the length <em>less than 120 characters</em>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">port</span></code> is an optional parameter that can be used to specify a port number for the transport. This parameter is entirely optional and is not a real port number and can be anything that fits into an unsigned short, except zero: the range is therefore [1..65535]</p></li>
-</ul>
-</div></blockquote>
-<p>The format is deliberately chosen to look familiar to users of network transports,
-while being flexible enough to allow for future extensions and variations
-of the transport. The <code class="docutils literal notranslate"><span class="pre">port</span></code> can be used by applications to differentiate
-between different channels or instances of the transport. It <em>behaves</em> like a
-port number in the sense that different “ports” represent unrelated channels.</p>
-<p>LwMQ’s IPC transport does not use the file system for communication, and therefore does
-not require a file path, and no file gets created on the file system for the transport.</p>
-<p>There are no particular conventions or special characters for the address, except that
-it is passed as a null-terminated Unicode (UTF-16) string, and that the total length
-of the address part should be <em>less than 120 characters</em> to fit into LwMQ’s internal
-address representation.</p>
-<p>The only reserved character is the colon (“:”) which is used to separate the address
-from the optional port number, and therefore cannot be used in the address itself.</p>
-<p>If used, the colon <em>must</em> be followed by a number in the allowed range.</p>
-<p>The scheme (<code class="docutils literal notranslate"><span class="pre">ipc://</span></code>) and the optional port number (<code class="docutils literal notranslate"><span class="pre">:port</span></code>) do <em>not</em> count against the
-less than 120 characters limit for the address part.</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>The IPC transport requires the processes using it to have the necessary
-permissions to create and access shared memory sections on the system.
-On Windows, this requires the processes to have the <code class="docutils literal notranslate"><span class="pre">SeCreateGlobalPrivilege</span></code>.</p>
-<p>By default, only Services and members of the Administrator group
-can create global objects but an administrator can grant this privilege
-to any user account or group, for example Authenticated Users,
-to allow any process or service running under that account or group to use
-the IPC transport.</p>
-<p>You can assign the required privilege to the account or the group the account
-belongs to using the Local Security Policy editor (type ‘local security policy’
-in the start menu)</p>
-<dl class="simple">
-<dt>Local Security Policy</dt><dd><dl class="simple">
-<dt>Security Settings</dt><dd><dl class="simple">
-<dt>Local Policies</dt><dd><dl class="simple">
-<dt>User Rights Assignment</dt><dd><dl class="simple">
-<dt>Create global objects</dt><dd><dl class="simple">
-<dt>Properties</dt><dd><p><strong>Add User or Group…</strong></p>
-</dd>
-</dl>
-</dd>
-</dl>
-</dd>
-</dl>
-</dd>
-</dl>
-</dd>
-</dl>
-</dd>
-</dl>
-<p>More info: <a class="reference external" href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/seimpersonateprivilege-secreateglobalprivilege">https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/seimpersonateprivilege-secreateglobalprivilege</a></p>
-</div>
+<p>The IPC transport is regular shared-memory IPC. It connects processes on
+the same Windows machine through shared memory. It supports message
+channels, raw buffer access, all send queue types, barriers, and
+forwarding. For single-frame messages between trusted processes in the same
+Windows session, see <a class="reference internal" href="ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a>.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Process A&lt;br/&gt;channel and send queues&quot;] &lt;--&gt;|&quot;transport buffers&quot;| W[&quot;Shared memory&lt;br/&gt;of the endpoint&quot;]
+    W &lt;--&gt;|&quot;transport buffers&quot;| B[&quot;Process B&lt;br/&gt;channel and receive queue&quot;]
+    </pre><p>Each peer maps the same shared memory. Message channels encode messages
+into the transport buffers. Raw channels use the buffers directly.</p>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<p>Both processes run under the same Windows account, at medium integrity or
+higher. They can communicate across Windows sessions. An ordinary desktop
+token can use IPC; the transport needs no global-object privilege.</p>
+<p>A service and its IPC clients must use the same account. For
+communication between different accounts, select ALPC or named pipes and
+configure the endpoint permissions. A LocalSystem switch can use IPC only
+with LocalSystem clients. See <a class="reference internal" href="../guide/permissions.html"><span class="doc">Permissions and Elevation</span></a>.</p>
+<p>Shared memory gives both peers access to the payload bytes. The peer, and
+each process that can open the endpoint, are in the data trust boundary.
+Validate received lengths and application fields before you use them.</p>
 </section>
-<section id="adding-an-ipc-transport">
-<h2>Adding an IPC Transport<a class="headerlink" href="#adding-an-ipc-transport" title="Link to this heading"></a></h2>
-<p>Instance of the IPC transports are added to channels using the <code class="docutils literal notranslate"><span class="pre">LmqAddTransport()</span></code>
-function, with the transport descriptor being an Uri in the above format.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQAPI</span>
-<span class="nf">LmqAddTransport</span><span class="w"> </span><span class="p">(</span>
-<span class="w">   </span><span class="n">LMQ_CHANNEL</span><span class="w"> </span><span class="n">Channel</span><span class="p">,</span>
-<span class="w">   </span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">TransportDescriptor</span><span class="p">,</span>
-<span class="w">   </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">BufferSizeBytes</span><span class="p">,</span>
-<span class="w">   </span><span class="n">LONG</span><span class="w"> </span><span class="n">MaxPendingSendBuffers</span><span class="p">,</span>
-<span class="w">   </span><span class="n">LONG</span><span class="w"> </span><span class="n">MaxPendingReceiveBuffers</span><span class="p">,</span>
-<span class="w">   </span><span class="n">UINT32</span><span class="w"> </span><span class="n">CreationFlags</span><span class="p">,</span>
-<span class="w">   </span><span class="n">PLMQ_TRANSPORT</span><span class="w"> </span><span class="n">Transport</span>
-<span class="w">   </span><span class="p">);</span>
+<section id="uri-and-roles">
+<h2>URI and Roles<a class="headerlink" href="#uri-and-roles" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ipc://address[:port]</span></code>. The address has fewer than 120 characters,
+without the scheme and the optional port. The last colon separates the
+port. An address in square brackets can contain colons, as an IPv6 address
+does. A colon that comes before a bracket or a percent sign is part of the
+address. The optional port is a decimal number from 1 to 65,535, with no
+sign and no blanks. Different ports identify different endpoints.</p>
+<p>Choose a name that is unique to the application, such as
+<code class="docutils literal notranslate"><span class="pre">ipc://company/product/channel:1234</span></code>. This descriptor names the IPC endpoint;
+the transport does not create a file.</p>
+<p>The server creates the endpoint and the client opens it. A client tries
+again until the server is available, so either process can start first.
+The creation flags select send, receive, or both. The roles do not change
+the directions.</p>
+<p>An endpoint serves one client at a time. A second client that opens an
+endpoint in use is rejected with <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_NT(STATUS_RESOURCE_IN_USE)</span></code>.</p>
+</section>
+<section id="buffer-configuration">
+<h2>Buffer Configuration<a class="headerlink" href="#buffer-configuration" title="Link to this heading"></a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
+<span class="w">                             </span><span class="sa">L</span><span class="s">&quot;ipc://company/product/channel:1234&quot;</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">65536</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">nullptr</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>Where:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">TransportDescriptor</span></code> - For example “ipc://mycompany/myproduct/mychannel:1234”</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">BufferSizeBytes</span></code> - Some large figure able to accommodate at least one copy of the largest message expected to be sent over the transport, for example 16*1024 for 16KB messages + 1KB for encoding overhead. To allow for message clubbing, consider a larger size, for example 1MB + 4KB. In server scenarios you can consider much larger sizes, depending on expected usage.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MaxPendingSendBuffers</span></code> - The maximum number of send buffers that can be pending at any given time. This should be set to a value that is large enough to accommodate the expected message traffic, but not too large to cause excessive memory usage. Consider <em>at least</em> two send buffers, and expect peak performance with the IPC transport at around 4 to 8 relatively large buffers.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MaxPendingReceiveBuffers</span></code> - The maximum number of receive buffers that can be pending at any given time. This should be set to a value that is large enough to accommodate the expected message traffic, but not too large to cause excessive memory usage. Consider <em>at least</em> two receive buffers, and expect peak performance with the IPC transport at around 4 to 8 relatively large buffers.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">CreationFlags</span></code> - LMQ_TRANSPORT_CREATIONFLAGS_SEND, LMQ_TRANSPORT_CREATIONFLAGS_RECEIVE, or LMQ_TRANSPORT_CREATIONFLAGS_SENDRECEIVE. If a transport only <em>sends</em>, the number of <em>receive</em> buffers must be zero, and vice-versa.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Transport</span></code> - [Optional] Receives the created transport instance handle for use with <code class="docutils literal notranslate"><span class="pre">LmqTransportControl()</span></code>. In most cases, simply pass a null.</p></li>
-</ul>
-</div></blockquote>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>If adding multiple instances of <em>any</em> transport to the <em>same</em> channel, the <code class="docutils literal notranslate"><span class="pre">BufferSizeBytes</span></code> must be identical across all instances of all transports on that channel. The number of pending send/receive buffers can vary according to the transport type and traffic characteristics.</p>
-</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> to get the limits for the
+descriptor before creating the transport. The selected size and counts must
+also fit the memory and provider resources available at runtime. Each
+encoded message must fit in a transport buffer, including its metadata.
+See <a class="reference internal" href="index.html"><span class="doc">LwMQ Transports</span></a> for buffer configuration.</p>
+<p>Use at least two buffers for each enabled direction. Set the count for a
+disabled direction to zero. A restarted server must use the same buffer size
+and counts as the server it replaces.</p>
+<p>The buffer size of the server applies to both endpoints. A client with a
+larger buffer size gets buffers of the server’s buffer size rounded up to a
+multiple of 64 bytes.</p>
 </section>
 <section id="control-codes">
 <h2>Control Codes<a class="headerlink" href="#control-codes" title="Link to this heading"></a></h2>
-<p>The IPC transport supports the following control codes:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> - (ULONG) Sets the retry interval, in milliseconds, for client connections. The default value is 100ms, which should be adequate for most scenarios.</p></li>
-</ul>
-</div></blockquote>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQAPI</span>
-<span class="nf">LmqTransportControl</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_TRANSPORT</span><span class="w"> </span><span class="n">Transport</span><span class="p">,</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">ControlCode</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">InputBuffer</span><span class="p">,</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">InputBufferLengthBytes</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">OutputBuffer</span><span class="p">,</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">OutputBufferLengthBytes</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PULONG</span><span class="w"> </span><span class="n">BytesReturned</span>
-<span class="w">    </span><span class="p">);</span>
-</pre></div>
-</div>
-<p>Where:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">Transport</span></code> - The transport instance to control, obtained from <code class="docutils literal notranslate"><span class="pre">LmqAddTransport()</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ControlCode</span></code> - One of the control codes shown above.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">InputBuffer</span></code> - A pointer to a buffer that contains the input data for the control code. For example, a pointer to an ULONG value that specifies the retry interval in milliseconds for client connections.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">InputBufferLengthBytes</span></code> - The length of the input buffer in bytes. For example, <code class="docutils literal notranslate"><span class="pre">sizeof(ULONG)</span></code> for an ULONG value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">OutputBuffer</span></code> - A pointer to a buffer that receives the output data for the control code. This parameter is optional and must be null if the control code does not produce output data.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">OutputBufferLengthBytes</span></code> - The length of the output buffer in bytes. This parameter is optional and must be zero if the control code does not produce output data.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">BytesReturned</span></code> - A pointer to a ULONG variable that receives the number of bytes returned in the output buffer. This parameter is optional and must be null if the control code does not produce output data.</p></li>
-</ul>
-</div></blockquote>
+<p>Set <code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> before
+opening the channel. Its input is a <code class="docutils literal notranslate"><span class="pre">ULONG</span></code> retry interval of at least
+1 millisecond.</p>
 </section>
-<section id="remarks">
-<h2>Remarks<a class="headerlink" href="#remarks" title="Link to this heading"></a></h2>
-<p>The IPC transport has an arbitrary “server” side that creates the shared memory section,
-and an arbitrary “client” side that opens an existing shared section. Arbitrary
-because there really is no “server” or “client”, but one side still needs to
-create the section (similar to the side who binds/listen in a network connection)
-while the other side “connects”.</p>
-<p>The “client” side retries and connects in the background using a timer. As
-such, it does not matter which side starts first. In fact, any side can
-start and begin sending messages (subject to queue policies and buffer sizes)
-while the other side is not yet running.</p>
-<p>This solves the important problem of start-order dependencies found in
-nearly all existing solutions: the server must start and begin listening
-before the client can connect.</p>
-<p>Relaxing start-order dependencies is crucial in complex scenarios where
-many agents / processes interact with each other in various ways.</p>
-<p>The deferred connection is a core feature of LwMQ and applies to all
-transports. However, the IPC transport in LwMQ does not rely on any
-network stack, and has no direct visibility on the process lifetimes
-of the connected peers.</p>
-<section id="application-crashes">
-<h3>Application Crashes<a class="headerlink" href="#application-crashes" title="Link to this heading"></a></h3>
-<p>In classic scenarios, the network stack really is a separate tier and
-has a lifetime on its own as a kernel component. The kernel can easily
-detect and notify interested parties of process terminations, including
-in case of crashes, making it possible for a network stack to
-close connections and clean up after a connected process has exited for
-any reason, including surprise-exits due to application crashes.</p>
-<p>The IPC transport in LwMQ <em>currently</em> does not have this luxury. Shipping
-a kernel component on Windows requires a lot of administrative burden
-as drivers must be EV-signed <em>and</em> co-signed by Microsoft, or the kernel
-won’t load them in recent versions of the OS, and disabling secure boot
-and relaxing driver-signing policies simply is not acceptable for
-the production scenarios that LwMQ aims to fullfil.</p>
-<p>The ultimate goal is that the LwMQ IPC transport is crash-resilient on both
-ends of the connection. The loss of in-flight messages must be understood
-to be an unfortunate side effect of a process crashing. It goes the same
-for network connections where any data buffered but not yet sent will be
-lost. However, we are working hard to ensure reasonable behavior in case
-of application crashes, where the side that has crashed can reconnect
-seamlessly if restarted for example by a watchdog or an <a class="reference external" href="https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager">SCM</a>
-restart policy, to ensure resilience.</p>
-<p>As its stands we <em>just</em> (late March 2026) got accepted into the Microsoft
-Windows Hardware Compatibility Program (WHCP) which allows us to
-submit kernel drivers for Microsoft certification and co-signing. Stay tuned…</p>
-<a class="reference external image-reference" href="https://learn.microsoft.com/en-us/windows-hardware/design/compatibility/"><img alt="Microsoft Windows Hardware Compatibility Program (WHCP) Logo" height="36" src="../_images/Windows_HW_h_rgb_blk_5mm.png" width="140" />
-</a>
+<section id="peer-loss">
+<h2>Peer Loss<a class="headerlink" href="#peer-loss" title="Link to this heading"></a></h2>
+<p>The transport waits for another peer after the connected process closes or
+exits. Data in flight can be lost. Complete messages already in the channel’s
+receive queue can remain available. Reconnection does not replay lost data.</p>
 </section>
+<section id="raw-buffer-ownership">
+<h2>Raw Buffer Ownership<a class="headerlink" href="#raw-buffer-ownership" title="Link to this heading"></a></h2>
+<p>Return an unused send buffer with <code class="docutils literal notranslate"><span class="pre">LmqRawChannelDisposeBuffer()</span></code>. This
+does not send an empty buffer. A received buffer remains readable until it
+is disposed of. Follow the raw-channel API’s serialization and ownership
+requirements.</p>
+<p>Check the disposal result before you use data that you copied from a
+received buffer. <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code> means that the connection was lost. Discard
+the data. For example, copy text when you hold the buffer, dispose of the
+buffer, and print the copy only if disposal returns <code class="docutils literal notranslate"><span class="pre">S_OK</span></code>.</p>
+<p>Use matching LwMQ runtime versions at both endpoints.</p>
+</section>
+<section id="performance-tips">
+<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Experiment with shared-buffer size and send/receive counts. Account for
+total shared memory across all channels and peers, and measure slow receivers.</p></li>
+<li><p>Keep raw-buffer hold times short. Check the disposal result before using
+received contents that the IPC validity contract makes conditional.</p></li>
+<li><p>Compare process and worker placement on NUMA systems. Measure bursts and
+idle-to-first-buffer latency as well as sustained traffic.</p></li>
+</ul>
+<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
 </section>
 </section>
 
@@ -287,14 +673,14 @@ submit kernel drivers for Microsoft certification and co-signing. Stay tuned…<
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="LwMQ Transports" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rdma.html" class="btn btn-neutral float-right" title="LwMQ RDMA Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="inproc.html" class="btn btn-neutral float-left" title="LwMQ In-Process Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ipc-direct.html" class="btn btn-neutral float-right" title="LwMQ IPC Direct Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

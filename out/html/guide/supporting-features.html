@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -28,7 +29,7 @@
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Implementation" href="implementation.html" />
+    <link rel="next" title="Philosophy" href="philosophy.html" />
     <link rel="prev" title="Persistent Key-Value Storage" href="storage.html" /> 
 </head>
 
@@ -56,11 +57,23 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -68,14 +81,15 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
@@ -111,18 +125,24 @@
              
   <section id="supporting-features">
 <h1>Supporting Features<a class="headerlink" href="#supporting-features" title="Link to this heading"></a></h1>
-<p>Supporting features such as ultrafast 32/64/128-bit hashing, HMACs,
-and key generation, hyperfast LZ4 data compression and other utility
-features complete the offering and enables platform architects to
-build their solutions with the best possible performance and
-reliability, for example by adding checksums or HMACs to messages
-to detect and prevent data corruption or tampering, or by
-compressing large messages to reduce the amount of data
-that needs to be transferred, all with the least possible impact on
-performance.</p>
-<p>Depending on the data link speed and congestions, it is sometimes
-advantageous to use some CPU time to compress/decompress data and
-reduce the bandwidth requirements for improved overall throughput.</p>
+<p>LwMQ provides <a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a>, <a class="reference internal" href="../api/compression.html"><span class="doc">LwMQ Compression API</span></a>, and
+<a class="reference internal" href="../api/utilities/index.html"><span class="doc">LwMQ Utility APIs</span></a> APIs that can be used with messaging or on
+their own.</p>
+<ul class="simple">
+<li><p>Use a checksum to detect accidental data corruption.</p></li>
+<li><p>Select cryptographic authentication for sender verification and deliberate
+changes. LwMQ’s HMAC-named functions use the LwMQ-specific format. See
+<a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a> before using them. The application must manage the
+key and verify the authentication value.</p></li>
+<li><p>Compress data when the reduction in storage or transfer size justifies
+the CPU cost. Measure with representative payloads; encrypted or already
+compressed data often gains little from compression.</p></li>
+<li><p>Use the key generation and hashing functions to produce 128-bit cache and
+storage keys. Account for possible hash collisions.</p></li>
+</ul>
+<p>These features are explicit API operations. Adding a checksum, HMAC, or
+compressed frame to a message is an application protocol decision; selecting
+a transport does not apply them automatically.</p>
 </section>
 
 
@@ -130,13 +150,13 @@ reduce the bandwidth requirements for improved overall throughput.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="storage.html" class="btn btn-neutral float-left" title="Persistent Key-Value Storage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="implementation.html" class="btn btn-neutral float-right" title="Implementation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="philosophy.html" class="btn btn-neutral float-right" title="Philosophy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.rs text eol=crlf
+*.md text eol=crlf
+*.py text eol=crlf

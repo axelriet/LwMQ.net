@@ -2,36 +2,27 @@
 API
 ###
 
-The API follows a clean C-style design, with a flat API and
-opaque types, and is designed to be easily callable from C,
-C++, Rust, Go, Python and more. Wrappers and bindings can
-also be created for almost any programming language.
+LwMQ exposes C functions and opaque handles. The published headers support
+C and C++. Other languages can use bindings for the C binary interface.
+See :doc:`../api/index` for declaration and return-value conventions.
 
-The ABI (Application Binary Interface) remains stable between
-releases, ensuring backward compatibility: post v1, new versions
-of LwMQ will generally be drop-in replacements for any previous
-version, meaning the API surface is stable and extensions
-are made by adding new functions and types, rather than
-modifying existing ones. Existing functions will *never* be
-removed, ensuring as much as possible that older applications
-can use newer versions of LwMQ unmodified and without breaking.
+Use the headers and runtime supplied for the release you deploy. Check
+initialization results and review release notes when updating an application.
+Do not infer compatibility with a different release from matching function
+names alone.
 
-The naming convention is to prefix all API functions with "Lmq"
-and all types with "\L\M\Q\_" (and "\P\L\M\Q\_" for pointers to types)
-to avoid any naming collision with other APIs or libraries.
+Public function names start with ``Lmq``. Most type names start with
+``LMQ_``, and pointer aliases use ``PLMQ_`` or ``PCLMQ_``.
 
-The naming format follows the PrefixVerbNoun structure in TitleCase,
-with the verb describing the action performed by the function and
-the noun describing the main entity the function operates on.
+Function names describe an action and an object. For example,
+``LmqCreateChannel()`` creates a channel, and ``LmqPostMessage()`` posts a
+message to a queue. The API reference identifies the matching cleanup
+operation for each resource and the ownership changes associated with it.
 
-For example, LmqCreateChannel() creates a new communication channel,
-LmqPostMessage() posts a message to a queue, and so on. No surprises.
+Most functions return an ``HRESULT`` status. Check the documented result
+codes as well as success or failure. A success code can carry information
+that the caller must handle explicitly.
 
-Create verbs are complemented by Destroy verbs that free the
-resources allocated by the Create functions. Open -> Close,
-Allocate -> Free, and so on.
-
-Save for a couple of rare exceptions, LwMQ's API calls return a structured
-status code (`HRESULT`_) indicating success or failure.
-
-.. _HRESULT: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/705fb797-2175-4a90-b5a3-3918024b10b8
+Independent clients can implement the public :doc:`message encoding
+<../transports/wire-format>` and :doc:`transport wire protocols
+<../transports/transport-protocols>` without using the Windows DLLs.

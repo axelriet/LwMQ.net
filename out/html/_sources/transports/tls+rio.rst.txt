@@ -1,0 +1,62 @@
+**********************
+LwMQ TLS+RIO Transport
+**********************
+
+TLS+RIO uses Windows Registered I/O (RIO) for TLS connections. It can be a
+peer of :doc:`tls`; either endpoint can use either adapter. Both adapters
+use the LwMQ TLS transport framing. Use :doc:`wss` for WebSocket framing
+over TLS.
+
+URI and Requirements
+====================
+
+Use ``tls+rio://address:port``. Address syntax and channel roles follow
+:doc:`tls`.
+
+The OS and certificate requirements are the same as TLS. The Winsock
+provider must also support Registered I/O. There is no fallback to the
+TLS adapter; select ``tls://`` if RIO is unavailable.
+
+Certificates and Controls
+=========================
+
+Set a server certificate before opening. Clients validate the server
+certificate by default. Configure the expected server name when it differs
+from the numeric address. The certificate, minimum TLS version, retry,
+local-address, service-thread, and statistics controls are those of
+:doc:`tls`. Disabling certificate validation is for controlled tests only.
+
+Buffers and Peer Loss
+=====================
+
+Use ``LmqQueryTransportBufferLimits()`` to get the limits for the
+descriptor before creating the transport. The selected size and counts must
+also fit the memory and provider resources available at runtime. Each
+encoded message must fit in a transport buffer, including its metadata.
+See :doc:`index` for buffer configuration.
+
+The transport waits for a new peer after a connection is lost. A server
+accepts another client, and a client retries its connection. Access errors
+and other permanent failures are reported to the application.
+
+Data in flight can be lost. Applications use acknowledgments, sequence
+checks, and retry policy to establish which earlier sends were processed
+and which require recovery after reconnection. Complete data already in a channel's
+receive queue can remain available. Check send, receive, and disposal
+results, and follow the raw-channel buffer ownership rules when using raw
+access.
+
+See :doc:`addressing` for host-name retries, address changes, certificate
+names, and the listener or adapter limits that apply during recovery.
+
+Performance Tips
+================
+
+* Compare ``tls://`` and ``tls+rio://`` with the same certificate policy,
+  payloads, buffer counts, and CPU budget. Account for RIO registration resources.
+* Use connections again where possible. Measure handshakes separately
+  from steady traffic. Keep peer validation on during the measurements.
+* Evaluate application batching and the TCP DCTCP/ECN and network adapter
+  settings in :doc:`performance` on a configured data-center path.
+
+See :doc:`performance` for assessment methods and shared tuning guidance.

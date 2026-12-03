@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -54,24 +55,47 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caching.html">LwMQ Caching API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="storage.html">LwMQ Storage API</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ Compression API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#c-and-c-header-file">C and C++ Header File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#header-file">Header File</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#binaries">Binaries</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#dependencies">Dependencies</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buffer-compression-functions">Buffer Compression Functions</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#one-shot-compression-functions-blob">One-Shot Compression Functions (BLOB)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#return-codes">Return Codes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#constants">Constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_COMPRESSIONWORKSPACE"><code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSIONWORKSPACE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_COMPRESSEDDATA"><code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSEDDATA</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqAllocateCompressionWorkspace"><code class="docutils literal notranslate"><span class="pre">LmqAllocateCompressionWorkspace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqFreeCompressionWorkspace"><code class="docutils literal notranslate"><span class="pre">LmqFreeCompressionWorkspace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqCompressBuffer"><code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqDecompressBuffer"><code class="docutils literal notranslate"><span class="pre">LmqDecompressBuffer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqCompressData"><code class="docutils literal notranslate"><span class="pre">LmqCompressData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqDecompressData"><code class="docutils literal notranslate"><span class="pre">LmqDecompressData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqGetCompressedDataSize"><code class="docutils literal notranslate"><span class="pre">LmqGetCompressedDataSize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqFreeCompressedData"><code class="docutils literal notranslate"><span class="pre">LmqFreeCompressedData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LmqPointerToCompressedData"><code class="docutils literal notranslate"><span class="pre">LmqPointerToCompressedData()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#api-conventions">API Conventions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
@@ -105,30 +129,17 @@
              
   <section id="lwmq-compression-api">
 <h1>LwMQ Compression API<a class="headerlink" href="#lwmq-compression-api" title="Link to this heading"></a></h1>
-<p>LwMQ includes fast LZ4 and Deflate functions for compressing and
-decompressing data buffers, which can be used in conjunction with
-the messaging features, or independently.</p>
-<p>The implementation uses fast processor-specific routines for
-optimal performance on modern hardware and should match or
-outperform most compression libraries as far as compression
-and decompression speed with a reasonable compression ratio
-given the chosen compression scheme.</p>
-<p>The LZ4 compression scheme offers fast compression and ultrafast
-decompression with reasonable compression ratio for most
-compressible payloads, while the Deflate compression scheme is
-more thorough and provides better compression at the expense of
-speed, in particular decompression speed compared to LZ4.</p>
-<p>The Deflate implementation in LwMQ still favors speed over
-compression ratio. Expect the ratio to be approximately
-comparable to Zlib at level 2. If your application requires
-maximum compression, consider using Zlib or some other library
-externally.</p>
-<p>The API offers a one-shot BLOB mode that compresses a buffer into
-a blob that is allocated by the API, making usage straightforward,
-as well as the more traditional but very easy to use buffer-based
-compression API.</p>
-<section id="c-and-c-header-file">
-<h2>C and C++ Header File<a class="headerlink" href="#c-and-c-header-file" title="Link to this heading"></a></h2>
+<p>The compression API provides LZ4 and Deflate functions for application
+buffers. Compression size and CPU use depend on the method and input.
+Random, encrypted, or already compressed data might not become smaller.</p>
+<p>The API has two modes:</p>
+<ul class="simple">
+<li><p>The BLOB functions allocate a compressed representation, which the caller
+releases with <code class="docutils literal notranslate"><span class="pre">LmqFreeCompressedData()</span></code>.</p></li>
+<li><p>The buffer functions write into caller-supplied buffers.</p></li>
+</ul>
+<section id="header-file">
+<h2>Header File<a class="headerlink" href="#header-file" title="Link to this heading"></a></h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-storage.h&gt;</span>
 </pre></div>
 </div>
@@ -195,30 +206,30 @@ compression API.</p>
 <h3>One-Shot Compression Functions (BLOB)<a class="headerlink" href="#one-shot-compression-functions-blob" title="Link to this heading"></a></h3>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQAPI</span>
 <span class="nf">LmqCompressData</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Byte</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Bytes</span><span class="p">,</span>
 <span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Count</span><span class="p">,</span>
 <span class="w">    </span><span class="n">LMQ_COMPRESSIONTYPE</span><span class="w"> </span><span class="n">CompressionType</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PLMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedDataBlob</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">CompressedDataBlobSize</span>
+<span class="w">    </span><span class="n">PLMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedData</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">CompressedDataSize</span>
 <span class="w">    </span><span class="p">);</span>
 
 <span class="n">LMQAPI</span>
 <span class="nf">LmqDecompressData</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedDataBlob</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Byte</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedData</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Bytes</span><span class="p">,</span>
 <span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">Count</span>
 <span class="w">    </span><span class="p">);</span>
 
 <span class="n">LMQAPI</span>
 <span class="nf">LmqGetCompressedDataSize</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedDataBlob</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedData</span><span class="p">,</span>
 <span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">CompressedBlobSize</span><span class="p">,</span>
 <span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">UncompressedDataSize</span>
 <span class="w">    </span><span class="p">);</span>
 
 <span class="n">LMQAPI</span>
 <span class="nf">LmqFreeCompressedData</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PLMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedDataBlob</span>
+<span class="w">    </span><span class="n">PLMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">CompressedData</span>
 <span class="w">    </span><span class="p">);</span>
 
 <span class="k">const</span>
@@ -229,6 +240,322 @@ compression API.</p>
 </pre></div>
 </div>
 </section>
+<section id="return-codes">
+<h3>Return Codes<a class="headerlink" href="#return-codes" title="Link to this heading"></a></h3>
+<p>The following functions report insufficient buffer capacity with
+<code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LmqCompressBuffer()</span></code>: the compressed data does not fit in the supplied
+buffer. This is normal with data that does not compress: its compressed
+form is larger than the original.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LmqDecompressBuffer()</span></code>: the decompressed data does not fit in the
+supplied buffer. A corrupted stream that announces more data than the
+buffer can hold fails in the same way.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LmqDecompressData()</span></code>: the buffer is null, or smaller than the original
+data. The size variable receives the needed buffer size.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code> is defined as
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)</span></code>.</p>
+</div>
+</section>
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#define LMQ_MAX_UNCOMPRESSED_DATA_SIZE      0x7F000000</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">DWORD</span><span class="w"> </span><span class="c1">// DWORD values in C.</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LMQ_COMPRESSION_NONE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">,</span>
+<span class="w">    </span><span class="n">LMQ_COMPRESSION_DEFLATE</span>
+<span class="p">}</span>
+<span class="n">LMQ_COMPRESSIONTYPE</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_MAX_UNCOMPRESSED_DATA_SIZE</span></code> is the largest data size that the
+functions compress or decompress: 2,130,706,432 bytes (2,032 MB). It is
+also the largest size of a compressed data buffer. Every function returns
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> for a larger size.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_LZ4</span></code> selects LZ4 compression. <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_DEFLATE</span></code>
+selects DEFLATE compression and produces a raw DEFLATE stream, without a zlib
+or gzip header. The compression functions do not accept
+<code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_NONE</span></code>.</p>
+</section>
+<section id="id1">
+<h2>Types<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_COMPRESSIONWORKSPACE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_COMPRESSIONWORKSPACE</span></span></span><a class="headerlink" href="#c.LMQ_COMPRESSIONWORKSPACE" title="Link to this definition"></a><br /></dt>
+<dd><p>An opaque compression workspace handle, from
+LmqAllocateCompressionWorkspace().</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_COMPRESSEDDATA">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_COMPRESSEDDATA</span></span></span><a class="headerlink" href="#c.LMQ_COMPRESSEDDATA" title="Link to this definition"></a><br /></dt>
+<dd><p>An opaque handle of a compressed data BLOB. The BLOB is one block of
+memory that holds a header and the compressed data.</p>
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqAllocateCompressionWorkspace">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAllocateCompressionWorkspace</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.LMQ_COMPRESSIONTYPE" title="LMQ_COMPRESSIONTYPE"><span class="n"><span class="pre">LMQ_COMPRESSIONTYPE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionType</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_COMPRESSIONWORKSPACE" title="PLMQ_COMPRESSIONWORKSPACE"><span class="n"><span class="pre">PLMQ_COMPRESSIONWORKSPACE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionWorkspace</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAllocateCompressionWorkspace" title="Link to this definition"></a><br /></dt>
+<dd><p>Allocates a workspace for LmqCompressBuffer(). Reuse one workspace for
+sequential compressions of the same type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CompressionType</strong> – LMQ_COMPRESSION_LZ4 or LMQ_COMPRESSION_DEFLATE. Another value returns E_INVALIDARG.</p></li>
+<li><p><strong>CompressionWorkspace</strong> – A pointer to a variable that receives the workspace handle. Free the workspace with LmqFreeCompressionWorkspace().</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success, E_INVALIDARG for an invalid compression type, or an out-of-memory error.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A workspace serves one compression at a time. Threads that compress at the same time each need a workspace.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_COMPRESSIONWORKSPACE</span><span class="w"> </span><span class="n">Workspace</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAllocateCompressionWorkspace</span><span class="p">(</span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">,</span>
+<span class="w">                                             </span><span class="o">&amp;</span><span class="n">Workspace</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqFreeCompressionWorkspace">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqFreeCompressionWorkspace</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PLMQ_COMPRESSIONWORKSPACE" title="PLMQ_COMPRESSIONWORKSPACE"><span class="n"><span class="pre">PLMQ_COMPRESSIONWORKSPACE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionWorkspace</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqFreeCompressionWorkspace" title="Link to this definition"></a><br /></dt>
+<dd><p>Frees a compression workspace. The function erases the workspace before it
+frees it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CompressionWorkspace</strong> – A pointer to the workspace handle. The function sets the handle to null.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqFreeCompressionWorkspace</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Workspace</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqCompressBuffer">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCompressBuffer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Bytes</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">Count</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">CompressedBuffer</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">CompressedBufferSize</span></span>, <a class="reference internal" href="common-types.html#c.LMQ_COMPRESSIONTYPE" title="LMQ_COMPRESSIONTYPE"><span class="n"><span class="pre">LMQ_COMPRESSIONTYPE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionType</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">FinalCompressedSize</span></span>, <a class="reference internal" href="#c.LMQ_COMPRESSIONWORKSPACE" title="LMQ_COMPRESSIONWORKSPACE"><span class="n"><span class="pre">LMQ_COMPRESSIONWORKSPACE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionWorkspace</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqCompressBuffer" title="Link to this definition"></a><br /></dt>
+<dd><p>Compresses data into a caller-supplied buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Bytes</strong> – A pointer to the data to compress.</p></li>
+<li><p><strong>Count</strong> – The size of the data in bytes, from 1 to LMQ_MAX_UNCOMPRESSED_DATA_SIZE.</p></li>
+<li><p><strong>CompressedBuffer</strong> – A pointer to the buffer that receives the compressed data.</p></li>
+<li><p><strong>CompressedBufferSize</strong> – The size of the output buffer in bytes, from 1 to LMQ_MAX_UNCOMPRESSED_DATA_SIZE.</p></li>
+<li><p><strong>CompressionType</strong> – LMQ_COMPRESSION_LZ4 or LMQ_COMPRESSION_DEFLATE.</p></li>
+<li><p><strong>FinalCompressedSize</strong> – A pointer to a variable that receives the size of the compressed data in bytes.</p></li>
+<li><p><strong>CompressionWorkspace</strong> – An optional workspace of the same compression type. If null, the function allocates and frees a workspace for the call.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns these values:</p>
+<ul class="simple">
+<li><p>S_OK on success.</p></li>
+<li><p>E_NOT_SUFFICIENT_BUFFER if the compressed data does not fit in the output buffer. This is normal for data that does not compress.</p></li>
+<li><p>E_INVALIDARG for a Count or CompressedBufferSize of zero or larger than LMQ_MAX_UNCOMPRESSED_DATA_SIZE.</p></li>
+<li><p>E_INVALIDARG for an unknown compression type, or for a workspace of the other compression type.</p></li>
+</ul>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">CompressedSize</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCompressBuffer</span><span class="p">(</span><span class="n">Data</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">CompressedBuffer</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">CompressedBufferSize</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">,</span>
+<span class="w">                               </span><span class="o">&amp;</span><span class="n">CompressedSize</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">Workspace</span><span class="p">);</span><span class="w"> </span><span class="c1">// Or nullptr.</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqDecompressBuffer">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqDecompressBuffer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">CompressedBuffer</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">CompressedBufferSize</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Bytes</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">Count</span></span>, <a class="reference internal" href="common-types.html#c.LMQ_COMPRESSIONTYPE" title="LMQ_COMPRESSIONTYPE"><span class="n"><span class="pre">LMQ_COMPRESSIONTYPE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionType</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">FinalDecompressedSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqDecompressBuffer" title="Link to this definition"></a><br /></dt>
+<dd><p>Decompresses data into a caller-supplied buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CompressedBuffer</strong> – A pointer to the compressed data.</p></li>
+<li><p><strong>CompressedBufferSize</strong> – The size of the compressed data in bytes, at most LMQ_MAX_UNCOMPRESSED_DATA_SIZE.</p></li>
+<li><p><strong>Bytes</strong> – A pointer to the buffer that receives the decompressed data.</p></li>
+<li><p><strong>Count</strong> – The size of the output buffer in bytes, at most LMQ_MAX_UNCOMPRESSED_DATA_SIZE.</p></li>
+<li><p><strong>CompressionType</strong> – The compression type that compressed the data: LMQ_COMPRESSION_LZ4 or LMQ_COMPRESSION_DEFLATE.</p></li>
+<li><p><strong>FinalDecompressedSize</strong> – An optional pointer to a variable that receives the size of the decompressed data in bytes.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns these values:</p>
+<ul class="simple">
+<li><p>S_OK on success.</p></li>
+<li><p>E_NOT_SUFFICIENT_BUFFER if the decompressed data does not fit in the output buffer.</p></li>
+<li><p>E_INVALIDARG for a size larger than LMQ_MAX_UNCOMPRESSED_DATA_SIZE or an unknown compression type.</p></li>
+<li><p>An error for data that is not a correct stream of the selected type.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The compressed data does not record its original size. Keep the original size with the compressed data, and compare it with FinalDecompressedSize. A truncated stream can decompress to fewer bytes than the original data.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DecompressedSize</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDecompressBuffer</span><span class="p">(</span><span class="n">CompressedBuffer</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">CompressedSize</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">Data</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">OriginalSize</span><span class="p">,</span>
+<span class="w">                                 </span><span class="n">LMQ_COMPRESSION_LZ4</span><span class="p">,</span>
+<span class="w">                                 </span><span class="o">&amp;</span><span class="n">DecompressedSize</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqCompressData">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCompressData</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Bytes</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">Count</span></span>, <a class="reference internal" href="common-types.html#c.LMQ_COMPRESSIONTYPE" title="LMQ_COMPRESSIONTYPE"><span class="n"><span class="pre">LMQ_COMPRESSIONTYPE</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressionType</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_COMPRESSEDDATA" title="PLMQ_COMPRESSEDDATA"><span class="n"><span class="pre">PLMQ_COMPRESSEDDATA</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressedData</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">CompressedDataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqCompressData" title="Link to this definition"></a><br /></dt>
+<dd><p>Compresses data into a BLOB that the function allocates. The BLOB
+records the compression type, the original size, and the compressed
+size.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Bytes</strong> – A pointer to the data to compress.</p></li>
+<li><p><strong>Count</strong> – The size of the data in bytes, from 1 to LMQ_MAX_UNCOMPRESSED_DATA_SIZE.</p></li>
+<li><p><strong>CompressionType</strong> – LMQ_COMPRESSION_LZ4 or LMQ_COMPRESSION_DEFLATE.</p></li>
+<li><p><strong>CompressedData</strong> – A pointer to a variable that receives the BLOB handle. Free the BLOB with LmqFreeCompressedData().</p></li>
+<li><p><strong>CompressedDataSize</strong> – An optional pointer to a variable that receives the size of the BLOB in bytes, header included.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success, E_INVALIDARG for an invalid size or compression type, or an out-of-memory error.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The function allocates the worst-case output size of the compressor, up to LMQ_MAX_UNCOMPRESSED_DATA_SIZE. Data that does not compress can be too large for that output. This occurs when its size is within a few MB of LMQ_MAX_UNCOMPRESSED_DATA_SIZE. The function then returns E_NOT_SUFFICIENT_BUFFER.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">Blob</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">BlobSize</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCompressData</span><span class="p">(</span><span class="n">Data</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">LMQ_COMPRESSION_DEFLATE</span><span class="p">,</span>
+<span class="w">                             </span><span class="o">&amp;</span><span class="n">Blob</span><span class="p">,</span>
+<span class="w">                             </span><span class="o">&amp;</span><span class="n">BlobSize</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqDecompressData">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqDecompressData</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.LMQ_COMPRESSEDDATA" title="LMQ_COMPRESSEDDATA"><span class="n"><span class="pre">LMQ_COMPRESSEDDATA</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressedData</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Bytes</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">Count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqDecompressData" title="Link to this definition"></a><br /></dt>
+<dd><p>Decompresses a BLOB into a caller-supplied buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CompressedData</strong> – The BLOB handle, from LmqCompressData() or LmqPointerToCompressedData().</p></li>
+<li><p><strong>Bytes</strong> – A pointer to the buffer that receives the decompressed data, or null to get the necessary size.</p></li>
+<li><p><strong>Count</strong> – A pointer to a variable. On input, it holds the size of the buffer in bytes. On output, it holds the number of bytes written. To get the necessary size, pass a null Bytes pointer and set the variable to zero.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success. It returns E_NOT_SUFFICIENT_BUFFER if the buffer is null or smaller than the original data; the variable then receives the necessary size. A null Bytes pointer with a nonzero size returns E_INVALIDARG. A damaged BLOB, and a BLOB with an incorrect header signature, return HRESULT_FROM_WIN32(ERROR_INVALID_DATA).</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDecompressData</span><span class="p">(</span><span class="n">Blob</span><span class="p">,</span>
+<span class="w">                               </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="c1">// Get the necessary size.</span>
+<span class="w">                               </span><span class="o">&amp;</span><span class="n">Count</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqGetCompressedDataSize">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqGetCompressedDataSize</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.LMQ_COMPRESSEDDATA" title="LMQ_COMPRESSEDDATA"><span class="n"><span class="pre">LMQ_COMPRESSEDDATA</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressedData</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">CompressedBlobSize</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">UncompressedDataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqGetCompressedDataSize" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the sizes recorded in a BLOB.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CompressedData</strong> – The BLOB handle.</p></li>
+<li><p><strong>CompressedBlobSize</strong> – An optional pointer to a variable that receives the size of the BLOB in bytes, header included.</p></li>
+<li><p><strong>UncompressedDataSize</strong> – An optional pointer to a variable that receives the size of the original data in bytes.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns S_OK on success. A BLOB with an incorrect header signature returns HRESULT_FROM_WIN32(ERROR_INVALID_DATA).</p>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">BlobSize</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">OriginalSize</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetCompressedDataSize</span><span class="p">(</span><span class="n">Blob</span><span class="p">,</span>
+<span class="w">                                      </span><span class="o">&amp;</span><span class="n">BlobSize</span><span class="p">,</span>
+<span class="w">                                      </span><span class="o">&amp;</span><span class="n">OriginalSize</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqFreeCompressedData">
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqFreeCompressedData</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PLMQ_COMPRESSEDDATA" title="PLMQ_COMPRESSEDDATA"><span class="n"><span class="pre">PLMQ_COMPRESSEDDATA</span></span></a><span class="w"> </span><span class="n"><span class="pre">CompressedData</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqFreeCompressedData" title="Link to this definition"></a><br /></dt>
+<dd><p>Frees a BLOB allocated by LmqCompressData().</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CompressedData</strong> – A pointer to the BLOB handle. The function sets the handle to null.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Free only BLOBs that LmqCompressData() allocated. Do not pass a handle from LmqPointerToCompressedData(): release that memory with the allocator that owns it.</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqFreeCompressedData</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Blob</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LmqPointerToCompressedData">
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.LMQ_COMPRESSEDDATA" title="LMQ_COMPRESSEDDATA"><span class="n"><span class="pre">LMQ_COMPRESSEDDATA</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqPointerToCompressedData</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Pointer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqPointerToCompressedData" title="Link to this definition"></a><br /></dt>
+<dd><p>Converts a pointer to a copy of a BLOB to a BLOB handle. The copy can
+come from a file or from a network, for example. The function is an
+inline function of the header. It does not check the data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Pointer</strong> – A pointer to the first byte of the BLOB.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The function returns the BLOB handle.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The sizes in a BLOB cannot be verified. Before you call LmqDecompressData(), compare the BLOB size from LmqGetCompressedDataSize() with the number of bytes received. Use the handle only with LmqDecompressData() and LmqGetCompressedDataSize().</p>
+</div>
+</dd></dl>
+
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_COMPRESSEDDATA</span><span class="w"> </span><span class="n">Blob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqPointerToCompressedData</span><span class="p">(</span><span class="n">ReceivedBytes</span><span class="p">);</span>
+
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">BlobSize</span><span class="p">;</span>
+
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetCompressedDataSize</span><span class="p">(</span><span class="n">Blob</span><span class="p">,</span>
+<span class="w">                                      </span><span class="o">&amp;</span><span class="n">BlobSize</span><span class="p">,</span>
+<span class="w">                                      </span><span class="k">nullptr</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">BlobSize</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ReceivedSize</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_INVALID_DATA</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 </section>
 
@@ -243,7 +570,7 @@ compression API.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

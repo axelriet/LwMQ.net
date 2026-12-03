@@ -1,0 +1,338 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Types and Pointer Aliases &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ Messaging API" href="messaging.html" />
+    <link rel="prev" title="LwMQ API Reference" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Common Types and Pointer Aliases</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#keys-hashes-and-authentication">Keys, Hashes, and Authentication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_KEY"><code class="docutils literal notranslate"><span class="pre">LMQ_KEY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_KEY"><code class="docutils literal notranslate"><span class="pre">PLMQ_KEY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PCLMQ_KEY"><code class="docutils literal notranslate"><span class="pre">PCLMQ_KEY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_HASH"><code class="docutils literal notranslate"><span class="pre">LMQ_HASH</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_HASH"><code class="docutils literal notranslate"><span class="pre">PLMQ_HASH</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PCLMQ_HASH"><code class="docutils literal notranslate"><span class="pre">PCLMQ_HASH</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_ENTROPY"><code class="docutils literal notranslate"><span class="pre">LMQ_ENTROPY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_ENTROPY"><code class="docutils literal notranslate"><span class="pre">PLMQ_ENTROPY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PCLMQ_ENTROPY"><code class="docutils literal notranslate"><span class="pre">PCLMQ_ENTROPY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_HMAC"><code class="docutils literal notranslate"><span class="pre">LMQ_HMAC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_HMAC"><code class="docutils literal notranslate"><span class="pre">PLMQ_HMAC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PCLMQ_HMAC"><code class="docutils literal notranslate"><span class="pre">PCLMQ_HMAC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_HMAC_CONTEXT"><code class="docutils literal notranslate"><span class="pre">LMQ_HMAC_CONTEXT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_HMAC_CONTEXT"><code class="docutils literal notranslate"><span class="pre">PLMQ_HMAC_CONTEXT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PCLMQ_HMAC_CONTEXT"><code class="docutils literal notranslate"><span class="pre">PCLMQ_HMAC_CONTEXT</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#cache-parameters-and-results">Cache Parameters and Results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_CACHE"><code class="docutils literal notranslate"><span class="pre">PLMQ_CACHE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PCLMQ_CACHEPARAMETERS"><code class="docutils literal notranslate"><span class="pre">PCLMQ_CACHEPARAMETERS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_CACHEMETRICS"><code class="docutils literal notranslate"><span class="pre">PLMQ_CACHEMETRICS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_SEGMENTEDCACHE"><code class="docutils literal notranslate"><span class="pre">PLMQ_SEGMENTEDCACHE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_SEGMENTEDCACHEMETRICS"><code class="docutils literal notranslate"><span class="pre">PLMQ_SEGMENTEDCACHEMETRICS</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#storage-and-compression">Storage and Compression</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_KVSTORE"><code class="docutils literal notranslate"><span class="pre">PLMQ_KVSTORE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_COMPRESSIONTYPE"><code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSIONTYPE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_COMPRESSIONWORKSPACE"><code class="docutils literal notranslate"><span class="pre">PLMQ_COMPRESSIONWORKSPACE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_COMPRESSEDDATA"><code class="docutils literal notranslate"><span class="pre">PLMQ_COMPRESSEDDATA</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#api-conventions">API Conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ API Reference</a></li>
+      <li class="breadcrumb-item active">Common Types and Pointer Aliases</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/common-types.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="common-types-and-pointer-aliases">
+<h1>Common Types and Pointer Aliases<a class="headerlink" href="#common-types-and-pointer-aliases" title="Link to this heading"></a></h1>
+<p>The installed SDK headers define the exact C and C++ declarations, layout,
+alignment, and annotations. This index links common type names to their API
+families. See <a class="reference internal" href="index.html"><span class="doc">LwMQ API Reference</span></a> for calling conventions and result handling.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">P</span></code> alias is a pointer type. A <code class="docutils literal notranslate"><span class="pre">PC</span></code> alias points to const data.
+The function’s parameter contract determines whether a pointer is optional,
+which bytes are valid, and who owns the object. A pointer alias alone grants
+no ownership. Handle output and release functions commonly take a pointer to
+a handle variable so they can update that variable.</p>
+<section id="keys-hashes-and-authentication">
+<h2>Keys, Hashes, and Authentication<a class="headerlink" href="#keys-hashes-and-authentication" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">api-lwmq-common.h</span></code> declares the key type. <code class="docutils literal notranslate"><span class="pre">api-lwmq-hash.h</span></code> declares
+hashes, additional entropy, HMAC values, and HMAC contexts. See <a class="reference internal" href="hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a>
+for the functions, alignment requirements, and key-protection rules.</p>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_KEY">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_KEY</span></span></span><a class="headerlink" href="#c.LMQ_KEY" title="Link to this definition"></a><br /></dt>
+<dd><p>A 128-bit application key value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_KEY">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_KEY</span></span></span><a class="headerlink" href="#c.PLMQ_KEY" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a mutable <a class="reference internal" href="#c.LMQ_KEY" title="LMQ_KEY"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_KEY</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PCLMQ_KEY">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PCLMQ_KEY</span></span></span><a class="headerlink" href="#c.PCLMQ_KEY" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a const <a class="reference internal" href="#c.LMQ_KEY" title="LMQ_KEY"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_KEY</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_HASH">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_HASH</span></span></span><a class="headerlink" href="#c.LMQ_HASH" title="Link to this definition"></a><br /></dt>
+<dd><p>A 128-bit hash value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_HASH">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_HASH</span></span></span><a class="headerlink" href="#c.PLMQ_HASH" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a mutable <a class="reference internal" href="#c.LMQ_HASH" title="LMQ_HASH"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_HASH</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PCLMQ_HASH">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PCLMQ_HASH</span></span></span><a class="headerlink" href="#c.PCLMQ_HASH" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a const <a class="reference internal" href="#c.LMQ_HASH" title="LMQ_HASH"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_HASH</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_ENTROPY">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_ENTROPY</span></span></span><a class="headerlink" href="#c.LMQ_ENTROPY" title="Link to this definition"></a><br /></dt>
+<dd><p>A 128-bit additional-entropy value used by the APIs that accept it.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_ENTROPY">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_ENTROPY</span></span></span><a class="headerlink" href="#c.PLMQ_ENTROPY" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a mutable <a class="reference internal" href="#c.LMQ_ENTROPY" title="LMQ_ENTROPY"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_ENTROPY</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PCLMQ_ENTROPY">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></span><a class="headerlink" href="#c.PCLMQ_ENTROPY" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a const <a class="reference internal" href="#c.LMQ_ENTROPY" title="LMQ_ENTROPY"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_ENTROPY</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_HMAC">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_HMAC</span></span></span><a class="headerlink" href="#c.LMQ_HMAC" title="Link to this definition"></a><br /></dt>
+<dd><p>A 128-bit HMAC value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_HMAC">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_HMAC</span></span></span><a class="headerlink" href="#c.PLMQ_HMAC" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a mutable <a class="reference internal" href="#c.LMQ_HMAC" title="LMQ_HMAC"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_HMAC</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PCLMQ_HMAC">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PCLMQ_HMAC</span></span></span><a class="headerlink" href="#c.PCLMQ_HMAC" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a const <a class="reference internal" href="#c.LMQ_HMAC" title="LMQ_HMAC"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_HMAC</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_HMAC_CONTEXT">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_HMAC_CONTEXT</span></span></span><a class="headerlink" href="#c.LMQ_HMAC_CONTEXT" title="Link to this definition"></a><br /></dt>
+<dd><p>Opaque caller-owned state for incremental HMAC operations. Initialize and use it through the HMAC functions.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_HMAC_CONTEXT">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_HMAC_CONTEXT</span></span></span><a class="headerlink" href="#c.PLMQ_HMAC_CONTEXT" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a mutable <a class="reference internal" href="#c.LMQ_HMAC_CONTEXT" title="LMQ_HMAC_CONTEXT"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_HMAC_CONTEXT</span></code></a> value.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PCLMQ_HMAC_CONTEXT">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PCLMQ_HMAC_CONTEXT</span></span></span><a class="headerlink" href="#c.PCLMQ_HMAC_CONTEXT" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to a const <a class="reference internal" href="#c.LMQ_HMAC_CONTEXT" title="LMQ_HMAC_CONTEXT"><code class="xref c c-type docutils literal notranslate"><span class="pre">LMQ_HMAC_CONTEXT</span></code></a> value.</p>
+</dd></dl>
+
+</section>
+<section id="cache-parameters-and-results">
+<h2>Cache Parameters and Results<a class="headerlink" href="#cache-parameters-and-results" title="Link to this heading"></a></h2>
+<p>These aliases are declared in <code class="docutils literal notranslate"><span class="pre">api-lwmq-cache.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-segmented-cache.h</span></code>. See <a class="reference internal" href="caching.html"><span class="doc">LwMQ Caching API</span></a> and <a class="reference internal" href="segmented-cache.html"><span class="doc">LwMQ Segmented Cache API</span></a>
+for handle lifetimes, callbacks, and metrics.</p>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_CACHE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_CACHE</span></span></span><a class="headerlink" href="#c.PLMQ_CACHE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to an <code class="docutils literal notranslate"><span class="pre">LMQ_CACHE</span></code> handle variable.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PCLMQ_CACHEPARAMETERS">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PCLMQ_CACHEPARAMETERS</span></span></span><a class="headerlink" href="#c.PCLMQ_CACHEPARAMETERS" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to const <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEPARAMETERS</span></code> configuration.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_CACHEMETRICS">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_CACHEMETRICS</span></span></span><a class="headerlink" href="#c.PLMQ_CACHEMETRICS" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to mutable <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEMETRICS</span></code> output.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_SEGMENTEDCACHE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_SEGMENTEDCACHE</span></span></span><a class="headerlink" href="#c.PLMQ_SEGMENTEDCACHE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to an <code class="docutils literal notranslate"><span class="pre">LMQ_SEGMENTEDCACHE</span></code> handle variable.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_SEGMENTEDCACHEMETRICS">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_SEGMENTEDCACHEMETRICS</span></span></span><a class="headerlink" href="#c.PLMQ_SEGMENTEDCACHEMETRICS" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to mutable <code class="docutils literal notranslate"><span class="pre">LMQ_SEGMENTEDCACHEMETRICS</span></code> output.</p>
+</dd></dl>
+
+</section>
+<section id="storage-and-compression">
+<h2>Storage and Compression<a class="headerlink" href="#storage-and-compression" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">api-lwmq-storage.h</span></code> declares these aliases. See <a class="reference internal" href="storage.html"><span class="doc">LwMQ Storage API</span></a> for store
+handles and <a class="reference internal" href="compression.html"><span class="doc">LwMQ Compression API</span></a> for workspace and compressed-data lifetimes.</p>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_KVSTORE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_KVSTORE</span></span></span><a class="headerlink" href="#c.PLMQ_KVSTORE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to an <code class="docutils literal notranslate"><span class="pre">LMQ_KVSTORE</span></code> handle variable.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.LMQ_COMPRESSIONTYPE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_COMPRESSIONTYPE</span></span></span><a class="headerlink" href="#c.LMQ_COMPRESSIONTYPE" title="Link to this definition"></a><br /></dt>
+<dd><p>Compression-method value. The installed header defines the DWORD-sized
+representation and the <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_NONE</span></code>, <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_LZ4</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSION_DEFLATE</span></code> values. Each function documents its accepted methods.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_COMPRESSIONWORKSPACE">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_COMPRESSIONWORKSPACE</span></span></span><a class="headerlink" href="#c.PLMQ_COMPRESSIONWORKSPACE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to an <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSIONWORKSPACE</span></code> handle variable.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.PLMQ_COMPRESSEDDATA">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_COMPRESSEDDATA</span></span></span><a class="headerlink" href="#c.PLMQ_COMPRESSEDDATA" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to an <code class="docutils literal notranslate"><span class="pre">LMQ_COMPRESSEDDATA</span></code> handle variable.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="LwMQ API Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="messaging.html" class="btn btn-neutral float-right" title="LwMQ Messaging API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

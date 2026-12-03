@@ -2,30 +2,22 @@
 Debug Symbols
 #############
 
-We publish debug symbols for all LwMQ binaries to our
-symbol server. Debugging tools can be configured to
-automatically retrieve our public symbols when debugging
-or profiling applications that use LwMQ.
+The SDK includes PDB files that match its runtime binaries. Use
+``%LMQ_SDK_SYMBOLS%`` as a local symbol path. Symbols must match the binary
+version being debugged.
 
-The symbol server URL is:
+The public symbol server contains symbols for published runtime and tool
+versions:
 
-.. code:: cpp
+.. code:: text
 
    https://www.lwmq.net/symbols
 
-There is no user-browseable content at that address but
-debugging tools know how to use it.
+Add this URL in Visual Studio under
+**Tools > Options > Debugging > Symbols**, or configure it as a symbol server
+in WinDbg. The URL is for debugger requests, not directory browsing.
 
-Visual Studio can be configured to use our symbol server by
-adding it to the list of symbol servers in the debugging
-options: Tools->Options->Debugging->Symbols.
-
-Additionally, the debug symbols ship with the SDK for
-direct reference of the latest symbol version from developer
-machines.
-
-The symbol server maintains a history of all published
-versions of all runtime binaries and is suitable for
-debugging, profiling, and crash dump analysis of your
-applications from machines that don't have the LwMQ SDK
-installed.
+A symbol server lets a debugger load matching symbols for older binaries
+and crash dumps, including on machines without the SDK. See
+:doc:`tracelogging` for diagnostic output and :doc:`bugcheck` for fail-fast
+behavior.

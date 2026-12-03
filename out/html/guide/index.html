@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -56,11 +57,23 @@
 <li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#user-guide-sections">User Guide Sections</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -68,16 +81,31 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#tutorials">Tutorials</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#software-development-kit">Software Development Kit</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
 <li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
 </ul>
@@ -117,39 +145,22 @@
 <h1>LwMQ User Guide<a class="headerlink" href="#lwmq-user-guide" title="Link to this heading"></a></h1>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
-<p>LwMQ is a systems and platform architect’s LEGO® set, born
-from a simple observation: there is a gap in message-oriented
-inter-process communication system’s offerings.</p>
-<p>LwMQ provides <em>extremely fast</em> inter-process messaging, <em>extremely fast</em>
-in-memory caching with special attention to high-contention scenarios,
-a persistent key-value store as well as supporting features such as
-hashing, CRC, HMAC and key and entropy generation, data compression,
-and more.</p>
-<p>Everything in LwMQ is lightweight and optimized for the best possible
-performance on modern hardware, and exposed through a simple and
-consistent API.</p>
-<p>LwMQ is designed to be used in a wide variety of scenarios, from
-locally distributed applications to networked applications, and
-from <a class="reference external" href="https://learn.microsoft.com/en-us/windows/iot/">IoT</a> / embedded SoCs to workstations to datacenters, and even
-in virtualized environments.</p>
+<p>LwMQ is a Windows library for messaging, in-memory caching, and persistent
+key-value storage. It also provides hashing, HMACs, key generation, data
+compression, and file utilities.</p>
+<p>Applications communicate through direct channels and configured buffer
+forwarders. LmqLocator provides service discovery and directed route
+resolution. Select a transport for the required scope: threads in one process,
+processes on one machine, virtual machines, or hosts on a network. See
+<a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a> for the supported transports and their requirements.</p>
+<p>The C-style API uses opaque handles and returns status codes. Components are
+available as separate DLLs, so an application can use the features it needs.
+See <a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a> for setup and <a class="reference internal" href="requirements.html"><span class="doc">Runtime Requirements</span></a> for runtime
+requirements.</p>
 <ul class="simple">
 <li><p>Samples: <a class="reference external" href="https://github.com/axelriet/LwMQ.net/tree/main/samples">LwMQ Samples (GitHub)</a></p></li>
 <li><p>SDK: <a class="reference external" href="https://www.lwmq.net">https://www.lwmq.net</a></p></li>
 </ul>
-<p>The entire binary distribution of LwMQ weights about 4MB and fits
-comfortably on any device capable of running any general-purpose SKU
-of Windows 10, Windows 11, Windows Server 2022, or later, while the
-redistributable installer weights less than 600KB.</p>
-<p>LwMQ’s performance is best-in-industry when not industry-defining, on
-every aspect, and set a new standard of excellence. LwMQ is designed to be
-used in performance-critical and mission-critical long-running scenarios,
-with a strong emphasis on correctness and reliability.</p>
-<p>Axel Rietschin Software Development, LLC is a Microsoft Partner member
-of the Microsoft Windows Hardware Compatibility Program (WHCP) and
-is committed to ensuring LwMQ’s compatibility with Windows and its ecosystem,
-as well as to providing the best possible experience for our users.</p>
-<a class="reference external image-reference" href="https://learn.microsoft.com/en-us/windows-hardware/design/compatibility/"><img alt="Microsoft Windows Hardware Compatibility Program (WHCP) Logo" height="36" src="../_images/Windows_HW_h_rgb_blk_5mm.png" width="140" />
-</a>
 </section>
 <section id="user-guide-sections">
 <h2>User Guide Sections<a class="headerlink" href="#user-guide-sections" title="Link to this heading"></a></h2>
@@ -157,11 +168,23 @@ as well as to providing the best possible experience for our users.</p>
 <div><div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l1"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l1"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l1"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l1"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l1"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l1"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -169,12 +192,27 @@ as well as to providing the best possible experience for our users.</p>
 <li class="toctree-l1"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</div>
+</div></blockquote>
+</section>
+<section id="tutorials">
+<h2>Tutorials<a class="headerlink" href="#tutorials" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
 </ul>
 </div>
 </div></blockquote>
@@ -185,6 +223,12 @@ as well as to providing the best possible experience for our users.</p>
 <div><div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
 <li class="toctree-l1"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
 </ul>
@@ -204,7 +248,7 @@ as well as to providing the best possible experience for our users.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

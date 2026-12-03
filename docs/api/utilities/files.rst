@@ -2,40 +2,21 @@
 LwMQ File Functions
 *******************
 
-The file API consists of only one function at this time, ``LmqCleanupFiles()``,
-which is a utility function that can be used to delete files matching a given
-file specifications within a given path, with various options for controlling
-the behavior of the cleanup operation.
+``LmqCleanupFiles()`` deletes files that match name and age filters.
+Options control subfolder traversal, deletion errors, and run time.
+Optional statistics report the work completed.
 
-It is designed for server and cloud scenarios where large amounts of files
-(millions) need to be scanned and some removed based on name matching or age,
-and it is optimized for reliable performance, with a best effort approach
-to deleting files and folders as it scans them, without the need to first
-build an in-memory representation of the entire folder structure or the
-list of files to be removed.
+By default, cleanup does not follow or remove subfolder links to other
+locations, such as directory junctions, directory symbolic links, or volume
+mount points. Their targets can be outside the cleanup path.
+``LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS`` makes cleanup follow these links.
+Pass this flag explicitly. The aggregate flags do not include it.
 
-As such, it performs well where other approaches fail in presence of
-very large numbers of files and folders, deep folder structures, and extended
-length paths. The function is optimized for constant memory usage (it only
-performs a single allocation) and reliability in demanding scenarios.
+If the root path itself is a link, the function follows it. File symbolic
+links are deleted as links; their target files are not deleted.
 
-The function can delete files matching a list of file specifications in one
-pass, for example ``"*.tmp;*.dmp;*.log"`` older than N days, and it can be
-configured to ignore errors when trying to delete files and folders.
-
-Additionally, a *maximum run time* can be specified to cap the time spent
-cleaning up, which is useful in scenarios where the cleanup operation is
-performed periodically and it is desirable to avoid long cleanup runs that
-could negatively impact the system's performance.
-
-Finally, the function optionally provides detailed statistics about the cleanup
-operation, such as the number of files considered and removed, the number of
-folders visited and removed, the total size of the files removed, and the
-elapsed time, useful for monitoring and tuning the cleanup process and/or
-logging to telemetry.
-
-C and C++ Header File
-=====================
+Header File
+===========
 
 .. code:: cpp
 
@@ -74,6 +55,12 @@ Types
    }
    LMQ_CLEANUPFILES_STATS, *PLMQ_CLEANUPFILES_STATS;
 
+``FilesConsidered`` counts every file that the directory search returns,
+before the age and name checks. With one file specification and no
+recursion, the file system applies the specification during the search,
+so only the files that match are counted. ``FoldersVisited`` and
+``FoldersRemoved`` include the root folder.
+
 Constants
 ---------
 
@@ -85,11 +72,12 @@ Constants
    #define LMQ_CLEANUPFILES_DELETE_SUBFOLDERS_LEFT_EMPTY 0x00000008
    #define LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY  0x00000010
    #define LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS             0x00000020
+   #define LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS        0x00000040  // Opt-in only, not part of any aggregate.
 
    #define LMQ_CLEANUPFILES_IGNORE_FILE_DELETION_ERRORS  0x00000100
    #define LMQ_CLEANUPFILES_IGNORE_FOLDER_ACCESS_ERRORS  0x00000200
 
-   #define LMQ_CLEANUPFILES_TRY_DELETE_EVERYTHING       (LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS | \
+   #define LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING     (LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS | \
                                                          LMQ_CLEANUPFILES_DELETE_READONLY_FILES | \
                                                          LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS | \
                                                          LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY | \
@@ -122,32 +110,23 @@ Details
 
 .. c:function:: LMQAPI LmqCleanupFiles(PCWSTR Path, PCWSTR FileSpecList, UINT64 MinimumAge, DWORD Flags, const UINT32 TimeoutMs, PLMQ_CLEANUPFILES_STATS Stats);
 
-    This function deletes files that match a given file specification
-    within a given path. Optionally, it can recurse into subfolders and
-    when doing so it will remove any subfolder(s) left empty. The function
-    supports extended length paths (up to 32K) and recurse into very deep
-    folder structures. It is designed for server scenarios where large amounts
-    of files (millions) need to be scanned and some removed.
-    
-    The function uses a (low) fixed amount of memory independent of the number
-    of files and folders, and it is optimized for performance, with a best effort
-    approach to deleting files and folders as it scans them, without the need
-    to first build an in-memory representation of the entire folder structure
-    or the list of files to be removed.
+    Deletes matching files. Options select subfolder traversal and the
+    removal of empty folders. The function supports extended-length paths.
 
-   :param Path: Provides the path to the folder where the cleanup operation is to be performed. The path must exist and cannot contain wildcards.
+   :param Path: The path to the folder to clean up. The path must exist and cannot contain wildcards.
 
-   :param FileSpecList: Provides an optional DOS file specification to match files against. If nullptr, all files are considered. The function accepts either a single filespec like L"*.tmp" or multiple filespecs in a semi-colon separated list, e.g. L"*.tmp;*.mdmp;abc_????.log" For best performance, do not terminate the list with a semi-colon.
+   :param FileSpecList: An optional DOS file specification. If null, all files match. Use one specification such as L"*.tmp", or a semicolon-separated list such as L"*.tmp;*.mdmp;abc_????.log". A specification names files in Path. It must not contain a path separator (\\, / or :). A separator returns E_INVALIDARG.
 
-   :param MinimumAge: Provides the minimum age in 100ns units ("clunks" or NT Time) that a file must have since last written in order to be considered for deletion. If zero, all files are considered.
+   :param MinimumAge: The minimum time since the last write, in 100-nanosecond units ("clunks" or NT Time), for a file to be deleted. If zero, all files are considered.
 
-   :param Flags: Control the function behavior. The following self-explanatory flags are supported:
+   :param Flags: Controls cleanup behavior. Supported flags:
 
                          LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS
                          LMQ_CLEANUPFILES_DELETE_READONLY_FILES
                          LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS
                          LMQ_CLEANUPFILES_DELETE_SUBFOLDERS_LEFT_EMPTY
                          LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY
+                         LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS
                          LMQ_CLEANUPFILES_IGNORE_FILE_DELETION_ERRORS
                          LMQ_CLEANUPFILES_IGNORE_FOLDER_ACCESS_ERRORS
 
@@ -156,11 +135,116 @@ Details
                          LMQ_CLEANUPFILES_DEFAULT
                          LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING
 
-   :param TimeoutMs: Provides a maximum run time for the function, enabling to cap the time spent cleaning up, in milliseconds. Pass INFINITE to disable the timeout feature.
+                     Opt-in flag; pass it explicitly:
 
-   :param Stats: Optional pointer to an LMQ_CLEANUPFILES_STATS structure.
+                         LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS
 
+                     By default, cleanup leaves subfolder links to other locations in place and does not follow them. This includes directory junctions, directory symbolic links, and volume mount points. A folder containing such a link is not empty. Other reparse-point folders, such as cloud placeholders, are handled as regular subfolders. File symbolic links are deleted as links when they match the filters; their target files are not deleted. If Path itself is a link, cleanup follows it.
 
-   
+                     With LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS, cleanup follows subfolder links. Matching files in their targets can be deleted even outside Path. The link itself is removed according to the folder-deletion options.
 
+                     With LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS, the age of a folder is the last write time of the folder itself. This applies to the root folder too, for all file specifications.
 
+   :param TimeoutMs: The maximum run time of the function, in milliseconds. Pass INFINITE to disable the timeout. When the time runs out, the function returns HRESULT_FROM_WIN32(WAIT_TIMEOUT). A value of zero returns HRESULT_FROM_WIN32(WAIT_TIMEOUT) before any work.
+
+   :param Stats: Optional pointer to an LMQ_CLEANUPFILES_STATS structure. When the function fails, the structure holds the counts of the work done before the failure.
+
+   The function returns these values:
+
+   - S_OK on success.
+   - E_INVALIDARG for unknown flags.
+   - E_INVALIDARG for LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS together with LMQ_CLEANUPFILES_DELETE_SUBFOLDERS_LEFT_EMPTY.
+   - E_INVALIDARG for LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS without a folder deletion flag.
+   - E_INVALIDARG for an empty Path, or a Path that is "." or starts with ".." or ".\\".
+   - E_INVALIDARG for a path separator in FileSpecList.
+   - HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND) if Path does not exist.
+   - HRESULT_FROM_WIN32(ERROR_STACK_OVERFLOW) if the folder tree is too deep for the stack of the calling thread.
+   - An HRESULT value for other file system errors.
+
+   .. important:: The function deletes files with the access rights of the caller. When a privileged caller cleans a folder tree, principals with fewer rights must not have write access to that tree.
+
+.. code:: cpp
+
+   //
+   // Delete the *.tmp and *.dmp files older than 7 days.
+   //
+
+   LMQ_CLEANUPFILES_STATS Stats;
+
+   HRESULT hr = LmqCleanupFiles(L"C:\\ProgramData\\Contoso\\Temp",
+                                L"*.tmp;*.dmp",
+                                7ULL * 24 * 60 * 60 * 10000000, // 100-ns units.
+                                LMQ_CLEANUPFILES_DEFAULT,
+                                60000, // At most 1 minute.
+                                &Stats);
+
+File Size and Hashing
+=====================
+
+.. c:type:: LMQ_CLEANUPFILES_STATS
+
+.. c:type:: PLMQ_CLEANUPFILES_STATS
+
+   Cleanup counters and a pointer to them. The fields are listed under Types.
+
+.. c:function:: LMQAPI LmqGetFileSizeBytes(PCWSTR FileName, PULONGLONG FileSizeBytes)
+
+   Gets the size of a file in bytes. ``FileName`` is a null-terminated path.
+   On success, ``FileSizeBytes`` receives the size. The function returns
+   ``S_OK`` or an applicable file I/O error as an ``HRESULT``.
+
+   For a file symbolic link, the function follows the link and returns the
+   size of the target file.
+
+.. code:: cpp
+
+   ULONGLONG FileSizeBytes;
+
+   HRESULT hr = LmqGetFileSizeBytes(L"C:\\ProgramData\\Contoso\\orders.db",
+                                    &FileSizeBytes);
+
+.. c:function:: LMQAPI LmqHashFile(PCWSTR FileName, HCRYPTPROV Provider, ALG_ID AlgID, PBYTE Hash, PUINT32 HashLength, ULONGLONG* FileSizeBytes)
+
+   Hashes the contents of a file.
+
+   :param FileName: Null-terminated path of the file to hash.
+   :param Provider: CryptoAPI provider for a cryptographic hash. Select a
+      provider that supports ``AlgID``. The checksum algorithms below
+      ignore this parameter.
+   :param AlgID: A supported CryptoAPI hash algorithm, such as
+      ``CALG_SHA_256``, or ``CALG_CRC32C``, ``CALG_ZIPCRC``, or ``CALG_ADLER``.
+   :param Hash: Caller-owned output buffer.
+   :param HashLength: On input, the buffer capacity in bytes. On success,
+      the number of bytes written. Check the return code before using them.
+   :param FileSizeBytes: Optional output for the file size in bytes.
+   :returns: ``S_OK`` or an applicable error as an ``HRESULT``.
+
+   CRC-32C, ZIP CRC-32, and Adler-32 produce four-byte checksums. Checksums
+   detect accidental changes. Use a cryptographic authentication construction
+   when the application must verify the sender or deliberate changes.
+
+   An empty file returns
+   ``HRESULT_FROM_WIN32(ERROR_FILE_INVALID)``.
+
+   The function writes the four bytes of a checksum in big-endian order: the
+   most significant byte first.
+
+   If the buffer is too small, the function returns
+   ``HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)`` and sets ``HashLength``
+   to the necessary size. It does this before it reads the file.
+
+   For a file symbolic link, the function follows the link and hashes the
+   target file.
+
+.. code:: cpp
+
+   BYTE Hash[32]; // SHA-256.
+   UINT32 HashLength = sizeof(Hash);
+   ULONGLONG FileSizeBytes;
+
+   HRESULT hr = LmqHashFile(L"C:\\ProgramData\\Contoso\\orders.db",
+                            Provider, // From CryptAcquireContext().
+                            CALG_SHA_256,
+                            Hash,
+                            &HashLength,
+                            &FileSizeBytes);

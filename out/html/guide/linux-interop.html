@@ -1,0 +1,801 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Interoperability Samples &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ for C++20" href="cpp.html" />
+    <link rel="prev" title="Coding with LwMQ and an AI Assistant" href="coding-assistants.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Linux Interoperability Samples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#protocol-and-platform-choices">Protocol and platform choices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#build-and-exchange-messages">Build and exchange messages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wsl-networking-and-permissions">WSL networking and permissions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#linux-guest-over-hyper-v-sockets">Linux guest over Hyper-V sockets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#connect-a-linux-peer-through-a-windows-switch">Connect a Linux peer through a Windows switch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sample-limits-and-adaptation">Sample limits and adaptation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Linux Interoperability Samples</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/linux-interop.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="linux-interoperability-samples">
+<h1>Linux Interoperability Samples<a class="headerlink" href="#linux-interoperability-samples" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">Native/Messaging/Interop/Posix</span></code> sample provides a minimal C peer for message
+exchange with LwMQ on Windows. <code class="docutils literal notranslate"><span class="pre">lwmq-posix-peer</span></code> implements the published
+transport framing and message encoding. It decodes multipart messages and
+sends replies. Use it as a proof of concept and as a starting point for an
+application-specific Linux bridge.</p>
+<p>The sample has one peer, blocking sockets, and a finite request/reply exchange.
+Its scope is the wire protocol. The LwMQ runtime, queue APIs, Locator, and
+Switch run on Windows. The sample supplies neither a Linux runtime API nor
+the native runtime’s performance characteristics.</p>
+<p>Source and license:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/tree/main/samples/Native/Messaging/Interop/Posix">POSIX sample directory</a>: program, wire helpers, Makefile, and commands.</p></li>
+<li><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp">SwitchMessages</a>: the Windows peer used by the exchange.</p></li>
+<li><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/LICENSE">Sample MIT license</a>: covers the first-party sample source. The native
+runtime and SDK have their own license terms.</p></li>
+</ul>
+<section id="protocol-and-platform-choices">
+<h2>Protocol and platform choices<a class="headerlink" href="#protocol-and-platform-choices" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 30.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Deployment</p></th>
+<th class="head"><p>Sample connection</p></th>
+<th class="head"><p>Requirements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux machine and Windows machine</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tcp://</span></code> or <code class="docutils literal notranslate"><span class="pre">udp://</span></code></p></td>
+<td><p>Reachable server address and firewall permission for the selected port</p></td>
+</tr>
+<tr class="row-odd"><td><p>Linux in WSL 2 and its Windows host</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tcp://</span></code> or <code class="docutils literal notranslate"><span class="pre">udp://</span></code>; Linux <code class="docutils literal notranslate"><span class="pre">vsock://</span></code> to Windows <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code></p></td>
+<td><p>Addresses and firewall policy appropriate to NAT or mirrored networking;
+for VSOCK, host service registration and the WSL VM GUID</p></td>
+</tr>
+<tr class="row-even"><td><p>Linux guest and Windows Hyper-V host</p></td>
+<td><p>Linux <code class="docutils literal notranslate"><span class="pre">vsock://</span></code> to Windows <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code></p></td>
+<td><p>Linux <code class="docutils literal notranslate"><span class="pre">hv_sock</span></code> support, host service registration, and endpoint access</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows guest and Linux host</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tcp://</span></code> or <code class="docutils literal notranslate"><span class="pre">udp://</span></code></p></td>
+<td><p>Virtual-network connectivity supplied by the hypervisor</p></td>
+</tr>
+</tbody>
+</table>
+<p>The <code class="docutils literal notranslate"><span class="pre">inproc://</span></code> transport works in one process. The <code class="docutils literal notranslate"><span class="pre">ipc://</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ipc+direct://</span></code> transports use Windows shared memory on one machine. A
+Linux peer uses a compatible wire transport.
+Linux <code class="docutils literal notranslate"><span class="pre">AF_VSOCK</span></code> selects a transport supplied by the running hypervisor.
+With Hyper-V, the Linux <code class="docutils literal notranslate"><span class="pre">hv_sock</span></code> driver maps that interface to Hyper-V
+sockets. The mapping depends on the hypervisor and its drivers. A Windows VM
+on a Linux hypervisor uses the network paths in this sample.</p>
+<p>The sample’s <code class="docutils literal notranslate"><span class="pre">vsock://</span></code> spelling is its own command-line descriptor. The
+matching Windows LwMQ descriptor is <code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code>. See
+<a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a> and <a class="reference external" href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/make-integration-service">Microsoft’s Hyper-V socket guide</a> for
+service GUID registration and the numeric VSOCK port mapping.</p>
+</section>
+<section id="build-and-exchange-messages">
+<h2>Build and exchange messages<a class="headerlink" href="#build-and-exchange-messages" title="Link to this heading"></a></h2>
+<p>In Visual Studio, open <code class="docutils literal notranslate"><span class="pre">LwMQ.Samples.sln</span></code> and expand <strong>Messaging /
+Interop / Posix</strong> to browse the sources, build file, guide, and
+license. Build the peer on Linux with a C99 compiler and Make:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>samples/Native/Messaging/Interop/Posix
+make
+</pre></div>
+</div>
+<p>The peer uses the C library and socket interfaces. The VSOCK mode also uses
+<code class="docutils literal notranslate"><span class="pre">linux/vm_sockets.h</span></code>. Install and build the Windows <code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code>
+sample with the LwMQ SDK as described in <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>.</p>
+<p>Start a Windows server:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages.exe server tcp://*:5555
+</pre></div>
+</div>
+<p>Connect from Linux, using the server’s reachable address:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./lwmq-posix-peer<span class="w"> </span>client<span class="w"> </span>tcp://192.168.1.10:5555
+</pre></div>
+</div>
+<p>The reverse roles use a Linux server and a Windows client:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./lwmq-posix-peer<span class="w"> </span>server<span class="w"> </span><span class="s1">&#39;tcp://*:5555&#39;</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages.exe client tcp://192.168.1.20:5555
+</pre></div>
+</div>
+<p>Replace the example addresses with your endpoints. Use <code class="docutils literal notranslate"><span class="pre">udp://</span></code> on both
+sides for the UDP exchange. Start the server first. The client sends 100
+requests by default, and the server replies to each request. Both peers
+check the sequence number, text frame, and frame timestamps. A failed check
+produces an error and a nonzero process exit code.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-quiet</span></code> prints the result without per-message details. <code class="docutils literal notranslate"><span class="pre">-count</span> <span class="pre">N</span></code> changes
+the POSIX peer’s exchange count; keep 100 when using the unmodified Windows
+<code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code> sample.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant L as Linux POSIX peer
+    participant W as Windows SwitchMessages
+    L-&gt;&gt;W: Request: sequence frame + text frame
+    W--&gt;&gt;L: Reply: matching frames and timestamps
+    Note over L,W: TCP or UDP, with LwMQ transport and message framing
+    </pre></section>
+<section id="wsl-networking-and-permissions">
+<h2>WSL networking and permissions<a class="headerlink" href="#wsl-networking-and-permissions" title="Link to this heading"></a></h2>
+<p>With WSL 2 NAT networking, use <code class="docutils literal notranslate"><span class="pre">hostname</span> <span class="pre">-I</span></code> in Linux to obtain its
+addresses. <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">route</span> <span class="pre">show</span> <span class="pre">default</span></code> identifies the Windows-side gateway
+address for the usual NAT configuration. A Windows server must listen on
+an address reachable from the WSL guest. With mirrored networking, Windows
+and Linux can use <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> for host/guest connections. See
+<a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/networking">Microsoft’s WSL networking guide</a> for the selected mode.</p>
+<p>Permit the server’s port in the applicable firewall. Windows host inbound
+rules protect a Windows listener. Hyper-V firewall rules can also govern
+traffic to or from the WSL VM. Apply the rule to the intended endpoint and
+direction, and restrict the remote address where possible. Creating or
+changing protected Windows firewall rules requires an elevated PowerShell
+terminal: use <strong>Run as administrator</strong>. Ordinary permitted TCP/UDP exchanges
+use the current user’s network access.</p>
+<section id="wsl-vsock-endpoints">
+<h3>WSL VSOCK endpoints<a class="headerlink" href="#wsl-vsock-endpoints" title="Link to this heading"></a></h3>
+<p>WSL 2 can also use the Hyper-V socket path when its kernel provides
+<code class="docutils literal notranslate"><span class="pre">hv_sock</span></code>. Obtain its current VM GUID inside Linux:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>wslinfo<span class="w"> </span>--vm-id
+</pre></div>
+</div>
+<p>Register port 5000 on Windows as described below. Bind the Windows listener
+to that WSL VM GUID, then connect from Linux. A listener on
+<code class="docutils literal notranslate"><span class="pre">hvsocket://children:5000</span></code> or <code class="docutils literal notranslate"><span class="pre">hvsocket://*:5000</span></code> does not receive the
+connection of the WSL VM:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages.exe server hvsocket://&lt;wsl-vm-guid&gt;:5000
+</pre></div>
+</div>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./lwmq-posix-peer<span class="w"> </span>client<span class="w"> </span>vsock://host:5000
+</pre></div>
+</div>
+<p>For the reverse roles, start the Linux server on <code class="docutils literal notranslate"><span class="pre">vsock://any:5000</span></code> and
+connect the Windows client to <code class="docutils literal notranslate"><span class="pre">hvsocket://&lt;wsl-vm-guid&gt;:5000</span></code>. Read the VM
+GUID again after the WSL VM restarts. This path uses VMBus and host service
+access permissions. IP firewall rules apply to the separate TCP/UDP paths.</p>
+</section>
+</section>
+<section id="linux-guest-over-hyper-v-sockets">
+<h2>Linux guest over Hyper-V sockets<a class="headerlink" href="#linux-guest-over-hyper-v-sockets" title="Link to this heading"></a></h2>
+<p>The Hyper-V socket path carries the exchange over VMBus. The Linux guest
+can operate without a virtual network adapter or an IP address.</p>
+<p>For port 5000, register service GUID
+<code class="docutils literal notranslate"><span class="pre">00001388-facb-11e6-bd58-64006a7986d3</span></code> on the Windows host as described in
+<a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>. Registration writes protected <code class="docutils literal notranslate"><span class="pre">HKLM</span></code>
+configuration and normally requires <strong>Run as administrator</strong>. Endpoint
+access permissions also apply.</p>
+<p>Start the host server, then the Linux guest client:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages.exe server hvsocket://children:5000
+</pre></div>
+</div>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./lwmq-posix-peer<span class="w"> </span>client<span class="w"> </span>vsock://host:5000
+</pre></div>
+</div>
+<p>For the other roles, the Linux guest listens on <code class="docutils literal notranslate"><span class="pre">vsock://any:5000</span></code> and
+the Windows host connects to <code class="docutils literal notranslate"><span class="pre">hvsocket://&lt;vm-guid&gt;:5000</span></code>. Use the GUID of
+that Hyper-V VM. TCP/UDP through the virtual network is another option for
+the same guest.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph H[Windows Hyper-V host]
+        W[Windows application / LwMQ]
+        subgraph G[Linux guest]
+            L[POSIX peer / AF_VSOCK]
+        end
+        W &lt;--&gt;|HvSocket / VMBus| L
+    end
+    </pre></section>
+<section id="connect-a-linux-peer-through-a-windows-switch">
+<h2>Connect a Linux peer through a Windows switch<a class="headerlink" href="#connect-a-linux-peer-through-a-windows-switch" title="Link to this heading"></a></h2>
+<p>A Windows LmqSwitch can carry the peer’s message buffers to an existing
+Windows application over another compatible transport. The switch forwards
+opaque buffers; endpoints handle the message frames. Keep switch port
+capacities equal. The unmodified <code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code> peer uses 256-byte
+buffers.</p>
+<p>For a TCP-to-IPC request/reply path, start these Windows processes under the
+same account, beginning with <code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SwitchMessages.exe server ipc://PosixInterop
+LmqSwitch.exe -listen -inout tcp://*:5555 -connect -inout ipc://PosixInterop -buffer-size 256 -buffer-count 8
+</pre></div>
+</div>
+<p>Then run the Linux client:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./lwmq-posix-peer<span class="w"> </span>client<span class="w"> </span>tcp://192.168.1.10:5555
+</pre></div>
+</div>
+<pre  class="mermaid">
+        flowchart LR
+    L[Linux POSIX peer] &lt;--&gt;|TCP| S[Windows LmqSwitch]
+    S &lt;--&gt;|IPC / same Windows account| W[Windows SwitchMessages]
+    </pre><p>The Linux endpoint uses its explicit server address. Locator queries and
+service registration can be handled by a Windows application gateway when
+the wider system needs discovery. See <a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a> for
+Windows gateway and routing patterns.</p>
+</section>
+<section id="sample-limits-and-adaptation">
+<h2>Sample limits and adaptation<a class="headerlink" href="#sample-limits-and-adaptation" title="Link to this heading"></a></h2>
+<p>The peer accepts transport buffers up to 65,536 bytes and decodes up to 16
+frames per message. Stream framing advertises receive capacity. UDP buffers
+must fit the configured capacity of the Windows endpoint and the datagram
+transport limit. <code class="docutils literal notranslate"><span class="pre">SwitchMessages</span></code> exchanges small, fixed two-frame messages;
+its 256-byte buffer is sufficient for that exchange.</p>
+<p>UDP can lose, duplicate, or reorder datagrams. The sample implements the
+UDP control handshake and peer-liveness messages; it does not retransmit
+lost application data. A lost exchange ends with an error. TCP and UDP
+traffic in this sample has no encryption or peer authentication. Use a
+controlled test network and apply endpoint access policy.</p>
+<p>The program exits after its finite exchange or a connection failure. Its
+decoder supports the documented message segments, multiple messages per
+transport buffer, and frame timestamps. <code class="docutils literal notranslate"><span class="pre">lwmq-wire.h</span></code> provides the wire
+helpers for an application-specific peer. Add the application’s payload
+handling, reply behavior, deadlines, and security requirements around those
+helpers. The sample’s protocol subset covers TCP, UDP, and Hyper-V-framed
+VSOCK streams; the Windows transport catalog describes the full platform.</p>
+<p>For an independently implemented peer, use <a class="reference internal" href="../transports/wire-format.html"><span class="doc">LwMQ Wire Format</span></a>
+and <a class="reference internal" href="../transports/transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a> as the interoperability contracts.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="coding-assistants.html" class="btn btn-neutral float-left" title="Coding with LwMQ and an AI Assistant" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cpp.html" class="btn btn-neutral float-right" title="LwMQ for C++20" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

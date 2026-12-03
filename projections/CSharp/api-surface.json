@@ -1,0 +1,6239 @@
+{
+  "bitfields": {
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_SINGLEFRAMEMESSAGEHEADER": {
+      "Type": {
+        "offset": 0,
+        "width": 2
+      },
+      "HasTimeStamp": {
+        "offset": 2,
+        "width": 1
+      },
+      "Reserved": {
+        "offset": 3,
+        "width": 2
+      },
+      "DataSizeByteCount": {
+        "offset": 5,
+        "width": 3
+      }
+    },
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_MESSAGEHEADER": {
+      "Type": {
+        "offset": 0,
+        "width": 2
+      },
+      "HasTimeStamp": {
+        "offset": 2,
+        "width": 1
+      },
+      "FrameCountByteCount": {
+        "offset": 3,
+        "width": 2
+      },
+      "Reserved": {
+        "offset": 5,
+        "width": 3
+      }
+    },
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_DATAFRAME": {
+      "Type": {
+        "offset": 0,
+        "width": 2
+      },
+      "HasTimeStamp": {
+        "offset": 2,
+        "width": 1
+      },
+      "Reserved1": {
+        "offset": 3,
+        "width": 2
+      },
+      "DataSizeByteCount": {
+        "offset": 5,
+        "width": 3
+      }
+    },
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_CONTROLMESSAGE": {
+      "Type": {
+        "offset": 0,
+        "width": 2
+      },
+      "HasTimeStamp": {
+        "offset": 2,
+        "width": 1
+      },
+      "ControlCode": {
+        "offset": 3,
+        "width": 5
+      }
+    }
+  },
+  "target": "x86_64-pc-windows-msvc",
+  "aliases": {
+    "wchar_t": "::std::os::raw::c_ushort",
+    "ULONG": "::std::os::raw::c_ulong",
+    "PULONG": "*mut ULONG",
+    "USHORT": "::std::os::raw::c_ushort",
+    "PUSHORT": "*mut USHORT",
+    "DWORD": "::std::os::raw::c_ulong",
+    "BOOL": "::std::os::raw::c_int",
+    "BYTE": "::std::os::raw::c_uchar",
+    "WORD": "::std::os::raw::c_ushort",
+    "FLOAT": "f32",
+    "PFLOAT": "*mut FLOAT",
+    "PBOOL": "*mut BOOL",
+    "PBYTE": "*mut BYTE",
+    "PWORD": "*mut WORD",
+    "UINT8": "::std::os::raw::c_uchar",
+    "UINT16": "::std::os::raw::c_ushort",
+    "PUINT16": "*mut ::std::os::raw::c_ushort",
+    "UINT32": "::std::os::raw::c_uint",
+    "PUINT32": "*mut ::std::os::raw::c_uint",
+    "UINT64": "::std::os::raw::c_ulonglong",
+    "PUINT64": "*mut ::std::os::raw::c_ulonglong",
+    "LONG_PTR": "isize",
+    "ULONG_PTR": "usize",
+    "SIZE_T": "usize",
+    "PSIZE_T": "*mut ULONG_PTR",
+    "LONG64": "::std::os::raw::c_longlong",
+    "ULONG64": "::std::os::raw::c_ulonglong",
+    "PULONG64": "*mut ::std::os::raw::c_ulonglong",
+    "DWORD64": "::std::os::raw::c_ulonglong",
+    "PVOID": "*mut ::std::os::raw::c_void",
+    "CHAR": "::std::os::raw::c_char",
+    "LONG": "::std::os::raw::c_long",
+    "WCHAR": "wchar_t",
+    "PWCHAR": "*mut WCHAR",
+    "PWSTR": "*mut WCHAR",
+    "PCWSTR": "*const WCHAR",
+    "PCHAR": "*mut CHAR",
+    "PCSTR": "*const CHAR",
+    "HANDLE": "*mut ::std::os::raw::c_void",
+    "HRESULT": "::std::os::raw::c_long",
+    "ULONGLONG": "::std::os::raw::c_ulonglong",
+    "PULONGLONG": "*mut ULONGLONG",
+    "GUID": "_GUID",
+    "PSID": "PVOID",
+    "FILETIME": "_FILETIME",
+    "_QUEUE_USER_APC_FLAGS": "::std::os::raw::c_int",
+    "UUID": "GUID",
+    "ALG_ID": "::std::os::raw::c_uint",
+    "HCRYPTPROV": "ULONG_PTR",
+    "PCGUID": "*const GUID",
+    "PCVOID": "*const ::std::os::raw::c_void",
+    "LMQ_KEY": "_LMQ_KEY",
+    "PLMQ_KEY": "*mut LMQ_KEY",
+    "PCLMQ_KEY": "*const LMQ_KEY",
+    "LMQ_HASH": "_LMQ_HASH",
+    "PLMQ_HASH": "*mut LMQ_HASH",
+    "PCLMQ_HASH": "*const LMQ_HASH",
+    "LMQ_ENTROPY": "_LMQ_ENTROPY",
+    "PLMQ_ENTROPY": "*mut LMQ_ENTROPY",
+    "PCLMQ_ENTROPY": "*const LMQ_ENTROPY",
+    "LMQ_HMAC": "_LMQ_HMAC",
+    "PLMQ_HMAC": "*mut LMQ_HMAC",
+    "PCLMQ_HMAC": "*const LMQ_HMAC",
+    "LMQ_HMAC_CONTEXT": "_LMQ_HMAC_CONTEXT",
+    "PLMQ_HMAC_CONTEXT": "*mut LMQ_HMAC_CONTEXT",
+    "PCLMQ_HMAC_CONTEXT": "*const LMQ_HMAC_CONTEXT",
+    "LMQ_CACHE_ADVMEMORYDISPOSITION": "::std::os::raw::c_int",
+    "LMQ_CACHE": "*mut _OPAQUE_LMQ_CACHE",
+    "LMQ_CACHECOOKIE": "PVOID",
+    "PLMQ_CACHE": "*mut LMQ_CACHE",
+    "LMQ_CACHEPARAMETERS": "_LMQ_CACHEPARAMETERS",
+    "PCLMQ_CACHEPARAMETERS": "*const LMQ_CACHEPARAMETERS",
+    "LMQ_CACHEMETRICS": "_LMQ_CACHEMETRICS",
+    "PLMQ_CACHEMETRICS": "*mut LMQ_CACHEMETRICS",
+    "LMQ_CLEANUPFILES_STATS": "_LMQ_CLEANUPFILES_STATS",
+    "PLMQ_CLEANUPFILES_STATS": "*mut _LMQ_CLEANUPFILES_STATS",
+    "LMQ_ROUTE": "PVOID",
+    "LMQ_ROUTE_HOP": "_LMQ_ROUTE_HOP",
+    "PLMQ_ROUTE_HOP": "*mut _LMQ_ROUTE_HOP",
+    "LMQ_ROUTE_INFO": "_LMQ_ROUTE_INFO",
+    "PLMQ_ROUTE_INFO": "*mut _LMQ_ROUTE_INFO",
+    "LMQ_ROUTE_WIRE": "_LMQ_ROUTE_WIRE",
+    "PLMQ_ROUTE_WIRE": "*mut _LMQ_ROUTE_WIRE",
+    "LMQ_ROUTING_ENVELOPE": "_LMQ_ROUTING_ENVELOPE",
+    "PLMQ_ROUTING_ENVELOPE": "*mut _LMQ_ROUTING_ENVELOPE",
+    "LMQ_CHANNEL": "*mut _OPAQUE_LMQ_CHANNEL",
+    "LMQ_SENDQUEUE": "*mut _OPAQUE_LMQ_SENDQUEUE",
+    "LMQ_TRANSPORT": "*mut _OPAQUE_LMQ_TRANSPORT",
+    "LMQ_MESSAGE": "*mut _OPAQUE_LMQ_MESSAGE",
+    "LMQ_MESSAGEBARRIER": "*mut _OPAQUE_LMQ_MESSAGEBARRIER",
+    "PLMQ_CHANNEL": "*mut LMQ_CHANNEL",
+    "PLMQ_SENDQUEUE": "*mut LMQ_SENDQUEUE",
+    "PLMQ_TRANSPORT": "*mut LMQ_TRANSPORT",
+    "PLMQ_MESSAGE": "*mut LMQ_MESSAGE",
+    "PLMQ_MESSAGEBARRIER": "*mut LMQ_MESSAGEBARRIER",
+    "LMQ_MESSAGEFRAMEENUMHINT": "_LMQ_MESSAGEFRAMEENUMHINT",
+    "PLMQ_MESSAGEFRAMEENUMHINT": "*mut _LMQ_MESSAGEFRAMEENUMHINT",
+    "_LQM_MESSAGECALLBACKREASON": "::std::os::raw::c_int",
+    "_LMQ_CHANNELTYPE": "::std::os::raw::c_int",
+    "_LMQ_CHANNELROLE": "::std::os::raw::c_int",
+    "_LMQ_SENDQUEUETYPE": "::std::os::raw::c_int",
+    "_LMQ_SENDQUEUEPRIORITY": "::std::os::raw::c_int",
+    "_LMQ_RECEIVEQUEUETYPE": "::std::os::raw::c_int",
+    "_LMQ_CHANNELCONTROLCODE": "::std::os::raw::c_int",
+    "LMQ_CHANNELFORWARDINGSTATISTICS": "_LMQ_CHANNELFORWARDINGSTATISTICS",
+    "PLMQ_CHANNELFORWARDINGSTATISTICS": "*mut _LMQ_CHANNELFORWARDINGSTATISTICS",
+    "LMQ_CHANNELSTATISTICS": "_LMQ_CHANNELSTATISTICS",
+    "PLMQ_CHANNELSTATISTICS": "*mut _LMQ_CHANNELSTATISTICS",
+    "LMQ_CHANNELFAILURESTATUS": "_LMQ_CHANNELFAILURESTATUS",
+    "PLMQ_CHANNELFAILURESTATUS": "*mut _LMQ_CHANNELFAILURESTATUS",
+    "LMQ_TRANSPORTBUFFER": "_LMQ_TRANSPORTBUFFER",
+    "PLMQ_TRANSPORTBUFFER": "*mut _LMQ_TRANSPORTBUFFER",
+    "_LMQ_MESSAGEBARRIERTYPE": "::std::os::raw::c_int",
+    "LMQ_TRANSPORTBUFFERLIMITS": "_LMQ_TRANSPORTBUFFERLIMITS",
+    "PLMQ_TRANSPORTBUFFERLIMITS": "*mut _LMQ_TRANSPORTBUFFERLIMITS",
+    "LMQ_LOCATOR": "PVOID",
+    "LMQ_LOCATOR_QUERY": "PVOID",
+    "LMQ_LOCATOR_SERVICE_INFO": "_LMQ_LOCATOR_SERVICE_INFO",
+    "PLMQ_LOCATOR_SERVICE_INFO": "*mut _LMQ_LOCATOR_SERVICE_INFO",
+    "PCLMQ_LOCATOR_SERVICE_INFO": "*const LMQ_LOCATOR_SERVICE_INFO",
+    "LMQ_LOCATOR_NODE_INFO": "_LMQ_LOCATOR_NODE_INFO",
+    "PLMQ_LOCATOR_NODE_INFO": "*mut _LMQ_LOCATOR_NODE_INFO",
+    "LMQ_LOCATOR_LINK_INFO": "_LMQ_LOCATOR_LINK_INFO",
+    "PLMQ_LOCATOR_LINK_INFO": "*mut _LMQ_LOCATOR_LINK_INFO",
+    "PCLMQ_LOCATOR_LINK_INFO": "*const LMQ_LOCATOR_LINK_INFO",
+    "LMQ_LOCATOR_ROUTE_OPTIONS": "_LMQ_LOCATOR_ROUTE_OPTIONS",
+    "PLMQ_LOCATOR_ROUTE_OPTIONS": "*mut _LMQ_LOCATOR_ROUTE_OPTIONS",
+    "PCLMQ_LOCATOR_ROUTE_OPTIONS": "*const LMQ_LOCATOR_ROUTE_OPTIONS",
+    "_LMQ_FRAGMENTTYPE": "BYTE",
+    "_bindgen_ty_4": "::std::os::raw::c_int",
+    "LMQ_WIREHEADER": "_LMQ_WIREHEADER",
+    "PLMQ_WIREHEADER": "*mut _LMQ_WIREHEADER",
+    "PCLMQ_WIREHEADER": "*const LMQ_WIREHEADER",
+    "LMQ_SEGMENTEDCACHE": "*mut _OPAQUE_LMQ_SEGMENTEDCACHE",
+    "PLMQ_SEGMENTEDCACHE": "*mut LMQ_SEGMENTEDCACHE",
+    "LMQ_SEGMENTEDCACHEMETRICS": "_LMQ_SEGMENTEDCACHEMETRICS",
+    "PLMQ_SEGMENTEDCACHEMETRICS": "*mut LMQ_SEGMENTEDCACHEMETRICS",
+    "_LMQ_SEGMENTEDCACHE_KEYTYPE": "::std::os::raw::c_int",
+    "LMQ_KVSTORE": "*mut _OPAQUE_LMQ_KVSTORE",
+    "PLMQ_KVSTORE": "*mut LMQ_KVSTORE",
+    "LMQ_COMPRESSIONTYPE": "DWORD",
+    "_bindgen_ty_5": "::std::os::raw::c_int",
+    "LMQ_COMPRESSIONWORKSPACE": "*mut _OPAQUE_LMQ_COMPRESSION_WORKSPACE",
+    "PLMQ_COMPRESSIONWORKSPACE": "*mut LMQ_COMPRESSIONWORKSPACE",
+    "LMQ_COMPRESSEDDATA": "*mut _OPAQUE_LMQ_COMPRESSED_DATA",
+    "PLMQ_COMPRESSEDDATA": "*mut LMQ_COMPRESSEDDATA",
+    "QUEUE_USER_APC_FLAGS": "_QUEUE_USER_APC_FLAGS",
+    "LQM_MESSAGECALLBACKREASON": "_LQM_MESSAGECALLBACKREASON",
+    "LMQ_CHANNELTYPE": "_LMQ_CHANNELTYPE",
+    "LMQ_CHANNELROLE": "_LMQ_CHANNELROLE",
+    "LMQ_SENDQUEUETYPE": "_LMQ_SENDQUEUETYPE",
+    "LMQ_SENDQUEUEPRIORITY": "_LMQ_SENDQUEUEPRIORITY",
+    "LMQ_RECEIVEQUEUETYPE": "_LMQ_RECEIVEQUEUETYPE",
+    "LMQ_CHANNELCONTROLCODE": "_LMQ_CHANNELCONTROLCODE",
+    "LMQ_MESSAGEBARRIERTYPE": "_LMQ_MESSAGEBARRIERTYPE",
+    "LMQ_SEGMENTEDCACHE_KEYTYPE": "_LMQ_SEGMENTEDCACHE_KEYTYPE"
+  },
+  "structures": {
+    "_GUID": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Data1",
+          "::std::os::raw::c_ulong"
+        ],
+        [
+          "Data2",
+          "::std::os::raw::c_ushort"
+        ],
+        [
+          "Data3",
+          "::std::os::raw::c_ushort"
+        ],
+        [
+          "Data4",
+          "[::std::os::raw::c_uchar; 8usize]"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "Data1": 0,
+        "Data2": 4,
+        "Data3": 6,
+        "Data4": 8
+      }
+    },
+    "_FILETIME": {
+      "kind": "struct",
+      "fields": [
+        [
+          "dwLowDateTime",
+          "DWORD"
+        ],
+        [
+          "dwHighDateTime",
+          "DWORD"
+        ]
+      ],
+      "size": 8,
+      "alignment": 4,
+      "offsets": {
+        "dwLowDateTime": 0,
+        "dwHighDateTime": 4
+      }
+    },
+    "__m128i": {
+      "kind": "union",
+      "fields": [
+        [
+          "m128i_i8",
+          "[::std::os::raw::c_char; 16usize]"
+        ],
+        [
+          "m128i_i16",
+          "[::std::os::raw::c_short; 8usize]"
+        ],
+        [
+          "m128i_i32",
+          "[::std::os::raw::c_int; 4usize]"
+        ],
+        [
+          "m128i_i64",
+          "[::std::os::raw::c_longlong; 2usize]"
+        ],
+        [
+          "m128i_u8",
+          "[::std::os::raw::c_uchar; 16usize]"
+        ],
+        [
+          "m128i_u16",
+          "[::std::os::raw::c_ushort; 8usize]"
+        ],
+        [
+          "m128i_u32",
+          "[::std::os::raw::c_uint; 4usize]"
+        ],
+        [
+          "m128i_u64",
+          "[::std::os::raw::c_ulonglong; 2usize]"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "m128i_i8": 0,
+        "m128i_i16": 0,
+        "m128i_i32": 0,
+        "m128i_i64": 0,
+        "m128i_u8": 0,
+        "m128i_u16": 0,
+        "m128i_u32": 0,
+        "m128i_u64": 0
+      }
+    },
+    "_LMQ_KEY": {
+      "kind": "struct",
+      "fields": [
+        [
+          "__bindgen_anon_1",
+          "_LMQ_KEY__bindgen_ty_1"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "__bindgen_anon_1": 0
+      }
+    },
+    "_LMQ_KEY__bindgen_ty_1": {
+      "kind": "union",
+      "fields": [
+        [
+          "AsGuid",
+          "GUID"
+        ],
+        [
+          "AsUuid",
+          "UUID"
+        ],
+        [
+          "As128i",
+          "__m128i"
+        ],
+        [
+          "AsByteArray",
+          "[BYTE; 16usize]"
+        ],
+        [
+          "AsWordArray",
+          "[WORD; 8usize]"
+        ],
+        [
+          "AsDWordArray",
+          "[DWORD; 4usize]"
+        ],
+        [
+          "AsQWordArray",
+          "[DWORD64; 2usize]"
+        ],
+        [
+          "__bindgen_anon_1",
+          "_LMQ_KEY__bindgen_ty_1__bindgen_ty_1"
+        ],
+        [
+          "__bindgen_anon_2",
+          "_LMQ_KEY__bindgen_ty_1__bindgen_ty_2"
+        ],
+        [
+          "__bindgen_anon_3",
+          "_LMQ_KEY__bindgen_ty_1__bindgen_ty_3"
+        ],
+        [
+          "__bindgen_anon_4",
+          "_LMQ_KEY__bindgen_ty_1__bindgen_ty_4"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "AsGuid": 0,
+        "AsUuid": 0,
+        "As128i": 0,
+        "AsByteArray": 0,
+        "AsWordArray": 0,
+        "AsDWordArray": 0,
+        "AsQWordArray": 0,
+        "__bindgen_anon_1": 0,
+        "__bindgen_anon_2": 0,
+        "__bindgen_anon_3": 0,
+        "__bindgen_anon_4": 0
+      }
+    },
+    "_LMQ_KEY__bindgen_ty_1__bindgen_ty_1": {
+      "kind": "struct",
+      "fields": [
+        [
+          "QWord0",
+          "UINT64"
+        ],
+        [
+          "QWord1",
+          "UINT64"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "QWord0": 0,
+        "QWord1": 8
+      }
+    },
+    "_LMQ_KEY__bindgen_ty_1__bindgen_ty_2": {
+      "kind": "struct",
+      "fields": [
+        [
+          "DWord0",
+          "UINT32"
+        ],
+        [
+          "DWord1",
+          "UINT32"
+        ],
+        [
+          "DWord2",
+          "UINT32"
+        ],
+        [
+          "DWord3",
+          "UINT32"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "DWord0": 0,
+        "DWord1": 4,
+        "DWord2": 8,
+        "DWord3": 12
+      }
+    },
+    "_LMQ_KEY__bindgen_ty_1__bindgen_ty_3": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Word0",
+          "UINT16"
+        ],
+        [
+          "Word1",
+          "UINT16"
+        ],
+        [
+          "Word2",
+          "UINT16"
+        ],
+        [
+          "Word3",
+          "UINT16"
+        ],
+        [
+          "Word4",
+          "UINT16"
+        ],
+        [
+          "Word5",
+          "UINT16"
+        ],
+        [
+          "Word6",
+          "UINT16"
+        ],
+        [
+          "Word7",
+          "UINT16"
+        ]
+      ],
+      "size": 16,
+      "alignment": 2,
+      "offsets": {
+        "Word0": 0,
+        "Word1": 2,
+        "Word2": 4,
+        "Word3": 6,
+        "Word4": 8,
+        "Word5": 10,
+        "Word6": 12,
+        "Word7": 14
+      }
+    },
+    "_LMQ_KEY__bindgen_ty_1__bindgen_ty_4": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Byte0",
+          "UINT8"
+        ],
+        [
+          "Byte1",
+          "UINT8"
+        ],
+        [
+          "Byte2",
+          "UINT8"
+        ],
+        [
+          "Byte3",
+          "UINT8"
+        ],
+        [
+          "Byte4",
+          "UINT8"
+        ],
+        [
+          "Byte5",
+          "UINT8"
+        ],
+        [
+          "Byte6",
+          "UINT8"
+        ],
+        [
+          "Byte7",
+          "UINT8"
+        ],
+        [
+          "Byte8",
+          "UINT8"
+        ],
+        [
+          "Byte9",
+          "UINT8"
+        ],
+        [
+          "ByteA",
+          "UINT8"
+        ],
+        [
+          "ByteB",
+          "UINT8"
+        ],
+        [
+          "ByteC",
+          "UINT8"
+        ],
+        [
+          "ByteD",
+          "UINT8"
+        ],
+        [
+          "ByteE",
+          "UINT8"
+        ],
+        [
+          "ByteF",
+          "UINT8"
+        ]
+      ],
+      "size": 16,
+      "alignment": 1,
+      "offsets": {
+        "Byte0": 0,
+        "Byte1": 1,
+        "Byte2": 2,
+        "Byte3": 3,
+        "Byte4": 4,
+        "Byte5": 5,
+        "Byte6": 6,
+        "Byte7": 7,
+        "Byte8": 8,
+        "Byte9": 9,
+        "ByteA": 10,
+        "ByteB": 11,
+        "ByteC": 12,
+        "ByteD": 13,
+        "ByteE": 14,
+        "ByteF": 15
+      }
+    },
+    "_LMQ_HASH": {
+      "kind": "struct",
+      "fields": [
+        [
+          "__bindgen_anon_1",
+          "_LMQ_HASH__bindgen_ty_1"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "__bindgen_anon_1": 0
+      }
+    },
+    "_LMQ_HASH__bindgen_ty_1": {
+      "kind": "union",
+      "fields": [
+        [
+          "AsGuid",
+          "GUID"
+        ],
+        [
+          "AsUuid",
+          "UUID"
+        ],
+        [
+          "As128i",
+          "__m128i"
+        ],
+        [
+          "AsByteArray",
+          "[BYTE; 16usize]"
+        ],
+        [
+          "AsWordArray",
+          "[WORD; 8usize]"
+        ],
+        [
+          "AsDWordArray",
+          "[DWORD; 4usize]"
+        ],
+        [
+          "AsQWordArray",
+          "[DWORD64; 2usize]"
+        ],
+        [
+          "__bindgen_anon_1",
+          "_LMQ_HASH__bindgen_ty_1__bindgen_ty_1"
+        ],
+        [
+          "__bindgen_anon_2",
+          "_LMQ_HASH__bindgen_ty_1__bindgen_ty_2"
+        ],
+        [
+          "__bindgen_anon_3",
+          "_LMQ_HASH__bindgen_ty_1__bindgen_ty_3"
+        ],
+        [
+          "__bindgen_anon_4",
+          "_LMQ_HASH__bindgen_ty_1__bindgen_ty_4"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "AsGuid": 0,
+        "AsUuid": 0,
+        "As128i": 0,
+        "AsByteArray": 0,
+        "AsWordArray": 0,
+        "AsDWordArray": 0,
+        "AsQWordArray": 0,
+        "__bindgen_anon_1": 0,
+        "__bindgen_anon_2": 0,
+        "__bindgen_anon_3": 0,
+        "__bindgen_anon_4": 0
+      }
+    },
+    "_LMQ_HASH__bindgen_ty_1__bindgen_ty_1": {
+      "kind": "struct",
+      "fields": [
+        [
+          "QWord0",
+          "UINT64"
+        ],
+        [
+          "QWord1",
+          "UINT64"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "QWord0": 0,
+        "QWord1": 8
+      }
+    },
+    "_LMQ_HASH__bindgen_ty_1__bindgen_ty_2": {
+      "kind": "struct",
+      "fields": [
+        [
+          "DWord0",
+          "UINT32"
+        ],
+        [
+          "DWord1",
+          "UINT32"
+        ],
+        [
+          "DWord2",
+          "UINT32"
+        ],
+        [
+          "DWord3",
+          "UINT32"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "DWord0": 0,
+        "DWord1": 4,
+        "DWord2": 8,
+        "DWord3": 12
+      }
+    },
+    "_LMQ_HASH__bindgen_ty_1__bindgen_ty_3": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Word0",
+          "UINT16"
+        ],
+        [
+          "Word1",
+          "UINT16"
+        ],
+        [
+          "Word2",
+          "UINT16"
+        ],
+        [
+          "Word3",
+          "UINT16"
+        ],
+        [
+          "Word4",
+          "UINT16"
+        ],
+        [
+          "Word5",
+          "UINT16"
+        ],
+        [
+          "Word6",
+          "UINT16"
+        ],
+        [
+          "Word7",
+          "UINT16"
+        ]
+      ],
+      "size": 16,
+      "alignment": 2,
+      "offsets": {
+        "Word0": 0,
+        "Word1": 2,
+        "Word2": 4,
+        "Word3": 6,
+        "Word4": 8,
+        "Word5": 10,
+        "Word6": 12,
+        "Word7": 14
+      }
+    },
+    "_LMQ_HASH__bindgen_ty_1__bindgen_ty_4": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Byte0",
+          "UINT8"
+        ],
+        [
+          "Byte1",
+          "UINT8"
+        ],
+        [
+          "Byte2",
+          "UINT8"
+        ],
+        [
+          "Byte3",
+          "UINT8"
+        ],
+        [
+          "Byte4",
+          "UINT8"
+        ],
+        [
+          "Byte5",
+          "UINT8"
+        ],
+        [
+          "Byte6",
+          "UINT8"
+        ],
+        [
+          "Byte7",
+          "UINT8"
+        ],
+        [
+          "Byte8",
+          "UINT8"
+        ],
+        [
+          "Byte9",
+          "UINT8"
+        ],
+        [
+          "ByteA",
+          "UINT8"
+        ],
+        [
+          "ByteB",
+          "UINT8"
+        ],
+        [
+          "ByteC",
+          "UINT8"
+        ],
+        [
+          "ByteD",
+          "UINT8"
+        ],
+        [
+          "ByteE",
+          "UINT8"
+        ],
+        [
+          "ByteF",
+          "UINT8"
+        ]
+      ],
+      "size": 16,
+      "alignment": 1,
+      "offsets": {
+        "Byte0": 0,
+        "Byte1": 1,
+        "Byte2": 2,
+        "Byte3": 3,
+        "Byte4": 4,
+        "Byte5": 5,
+        "Byte6": 6,
+        "Byte7": 7,
+        "Byte8": 8,
+        "Byte9": 9,
+        "ByteA": 10,
+        "ByteB": 11,
+        "ByteC": 12,
+        "ByteD": 13,
+        "ByteE": 14,
+        "ByteF": 15
+      }
+    },
+    "_LMQ_ENTROPY": {
+      "kind": "struct",
+      "fields": [
+        [
+          "__bindgen_anon_1",
+          "_LMQ_ENTROPY__bindgen_ty_1"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "__bindgen_anon_1": 0
+      }
+    },
+    "_LMQ_ENTROPY__bindgen_ty_1": {
+      "kind": "union",
+      "fields": [
+        [
+          "AsGuid",
+          "GUID"
+        ],
+        [
+          "AsUuid",
+          "UUID"
+        ],
+        [
+          "As128i",
+          "__m128i"
+        ],
+        [
+          "AsByteArray",
+          "[BYTE; 16usize]"
+        ],
+        [
+          "AsWordArray",
+          "[WORD; 8usize]"
+        ],
+        [
+          "AsDWordArray",
+          "[DWORD; 4usize]"
+        ],
+        [
+          "AsQWordArray",
+          "[DWORD64; 2usize]"
+        ],
+        [
+          "__bindgen_anon_1",
+          "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_1"
+        ],
+        [
+          "__bindgen_anon_2",
+          "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_2"
+        ],
+        [
+          "__bindgen_anon_3",
+          "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_3"
+        ],
+        [
+          "__bindgen_anon_4",
+          "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_4"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "AsGuid": 0,
+        "AsUuid": 0,
+        "As128i": 0,
+        "AsByteArray": 0,
+        "AsWordArray": 0,
+        "AsDWordArray": 0,
+        "AsQWordArray": 0,
+        "__bindgen_anon_1": 0,
+        "__bindgen_anon_2": 0,
+        "__bindgen_anon_3": 0,
+        "__bindgen_anon_4": 0
+      }
+    },
+    "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_1": {
+      "kind": "struct",
+      "fields": [
+        [
+          "QWord0",
+          "UINT64"
+        ],
+        [
+          "QWord1",
+          "UINT64"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "QWord0": 0,
+        "QWord1": 8
+      }
+    },
+    "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_2": {
+      "kind": "struct",
+      "fields": [
+        [
+          "DWord0",
+          "UINT32"
+        ],
+        [
+          "DWord1",
+          "UINT32"
+        ],
+        [
+          "DWord2",
+          "UINT32"
+        ],
+        [
+          "DWord3",
+          "UINT32"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "DWord0": 0,
+        "DWord1": 4,
+        "DWord2": 8,
+        "DWord3": 12
+      }
+    },
+    "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_3": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Word0",
+          "UINT16"
+        ],
+        [
+          "Word1",
+          "UINT16"
+        ],
+        [
+          "Word2",
+          "UINT16"
+        ],
+        [
+          "Word3",
+          "UINT16"
+        ],
+        [
+          "Word4",
+          "UINT16"
+        ],
+        [
+          "Word5",
+          "UINT16"
+        ],
+        [
+          "Word6",
+          "UINT16"
+        ],
+        [
+          "Word7",
+          "UINT16"
+        ]
+      ],
+      "size": 16,
+      "alignment": 2,
+      "offsets": {
+        "Word0": 0,
+        "Word1": 2,
+        "Word2": 4,
+        "Word3": 6,
+        "Word4": 8,
+        "Word5": 10,
+        "Word6": 12,
+        "Word7": 14
+      }
+    },
+    "_LMQ_ENTROPY__bindgen_ty_1__bindgen_ty_4": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Byte0",
+          "UINT8"
+        ],
+        [
+          "Byte1",
+          "UINT8"
+        ],
+        [
+          "Byte2",
+          "UINT8"
+        ],
+        [
+          "Byte3",
+          "UINT8"
+        ],
+        [
+          "Byte4",
+          "UINT8"
+        ],
+        [
+          "Byte5",
+          "UINT8"
+        ],
+        [
+          "Byte6",
+          "UINT8"
+        ],
+        [
+          "Byte7",
+          "UINT8"
+        ],
+        [
+          "Byte8",
+          "UINT8"
+        ],
+        [
+          "Byte9",
+          "UINT8"
+        ],
+        [
+          "ByteA",
+          "UINT8"
+        ],
+        [
+          "ByteB",
+          "UINT8"
+        ],
+        [
+          "ByteC",
+          "UINT8"
+        ],
+        [
+          "ByteD",
+          "UINT8"
+        ],
+        [
+          "ByteE",
+          "UINT8"
+        ],
+        [
+          "ByteF",
+          "UINT8"
+        ]
+      ],
+      "size": 16,
+      "alignment": 1,
+      "offsets": {
+        "Byte0": 0,
+        "Byte1": 1,
+        "Byte2": 2,
+        "Byte3": 3,
+        "Byte4": 4,
+        "Byte5": 5,
+        "Byte6": 6,
+        "Byte7": 7,
+        "Byte8": 8,
+        "Byte9": 9,
+        "ByteA": 10,
+        "ByteB": 11,
+        "ByteC": 12,
+        "ByteD": 13,
+        "ByteE": 14,
+        "ByteF": 15
+      }
+    },
+    "_LMQ_HMAC": {
+      "kind": "struct",
+      "fields": [
+        [
+          "__bindgen_anon_1",
+          "_LMQ_HMAC__bindgen_ty_1"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "__bindgen_anon_1": 0
+      }
+    },
+    "_LMQ_HMAC__bindgen_ty_1": {
+      "kind": "union",
+      "fields": [
+        [
+          "AsGuid",
+          "GUID"
+        ],
+        [
+          "AsUuid",
+          "UUID"
+        ],
+        [
+          "As128i",
+          "__m128i"
+        ],
+        [
+          "AsByteArray",
+          "[BYTE; 16usize]"
+        ],
+        [
+          "AsWordArray",
+          "[WORD; 8usize]"
+        ],
+        [
+          "AsDWordArray",
+          "[DWORD; 4usize]"
+        ],
+        [
+          "AsQWordArray",
+          "[DWORD64; 2usize]"
+        ],
+        [
+          "__bindgen_anon_1",
+          "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_1"
+        ],
+        [
+          "__bindgen_anon_2",
+          "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_2"
+        ],
+        [
+          "__bindgen_anon_3",
+          "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_3"
+        ],
+        [
+          "__bindgen_anon_4",
+          "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_4"
+        ]
+      ],
+      "size": 16,
+      "alignment": 16,
+      "offsets": {
+        "AsGuid": 0,
+        "AsUuid": 0,
+        "As128i": 0,
+        "AsByteArray": 0,
+        "AsWordArray": 0,
+        "AsDWordArray": 0,
+        "AsQWordArray": 0,
+        "__bindgen_anon_1": 0,
+        "__bindgen_anon_2": 0,
+        "__bindgen_anon_3": 0,
+        "__bindgen_anon_4": 0
+      }
+    },
+    "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_1": {
+      "kind": "struct",
+      "fields": [
+        [
+          "QWord0",
+          "UINT64"
+        ],
+        [
+          "QWord1",
+          "UINT64"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "QWord0": 0,
+        "QWord1": 8
+      }
+    },
+    "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_2": {
+      "kind": "struct",
+      "fields": [
+        [
+          "DWord0",
+          "UINT32"
+        ],
+        [
+          "DWord1",
+          "UINT32"
+        ],
+        [
+          "DWord2",
+          "UINT32"
+        ],
+        [
+          "DWord3",
+          "UINT32"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "DWord0": 0,
+        "DWord1": 4,
+        "DWord2": 8,
+        "DWord3": 12
+      }
+    },
+    "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_3": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Word0",
+          "UINT16"
+        ],
+        [
+          "Word1",
+          "UINT16"
+        ],
+        [
+          "Word2",
+          "UINT16"
+        ],
+        [
+          "Word3",
+          "UINT16"
+        ],
+        [
+          "Word4",
+          "UINT16"
+        ],
+        [
+          "Word5",
+          "UINT16"
+        ],
+        [
+          "Word6",
+          "UINT16"
+        ],
+        [
+          "Word7",
+          "UINT16"
+        ]
+      ],
+      "size": 16,
+      "alignment": 2,
+      "offsets": {
+        "Word0": 0,
+        "Word1": 2,
+        "Word2": 4,
+        "Word3": 6,
+        "Word4": 8,
+        "Word5": 10,
+        "Word6": 12,
+        "Word7": 14
+      }
+    },
+    "_LMQ_HMAC__bindgen_ty_1__bindgen_ty_4": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Byte0",
+          "UINT8"
+        ],
+        [
+          "Byte1",
+          "UINT8"
+        ],
+        [
+          "Byte2",
+          "UINT8"
+        ],
+        [
+          "Byte3",
+          "UINT8"
+        ],
+        [
+          "Byte4",
+          "UINT8"
+        ],
+        [
+          "Byte5",
+          "UINT8"
+        ],
+        [
+          "Byte6",
+          "UINT8"
+        ],
+        [
+          "Byte7",
+          "UINT8"
+        ],
+        [
+          "Byte8",
+          "UINT8"
+        ],
+        [
+          "Byte9",
+          "UINT8"
+        ],
+        [
+          "ByteA",
+          "UINT8"
+        ],
+        [
+          "ByteB",
+          "UINT8"
+        ],
+        [
+          "ByteC",
+          "UINT8"
+        ],
+        [
+          "ByteD",
+          "UINT8"
+        ],
+        [
+          "ByteE",
+          "UINT8"
+        ],
+        [
+          "ByteF",
+          "UINT8"
+        ]
+      ],
+      "size": 16,
+      "alignment": 1,
+      "offsets": {
+        "Byte0": 0,
+        "Byte1": 1,
+        "Byte2": 2,
+        "Byte3": 3,
+        "Byte4": 4,
+        "Byte5": 5,
+        "Byte6": 6,
+        "Byte7": 7,
+        "Byte8": 8,
+        "Byte9": 9,
+        "ByteA": 10,
+        "ByteB": 11,
+        "ByteC": 12,
+        "ByteD": 13,
+        "ByteE": 14,
+        "ByteF": 15
+      }
+    },
+    "_LMQ_HMAC_CONTEXT": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Context",
+          "[BYTE; 160usize]"
+        ]
+      ],
+      "size": 160,
+      "alignment": 16,
+      "offsets": {
+        "Context": 0
+      }
+    },
+    "_OPAQUE_LMQ_CACHE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_LMQ_CACHEPARAMETERS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "ParametersSize",
+          "DWORD"
+        ],
+        [
+          "CacheType",
+          "BYTE"
+        ],
+        [
+          "CacheFlags",
+          "WORD"
+        ],
+        [
+          "MaxCacheEntries",
+          "ULONG"
+        ],
+        [
+          "AdvMemoryDisposition",
+          "LMQ_CACHE_ADVMEMORYDISPOSITION"
+        ],
+        [
+          "MaxCacheDataSizeGB",
+          "FLOAT"
+        ],
+        [
+          "Callback",
+          "PLMQ_CACHECALLBACK"
+        ],
+        [
+          "CacheContext",
+          "PVOID"
+        ],
+        [
+          "ExpectedAvgCompressedSizeFactor",
+          "FLOAT"
+        ]
+      ],
+      "size": 48,
+      "alignment": 8,
+      "offsets": {
+        "ParametersSize": 0,
+        "CacheType": 4,
+        "CacheFlags": 6,
+        "MaxCacheEntries": 8,
+        "AdvMemoryDisposition": 12,
+        "MaxCacheDataSizeGB": 16,
+        "Callback": 24,
+        "CacheContext": 32,
+        "ExpectedAvgCompressedSizeFactor": 40
+      }
+    },
+    "_LMQ_CACHEMETRICS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "MetricsSize",
+          "DWORD"
+        ],
+        [
+          "CacheType",
+          "WORD"
+        ],
+        [
+          "CacheFlags",
+          "WORD"
+        ],
+        [
+          "InternalBufferCapacityBytes",
+          "SIZE_T"
+        ],
+        [
+          "MinimumSizeForCompression",
+          "SIZE_T"
+        ],
+        [
+          "AvgCompressedSizeFactor",
+          "FLOAT"
+        ],
+        [
+          "MaxCacheDataSizeGB",
+          "FLOAT"
+        ],
+        [
+          "EntryCount",
+          "LONG64"
+        ],
+        [
+          "AllocatedBytes",
+          "LONG64"
+        ],
+        [
+          "CacheHits",
+          "LONG64"
+        ],
+        [
+          "CacheMisses",
+          "LONG64"
+        ],
+        [
+          "MaxCacheEntries",
+          "LONG64"
+        ],
+        [
+          "CacheExtentCount",
+          "DWORD"
+        ]
+      ],
+      "size": 80,
+      "alignment": 8,
+      "offsets": {
+        "MetricsSize": 0,
+        "CacheType": 4,
+        "CacheFlags": 6,
+        "InternalBufferCapacityBytes": 8,
+        "MinimumSizeForCompression": 16,
+        "AvgCompressedSizeFactor": 24,
+        "MaxCacheDataSizeGB": 28,
+        "EntryCount": 32,
+        "AllocatedBytes": 40,
+        "CacheHits": 48,
+        "CacheMisses": 56,
+        "MaxCacheEntries": 64,
+        "CacheExtentCount": 72
+      }
+    },
+    "_LMQ_CLEANUPFILES_STATS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "FilesRemovedSizeBytes",
+          "UINT64"
+        ],
+        [
+          "FilesConsidered",
+          "UINT32"
+        ],
+        [
+          "FilesRemoved",
+          "UINT32"
+        ],
+        [
+          "FoldersVisited",
+          "UINT32"
+        ],
+        [
+          "FoldersRemoved",
+          "UINT32"
+        ],
+        [
+          "ElapsedTimeMs",
+          "UINT32"
+        ]
+      ],
+      "size": 32,
+      "alignment": 8,
+      "offsets": {
+        "FilesRemovedSizeBytes": 0,
+        "FilesConsidered": 8,
+        "FilesRemoved": 12,
+        "FoldersVisited": 16,
+        "FoldersRemoved": 20,
+        "ElapsedTimeMs": 24
+      }
+    },
+    "_LMQ_ROUTE_HOP": {
+      "kind": "struct",
+      "fields": [
+        [
+          "NodeId",
+          "GUID"
+        ],
+        [
+          "IncarnationId",
+          "GUID"
+        ],
+        [
+          "OutgoingLinkId",
+          "GUID"
+        ],
+        [
+          "NodeEpoch",
+          "UINT64"
+        ],
+        [
+          "LinkGeneration",
+          "UINT64"
+        ],
+        [
+          "LinkFlags",
+          "ULONG"
+        ],
+        [
+          "MaximumPayloadBytes",
+          "ULONG"
+        ]
+      ],
+      "size": 72,
+      "alignment": 8,
+      "offsets": {
+        "NodeId": 0,
+        "IncarnationId": 16,
+        "OutgoingLinkId": 32,
+        "NodeEpoch": 48,
+        "LinkGeneration": 56,
+        "LinkFlags": 64,
+        "MaximumPayloadBytes": 68
+      }
+    },
+    "_LMQ_ROUTE_INFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "MeshId",
+          "GUID"
+        ],
+        [
+          "ServiceId",
+          "GUID"
+        ],
+        [
+          "InstanceId",
+          "GUID"
+        ],
+        [
+          "SourceNodeId",
+          "GUID"
+        ],
+        [
+          "DestinationNodeId",
+          "GUID"
+        ],
+        [
+          "ReplyServiceId",
+          "GUID"
+        ],
+        [
+          "ReplyInstanceId",
+          "GUID"
+        ],
+        [
+          "Flags",
+          "ULONG"
+        ],
+        [
+          "MaximumPayloadBytes",
+          "ULONG"
+        ],
+        [
+          "ReplyMaximumPayloadBytes",
+          "ULONG"
+        ],
+        [
+          "ForwardHopCount",
+          "ULONG"
+        ],
+        [
+          "ReplyHopCount",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 136,
+      "alignment": 4,
+      "offsets": {
+        "MeshId": 0,
+        "ServiceId": 16,
+        "InstanceId": 32,
+        "SourceNodeId": 48,
+        "DestinationNodeId": 64,
+        "ReplyServiceId": 80,
+        "ReplyInstanceId": 96,
+        "Flags": 112,
+        "MaximumPayloadBytes": 116,
+        "ReplyMaximumPayloadBytes": 120,
+        "ForwardHopCount": 124,
+        "ReplyHopCount": 128,
+        "Reserved": 132
+      }
+    },
+    "_LMQ_ROUTE_WIRE": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Magic",
+          "ULONG"
+        ],
+        [
+          "Version",
+          "ULONG"
+        ],
+        [
+          "Size",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ],
+        [
+          "Info",
+          "LMQ_ROUTE_INFO"
+        ]
+      ],
+      "size": 152,
+      "alignment": 4,
+      "offsets": {
+        "Magic": 0,
+        "Version": 4,
+        "Size": 8,
+        "Reserved": 12,
+        "Info": 16
+      }
+    },
+    "_LMQ_ROUTING_ENVELOPE": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Magic",
+          "ULONG"
+        ],
+        [
+          "Version",
+          "ULONG"
+        ],
+        [
+          "Size",
+          "ULONG"
+        ],
+        [
+          "Flags",
+          "ULONG"
+        ],
+        [
+          "MessageId",
+          "GUID"
+        ],
+        [
+          "CorrelationId",
+          "GUID"
+        ]
+      ],
+      "size": 48,
+      "alignment": 4,
+      "offsets": {
+        "Magic": 0,
+        "Version": 4,
+        "Size": 8,
+        "Flags": 12,
+        "MessageId": 16,
+        "CorrelationId": 32
+      }
+    },
+    "_OPAQUE_LMQ_CHANNEL": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_SENDQUEUE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_TRANSPORT": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_MESSAGE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_MESSAGEBARRIER": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_LMQ_MESSAGEFRAMEENUMHINT": {
+      "kind": "struct",
+      "fields": [
+        [
+          "__",
+          "[BYTE; 32usize]"
+        ]
+      ],
+      "size": 32,
+      "alignment": 1,
+      "offsets": {
+        "__": 0
+      }
+    },
+    "_LMQ_CHANNELFORWARDINGSTATISTICS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "ReceivedBuffers",
+          "UINT64"
+        ],
+        [
+          "ReceivedBytes",
+          "UINT64"
+        ],
+        [
+          "SubmittedBuffers",
+          "UINT64"
+        ],
+        [
+          "SubmittedBytes",
+          "UINT64"
+        ],
+        [
+          "IngressTransports",
+          "ULONG"
+        ],
+        [
+          "EgressTransports",
+          "ULONG"
+        ]
+      ],
+      "size": 40,
+      "alignment": 8,
+      "offsets": {
+        "ReceivedBuffers": 0,
+        "ReceivedBytes": 8,
+        "SubmittedBuffers": 16,
+        "SubmittedBytes": 24,
+        "IngressTransports": 32,
+        "EgressTransports": 36
+      }
+    },
+    "_LMQ_CHANNELSTATISTICS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "MessagesDroppedNotFittingBuffer",
+          "UINT64"
+        ],
+        [
+          "BuffersDiscardedMalformed",
+          "UINT64"
+        ],
+        [
+          "MessagesDiscardedTooLarge",
+          "UINT64"
+        ],
+        [
+          "Reserved",
+          "UINT64"
+        ]
+      ],
+      "size": 32,
+      "alignment": 8,
+      "offsets": {
+        "MessagesDroppedNotFittingBuffer": 0,
+        "BuffersDiscardedMalformed": 8,
+        "MessagesDiscardedTooLarge": 16,
+        "Reserved": 24
+      }
+    },
+    "_LMQ_CHANNELFAILURESTATUS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "SendFailure",
+          "HRESULT"
+        ],
+        [
+          "ReceiveFailure",
+          "HRESULT"
+        ],
+        [
+          "FailedSendingTransports",
+          "ULONG"
+        ],
+        [
+          "FailedReceivingTransports",
+          "ULONG"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "SendFailure": 0,
+        "ReceiveFailure": 4,
+        "FailedSendingTransports": 8,
+        "FailedReceivingTransports": 12
+      }
+    },
+    "_LMQ_TRANSPORTBUFFER": {
+      "kind": "struct",
+      "fields": [
+        [
+          "BufferSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "Buffer",
+          "PBYTE"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "BufferSizeBytes": 0,
+        "Buffer": 8
+      }
+    },
+    "_LMQ_TRANSPORTBUFFERLIMITS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "MaxBufferSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "MaxPendingSendBuffers",
+          "LONG"
+        ],
+        [
+          "MaxPendingReceiveBuffers",
+          "LONG"
+        ],
+        [
+          "MaxInlineDataSize",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 24,
+      "alignment": 8,
+      "offsets": {
+        "MaxBufferSizeBytes": 0,
+        "MaxPendingSendBuffers": 8,
+        "MaxPendingReceiveBuffers": 12,
+        "MaxInlineDataSize": 16,
+        "Reserved": 20
+      }
+    },
+    "_LMQ_LOCATOR_SERVICE_INFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "ServiceId",
+          "GUID"
+        ],
+        [
+          "InstanceId",
+          "GUID"
+        ],
+        [
+          "HostingNodeId",
+          "GUID"
+        ],
+        [
+          "PublisherNodeId",
+          "GUID"
+        ],
+        [
+          "RegistrationId",
+          "GUID"
+        ],
+        [
+          "State",
+          "ULONG"
+        ],
+        [
+          "Load",
+          "ULONG"
+        ],
+        [
+          "MaximumPayloadBytes",
+          "ULONG"
+        ],
+        [
+          "PublisherFlags",
+          "ULONG"
+        ],
+        [
+          "ApplicationFlags",
+          "UINT64"
+        ],
+        [
+          "Revision",
+          "UINT64"
+        ],
+        [
+          "Endpoint",
+          "[WCHAR; 512usize]"
+        ]
+      ],
+      "size": 1136,
+      "alignment": 8,
+      "offsets": {
+        "ServiceId": 0,
+        "InstanceId": 16,
+        "HostingNodeId": 32,
+        "PublisherNodeId": 48,
+        "RegistrationId": 64,
+        "State": 80,
+        "Load": 84,
+        "MaximumPayloadBytes": 88,
+        "PublisherFlags": 92,
+        "ApplicationFlags": 96,
+        "Revision": 104,
+        "Endpoint": 112
+      }
+    },
+    "_LMQ_LOCATOR_NODE_INFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "NodeId",
+          "GUID"
+        ],
+        [
+          "IncarnationId",
+          "GUID"
+        ],
+        [
+          "Epoch",
+          "UINT64"
+        ],
+        [
+          "Revision",
+          "UINT64"
+        ],
+        [
+          "LastHeardAgeMs",
+          "UINT64"
+        ],
+        [
+          "ServiceCount",
+          "ULONG"
+        ],
+        [
+          "LinkCount",
+          "ULONG"
+        ]
+      ],
+      "size": 64,
+      "alignment": 8,
+      "offsets": {
+        "NodeId": 0,
+        "IncarnationId": 16,
+        "Epoch": 32,
+        "Revision": 40,
+        "LastHeardAgeMs": 48,
+        "ServiceCount": 56,
+        "LinkCount": 60
+      }
+    },
+    "_LMQ_LOCATOR_LINK_INFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "LinkId",
+          "GUID"
+        ],
+        [
+          "SourceNodeId",
+          "GUID"
+        ],
+        [
+          "DestinationNodeId",
+          "GUID"
+        ],
+        [
+          "Generation",
+          "UINT64"
+        ],
+        [
+          "Cost",
+          "ULONG"
+        ],
+        [
+          "Flags",
+          "ULONG"
+        ],
+        [
+          "MaximumPayloadBytes",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 72,
+      "alignment": 8,
+      "offsets": {
+        "LinkId": 0,
+        "SourceNodeId": 16,
+        "DestinationNodeId": 32,
+        "Generation": 48,
+        "Cost": 56,
+        "Flags": 60,
+        "MaximumPayloadBytes": 64,
+        "Reserved": 68
+      }
+    },
+    "_LMQ_LOCATOR_ROUTE_OPTIONS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Size",
+          "ULONG"
+        ],
+        [
+          "Flags",
+          "ULONG"
+        ],
+        [
+          "MinimumPayloadBytes",
+          "ULONG"
+        ],
+        [
+          "RequiredState",
+          "ULONG"
+        ],
+        [
+          "ReplyServiceId",
+          "GUID"
+        ],
+        [
+          "ReplyInstanceId",
+          "GUID"
+        ]
+      ],
+      "size": 48,
+      "alignment": 4,
+      "offsets": {
+        "Size": 0,
+        "Flags": 4,
+        "MinimumPayloadBytes": 8,
+        "RequiredState": 12,
+        "ReplyServiceId": 16,
+        "ReplyInstanceId": 32
+      }
+    },
+    "_LMQ_WIREHEADER": {
+      "kind": "union",
+      "fields": [
+        [
+          "SingleFrameMessageHeader",
+          "_LMQ_WIREHEADER__LMQ_WIREHEADER_SINGLEFRAMEMESSAGEHEADER"
+        ],
+        [
+          "MessageHeader",
+          "_LMQ_WIREHEADER__LMQ_WIREHEADER_MESSAGEHEADER"
+        ],
+        [
+          "DataFrame",
+          "_LMQ_WIREHEADER__LMQ_WIREHEADER_DATAFRAME"
+        ],
+        [
+          "ControlMessage",
+          "_LMQ_WIREHEADER__LMQ_WIREHEADER_CONTROLMESSAGE"
+        ],
+        [
+          "Raw",
+          "BYTE"
+        ]
+      ],
+      "size": 1,
+      "alignment": 1,
+      "offsets": {
+        "SingleFrameMessageHeader": 0,
+        "MessageHeader": 0,
+        "DataFrame": 0,
+        "ControlMessage": 0,
+        "Raw": 0
+      }
+    },
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_SINGLEFRAMEMESSAGEHEADER": {
+      "kind": "struct",
+      "fields": [
+        [
+          "_bitfield_align_1",
+          "[u8; 0]"
+        ],
+        [
+          "_bitfield_1",
+          "__BindgenBitfieldUnit<[u8; 1usize]>"
+        ]
+      ],
+      "size": 1,
+      "alignment": 1,
+      "offsets": {
+        "_bitfield_align_1": 0,
+        "_bitfield_1": 0
+      }
+    },
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_MESSAGEHEADER": {
+      "kind": "struct",
+      "fields": [
+        [
+          "_bitfield_align_1",
+          "[u8; 0]"
+        ],
+        [
+          "_bitfield_1",
+          "__BindgenBitfieldUnit<[u8; 1usize]>"
+        ]
+      ],
+      "size": 1,
+      "alignment": 1,
+      "offsets": {
+        "_bitfield_align_1": 0,
+        "_bitfield_1": 0
+      }
+    },
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_DATAFRAME": {
+      "kind": "struct",
+      "fields": [
+        [
+          "_bitfield_align_1",
+          "[u8; 0]"
+        ],
+        [
+          "_bitfield_1",
+          "__BindgenBitfieldUnit<[u8; 1usize]>"
+        ]
+      ],
+      "size": 1,
+      "alignment": 1,
+      "offsets": {
+        "_bitfield_align_1": 0,
+        "_bitfield_1": 0
+      }
+    },
+    "_LMQ_WIREHEADER__LMQ_WIREHEADER_CONTROLMESSAGE": {
+      "kind": "struct",
+      "fields": [
+        [
+          "_bitfield_align_1",
+          "[u8; 0]"
+        ],
+        [
+          "_bitfield_1",
+          "__BindgenBitfieldUnit<[u8; 1usize]>"
+        ]
+      ],
+      "size": 1,
+      "alignment": 1,
+      "offsets": {
+        "_bitfield_align_1": 0,
+        "_bitfield_1": 0
+      }
+    },
+    "_OPAQUE_LMQ_SEGMENTEDCACHE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_LMQ_SEGMENTEDCACHEMETRICS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "MetricsSize",
+          "DWORD"
+        ],
+        [
+          "CacheType",
+          "WORD"
+        ],
+        [
+          "CacheFlags",
+          "WORD"
+        ],
+        [
+          "InternalBufferCapacityBytes",
+          "SIZE_T"
+        ],
+        [
+          "MinimumSizeForCompression",
+          "SIZE_T"
+        ],
+        [
+          "AvgCompressedSizeFactor",
+          "FLOAT"
+        ],
+        [
+          "MaxCacheDataSizeGB",
+          "FLOAT"
+        ],
+        [
+          "EntryCount",
+          "LONG64"
+        ],
+        [
+          "AllocatedBytes",
+          "LONG64"
+        ],
+        [
+          "CacheHits",
+          "LONG64"
+        ],
+        [
+          "CacheMisses",
+          "LONG64"
+        ],
+        [
+          "MaxCacheEntries",
+          "LONG64"
+        ],
+        [
+          "CacheExtentCount",
+          "DWORD"
+        ],
+        [
+          "CacheSegmentCount",
+          "DWORD"
+        ],
+        [
+          "PerSegmentEntryCount",
+          "[LONG64; 1024usize]"
+        ]
+      ],
+      "size": 8272,
+      "alignment": 8,
+      "offsets": {
+        "MetricsSize": 0,
+        "CacheType": 4,
+        "CacheFlags": 6,
+        "InternalBufferCapacityBytes": 8,
+        "MinimumSizeForCompression": 16,
+        "AvgCompressedSizeFactor": 24,
+        "MaxCacheDataSizeGB": 28,
+        "EntryCount": 32,
+        "AllocatedBytes": 40,
+        "CacheHits": 48,
+        "CacheMisses": 56,
+        "MaxCacheEntries": 64,
+        "CacheExtentCount": 72,
+        "CacheSegmentCount": 76,
+        "PerSegmentEntryCount": 80
+      }
+    },
+    "_OPAQUE_LMQ_KVSTORE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_COMPRESSION_WORKSPACE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_COMPRESSED_DATA": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    }
+  },
+  "callbacks": {
+    "PLMQ_CACHECALLBACK": {
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Cookie",
+          "LMQ_CACHECOOKIE"
+        ],
+        [
+          "Key",
+          "LMQ_KEY"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "CacheContext",
+          "PVOID"
+        ],
+        [
+          "CacheMissContext",
+          "PVOID"
+        ],
+        [
+          "IsCacheEviction",
+          "BOOL"
+        ],
+        [
+          "CacheErrorOnFailure",
+          "PBOOL"
+        ],
+        [
+          "FailureEntryFlags",
+          "PWORD"
+        ],
+        [
+          "FailureTTLSec",
+          "PFLOAT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "PLMQ_MESSAGECALLBACK": {
+      "arguments": [
+        [
+          "Reason",
+          "LQM_MESSAGECALLBACKREASON"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "UINT64"
+        ],
+        [
+          "Context",
+          "PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "PLMQ_MESSAGEBARRIERCALLBACK": {
+      "arguments": [
+        [
+          "Context",
+          "ULONG_PTR"
+        ]
+      ],
+      "result": "void"
+    },
+    "PLMQ_IPCDIRECTMESSAGECALLBACK": {
+      "arguments": [
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "UINT64"
+        ],
+        [
+          "Timestamp",
+          "ULONG64"
+        ],
+        [
+          "Context",
+          "PVOID"
+        ]
+      ],
+      "result": "void"
+    }
+  },
+  "functions": [
+    {
+      "name": "LmqBytesToCrc16",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Crc16",
+          "PUINT16"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqBytesToCrc32",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Crc32",
+          "PUINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqBytesToCrc64",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Crc64",
+          "PUINT64"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqBytesToHash64",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Hash",
+          "PUINT64"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqBytesToHash",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Hash",
+          "PLMQ_HASH"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAreEqualHashes",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Hash1",
+          "PCLMQ_HASH"
+        ],
+        [
+          "Hash2",
+          "PCLMQ_HASH"
+        ]
+      ],
+      "result": "BOOL"
+    },
+    {
+      "name": "LmqComputeHMAC",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Buffer",
+          "PCVOID"
+        ],
+        [
+          "LengthBytes",
+          "SIZE_T"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "IsProtectedKey",
+          "BOOL"
+        ],
+        [
+          "HMAC",
+          "PLMQ_HMAC"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqVerifyHMAC",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Buffer",
+          "PCVOID"
+        ],
+        [
+          "LengthBytes",
+          "SIZE_T"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "IsProtectedKey",
+          "BOOL"
+        ],
+        [
+          "HMAC",
+          "PCLMQ_HMAC"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqInitHMACEx",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "IsProtectedKey",
+          "BOOL"
+        ],
+        [
+          "Context",
+          "PLMQ_HMAC_CONTEXT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqComputeHMACEx",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Buffer",
+          "PCVOID"
+        ],
+        [
+          "LengthBytes",
+          "SIZE_T"
+        ],
+        [
+          "Context",
+          "PCLMQ_HMAC_CONTEXT"
+        ],
+        [
+          "HMAC",
+          "PLMQ_HMAC"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqVerifyHMACEx",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Buffer",
+          "PCVOID"
+        ],
+        [
+          "LengthBytes",
+          "SIZE_T"
+        ],
+        [
+          "Context",
+          "PCLMQ_HMAC_CONTEXT"
+        ],
+        [
+          "HMAC",
+          "PCLMQ_HMAC"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDestroyHMACEx",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Context",
+          "PLMQ_HMAC_CONTEXT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAreEqualHMACs",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "HMAC1",
+          "PCLMQ_HMAC"
+        ],
+        [
+          "HMAC2",
+          "PCLMQ_HMAC"
+        ]
+      ],
+      "result": "BOOL"
+    },
+    {
+      "name": "LmqStringToKeyA",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "String",
+          "PCSTR"
+        ],
+        [
+          "MaxLength",
+          "SIZE_T"
+        ],
+        [
+          "Key",
+          "PLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqStringToKeyW",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "String",
+          "PCWSTR"
+        ],
+        [
+          "MaxLength",
+          "SIZE_T"
+        ],
+        [
+          "Key",
+          "PLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqBytesToKey",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Key",
+          "PLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqMakeRfc4122Key",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Key",
+          "PLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqMakeEntropy",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Entropy",
+          "PLMQ_ENTROPY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqProtectKey",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "KeyToProtectInPlace",
+          "PLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqUnprotectKey",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "ProtectedKey",
+          "PCLMQ_KEY"
+        ],
+        [
+          "UnprotectedDestinationKey",
+          "PLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqEraseKey",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Key",
+          "PLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGuidToStringA",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Guid",
+          "*const GUID"
+        ],
+        [
+          "Out",
+          "PCHAR"
+        ]
+      ],
+      "result": "void"
+    },
+    {
+      "name": "LmqGuidToStringW",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Guid",
+          "*const GUID"
+        ],
+        [
+          "Out",
+          "PWCHAR"
+        ]
+      ],
+      "result": "void"
+    },
+    {
+      "name": "LmqGuidToBracedStringA",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Guid",
+          "*const GUID"
+        ],
+        [
+          "Out",
+          "PCHAR"
+        ]
+      ],
+      "result": "void"
+    },
+    {
+      "name": "LmqGuidToBracedStringW",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Guid",
+          "*const GUID"
+        ],
+        [
+          "Out",
+          "PWCHAR"
+        ]
+      ],
+      "result": "void"
+    },
+    {
+      "name": "LmqAreEqualStringGuidsA",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Guid1",
+          "*const CHAR"
+        ],
+        [
+          "Guid2",
+          "*const CHAR"
+        ]
+      ],
+      "result": "BOOL"
+    },
+    {
+      "name": "LmqAreEqualStringGuidsW",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Guid1",
+          "*const WCHAR"
+        ],
+        [
+          "Guid2",
+          "*const WCHAR"
+        ]
+      ],
+      "result": "BOOL"
+    },
+    {
+      "name": "LmqBytesToHexStringA",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Out",
+          "PCHAR"
+        ]
+      ],
+      "result": "void"
+    },
+    {
+      "name": "LmqBytesToHexStringW",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Out",
+          "PWCHAR"
+        ]
+      ],
+      "result": "void"
+    },
+    {
+      "name": "LmqBytesToBase64",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Encoded",
+          "PVOID"
+        ],
+        [
+          "EncodedSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqBase64ToBytes",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Encoded",
+          "PCVOID"
+        ],
+        [
+          "EncodedSize",
+          "SIZE_T"
+        ],
+        [
+          "Bytes",
+          "PVOID"
+        ],
+        [
+          "Count",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateCache",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Parameters",
+          "PCLMQ_CACHEPARAMETERS"
+        ],
+        [
+          "Cache",
+          "PLMQ_CACHE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqClearCache",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "RemoveExtents",
+          "BOOL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDestroyCache",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "PLMQ_CACHE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetCacheMetrics",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Metrics",
+          "PLMQ_CACHEMETRICS"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAddCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ],
+        [
+          "EntryFlags",
+          "WORD"
+        ],
+        [
+          "TTLSec",
+          "FLOAT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAddCacheEntryFromCallback",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Cookie",
+          "LMQ_CACHECOOKIE"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ],
+        [
+          "EntryFlags",
+          "WORD"
+        ],
+        [
+          "TTLSec",
+          "FLOAT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRemoveCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLookupCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "DataSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRetrieveCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "PSIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ],
+        [
+          "CacheMissContext",
+          "PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRetrieveCacheEntryFromCallback",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Cookie",
+          "LMQ_CACHECOOKIE"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAdvCacheMemAlloc",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "DataPointerAddress",
+          "*mut PVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAdvCacheMemFree",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "DataPointerAddress",
+          "*mut PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAdvAddCacheExtent",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "NewExtentSizeEntries",
+          "ULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateSegmentedCache",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Parameters",
+          "PCLMQ_CACHEPARAMETERS"
+        ],
+        [
+          "KeyType",
+          "LMQ_SEGMENTEDCACHE_KEYTYPE"
+        ],
+        [
+          "KeyWordOffset",
+          "BYTE"
+        ],
+        [
+          "Segments",
+          "WORD"
+        ],
+        [
+          "Cache",
+          "PLMQ_SEGMENTEDCACHE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqClearSegmentedCache",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "RemoveExtents",
+          "BOOL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDestroySegmentedCache",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "PLMQ_SEGMENTEDCACHE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetSegmentedCacheMetrics",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "Metrics",
+          "PLMQ_SEGMENTEDCACHEMETRICS"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAddSegmentedCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ],
+        [
+          "EntryFlags",
+          "WORD"
+        ],
+        [
+          "TTLSec",
+          "FLOAT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAddSegmentedCacheEntryFromCallback",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Cookie",
+          "LMQ_CACHECOOKIE"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ],
+        [
+          "EntryFlags",
+          "WORD"
+        ],
+        [
+          "TTLSec",
+          "FLOAT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRemoveSegmentedCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLookupSegmentedCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "DataSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRetrieveSegmentedCacheEntry",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "PSIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ],
+        [
+          "CacheMissContext",
+          "PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRetrieveSegmentedCacheEntryFromCallback",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_CACHE"
+        ],
+        [
+          "Cookie",
+          "LMQ_CACHECOOKIE"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "AdditionalEntropy",
+          "PCLMQ_ENTROPY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAdvSegmentedCacheMemAlloc",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "DataPointerAddress",
+          "*mut PVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAdvSegmentedCacheMemFree",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "DataPointerAddress",
+          "*mut PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAdvSegmentedCacheAddExtent",
+      "feature": "cache",
+      "dll": "api-lwmq-cache-1-0",
+      "arguments": [
+        [
+          "Cache",
+          "LMQ_SEGMENTEDCACHE"
+        ],
+        [
+          "NewExtentSizeEntries",
+          "ULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqOpenKvStore",
+      "feature": "storage",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "Pathname",
+          "PCWSTR"
+        ],
+        [
+          "CreationFlags",
+          "UINT32"
+        ],
+        [
+          "MaximumSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "ReadOnly",
+          "BOOL"
+        ],
+        [
+          "KvStore",
+          "PLMQ_KVSTORE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAddKvStoreEntry",
+      "feature": "storage",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "KvStore",
+          "LMQ_KVSTORE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "SIZE_T"
+        ],
+        [
+          "CompressionType",
+          "LMQ_COMPRESSIONTYPE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLookupKvStoreEntry",
+      "feature": "storage",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "KvStore",
+          "LMQ_KVSTORE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "DataSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRetrieveKvStoreEntry",
+      "feature": "storage",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "KvStore",
+          "LMQ_KVSTORE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDeleteKvStoreEntry",
+      "feature": "storage",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "KvStore",
+          "LMQ_KVSTORE"
+        ],
+        [
+          "Key",
+          "PCLMQ_KEY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCloseKvStore",
+      "feature": "storage",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "KvStore",
+          "PLMQ_KVSTORE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAllocateCompressionWorkspace",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "CompressionType",
+          "LMQ_COMPRESSIONTYPE"
+        ],
+        [
+          "CompressionWorkspace",
+          "PLMQ_COMPRESSIONWORKSPACE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqFreeCompressionWorkspace",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "CompressionWorkspace",
+          "PLMQ_COMPRESSIONWORKSPACE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCompressBuffer",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "CompressedBuffer",
+          "PVOID"
+        ],
+        [
+          "CompressedBufferSize",
+          "SIZE_T"
+        ],
+        [
+          "CompressionType",
+          "LMQ_COMPRESSIONTYPE"
+        ],
+        [
+          "FinalCompressedSize",
+          "PSIZE_T"
+        ],
+        [
+          "CompressionWorkspace",
+          "LMQ_COMPRESSIONWORKSPACE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDecompressBuffer",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "CompressedBuffer",
+          "PCVOID"
+        ],
+        [
+          "CompressedBufferSize",
+          "SIZE_T"
+        ],
+        [
+          "Bytes",
+          "PVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "CompressionType",
+          "LMQ_COMPRESSIONTYPE"
+        ],
+        [
+          "FinalDecompressedSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCompressData",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "CompressionType",
+          "LMQ_COMPRESSIONTYPE"
+        ],
+        [
+          "CompressedData",
+          "PLMQ_COMPRESSEDDATA"
+        ],
+        [
+          "CompressedDataSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDecompressData",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "CompressedData",
+          "LMQ_COMPRESSEDDATA"
+        ],
+        [
+          "Bytes",
+          "PVOID"
+        ],
+        [
+          "Count",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetCompressedDataSize",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "CompressedData",
+          "LMQ_COMPRESSEDDATA"
+        ],
+        [
+          "CompressedBlobSize",
+          "PSIZE_T"
+        ],
+        [
+          "UncompressedDataSize",
+          "PSIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqFreeCompressedData",
+      "feature": "compression",
+      "dll": "api-lwmq-storage-1-0",
+      "arguments": [
+        [
+          "CompressedData",
+          "PLMQ_COMPRESSEDDATA"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCleanupFiles",
+      "feature": "files",
+      "dll": "api-lwmq-files-1-0",
+      "arguments": [
+        [
+          "Path",
+          "PCWSTR"
+        ],
+        [
+          "FileSpecList",
+          "PCWSTR"
+        ],
+        [
+          "MinimumAge",
+          "UINT64"
+        ],
+        [
+          "Flags",
+          "DWORD"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "Stats",
+          "PLMQ_CLEANUPFILES_STATS"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetFileSizeBytes",
+      "feature": "files",
+      "dll": "api-lwmq-files-1-0",
+      "arguments": [
+        [
+          "FileName",
+          "PCWSTR"
+        ],
+        [
+          "FileSizeBytes",
+          "PULONGLONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqHashFile",
+      "feature": "files",
+      "dll": "api-lwmq-files-1-0",
+      "arguments": [
+        [
+          "FileName",
+          "PCWSTR"
+        ],
+        [
+          "Provider",
+          "HCRYPTPROV"
+        ],
+        [
+          "AlgID",
+          "ALG_ID"
+        ],
+        [
+          "Hash",
+          "PBYTE"
+        ],
+        [
+          "HashLength",
+          "PUINT32"
+        ],
+        [
+          "FileSizeBytes",
+          "*mut ULONGLONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqTimeElapsed",
+      "feature": "time",
+      "dll": "api-lwmq-time-1-0",
+      "arguments": [
+        [
+          "Then",
+          "*const FILETIME"
+        ],
+        [
+          "Now",
+          "*const FILETIME"
+        ]
+      ],
+      "result": "UINT64"
+    },
+    {
+      "name": "LmqTimeElapsedNs",
+      "feature": "time",
+      "dll": "api-lwmq-time-1-0",
+      "arguments": [
+        [
+          "Then",
+          "UINT64"
+        ],
+        [
+          "Now",
+          "UINT64"
+        ]
+      ],
+      "result": "UINT64"
+    },
+    {
+      "name": "LmqTimeElapsedNsSince",
+      "feature": "time",
+      "dll": "api-lwmq-time-1-0",
+      "arguments": [
+        [
+          "Then",
+          "UINT64"
+        ]
+      ],
+      "result": "UINT64"
+    },
+    {
+      "name": "LmqGetTickCountNs",
+      "feature": "time",
+      "dll": "api-lwmq-time-1-0",
+      "arguments": [],
+      "result": "UINT64"
+    },
+    {
+      "name": "LmqInitialize",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "VersionRequested",
+          "WORD"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqTerminate",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateChannel",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "ChannelType",
+          "LMQ_CHANNELTYPE"
+        ],
+        [
+          "Channel",
+          "PLMQ_CHANNEL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqOpenChannel",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "ChannelRole",
+          "LMQ_CHANNELROLE"
+        ],
+        [
+          "ReceiveQueueType",
+          "LMQ_RECEIVEQUEUETYPE"
+        ],
+        [
+          "ReceiveQueueCapacity",
+          "LONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqChannelControl",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "ControlCode",
+          "LMQ_CHANNELCONTROLCODE"
+        ],
+        [
+          "InputBuffer",
+          "PVOID"
+        ],
+        [
+          "InputBufferLengthBytes",
+          "ULONG"
+        ],
+        [
+          "OutputBuffer",
+          "PVOID"
+        ],
+        [
+          "OutputBufferLengthBytes",
+          "ULONG"
+        ],
+        [
+          "BytesReturned",
+          "PULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqFlushChannel",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCloseChannel",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "LingerTimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDestroyChannel",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "PLMQ_CHANNEL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAddSendQueue",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "SendQueueType",
+          "LMQ_SENDQUEUETYPE"
+        ],
+        [
+          "QueuePriority",
+          "LMQ_SENDQUEUEPRIORITY"
+        ],
+        [
+          "Capacity",
+          "LONG"
+        ],
+        [
+          "SendQueue",
+          "PLMQ_SENDQUEUE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqQueryTransportBufferLimits",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "TransportDescriptor",
+          "PCWSTR"
+        ],
+        [
+          "BufferLimits",
+          "PLMQ_TRANSPORTBUFFERLIMITS"
+        ],
+        [
+          "BufferLimitsSizeBytes",
+          "ULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAddTransport",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "TransportDescriptor",
+          "PCWSTR"
+        ],
+        [
+          "BufferSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "MaxPendingSendBuffers",
+          "LONG"
+        ],
+        [
+          "MaxPendingReceiveBuffers",
+          "LONG"
+        ],
+        [
+          "CreationFlags",
+          "UINT32"
+        ],
+        [
+          "Transport",
+          "PLMQ_TRANSPORT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqSetTransportRole",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Transport",
+          "LMQ_TRANSPORT"
+        ],
+        [
+          "TransportRole",
+          "LMQ_CHANNELROLE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqTransportControl",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Transport",
+          "LMQ_TRANSPORT"
+        ],
+        [
+          "ControlCode",
+          "ULONG"
+        ],
+        [
+          "InputBuffer",
+          "PVOID"
+        ],
+        [
+          "InputBufferLengthBytes",
+          "ULONG"
+        ],
+        [
+          "OutputBuffer",
+          "PVOID"
+        ],
+        [
+          "OutputBufferLengthBytes",
+          "ULONG"
+        ],
+        [
+          "BytesReturned",
+          "PULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelGetBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Transport",
+          "LMQ_TRANSPORT"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelSendBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Transport",
+          "LMQ_TRANSPORT"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ],
+        [
+          "EraseBufferAfterSending",
+          "BOOL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelReceiveBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Transport",
+          "LMQ_TRANSPORT"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelDisposeBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Transport",
+          "LMQ_TRANSPORT"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ],
+        [
+          "EraseBufferBeforeDisposing",
+          "BOOL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "FrameCountHint",
+          "USHORT"
+        ],
+        [
+          "Message",
+          "PLMQ_MESSAGE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateMessageRef",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "MessageRef",
+          "PLMQ_MESSAGE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAppendFrame",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "UINT64"
+        ],
+        [
+          "Timestamp",
+          "ULONG64"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAppendStaticFrame",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "UINT64"
+        ],
+        [
+          "Timestamp",
+          "ULONG64"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqAppendExternalFrame",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Data",
+          "PVOID"
+        ],
+        [
+          "DataSize",
+          "UINT64"
+        ],
+        [
+          "Timestamp",
+          "ULONG64"
+        ],
+        [
+          "Callback",
+          "PLMQ_MESSAGECALLBACK"
+        ],
+        [
+          "Context",
+          "PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetFrameCount",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "FrameCount",
+          "PUSHORT"
+        ],
+        [
+          "PayloadSizeBytes",
+          "PUINT64"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetFrameData",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "FrameIndex",
+          "USHORT"
+        ],
+        [
+          "Data",
+          "*mut PCVOID"
+        ],
+        [
+          "DataSize",
+          "PUINT64"
+        ],
+        [
+          "Timestamp",
+          "PULONG64"
+        ],
+        [
+          "EnumHint",
+          "PLMQ_MESSAGEFRAMEENUMHINT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqInitFrameEnumHint",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "EnumHint",
+          "PLMQ_MESSAGEFRAMEENUMHINT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqQueryMaxInlineFrameSize",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "MaxInlineFrameSize",
+          "PUSHORT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateMessageBarrier",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "MessageBarrierType",
+          "LMQ_MESSAGEBARRIERTYPE"
+        ],
+        [
+          "SignalHandle",
+          "HANDLE"
+        ],
+        [
+          "WaitHandle",
+          "HANDLE"
+        ],
+        [
+          "WaitTimeoutMs",
+          "UINT32"
+        ],
+        [
+          "MessageBarrier",
+          "PLMQ_MESSAGEBARRIER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateCallbackMessageBarrier",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Callback",
+          "PLMQ_MESSAGEBARRIERCALLBACK"
+        ],
+        [
+          "Context",
+          "ULONG_PTR"
+        ],
+        [
+          "MessageBarrier",
+          "PLMQ_MESSAGEBARRIER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateApcMessageBarrier",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "ThreadHandle",
+          "HANDLE"
+        ],
+        [
+          "Callback",
+          "PLMQ_MESSAGEBARRIERCALLBACK"
+        ],
+        [
+          "Context",
+          "ULONG_PTR"
+        ],
+        [
+          "Flags",
+          "QUEUE_USER_APC_FLAGS"
+        ],
+        [
+          "MessageBarrier",
+          "PLMQ_MESSAGEBARRIER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateUserWorkItemMessageBarrier",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Callback",
+          "PLMQ_MESSAGEBARRIERCALLBACK"
+        ],
+        [
+          "Context",
+          "ULONG_PTR"
+        ],
+        [
+          "Flags",
+          "ULONG"
+        ],
+        [
+          "MessageBarrier",
+          "PLMQ_MESSAGEBARRIER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqPostMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "SendQueue",
+          "LMQ_SENDQUEUE"
+        ],
+        [
+          "Message",
+          "PLMQ_MESSAGE"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqPostMessageWithTag",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "SendQueue",
+          "LMQ_SENDQUEUE"
+        ],
+        [
+          "Message",
+          "PLMQ_MESSAGE"
+        ],
+        [
+          "Tag",
+          "LONG_PTR"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDestroyUnpostedMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "PLMQ_MESSAGE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqReceiveMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "FrameCount",
+          "PUSHORT"
+        ],
+        [
+          "PayloadSizeBytes",
+          "PUINT64"
+        ],
+        [
+          "Message",
+          "PLMQ_MESSAGE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDisposeReceivedMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "PLMQ_MESSAGE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqPostMessageBarrier",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "SendQueue",
+          "LMQ_SENDQUEUE"
+        ],
+        [
+          "MessageBarrier",
+          "PLMQ_MESSAGEBARRIER"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqPostMessageBarrierWithTag",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "SendQueue",
+          "LMQ_SENDQUEUE"
+        ],
+        [
+          "MessageBarrier",
+          "PLMQ_MESSAGEBARRIER"
+        ],
+        [
+          "Tag",
+          "LONG_PTR"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqDestroyUnpostedMessageBarrier",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "MessageBarrier",
+          "PLMQ_MESSAGEBARRIER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqWriteIpcDirectMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "SendQueue",
+          "LMQ_SENDQUEUE"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSize",
+          "UINT64"
+        ],
+        [
+          "Timestamp",
+          "ULONG64"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqReadIpcDirectMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Callback",
+          "PLMQ_IPCDIRECTMESSAGECALLBACK"
+        ],
+        [
+          "Context",
+          "PVOID"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorConnect",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Endpoint",
+          "PCWSTR"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "Locator",
+          "*mut LMQ_LOCATOR"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorConnectEx",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Endpoint",
+          "PCWSTR"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "ExpectedServerSid",
+          "PSID"
+        ],
+        [
+          "Locator",
+          "*mut LMQ_LOCATOR"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorConnectNamespace",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Endpoint",
+          "PCWSTR"
+        ],
+        [
+          "NamespaceId",
+          "PCGUID"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "ExpectedServerSid",
+          "PSID"
+        ],
+        [
+          "Locator",
+          "*mut LMQ_LOCATOR"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorClose",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "*mut LMQ_LOCATOR"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorGetNodeInfo",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "NodeInfo",
+          "PLMQ_LOCATOR_NODE_INFO"
+        ],
+        [
+          "NamespaceId",
+          "*mut GUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorRegisterService",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "Service",
+          "PCLMQ_LOCATOR_SERVICE_INFO"
+        ],
+        [
+          "RegistrationId",
+          "*mut GUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorUpdateService",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "RegistrationId",
+          "PCGUID"
+        ],
+        [
+          "Service",
+          "PCLMQ_LOCATOR_SERVICE_INFO"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorUnregisterService",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "RegistrationId",
+          "PCGUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorQueryServices",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "ServiceId",
+          "PCGUID"
+        ],
+        [
+          "RequiredState",
+          "ULONG"
+        ],
+        [
+          "Query",
+          "*mut LMQ_LOCATOR_QUERY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorGetQueryCount",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Query",
+          "LMQ_LOCATOR_QUERY"
+        ],
+        [
+          "Count",
+          "*mut ULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorGetQueryService",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Query",
+          "LMQ_LOCATOR_QUERY"
+        ],
+        [
+          "Index",
+          "ULONG"
+        ],
+        [
+          "Service",
+          "PLMQ_LOCATOR_SERVICE_INFO"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorCloseQuery",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Query",
+          "*mut LMQ_LOCATOR_QUERY"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorResolveRoute",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "ServiceId",
+          "PCGUID"
+        ],
+        [
+          "InstanceId",
+          "PCGUID"
+        ],
+        [
+          "Options",
+          "PCLMQ_LOCATOR_ROUTE_OPTIONS"
+        ],
+        [
+          "Route",
+          "*mut LMQ_ROUTE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteGetInfo",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Route",
+          "LMQ_ROUTE"
+        ],
+        [
+          "Info",
+          "PLMQ_ROUTE_INFO"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteGetHop",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Route",
+          "LMQ_ROUTE"
+        ],
+        [
+          "ReplyPath",
+          "BOOL"
+        ],
+        [
+          "Index",
+          "ULONG"
+        ],
+        [
+          "Hop",
+          "PLMQ_ROUTE_HOP"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteFormatMoniker",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Route",
+          "LMQ_ROUTE"
+        ],
+        [
+          "Buffer",
+          "PWSTR"
+        ],
+        [
+          "BufferCch",
+          "SIZE_T"
+        ],
+        [
+          "RequiredCch",
+          "*mut SIZE_T"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteParseMoniker",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Moniker",
+          "PCWSTR"
+        ],
+        [
+          "Route",
+          "*mut LMQ_ROUTE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteClose",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Route",
+          "*mut LMQ_ROUTE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteGetNextHop",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Route",
+          "LMQ_ROUTE"
+        ],
+        [
+          "NodeId",
+          "PCGUID"
+        ],
+        [
+          "ReplyPath",
+          "BOOL"
+        ],
+        [
+          "Hop",
+          "PLMQ_ROUTE_HOP"
+        ],
+        [
+          "NextNodeId",
+          "*mut GUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteWriteEnvelope",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Route",
+          "LMQ_ROUTE"
+        ],
+        [
+          "ReplyPath",
+          "BOOL"
+        ],
+        [
+          "MessageId",
+          "PCGUID"
+        ],
+        [
+          "CorrelationId",
+          "PCGUID"
+        ],
+        [
+          "Buffer",
+          "PVOID"
+        ],
+        [
+          "Capacity",
+          "ULONG"
+        ],
+        [
+          "RequiredBytes",
+          "*mut ULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRouteParseEnvelope",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Buffer",
+          "PCVOID"
+        ],
+        [
+          "BufferSize",
+          "ULONG"
+        ],
+        [
+          "Route",
+          "*mut LMQ_ROUTE"
+        ],
+        [
+          "ReplyPath",
+          "*mut BOOL"
+        ],
+        [
+          "MessageId",
+          "*mut GUID"
+        ],
+        [
+          "CorrelationId",
+          "*mut GUID"
+        ],
+        [
+          "PayloadOffset",
+          "*mut ULONG"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqCreateRoutedMessage",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Route",
+          "LMQ_ROUTE"
+        ],
+        [
+          "ReplyPath",
+          "BOOL"
+        ],
+        [
+          "CorrelationId",
+          "PCGUID"
+        ],
+        [
+          "FrameCountHint",
+          "USHORT"
+        ],
+        [
+          "Message",
+          "PLMQ_MESSAGE"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetMessageRoute",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Route",
+          "*mut LMQ_ROUTE"
+        ],
+        [
+          "ReplyPath",
+          "*mut BOOL"
+        ],
+        [
+          "MessageId",
+          "*mut GUID"
+        ],
+        [
+          "CorrelationId",
+          "*mut GUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorRegisterLink",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "Link",
+          "PCLMQ_LOCATOR_LINK_INFO"
+        ],
+        [
+          "RegistrationId",
+          "*mut GUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorUnregisterLink",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "RegistrationId",
+          "PCGUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorWaitForChange",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "PreviousGeneration",
+          "UINT64"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "Generation",
+          "*mut UINT64"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorGetGeneration",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "Generation",
+          "*mut UINT64"
+        ]
+      ],
+      "result": "HRESULT"
+    }
+  ],
+  "constants": [
+    {
+      "name": "E_UNSUPPORTEDCOMPRESSION",
+      "type": "u32",
+      "value": 3489661535
+    },
+    {
+      "name": "LMQ_CACHETYPE_IUNKNOWN_CACHE",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CACHETYPE_DATA_CACHE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_NONE",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_ENCRYPTED",
+      "type": "u32",
+      "value": 16
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_COMPRESSION_NONE",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_COMPRESSION_DEFLATE",
+      "type": "u32",
+      "value": 32
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_COMPRESSION_LZ4",
+      "type": "u32",
+      "value": 33
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_COMPRESSION_QAT_DEFLATE",
+      "type": "u32",
+      "value": 34
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_MAINTAIN_METRICS",
+      "type": "u32",
+      "value": 64
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_USE_TTL_EVICTION",
+      "type": "u32",
+      "value": 128
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS",
+      "type": "u32",
+      "value": 256
+    },
+    {
+      "name": "LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION",
+      "type": "u32",
+      "value": 512
+    },
+    {
+      "name": "LMQ_CACHEENTRY_FLAGS_NONE",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_CACHEENTRY_FLAGS_SLIDING_TTL",
+      "type": "u32",
+      "value": 32768
+    },
+    {
+      "name": "LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL",
+      "type": "u32",
+      "value": 16384
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_DELETE_READONLY_FILES",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_DELETE_SUBFOLDERS_LEFT_EMPTY",
+      "type": "u32",
+      "value": 8
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY",
+      "type": "u32",
+      "value": 16
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS",
+      "type": "u32",
+      "value": 32
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS",
+      "type": "u32",
+      "value": 64
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_IGNORE_FILE_DELETION_ERRORS",
+      "type": "u32",
+      "value": 256
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_IGNORE_FOLDER_ACCESS_ERRORS",
+      "type": "u32",
+      "value": 512
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING",
+      "type": "u32",
+      "value": 791
+    },
+    {
+      "name": "LMQ_CLEANUPFILES_DEFAULT",
+      "type": "u32",
+      "value": 779
+    },
+    {
+      "name": "LMQ_ROUTE_WIRE_MAGIC",
+      "type": "u32",
+      "value": 1383165260
+    },
+    {
+      "name": "LMQ_ROUTE_WIRE_VERSION",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ROUTING_ENVELOPE_MAGIC",
+      "type": "u32",
+      "value": 1164734796
+    },
+    {
+      "name": "LMQ_ROUTING_ENVELOPE_VERSION",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ROUTING_ENVELOPE_REPLY",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_TIMESTAMP_NONE",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_QUEUECAPACITY_NA",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_QUEUECAPACITY_UNBOUNDED",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_MESSAGEFRAMECOUNT_DEFAULT",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_SEND",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_RECEIVE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE",
+      "type": "u32",
+      "value": 3
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_LOCATOR_ENDPOINT_MAX_CCH",
+      "type": "u32",
+      "value": 54
+    },
+    {
+      "name": "LMQ_LOCATOR_SERVICE_ENDPOINT_MAX_CCH",
+      "type": "u32",
+      "value": 512
+    },
+    {
+      "name": "LMQ_LOCATOR_MAX_ROUTE_HOPS",
+      "type": "u32",
+      "value": 32
+    },
+    {
+      "name": "LMQ_LOCATOR_STATE_READY",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_LOCATOR_STATE_DRAINING",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_LOCATOR_STATE_STOPPED",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_LOCATOR_STATE_ALL",
+      "type": "u32",
+      "value": 4294967295
+    },
+    {
+      "name": "LMQ_LOCATOR_LINK_SEND",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_LOCATOR_LINK_RECEIVE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_LOCATOR_LINK_RELIABLE",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_LOCATOR_LINK_AUTHENTICATED",
+      "type": "u32",
+      "value": 8
+    },
+    {
+      "name": "LMQ_LOCATOR_ROUTE_REQUIRE_REPLY",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_LOCATOR_ROUTE_REQUIRE_RELIABLE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_LOCATOR_PUBLISHER_TRUSTED",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_SEGMENTEDCACHE_MAX_SEGMENTS",
+      "type": "u32",
+      "value": 1024
+    },
+    {
+      "name": "LMQ_KVSTORE_NORMAL",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_KVSTORE_USE_NTFS_STREAMS",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_KVSTORE_USE_NTFS_SPARSE_FILE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_KVSTORE_1MB_MAX_SIZE",
+      "type": "u32",
+      "value": 1048576
+    },
+    {
+      "name": "LMQ_KVSTORE_2MB_MAX_SIZE",
+      "type": "u32",
+      "value": 2097152
+    },
+    {
+      "name": "LMQ_KVSTORE_4MB_MAX_SIZE",
+      "type": "u32",
+      "value": 4194304
+    },
+    {
+      "name": "LMQ_KVSTORE_8MB_MAX_SIZE",
+      "type": "u32",
+      "value": 8388608
+    },
+    {
+      "name": "LMQ_KVSTORE_16MB_MAX_SIZE",
+      "type": "u32",
+      "value": 16777216
+    },
+    {
+      "name": "LMQ_KVSTORE_32MB_MAX_SIZE",
+      "type": "u32",
+      "value": 33554432
+    },
+    {
+      "name": "LMQ_KVSTORE_64MB_MAX_SIZE",
+      "type": "u32",
+      "value": 67108864
+    },
+    {
+      "name": "LMQ_KVSTORE_128MB_MAX_SIZE",
+      "type": "u32",
+      "value": 134217728
+    },
+    {
+      "name": "LMQ_KVSTORE_256MB_MAX_SIZE",
+      "type": "u32",
+      "value": 268435456
+    },
+    {
+      "name": "LMQ_KVSTORE_512MB_MAX_SIZE",
+      "type": "u32",
+      "value": 536870912
+    },
+    {
+      "name": "LMQ_KVSTORE_1GB_MAX_SIZE",
+      "type": "u32",
+      "value": 1073741824
+    },
+    {
+      "name": "LMQ_KVSTORE_2GB_MAX_SIZE",
+      "type": "u32",
+      "value": 2147483648
+    },
+    {
+      "name": "LMQ_KVSTORE_4GB_MAX_SIZE",
+      "type": "u64",
+      "value": 4294967296
+    },
+    {
+      "name": "LMQ_KVSTORE_8GB_MAX_SIZE",
+      "type": "u64",
+      "value": 8589934592
+    },
+    {
+      "name": "LMQ_KVSTORE_16GB_MAX_SIZE",
+      "type": "u64",
+      "value": 17179869184
+    },
+    {
+      "name": "LMQ_KVSTORE_32GB_MAX_SIZE",
+      "type": "u64",
+      "value": 34359738368
+    },
+    {
+      "name": "LMQ_KVSTORE_64GB_MAX_SIZE",
+      "type": "u64",
+      "value": 68719476736
+    },
+    {
+      "name": "LMQ_MAX_UNCOMPRESSED_DATA_SIZE",
+      "type": "u32",
+      "value": 2130706432
+    },
+    {
+      "name": "QUEUE_USER_APC_FLAGS_NONE",
+      "type": "_QUEUE_USER_APC_FLAGS",
+      "value": 0
+    },
+    {
+      "name": "QUEUE_USER_APC_FLAGS_SPECIAL_USER_APC",
+      "type": "_QUEUE_USER_APC_FLAGS",
+      "value": 1
+    },
+    {
+      "name": "QUEUE_USER_APC_CALLBACK_DATA_CONTEXT",
+      "type": "_QUEUE_USER_APC_FLAGS",
+      "value": 65536
+    },
+    {
+      "name": "LMQ_CACHE_USER_BUFFER",
+      "type": "LMQ_CACHE_ADVMEMORYDISPOSITION",
+      "value": 0
+    },
+    {
+      "name": "LMQ_CACHE_USER_BUFFER_FROM_CACHE_MEMORY",
+      "type": "LMQ_CACHE_ADVMEMORYDISPOSITION",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CACHE_TRANSFER_CACHE_MEMORY_OWNERSHIP",
+      "type": "LMQ_CACHE_ADVMEMORYDISPOSITION",
+      "value": 2
+    },
+    {
+      "name": "ACQUIRE_DATA",
+      "type": "_LQM_MESSAGECALLBACKREASON",
+      "value": 0
+    },
+    {
+      "name": "RELEASE_DATA",
+      "type": "_LQM_MESSAGECALLBACKREASON",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_ONE_TO_ONE",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_ONE_TO_MANY",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_MANY_TO_ONE",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 3
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_MANY_TO_MANY",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 4
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_RAW_ONE_TO_ONE",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 32769
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_RAW_ONE_TO_MANY",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 32770
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_RAW_MANY_TO_ONE",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 32771
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_RAW_MANY_TO_MANY",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 32772
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 524289
+    },
+    {
+      "name": "LMQ_CHANNELROLE_CLIENT",
+      "type": "_LMQ_CHANNELROLE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CHANNELROLE_SERVER",
+      "type": "_LMQ_CHANNELROLE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_NA",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 0
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_MONOPRODUCER_UNBOUNDED",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_MULTIPRODUCER_UNBOUNDED",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_MULTIPRODUCER_UNBOUNDED_TAGGED",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 3
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_MULTIPRODUCER_BOUNDED_DISCARD_OLDEST",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 4
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_MULTIPRODUCER_BOUNDED_DISCARD_NEWEST",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 5
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_MULTIPRODUCER_BOUNDED_TAGGED_DISCARD_OLDEST",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 6
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_MULTIPRODUCER_BOUNDED_TAGGED_DISCARD_NEWEST",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 7
+    },
+    {
+      "name": "LMQ_SENDQUEUETYPE_IPC_DIRECT",
+      "type": "_LMQ_SENDQUEUETYPE",
+      "value": 8
+    },
+    {
+      "name": "LMQ_SENDQUEUEPRIORITY_TIME_CRITICAL",
+      "type": "_LMQ_SENDQUEUEPRIORITY",
+      "value": 0
+    },
+    {
+      "name": "LMQ_SENDQUEUEPRIORITY_HIGHEST",
+      "type": "_LMQ_SENDQUEUEPRIORITY",
+      "value": 1
+    },
+    {
+      "name": "LMQ_SENDQUEUEPRIORITY_ABOVE_NORMAL",
+      "type": "_LMQ_SENDQUEUEPRIORITY",
+      "value": 2
+    },
+    {
+      "name": "LMQ_SENDQUEUEPRIORITY_NORMAL",
+      "type": "_LMQ_SENDQUEUEPRIORITY",
+      "value": 3
+    },
+    {
+      "name": "LMQ_SENDQUEUEPRIORITY_BELOW_NORMAL",
+      "type": "_LMQ_SENDQUEUEPRIORITY",
+      "value": 4
+    },
+    {
+      "name": "LMQ_SENDQUEUEPRIORITY_LOWEST",
+      "type": "_LMQ_SENDQUEUEPRIORITY",
+      "value": 5
+    },
+    {
+      "name": "LMQ_SENDQUEUEPRIORITY_IDLE",
+      "type": "_LMQ_SENDQUEUEPRIORITY",
+      "value": 6
+    },
+    {
+      "name": "LMQ_RECEIVEQUEUETYPE_NA",
+      "type": "_LMQ_RECEIVEQUEUETYPE",
+      "value": 0
+    },
+    {
+      "name": "LMQ_RECEIVEQUEUETYPE_MONOCONSUMER_UNBOUNDED",
+      "type": "_LMQ_RECEIVEQUEUETYPE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_RECEIVEQUEUETYPE_MULTICONSUMER_UNBOUNDED",
+      "type": "_LMQ_RECEIVEQUEUETYPE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_RECEIVEQUEUETYPE_MULTICONSUMER_BOUNDED_DISCARD_OLDEST",
+      "type": "_LMQ_RECEIVEQUEUETYPE",
+      "value": 3
+    },
+    {
+      "name": "LMQ_RECEIVEQUEUETYPE_MULTICONSUMER_BOUNDED_DISCARD_NEWEST",
+      "type": "_LMQ_RECEIVEQUEUETYPE",
+      "value": 4
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_SERVICETHREADIDEALPROCESSOR",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 0
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_SERVICETHREADGROUPAFFINITY",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_MAXRECEIVEMESSAGESIZE",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETSTATISTICS",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 3
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 4
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETFORWARDINGSTATISTICS",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 5
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_MAXRECEIVEFRAMECOUNT",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 6
+    },
+    {
+      "name": "LMQ_MESSAGEBARRIER_SIGNALBARRIER",
+      "type": "_LMQ_MESSAGEBARRIERTYPE",
+      "value": 0
+    },
+    {
+      "name": "LMQ_MESSAGEBARRIER_WAITBARRIER",
+      "type": "_LMQ_MESSAGEBARRIERTYPE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_MESSAGEBARRIER_SIGNALANDWAITBARRIER",
+      "type": "_LMQ_MESSAGEBARRIERTYPE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_SEGMENTTYPE_SINGLEFRAMEMESSAGE",
+      "type": "_bindgen_ty_4",
+      "value": 0
+    },
+    {
+      "name": "LMQ_SEGMENTTYPE_MESSAGEHEADER",
+      "type": "_bindgen_ty_4",
+      "value": 1
+    },
+    {
+      "name": "LMQ_SEGMENTTYPE_DATAFRAME",
+      "type": "_bindgen_ty_4",
+      "value": 2
+    },
+    {
+      "name": "LMQ_SEGMENTTYPE_CONTROLMESSAGE",
+      "type": "_bindgen_ty_4",
+      "value": 3
+    },
+    {
+      "name": "LMQ_SEGMENTEDCACHE_KEYTYPE_RFC4122",
+      "type": "_LMQ_SEGMENTEDCACHE_KEYTYPE",
+      "value": 0
+    },
+    {
+      "name": "LMQ_SEGMENTEDCACHE_KEYTYPE_USER_DEFINED",
+      "type": "_LMQ_SEGMENTEDCACHE_KEYTYPE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_COMPRESSION_NONE",
+      "type": "_bindgen_ty_5",
+      "value": 0
+    },
+    {
+      "name": "LMQ_COMPRESSION_LZ4",
+      "type": "_bindgen_ty_5",
+      "value": 1
+    },
+    {
+      "name": "LMQ_COMPRESSION_DEFLATE",
+      "type": "_bindgen_ty_5",
+      "value": 2
+    },
+    {
+      "name": "LMQ_CURRENT_API_VERSION",
+      "type": "WORD",
+      "value": 1
+    },
+    {
+      "name": "LMQ_TIMESTAMP_USE_SYSTEMTIME",
+      "type": "ULONG64",
+      "value": 18446744073709551615
+    },
+    {
+      "name": "LMQ_TIMESTAMP_USE_SYSTEMTIME_PRECISE",
+      "type": "ULONG64",
+      "value": 18446744073709551614
+    }
+  ],
+  "headers": [
+    {
+      "name": "api-lwmq-cache.h",
+      "sha256": "668e41d2a11020cf1a4b9c4551c2711eff866a403ee441b726246fa08b327852"
+    },
+    {
+      "name": "api-lwmq-common.h",
+      "sha256": "aedf49bab0ec07729ab0aaed3362260abd9084980296a2691093ea522df7a8c3"
+    },
+    {
+      "name": "api-lwmq-files.h",
+      "sha256": "f003a0ec9454f2040839148e63f9f1039807faa203a6e80e7e6a03028ff8c9c2"
+    },
+    {
+      "name": "api-lwmq-hash.h",
+      "sha256": "5c58388711fcae12bf0d3a1c78e069ed35828c14cd168b060872ac0b42352e80"
+    },
+    {
+      "name": "api-lwmq-locator.h",
+      "sha256": "8dcf598091b32834c3018a22bcc220532c199784536ef12ede62a746d6507391"
+    },
+    {
+      "name": "api-lwmq-messaging-wireformat.h",
+      "sha256": "23b801231ab52a047ee02340dab26f585b9f638e6de6dda36fffb334ce83c678"
+    },
+    {
+      "name": "api-lwmq-messaging.h",
+      "sha256": "8f69e4ee2dde2d845ef74fef867bcb4aa8a5be5975de2d06d592990e5f2324ff"
+    },
+    {
+      "name": "api-lwmq-routing.h",
+      "sha256": "481573b23428a7d125469ab0bfada9a0a1e607776282a129f186544260acdac9"
+    },
+    {
+      "name": "api-lwmq-segmented-cache.h",
+      "sha256": "8674825e47349ea612253fe3661b601ca8e78c05d108655972b77057b940749b"
+    },
+    {
+      "name": "api-lwmq-storage.h",
+      "sha256": "da58a70279eccbc657287f09735d6e0053bd9d794c681e4ffefe3169dbad35d3"
+    },
+    {
+      "name": "api-lwmq-time.h",
+      "sha256": "da935460a155076eb09f5f4b50dce6c0070d5db6c48a1ed95140ababffb7c7f9"
+    }
+  ]
+}

@@ -2,21 +2,12 @@
 Platform
 ########
 
-LwMQ is designed as a best-of-breed-performance library for
-Windows, Windows Server, and Windows VMs hosted on Azure or elsewhere.
+LwMQ runs on Windows. The current runtime and SDK packages contain x64
+binaries.
 
-While there is nothing inherently platform-specific in the design, the
-implementation is currently Windows-specific and leverages
-Windows features and APIs to achieve the best possible
-performance.
+Some transports connect processes on the same Windows host. Others connect
+hosts through standard network protocols or through hardware such as RDMA
+adapters. The ``unix://`` scheme uses Windows Unix domain sockets.
 
-The author is a firm believer in multi-platform *solutions* but
-cross-platform *code* often comes with a cost in terms of
-performance and maintainability: sooner or later compromises
-are made to accommodate the lowest common denominator, and the
-codebase becomes more complex and harder to maintain.
-
-LwMQ's concepts can readily be ported and the author looks
-forward to seeing native ports to other platforms,
-possibly in other programming languages, in the future.
-
+See :doc:`requirements` for operating system and hardware requirements,
+and :doc:`../transports/index` for transport-specific prerequisites.

@@ -1,0 +1,984 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encrypted, Compressed and Bounded Cache Entries &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Compressed Data and the Key-Value Store" href="tutorial-compressed-storage.html" />
+    <link rel="prev" title="Read-Through and Write-Behind Caching" href="tutorial-cache-callbacks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#tutorials">Tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Encrypted, Compressed and Bounded Cache Entries</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#before-you-start">Before You Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#create-the-cache">Create the Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add-and-retrieve-an-entry-with-additional-entropy">Add and Retrieve an Entry with Additional Entropy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-two-storage-tiers">The Two Storage Tiers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compression">Compression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#relative-and-sliding-ttl">Relative and Sliding TTL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bound-the-cached-data-with-a-quota">Bound the Cached Data with a Quota</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add-an-extent">Add an Extent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#destroy-the-cache">Destroy the Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-complete-program">The Complete Program</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-the-samples">Run the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Encrypted, Compressed and Bounded Cache Entries</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/tutorial-secure-cache.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="encrypted-compressed-and-bounded-cache-entries">
+<h1>Encrypted, Compressed and Bounded Cache Entries<a class="headerlink" href="#encrypted-compressed-and-bounded-cache-entries" title="Link to this heading"></a></h1>
+<p>This tutorial builds a small C program around the LwMQ data cache. The
+program creates a cache that encrypts and compresses its entries, adds and
+retrieves an entry with per-entry additional entropy, observes the two
+storage tiers of an encrypted cache, bounds the cached data with a quota,
+adds an extent while the cache is in use, and lets entries expire with a
+relative or a sliding time-to-live (TTL). The <code class="docutils literal notranslate"><span class="pre">Caching/SecureCache</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Caching/ExpiringCache</span></code> samples of the samples repository are the complete
+programs that the snippets are adapted from.</p>
+<p><a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> introduces the regular and the segmented cache, the key
+choices, read-through callbacks, and metrics. <a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a> is the
+reference for the functions, structures, flags, and return codes used here.
+This page links to them instead of repeating them.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#before-you-start" id="id1">Before You Start</a></p></li>
+<li><p><a class="reference internal" href="#create-the-cache" id="id2">Create the Cache</a></p></li>
+<li><p><a class="reference internal" href="#add-and-retrieve-an-entry-with-additional-entropy" id="id3">Add and Retrieve an Entry with Additional Entropy</a></p></li>
+<li><p><a class="reference internal" href="#the-two-storage-tiers" id="id4">The Two Storage Tiers</a></p></li>
+<li><p><a class="reference internal" href="#compression" id="id5">Compression</a></p></li>
+<li><p><a class="reference internal" href="#relative-and-sliding-ttl" id="id6">Relative and Sliding TTL</a></p></li>
+<li><p><a class="reference internal" href="#bound-the-cached-data-with-a-quota" id="id7">Bound the Cached Data with a Quota</a></p></li>
+<li><p><a class="reference internal" href="#add-an-extent" id="id8">Add an Extent</a></p></li>
+<li><p><a class="reference internal" href="#destroy-the-cache" id="id9">Destroy the Cache</a></p></li>
+<li><p><a class="reference internal" href="#the-complete-program" id="id10">The Complete Program</a></p></li>
+<li><p><a class="reference internal" href="#run-the-samples" id="id11">Run the Samples</a></p></li>
+</ul>
+</nav>
+<section id="before-you-start">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Before You Start</a><a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<p>Install the SDK and add its include and library directories to the project,
+as described in <a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a>. The program includes
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-cache.h</span></code>. The header declares the cache API and includes
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-hash.h</span></code> for the key and entropy functions. The two headers
+reference their import libraries, <code class="docutils literal notranslate"><span class="pre">api-lwmq-cache-1-0.lib</span></code> and
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-hash-1-0.lib</span></code>, with <code class="docutils literal notranslate"><span class="pre">#pragma</span> <span class="pre">comment(lib)</span></code> directives. At run
+time, the program loads <code class="docutils literal notranslate"><span class="pre">api-lwmq-cache-1-0.dll</span></code> and its dependencies
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-hash-1-0.dll</span></code>, <code class="docutils literal notranslate"><span class="pre">api-lwmq-heap-1-0.dll</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-storage-1-0.dll</span></code>.</p>
+<p>The snippets are plain C. They check every <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code> and jump to a
+<code class="docutils literal notranslate"><span class="pre">Cleanup</span></code> label that destroys the cache; the complete program at the end
+of the page shows the label. The samples use the Windows Implementation
+Libraries (WIL) for the same checks. See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for their build
+instructions.</p>
+<p>Every entry has a 128-bit <code class="docutils literal notranslate"><span class="pre">LMQ_KEY</span></code>. The snippets generate keys with
+<code class="docutils literal notranslate"><span class="pre">LmqMakeRfc4122Key()</span></code>. <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> describes the other key choices and
+their collision risk.</p>
+</section>
+<section id="create-the-cache">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Create the Cache</a><a class="headerlink" href="#create-the-cache" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqCreateCache()</span></code> takes a pointer to an <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEPARAMETERS</span></code> structure.
+Set <code class="docutils literal notranslate"><span class="pre">ParametersSize</span></code> to <code class="docutils literal notranslate"><span class="pre">sizeof(LMQ_CACHEPARAMETERS)</span></code>; another value
+returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. The cache of this tutorial is a data cache, which
+stores copies of byte buffers, with encryption, LZ4 compression, and metrics:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-cache.h&gt;</span>
+
+<span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEFLAGS_ENCRYPTED</span><span class="w"> </span><span class="o">|</span>
+<span class="w">                        </span><span class="n">LMQ_CACHEFLAGS_COMPRESSION_LZ4</span><span class="w"> </span><span class="o">|</span>
+<span class="w">                        </span><span class="n">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheDataSizeGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span><span class="w"> </span><span class="c1">// No quota yet.</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span><span class="w"> </span><span class="c1">// Cache is NULL.</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The fields have these roles:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_ENCRYPTED</span></code> encrypts each entry. The section on the two
+storage tiers, below, describes what the encryption guarantees for an
+entry of a given size.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_COMPRESSION_LZ4</span></code> selects LZ4 compression, and
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_COMPRESSION_DEFLATE</span></code> selects DEFLATE. The compression
+values are one field of the flags, not independent bits: combine at most
+one of them with the other flags. <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_COMPRESSION_QAT_DEFLATE</span></code>
+returns <code class="docutils literal notranslate"><span class="pre">E_UNSUPPORTEDCOMPRESSION</span></code> when the build has no Intel
+QuickAssist Technology (QAT) support, or when the computer has no QAT
+hardware or <code class="docutils literal notranslate"><span class="pre">qatzip.dll</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span></code> keeps the entry, hit, and miss counters
+that later sections and the samples read. Metrics collection adds work to
+each cache operation; enable it while the information is necessary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxCacheEntries</span></code> is the number of entries of the initial extent, at
+least 1. Allow memory for entry metadata in addition to cached values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHE_USER_BUFFER</span></code> means that the caller owns the buffers it passes
+to the cache and that the cache copies the data. The other dispositions
+are for buffers from <code class="docutils literal notranslate"><span class="pre">LmqAdvCacheMemAlloc()</span></code>; see <a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxCacheDataSizeGB</span></code> is zero: the cached data has no size limit. A later
+section sets one.</p></li>
+</ul>
+<p>On failure, <code class="docutils literal notranslate"><span class="pre">Cache</span></code> is null. The same parameters and flags apply to a
+segmented cache; see <a class="reference internal" href="../api/segmented-cache.html"><span class="doc">LwMQ Segmented Cache API</span></a>.</p>
+<p>Two values of <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEMETRICS</span></code> decide how the cache stores an entry.
+Query them once after creation, with <code class="docutils literal notranslate"><span class="pre">MetricsSize</span></code> set:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">Metrics</span><span class="p">.</span><span class="n">MetricsSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Metrics</span><span class="p">);</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetCacheMetrics</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Metrics</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Entries up to %zu bytes are stored inline.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Metrics</span><span class="p">.</span><span class="n">InternalBufferCapacityBytes</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;The cache tries to compress entries of %zu bytes or more.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Metrics</span><span class="p">.</span><span class="n">MinimumSizeForCompression</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">InternalBufferCapacityBytes</span></code> is the largest entry that the cache stores
+in the cache entry itself, without a memory allocation.
+<code class="docutils literal notranslate"><span class="pre">MinimumSizeForCompression</span></code> is the smallest entry that the cache tries to
+compress. Both are properties of the runtime, not parameters: read them
+from the metrics instead of assuming values. The two values do not require
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span></code>.</p>
+</section>
+<section id="add-and-retrieve-an-entry-with-additional-entropy">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Add and Retrieve an Entry with Additional Entropy</a><a class="headerlink" href="#add-and-retrieve-an-entry-with-additional-entropy" title="Link to this heading"></a></h2>
+<p>An encrypted data cache accepts 16 bytes of additional entropy for each
+entry, as an <code class="docutils literal notranslate"><span class="pre">LMQ_ENTROPY</span></code>. The cache mixes the entropy into the key that
+encrypts the entry, and does not keep it: the application supplies the same
+value to retrieve the entry. All other key material is in the memory of the
+process. The entropy is the part of the key that code with access to the
+process memory cannot read from the cache, so keep it where the application
+keeps its secrets, for example with the session or the tenant that owns the
+entry. Pass <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span></code> for an entry without
+additional entropy.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqMakeEntropy()</span></code> fills an <code class="docutils literal notranslate"><span class="pre">LMQ_ENTROPY</span></code> with random bytes from the
+system cryptographic random number generator; see <a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a>. It
+returns <code class="docutils literal notranslate"><span class="pre">E_FAIL</span></code> if the generator fails. Any 16 bytes that the application
+controls are also valid entropy.</p>
+<p>The program adds a record that is larger than the inline capacity, then
+retrieves it with the same entropy:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
+<span class="n">LMQ_ENTROPY</span><span class="w"> </span><span class="n">Entropy</span><span class="p">;</span>
+<span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeEntropy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Entropy</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">//</span>
+<span class="c1">// Record holds RecordSize bytes of application data, more than the</span>
+<span class="c1">// inline capacity. The SecureCache sample uses a 131,072-byte text.</span>
+<span class="c1">//</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">Record</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">RecordSize</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">Entropy</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                      </span><span class="mf">0.0f</span><span class="p">);</span><span class="w"> </span><span class="c1">// No TTL.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RecordSize</span><span class="p">;</span><span class="w"> </span><span class="c1">// The size of Buffer.</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">Buffer</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">Entropy</span><span class="p">,</span>
+<span class="w">                           </span><span class="nb">NULL</span><span class="p">);</span><span class="w"> </span><span class="c1">// No cache-miss context.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">//</span>
+<span class="c1">// DataSize is the number of bytes written: RecordSize.</span>
+<span class="c1">//</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntry()</span></code> copies the data into the cache. The new entry
+replaces an entry with the same key, and when the cache is full, the cache
+evicts the least recently used entry to make room.
+<code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntry()</span></code> takes the size of the buffer in <code class="docutils literal notranslate"><span class="pre">DataSize</span></code> and
+returns the number of bytes written in it. A buffer that is too small
+returns <code class="docutils literal notranslate"><span class="pre">E_NOT_SUFFICIENT_BUFFER</span></code> with the necessary size in <code class="docutils literal notranslate"><span class="pre">DataSize</span></code>,
+writes nothing, and keeps the entry in the cache. <code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code>
+returns the necessary size without a copy. The last parameter is the context
+of a read-through callback; see <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a>.</p>
+<p>A retrieval with another entropy uses another key. For this record, which is
+stored outside of the cache entry, the authentication fails: the function
+returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_NT(STATUS_AUTH_TAG_MISMATCH)</span></code> and no data, and keeps
+the entry in the cache. The output buffer then holds zeros or its previous
+content, not the entry. <code class="docutils literal notranslate"><span class="pre">STATUS_AUTH_TAG_MISMATCH</span></code> is defined in
+<code class="docutils literal notranslate"><span class="pre">ntstatus.h</span></code>; the <code class="docutils literal notranslate"><span class="pre">NTSTATUS</span></code> type comes with the Windows headers that
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-cache.h</span></code> includes. A program that does not include
+<code class="docutils literal notranslate"><span class="pre">ntstatus.h</span></code> can define the value after its includes, as the sample does:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef STATUS_AUTH_TAG_MISMATCH</span>
+<span class="cp">#define STATUS_AUTH_TAG_MISMATCH ((NTSTATUS)0xC000A002L)</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+<p>The program then retrieves the record with a second entropy:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_ENTROPY</span><span class="w"> </span><span class="n">OtherEntropy</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeEntropy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">OtherEntropy</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RecordSize</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">Buffer</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">OtherEntropy</span><span class="p">,</span>
+<span class="w">                           </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_NT</span><span class="p">(</span><span class="n">STATUS_AUTH_TAG_MISMATCH</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqLookupCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span><span class="w"> </span><span class="c1">// S_OK: the entry stays.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="the-two-storage-tiers">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">The Two Storage Tiers</a><a class="headerlink" href="#the-two-storage-tiers" title="Link to this heading"></a></h2>
+<p>An encrypted data cache stores an entry in one of two ways, selected by the
+size of the entry:</p>
+<ul class="simple">
+<li><p>An entry of up to <code class="docutils literal notranslate"><span class="pre">InternalBufferCapacityBytes</span></code> is stored inline, in the
+cache entry. Encryption is specific to the cache instance. Repeated values
+under the same key and entropy can produce the same stored content. These
+small entries have no authentication check: a retrieval with another
+entropy, or after a modification
+of the cache memory, returns <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> with incorrect data.</p></li>
+<li><p>A larger entry uses authenticated encryption. A retrieval
+with another entropy, or after a modification of the stored data, returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_NT(STATUS_AUTH_TAG_MISMATCH)</span></code> and no data. The
+encryption overhead contributes to its stored size. After 2^64 - 1
+encryptions in one cache, additions fail with
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_NT(STATUS_INTEGER_OVERFLOW)</span></code>; create the cache again to
+continue.</p></li>
+</ul>
+<p>The program shows the first case with a note that fits inline. The
+retrieval with the other entropy succeeds and returns other bytes:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Note</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Inline entries are not authenticated.&quot;</span><span class="p">;</span>
+<span class="n">CHAR</span><span class="w"> </span><span class="n">Retrieved</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Note</span><span class="p">)];</span>
+<span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">NoteKey</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">NoteKey</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">NoteKey</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">Note</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Note</span><span class="p">),</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">Entropy</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                      </span><span class="mf">0.0f</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Retrieved</span><span class="p">);</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">NoteKey</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">Retrieved</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">OtherEntropy</span><span class="p">,</span>
+<span class="w">                           </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">//</span>
+<span class="c1">// hr is S_OK, and Retrieved differs from Note.</span>
+<span class="c1">//</span>
+</pre></div>
+</div>
+<p>Do not use the success of a retrieval alone as an integrity check. When the
+application must detect a small entry that was retrieved with another
+entropy or modified in memory, verify the data itself, for example with an
+HMAC from <a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a> that is stored as part of the value.</p>
+<p>The inline capacity depends on the cache flags. Query
+<code class="docutils literal notranslate"><span class="pre">InternalBufferCapacityBytes</span></code> for the configured cache. The quota and the
+<code class="docutils literal notranslate"><span class="pre">AllocatedBytes</span></code> metric count the data stored outside of the cache
+entries: inline entries count zero bytes.</p>
+<p>For tenant separation, use one cache for each tenant, and a different
+additional entropy for each entry.</p>
+</section>
+<section id="compression">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Compression</a><a class="headerlink" href="#compression" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_COMPRESSION_LZ4</span></code> or
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_COMPRESSION_DEFLATE</span></code>, the cache compresses an entry of at
+least <code class="docutils literal notranslate"><span class="pre">MinimumSizeForCompression</span></code> bytes before it encrypts it. The cache
+keeps the compressed data only when the result is smaller than the input;
+otherwise it stores the input as given. A retrieval returns the original
+bytes in both cases, and <code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code> reports the original size
+as the buffer size necessary to retrieve the entry. Data that does not
+shrink, such as already compressed or random data, costs the compression
+attempt and saves no space. Smaller entries are stored as given.</p>
+<p>LZ4 favors speed, and DEFLATE favors the compression ratio. Measure both
+with representative values, as <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> recommends. The
+<code class="docutils literal notranslate"><span class="pre">SecureCache</span></code> sample uses LZ4; its <code class="docutils literal notranslate"><span class="pre">-deflate</span></code> option selects DEFLATE.</p>
+<p>With a quota, <code class="docutils literal notranslate"><span class="pre">MaxCacheDataSizeGB</span></code> applies to the compressed size. The
+<code class="docutils literal notranslate"><span class="pre">AvgCompressedSizeFactor</span></code> metric is an indication of the ratio of the
+compressed size to the original size. A cache that collects metrics computes
+it from the additions, starting from <code class="docutils literal notranslate"><span class="pre">ExpectedAvgCompressedSizeFactor</span></code>,
+which is 0.5 when the parameter is zero. A size-limited compressed cache
+with a cache-miss callback uses the factor to estimate the size of an entry
+before the callback fills it, because the eviction decision comes first.
+See <a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a> for <code class="docutils literal notranslate"><span class="pre">ExpectedAvgCompressedSizeFactor</span></code>.</p>
+</section>
+<section id="relative-and-sliding-ttl">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Relative and Sliding TTL</a><a class="headerlink" href="#relative-and-sliding-ttl" title="Link to this heading"></a></h2>
+<p>Entries can expire by time when the cache is created with
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span></code>. Without the flag, a TTL entry flag
+returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>. The flag also takes eight bytes of the inline
+capacity. Each entry selects its policy and its duration when it is added:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL</span></code>: the entry expires <code class="docutils literal notranslate"><span class="pre">TTLSec</span></code>
+seconds after it is added. Hits do not change the expiry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEENTRY_FLAGS_SLIDING_TTL</span></code>: each hit, a successful lookup or
+retrieval, starts the <code class="docutils literal notranslate"><span class="pre">TTLSec</span></code> seconds again. An entry that is hit more
+often than its TTL does not expire by time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEENTRY_FLAGS_NONE</span></code> with a <code class="docutils literal notranslate"><span class="pre">TTLSec</span></code> of zero: the entry does
+not expire by time, also in a cache with
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span></code>.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">TTLSec</span></code> is a finite value of zero or more. With a TTL flag, a <code class="docutils literal notranslate"><span class="pre">TTLSec</span></code>
+of zero makes an entry that the first lookup or retrieval finds expired.
+<code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntry()</span></code> returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> for a nonzero <code class="docutils literal notranslate"><span class="pre">TTLSec</span></code>
+without a TTL flag, for both TTL flags on one entry, and for a negative,
+NaN, or infinite value. An addition with an existing key replaces the
+entry, with the flags and the TTL of the new addition.</p>
+<p>The cache checks the expiry when an entry is accessed.
+<code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code> and <code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntry()</span></code> return
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code> for an expired entry, as for a
+missing one, and the cache removes the entry during that operation or a
+later one. There is no timer: an expired entry that no operation touches
+stays allocated until cache activity removes it. LRU eviction applies to all
+entries, also to entries with a TTL that has not expired. With a cache-miss
+callback, the cache calls the callback for an expired entry as for a missing
+one; see <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ExpiringCache</span></code> sample adds one entry with a relative TTL of 0.1
+seconds, then retrieves it every 10 ms until the cache reports a miss:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Value</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;This value expires.&quot;</span><span class="p">;</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">),</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL</span><span class="p">,</span>
+<span class="w">                      </span><span class="mf">0.1f</span><span class="p">);</span><span class="w"> </span><span class="c1">// Expires 100 ms after the addition.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(;;)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Retrieved</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">)];</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Retrieved</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                               </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">Retrieved</span><span class="p">,</span>
+<span class="w">                               </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                               </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_NOT_FOUND</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span><span class="w"> </span><span class="c1">// The entry expired: the expected result.</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The sample bounds the loop to five seconds and reports a failure when the
+entry has not expired by then.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">SecureCache</span></code> sample compares the two policies in one cache. It adds
+an entry with a sliding TTL of 1.0 second and an entry with a relative TTL
+of 0.5 second, then retrieves both every 200 ms for two seconds:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">SlidingKey</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">),</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_FLAGS_SLIDING_TTL</span><span class="p">,</span>
+<span class="w">                      </span><span class="mf">1.0f</span><span class="p">);</span><span class="w"> </span><span class="c1">// Expires 1 s after the last hit.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                      </span><span class="o">&amp;</span><span class="n">RelativeKey</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">),</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL</span><span class="p">,</span>
+<span class="w">                      </span><span class="mf">0.5f</span><span class="p">);</span><span class="w"> </span><span class="c1">// Expires 0.5 s after the addition.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The sliding entry is found at every retrieval, because each hit starts its
+second again. The relative entry is missing from the first retrieval after
+its 0.5 second; the sample prints the measured time. After the loop, the
+sample waits 1.5 seconds without a hit, and <code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code> then
+returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code> for the sliding entry too.</p>
+</section>
+<section id="bound-the-cached-data-with-a-quota">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Bound the Cached Data with a Quota</a><a class="headerlink" href="#bound-the-cached-data-with-a-quota" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MaxCacheEntries</span></code> bounds the number of entries. <code class="docutils literal notranslate"><span class="pre">MaxCacheDataSizeGB</span></code>
+bounds the size of the cached data, in GB, as a soft limit:</p>
+<ul class="simple">
+<li><p>The limit counts the data stored outside of the cache entries, as the
+<code class="docutils literal notranslate"><span class="pre">AllocatedBytes</span></code> metric reports it: for a compressed cache the
+compressed size, and for an encrypted cache the stored size including
+encryption overhead. Inline values and cache metadata are outside that
+metric. Allow for metadata and other process memory separately.</p></li>
+<li><p>Capacity pressure can evict entries during an addition, including when
+entry slots remain available. Larger regular caches can use approximate
+recent-use order. The resulting allocation can exceed the soft limit;
+monitor process memory and metrics with representative values.</p></li>
+<li><p>Zero means no limit. A negative, NaN, or infinite value returns
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>.</p></li>
+</ul>
+<p>The cache maintains <code class="docutils literal notranslate"><span class="pre">AllocatedBytes</span></code> with
+<code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span></code> or with a nonzero <code class="docutils literal notranslate"><span class="pre">MaxCacheDataSizeGB</span></code>;
+<code class="docutils literal notranslate"><span class="pre">EntryCount</span></code> requires the flag.</p>
+<p>The program creates a cache with 16 slots and a quota of 32 KB, then adds
+eight blocks of 8 KB:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="n">BYTE</span><span class="w"> </span><span class="n">Block</span><span class="p">[</span><span class="mi">8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
+<span class="n">DWORD</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEFLAGS_MAINTAIN_METRICS</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
+<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheDataSizeGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">32768.0f</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">1024.0f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024.0f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024.0f</span><span class="p">);</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Key</span><span class="p">.</span><span class="n">DWord0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span><span class="w"> </span><span class="c1">// One key for each block.</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">Block</span><span class="p">,</span>
+<span class="w">                          </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Block</span><span class="p">),</span>
+<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                          </span><span class="mf">0.0f</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The first four blocks fill the quota exactly. From the fifth block on, each
+addition evicts the least recently used block. After the loop,
+<code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code> returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_FOUND)</span></code> for
+blocks 1 to 4 and <code class="docutils literal notranslate"><span class="pre">S_OK</span></code> for blocks 5 to 8, and 12 of the 16 slots are
+free. <code class="docutils literal notranslate"><span class="pre">Key.DWord0</span></code> is the first 32-bit word of the key; the other bits
+come from the generated key.</p>
+<p>With a cache-miss callback, the size of a new entry is not known when the
+cache decides on the eviction. The cache then uses the buffer size of the
+retrieval as the estimate; on a compressed cache, it scales a size of at
+least <code class="docutils literal notranslate"><span class="pre">MinimumSizeForCompression</span></code> by <code class="docutils literal notranslate"><span class="pre">AvgCompressedSizeFactor</span></code>. See
+<a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a> for the callback contract.</p>
+</section>
+<section id="add-an-extent">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Add an Extent</a><a class="headerlink" href="#add-an-extent" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqAdvAddCacheExtent()</span></code> adds entries to a cache that is in use and keeps
+the existing entries. Use it when the memory available to the cache grows,
+for example with Hyper-V Dynamic Memory. Each call adds one extent of
+<code class="docutils literal notranslate"><span class="pre">NewExtentSizeEntries</span></code> entries, from 1 to <code class="docutils literal notranslate"><span class="pre">ULONG_MAX</span></code>; zero returns
+<code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>, and the function can return an out-of-memory error. The
+extent also needs metadata memory. Choose its size from the expected
+growth and memory budget, and observe process memory with representative values.</p>
+<p>The program creates a cache with 4 slots, adds five entries, adds an
+extent, and adds 30 more entries:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
+<span class="c1">// Parameters: a data cache with LMQ_CACHEFLAGS_MAINTAIN_METRICS and</span>
+<span class="c1">// a MaxCacheEntries of 4. Value is a short string, stored inline.</span>
+<span class="c1">//</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Key</span><span class="p">.</span><span class="n">DWord0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                          </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">),</span>
+<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                          </span><span class="mf">0.0f</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">//</span>
+<span class="c1">// The fifth addition evicted entry 1, the least recently used.</span>
+<span class="c1">//</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvAddCacheExtent</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">);</span><span class="w"> </span><span class="c1">// 35 slots now.</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">35</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Key</span><span class="p">.</span><span class="n">DWord0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                          </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Value</span><span class="p">),</span>
+<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+<span class="w">                          </span><span class="mf">0.0f</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetCacheMetrics</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Metrics</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">//</span>
+<span class="c1">// EntryCount is 34, MaxCacheEntries is 35, and CacheExtentCount is 2.</span>
+<span class="c1">//</span>
+</pre></div>
+</div>
+<p>After the fifth addition, <code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code> reports entry 1 as
+missing. The 30 additions after the extent evict nothing: entry 2 is still
+present. <code class="docutils literal notranslate"><span class="pre">MaxCacheEntries</span></code> in the metrics is the total number of entries
+of all extents, and <code class="docutils literal notranslate"><span class="pre">CacheExtentCount</span></code> counts the initial extent.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code> removes all entries and keeps the cache available. With
+<code class="docutils literal notranslate"><span class="pre">RemoveExtents</span></code> set to <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>, it also removes the added extents, and
+the cache has the 4 entries of its initial extent again; <code class="docutils literal notranslate"><span class="pre">FALSE</span></code> keeps the
+extents. Call <code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code> only to continue to use the cache. To end
+the use of a cache, call <code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code> directly.</p>
+</section>
+<section id="destroy-the-cache">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Destroy the Cache</a><a class="headerlink" href="#destroy-the-cache" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code> removes all entries, destroys the cache, and sets the
+handle to null. Call it exactly once for each cache, when no other thread
+uses the cache. In an encrypted cache, the function overwrites the data
+before it releases the memory. With <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code> and <code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code> call the eviction callback for
+each entry while the cache is locked; see <a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Cleanup</span></code> label of the snippets destroys the cache and keeps the first
+failure:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="nl">Cleanup</span><span class="p">:</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cache</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">Destroyed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDestroyCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Destroyed</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="the-complete-program">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">The Complete Program</a><a class="headerlink" href="#the-complete-program" title="Link to this heading"></a></h2>
+<p>The program below creates an encrypted, LZ4-compressed cache with TTL
+policies and a quota of 256 MB, adds a 4,096-byte record with additional
+entropy and a sliding TTL of 60 seconds, looks it up, retrieves it, removes
+it, and destroys the cache:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-cache.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Record</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span>
+<span class="k">static</span><span class="w"> </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Buffer</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">)];</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LMQ_ENTROPY</span><span class="w"> </span><span class="n">Entropy</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// A compressible record. An application stores its own data.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">);</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Record</span><span class="p">[</span><span class="n">Index</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">BYTE</span><span class="p">)(</span><span class="sc">&#39;A&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">26</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">CacheFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEFLAGS_ENCRYPTED</span><span class="w"> </span><span class="o">|</span>
+<span class="w">                            </span><span class="n">LMQ_CACHEFLAGS_COMPRESSION_LZ4</span><span class="w"> </span><span class="o">|</span>
+<span class="w">                            </span><span class="n">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheDataSizeGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25f</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqMakeEntropy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Entropy</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">Record</span><span class="p">,</span>
+<span class="w">                          </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span>
+<span class="w">                          </span><span class="o">&amp;</span><span class="n">Entropy</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_SLIDING_TTL</span><span class="p">,</span>
+<span class="w">                          </span><span class="mf">60.0f</span><span class="p">);</span><span class="w"> </span><span class="c1">// Expires 60 s after the last hit.</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// The lookup reports the buffer size necessary to retrieve the</span>
+<span class="w">    </span><span class="c1">// entry: the original size, also for a compressed entry.</span>
+<span class="w">    </span><span class="c1">//</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqLookupCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DataSize</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Buffer</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_NOT_SUFFICIENT_BUFFER</span><span class="p">;</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Buffer</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+<span class="w">                               </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">Buffer</span><span class="p">,</span>
+<span class="w">                               </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span>
+<span class="w">                               </span><span class="o">&amp;</span><span class="n">Entropy</span><span class="p">,</span>
+<span class="w">                               </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Retrieved %zu bytes.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">DataSize</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRemoveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">Cleanup</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="nl">Cleanup</span><span class="p">:</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cache</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">Destroyed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDestroyCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Destroyed</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Operation failed: 0x%08lx</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">hr</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="run-the-samples">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Run the Samples</a><a class="headerlink" href="#run-the-samples" title="Link to this heading"></a></h2>
+<p>Build the samples solution as described in <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>. Each of the two
+programs of this tutorial runs in one process, verifies its results, returns
+a nonzero exit code on a failure, and needs no elevation:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SecureCache
+SecureCache -deflate
+ExpiringCache
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SecureCache</span></code> runs four parts in sequence: the encrypted and compressed
+cache with its two storage tiers, the 32 KB quota, the extent, and the two
+TTL policies. It prints the inline capacity and the compression threshold of
+the runtime, the metrics after the additions, and the measured expiry times.
+<code class="docutils literal notranslate"><span class="pre">ExpiringCache</span></code> runs the relative TTL loop and prints that the entry
+expired.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial-cache-callbacks.html" class="btn btn-neutral float-left" title="Read-Through and Write-Behind Caching" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorial-compressed-storage.html" class="btn btn-neutral float-right" title="Compressed Data and the Key-Value Store" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

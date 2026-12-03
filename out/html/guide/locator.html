@@ -1,0 +1,1141 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Discovery and Routing &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Locator and Switch Scenarios" href="locator-switch-scenarios.html" />
+    <link rel="prev" title="LmqSwitch Command" href="lmqswitch.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Service Discovery and Routing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#communication-paths">Communication Paths</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#directory-mesh">Directory mesh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#namespaces">Namespaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#network-endpoints">Network endpoints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nested-vms-and-containers">Nested VMs and containers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#service-lookup">Service lookup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#directed-routes-and-reply-paths">Directed routes and reply paths</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#messages-and-raw-buffers">Messages and raw buffers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#operation-and-access">Operation and access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#local-client-capacity">Local client capacity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capacity-and-timing">Capacity and timing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scenario-tests">Scenario tests</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Service Discovery and Routing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/locator.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="service-discovery-and-routing">
+<h1>Service Discovery and Routing<a class="headerlink" href="#service-discovery-and-routing" title="Link to this heading"></a></h1>
+<p>LmqLocator provides a replicated service directory. A service GUID identifies
+an application service. Each running instance has its own instance GUID.
+Applications query a local locator to obtain the advertised instances, their
+hosting nodes, states, reported loads, payload limits, and endpoint strings.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code> runs in a console or as a Windows service.
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-locator-1-0.dll</span></code> supplies the C API. The SDK includes the public
+headers, import library, and <code class="docutils literal notranslate"><span class="pre">api-lwmq-locator-1-0.winmd</span></code> metadata.</p>
+<p>Deploy one locator host in each Windows realm for its logon sessions and
+applications. A Windows VM has its own realm. A container with its own Windows
+object namespace forms a separate realm; containers that share a realm use
+that realm’s locator. Each realm selects one local endpoint and persistent
+state file. Multiple switch instances can use that locator.
+Use the same endpoint name for the realm’s applications and service. A second
+host under the same account stops with a diagnostic. Endpoint registration
+also prevents another account from starting a host on the occupied endpoint.
+See <a class="reference internal" href="../api/locator.html"><span class="doc">Locator and Routing</span></a> for the API and <a class="reference internal" href="../api/locator-wire.html"><span class="doc">Locator Wire Contracts</span></a> for the
+interoperability contracts.</p>
+<section id="communication-paths">
+<h2>Communication Paths<a class="headerlink" href="#communication-paths" title="Link to this heading"></a></h2>
+<p>The locator uses two communication paths:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Participants</p></th>
+<th class="head"><p>Mechanism</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Local application and locator</p></td>
+<td><p>Authenticated Windows local RPC (<code class="docutils literal notranslate"><span class="pre">ncalrpc</span></code>)</p></td>
+<td><p>Register, query, resolve routes, and wait for directory changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Locator peers</p></td>
+<td><p>LwMQ raw channels over configured transports</p></td>
+<td><p>Replicate service and link records, exchange heartbeats, and refresh state.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The client DLL creates its local RPC connection to <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code>.
+Windows RPC authenticates the local caller and supports automatic cleanup
+when that connection is lost. Each configured mesh peer has its own LwMQ
+raw channel. A multicast discovery group uses separate send and receive
+transports for the group.</p>
+<p>Applications open their work and data channels separately. A query can
+supply an endpoint that the application uses directly. A resolved route
+describes the directed application links across several nodes. See
+<a class="reference internal" href="distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> for end-to-end topologies that combine the
+locator, channels, and switches.</p>
+</section>
+<section id="directory-mesh">
+<h2>Directory mesh<a class="headerlink" href="#directory-mesh" title="Link to this heading"></a></h2>
+<p>Each locator has a stable node GUID. It owns the registrations made through
+its local client connections and replicates those registrations to its peers.
+Queries return publisher-owned records; the publisher and registration GUIDs
+distinguish advertisements. Coordinate one publisher for each running
+service instance.</p>
+<p>Closing a client connection, or ending its process, withdraws its
+registrations. A proxy publisher can advertise a service hosted on another
+node. The proxy owns the registration lifetime and reports its service state.
+Host liveness also affects that service’s eligibility.</p>
+<p>Locators exchange compact heartbeats and complete owner updates. A peer that
+joins receives the directory’s advertised state. Owner leases control when
+silent-node records become ineligible. Relayed records retain the owner’s
+silence age. A directory mesh can include cycles and alternate paths. Each
+resolved data path lists distinct nodes.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph A[Windows machine A]
+        AppA[Services and applications] --&gt; LA[Local locator A]
+    end
+    subgraph B[Windows machine B]
+        AppB[Services and applications] --&gt; LB[Local locator B]
+    end
+    subgraph C[Windows machine C]
+        AppC[Services and applications] --&gt; LC[Local locator C]
+    end
+    LA &lt;--&gt;|TCP peer link| LB
+    LB &lt;--&gt;|TCP peer link| LC
+    LC &lt;--&gt;|Alternate peer link| LA
+    </pre><p>The links can use the same protocol or different protocols. Use MUDP discovery
+on a multicast-enabled LAN, and configured peer links across network or guest
+boundaries. Each configured listener accepts one peer; use distinct listener
+endpoints for additional peers.</p>
+</section>
+<section id="namespaces">
+<h2>Namespaces<a class="headerlink" href="#namespaces" title="Link to this heading"></a></h2>
+<p>A namespace GUID identifies one mesh and its directory of services, nodes,
+and links. A lookup uses a namespace and a service GUID. The same service
+GUID can have separate instances in several namespaces. Several meshes can
+use the same network, including the same multicast group and port; each
+locator accepts the packets of its own namespaces only.</p>
+<p>One locator serves one namespace by default. <code class="docutils literal notranslate"><span class="pre">-namespace</span> <span class="pre">GUID</span></code> selects the
+namespace; a locator without the option uses the default namespace GUID
+<code class="docutils literal notranslate"><span class="pre">28bb018f-761c-47ce-a44d-b8441cd392b1</span></code>. Repeat <code class="docutils literal notranslate"><span class="pre">-namespace</span></code> to serve up to
+16 namespaces from the same host. <code class="docutils literal notranslate"><span class="pre">-keyfile</span></code>, <code class="docutils literal notranslate"><span class="pre">-peer</span></code>, <code class="docutils literal notranslate"><span class="pre">-listen</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-discover</span></code>, and <code class="docutils literal notranslate"><span class="pre">-interface</span></code> apply to the most recent <code class="docutils literal notranslate"><span class="pre">-namespace</span></code>. Give
+each namespace that has links its own <code class="docutils literal notranslate"><span class="pre">-keyfile</span></code> option. The node GUID,
+epoch, lease, local endpoint, and state file are common to the namespaces of
+the host.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-state</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">node</span><span class="p">.</span><span class="n">state</span> <span class="p">`</span>
+    <span class="n">-namespace</span> <span class="n">0a793b6e</span><span class="p">-</span><span class="n">1480</span><span class="p">-</span><span class="n">42fd-a28b-d9dd3db46e6d</span> <span class="p">`</span>
+    <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">plant</span><span class="p">.</span><span class="n">key</span> <span class="n">-discover</span> <span class="n">mudp</span><span class="p">://</span><span class="n">239</span><span class="p">.</span><span class="n">255</span><span class="p">.</span><span class="n">76</span><span class="p">.</span><span class="n">77</span><span class="p">:</span><span class="n">21057</span> <span class="p">`</span>
+    <span class="n">-namespace</span> <span class="n">5d0c2f5e</span><span class="p">-</span><span class="n">93a4</span><span class="p">-</span><span class="n">4c0b</span><span class="p">-</span><span class="n">8a55</span><span class="p">-</span><span class="n">0c6f1f3f7a21</span> <span class="p">`</span>
+    <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">office</span><span class="p">.</span><span class="n">key</span> <span class="n">-peer</span> <span class="n">tcp</span><span class="p">://</span><span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">20</span><span class="p">:</span><span class="n">21057</span>
+</pre></div>
+</div>
+<p>The first namespace is the default namespace of the host.
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorConnect()</span></code> and <code class="docutils literal notranslate"><span class="pre">LmqLocatorConnectEx()</span></code> use it.
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorConnectNamespace()</span></code> selects one namespace by GUID. Each
+connection uses one namespace for its registrations, queries, routes, links,
+and change waits. An application that takes part in two namespaces opens one
+connection for each. The state file records the first namespace; keep the
+same first namespace across restarts.
+See <a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a> for deployments with several namespaces.</p>
+</section>
+<section id="network-endpoints">
+<h2>Network endpoints<a class="headerlink" href="#network-endpoints" title="Link to this heading"></a></h2>
+<p>Use port <strong>21057</strong> for locator network endpoints. Specify the complete URI in
+<code class="docutils literal notranslate"><span class="pre">-listen</span></code>, <code class="docutils literal notranslate"><span class="pre">-peer</span></code>, or <code class="docutils literal notranslate"><span class="pre">-discover</span></code>. For a TCP peer link, a listener and its
+peer can use <code class="docutils literal notranslate"><span class="pre">tcp://192.168.1.10:21057</span></code>. For multicast discovery:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">LmqLocator</span><span class="p">.</span><span class="n">exe</span> <span class="n">-keyfile</span> <span class="n">C</span><span class="p">:\</span><span class="n">LwMQ</span><span class="p">\</span><span class="n">mesh</span><span class="p">.</span><span class="n">key</span> <span class="p">`</span>
+    <span class="n">-discover</span> <span class="n">mudp</span><span class="p">://</span><span class="n">239</span><span class="p">.</span><span class="n">255</span><span class="p">.</span><span class="n">76</span><span class="p">.</span><span class="n">77</span><span class="p">:</span><span class="n">21057</span> <span class="n">-interface</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">10</span>
+</pre></div>
+</div>
+<p>Create and protect the shared key file before starting the mesh. Select the
+local interface and permit the chosen transport and port through the firewall.
+<code class="docutils literal notranslate"><span class="pre">-discover</span></code> also accepts <code class="docutils literal notranslate"><span class="pre">mudp+rio://</span></code>. Local client RPC uses its configured
+endpoint name. See <a class="reference internal" href="#locator-operation-access"><span class="std std-ref">Operation and access</span></a> for access and key settings.</p>
+</section>
+<section id="nested-vms-and-containers">
+<h2>Nested VMs and containers<a class="headerlink" href="#nested-vms-and-containers" title="Link to this heading"></a></h2>
+<p>Run a locator at each boundary that participates in discovery. For a
+Hyper-V boundary, configure an HvSocket parent link. Guest networking can be
+absent. For a process-isolated container, configure a mapped named pipe to its
+containing Windows instance. See <a class="reference internal" href="../transports/hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a> for endpoint
+registration and <a class="reference internal" href="../transports/npipe.html"><span class="doc">LwMQ Named Pipe Transport</span></a> for named pipes.</p>
+<pre  class="mermaid">
+        flowchart LR
+    subgraph MA[Physical Windows host A]
+        HA[Host locator A]
+        subgraph VMA[VM A]
+            VA[VM locator A]
+            subgraph CA[Process-isolated container A]
+                SA[Service A] --&gt; LA[Container locator A]
+            end
+            LA &lt;--&gt;|Mapped named pipe| VA
+        end
+        VA &lt;--&gt;|HvSocket parent link| HA
+    end
+    subgraph MB[Physical Windows host B]
+        HB[Host locator B]
+        subgraph VMB[VM B]
+            VB[VM locator B]
+            subgraph CB[Process-isolated container B]
+                SB[Service B] --&gt; LB[Container locator B]
+            end
+            LB &lt;--&gt;|Mapped named pipe| VB
+        end
+        VB &lt;--&gt;|HvSocket parent link| HB
+    end
+    HA &lt;--&gt;|TCP or another network protocol| HB
+    </pre><p>Each locator uses its own node GUID and persistent state file. Keep the state
+file across restarts. Create a fresh identity file for each clone. Node GUIDs
+identify mesh participants; VM GUIDs and container runtime IDs identify their
+Windows connection endpoints.</p>
+</section>
+<section id="service-lookup">
+<h2>Service lookup<a class="headerlink" href="#service-lookup" title="Link to this heading"></a></h2>
+<p>An application uses <code class="docutils literal notranslate"><span class="pre">LmqLocatorConnect()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorRegisterService()</span></code> to advertise an instance. Register after its
+endpoint is ready. Use <code class="docutils literal notranslate"><span class="pre">LmqLocatorUpdateService()</span></code> to change state, load,
+payload limits, or endpoint information. Use
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorQueryServices()</span></code> to obtain an owned snapshot of matching records.
+An empty result has zero entries.</p>
+<p>State masks select eligible records. <code class="docutils literal notranslate"><span class="pre">READY</span></code>, <code class="docutils literal notranslate"><span class="pre">DRAINING</span></code>, and <code class="docutils literal notranslate"><span class="pre">STOPPED</span></code>
+are supplied state bits. Lower load values are preferred when path costs are
+equal. Endpoint strings describe application or LwMQ connection endpoints.
+Service GUIDs identify services; applications apply authorization at their
+endpoints.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqLocatorWaitForChange()</span></code> waits for a new directory generation. Use a
+separate connection when another thread needs to register or query during
+that wait. Finish all uses of a connection, query, or route before closing it.
+Query and route snapshots have their own lifetimes.</p>
+</section>
+<section id="directed-routes-and-reply-paths">
+<h2>Directed routes and reply paths<a class="headerlink" href="#directed-routes-and-reply-paths" title="Link to this heading"></a></h2>
+<p>Application routers advertise their directed links through
+<code class="docutils literal notranslate"><span class="pre">LmqLocatorRegisterLink()</span></code>. A link names its source, destination, cost,
+generation, capabilities, and maximum complete payload size. The router
+maintains the mapping from each link GUID to its egress transport. Increment
+the generation when that forwarding configuration changes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqLocatorResolveRoute()</span></code> chooses a reachable instance and returns an
+immutable ordered path. Link direction, payload requirements, and requested
+reliability apply during selection. A required reply path is resolved
+independently to a READY reply service on the source node. The combined path
+cost, reported load, and GUIDs determine instance selection.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[Service A / source node] --&gt;|Forward: IPC| H[Host router]
+    H --&gt;|Forward: HvSocket| B[Service B / destination node]
+    B --&gt;|Reply: a separate link| R[Reply router]
+    R --&gt;|Reply: TCP| A
+    </pre><p>Each hop records its node GUID, incarnation, epoch, outgoing link GUID, and
+link generation. A router finds its own entry with <code class="docutils literal notranslate"><span class="pre">LmqRouteGetNextHop()</span></code>.
+It checks the recorded identities and generation against its active
+configuration, then selects the next egress. <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code> marks the terminal
+node. Applications resolve a fresh route after the selected route becomes
+unusable.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqRouteFormatMoniker()</span></code> produces a <code class="docutils literal notranslate"><span class="pre">lmqroute:1:</span></code> moniker containing both
+ordered paths. <code class="docutils literal notranslate"><span class="pre">LmqRouteParseMoniker()</span></code> restores an owned route.</p>
+</section>
+<section id="messages-and-raw-buffers">
+<h2>Messages and raw buffers<a class="headerlink" href="#messages-and-raw-buffers" title="Link to this heading"></a></h2>
+<p>Call <code class="docutils literal notranslate"><span class="pre">LmqInitialize()</span></code> before using the message helpers.
+<code class="docutils literal notranslate"><span class="pre">LmqCreateRoutedMessage()</span></code> creates a message with an owned route envelope in
+frame zero. Append application frames, then post it through a send queue.
+<code class="docutils literal notranslate"><span class="pre">LmqGetMessageRoute()</span></code> returns the envelope’s route, message GUID, correlation
+GUID, and selected direction. A reply can use the request’s message GUID as
+its correlation GUID and select the independently resolved reply path.</p>
+<p>Raw-buffer applications call <code class="docutils literal notranslate"><span class="pre">LmqRouteWriteEnvelope()</span></code> and put their data
+after the returned envelope size. <code class="docutils literal notranslate"><span class="pre">LmqRouteParseEnvelope()</span></code> returns the
+payload offset and an owned route. An application router forwards the
+complete buffer through its selected egress and keeps the envelope. Follow
+the ownership and disposal-validity rules of the transport.</p>
+<p>Mesh peer options connect directory replication. Applications configure their
+data ingress and egress transports separately. LmqSwitch provides n:m raw
+buffer mirroring. An application router or the directed mode of LmqSwitch
+uses explicit link-GUID-to-egress mappings. See
+<a class="reference internal" href="locator-switch-scenarios.html#directed-switch-two-hosts"><span class="std std-ref">Directed request and reply across two hosts</span></a> for the setup and the complete local sample.
+Use a channel dedicated to one complete route when a router forwards
+message batches as opaque buffers.</p>
+</section>
+<section id="operation-and-access">
+<span id="locator-operation-access"></span><h2>Operation and access<a class="headerlink" href="#operation-and-access" title="Link to this heading"></a></h2>
+<p>The runtime and SDK installers place <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code> and its
+<code class="docutils literal notranslate"><span class="pre">LmqLocator.md</span></code> guide in <code class="docutils literal notranslate"><span class="pre">%SystemRoot%\System32\LwMQ</span></code>. Administrators
+create and configure each service through Service Control Manager (SCM).</p>
+<p>SCM starts the executable with the arguments stored in its service
+<code class="docutils literal notranslate"><span class="pre">ImagePath</span></code>. Include <code class="docutils literal notranslate"><span class="pre">-service</span> <span class="pre">NAME</span></code>, a local endpoint, and an absolute
+state-file path. A networked deployment also supplies its namespace GUID, protected
+key file, and listener, peer, or discovery options on that command line.</p>
+<p>For a local directory, use elevated PowerShell 7.3 or later:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$PSNativeCommandArgumentPassing</span> <span class="p">=</span> <span class="s1">&#39;Standard&#39;</span>
+<span class="nv">$Locator</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:SystemRoot</span> <span class="s1">&#39;System32\LwMQ\LmqLocator.exe&#39;</span>
+<span class="nv">$Name</span> <span class="p">=</span> <span class="s1">&#39;LmqLocator&#39;</span>
+<span class="nv">$Data</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:ProgramData</span> <span class="s1">&#39;LwMQ\Locator&#39;</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$Data</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="n">icacls</span><span class="p">.</span><span class="n">exe</span> <span class="nv">$Data</span> <span class="p">/</span><span class="n">inheritance</span><span class="p">:</span><span class="nb">r </span><span class="p">/</span><span class="n">grant</span><span class="p">:</span><span class="nb">r </span><span class="s1">&#39;*S-1-5-18:(OI)(CI)F&#39;</span> <span class="s1">&#39;*S-1-5-32-544:(OI)(CI)F&#39;</span>
+<span class="nv">$State</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$Data</span> <span class="s1">&#39;node.state&#39;</span>
+<span class="nv">$ImagePath</span> <span class="p">=</span> <span class="s1">&#39;&quot;{0}&quot; -service &quot;{1}&quot; -endpoint LwMQ.Locator -state &quot;{2}&quot;&#39;</span> <span class="o">-f</span> <span class="nv">$Locator</span><span class="p">,</span> <span class="nv">$Name</span><span class="p">,</span> <span class="nv">$State</span>
+
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">create</span> <span class="nv">$Name</span> <span class="n">type</span><span class="p">=</span> <span class="n">own</span> <span class="n">start</span><span class="p">=</span> <span class="n">demand</span> <span class="n">obj</span><span class="p">=</span> <span class="n">LocalSystem</span> <span class="n">displayName</span><span class="p">=</span> <span class="s1">&#39;LwMQ Service Locator&#39;</span> <span class="n">binPath</span><span class="p">=</span> <span class="nv">$ImagePath</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">qc</span> <span class="nv">$Name</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="nb">start </span><span class="nv">$Name</span>
+</pre></div>
+</div>
+<p>Check <code class="docutils literal notranslate"><span class="pre">$LASTEXITCODE</span></code> after the <code class="docutils literal notranslate"><span class="pre">icacls.exe</span></code> command and after each
+<code class="docutils literal notranslate"><span class="pre">sc.exe</span></code> command. The <code class="docutils literal notranslate"><span class="pre">icacls.exe</span></code> command gives the state directory to
+Local System and the Administrators group only. For a service account other
+than Local System, also grant that account access to the directory. The
+realm’s locator uses this endpoint and state file across restarts.</p>
+<p>A service takes its node GUID and epoch from the state file. It uses an
+existing state file only when all of these conditions are true:</p>
+<ul class="simple">
+<li><p>Local System, the Administrators group, or the service account owns the
+file.</p></li>
+<li><p>No other account has an access that changes the file, its access control
+list, or its owner.</p></li>
+<li><p>The file is a regular file. A symbolic link or a mount point is refused.</p></li>
+</ul>
+<p>When the service refuses a state file, it reports the file and the account in
+its failure event and stops. Delete the file, or correct its owner and access
+control list, then start the service.</p>
+<p>To change settings, stop the service, set <code class="docutils literal notranslate"><span class="pre">$ImagePath</span></code> to the complete new
+command line, and run <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">config</span> <span class="pre">$Name</span> <span class="pre">binPath=</span> <span class="pre">$ImagePath</span></code>. Start the
+service after configuration is complete. Stop configured locator and switch
+services before updating or removing the runtime. Remove their SCM entries
+with <code class="docutils literal notranslate"><span class="pre">sc.exe</span> <span class="pre">delete</span></code> when retiring the deployment.</p>
+<p>In a console, the process uses the current token. <code class="docutils literal notranslate"><span class="pre">-service</span> <span class="pre">NAME</span></code> selects
+Service Control Manager hosting. Service installation and configuration need
+SCM configuration access; use <strong>Run as administrator</strong> for the usual
+administrative setup. Start and stop operations use their corresponding SCM
+permissions. Accounts with delegated access can perform the operations granted
+to them.</p>
+<p>Connections authenticate a server running as SYSTEM or the calling process’s
+user. <code class="docutils literal notranslate"><span class="pre">LmqLocatorConnectEx()</span></code> selects one explicit server account or service
+SID. Local clients manage their own registrations. The locator owner, SYSTEM,
+and enabled Administrators can publish proxies and manage forwarding links.</p>
+<p>The locator authenticates its callers. Every authenticated local account can
+register an instance of a service GUID. A publisher policy limits that for
+the services that it names. <code class="docutils literal notranslate"><span class="pre">-publisher</span> <span class="pre">GUID=SDDL</span></code> gives a service GUID,
+and a security descriptor string with the accounts that can register its
+instances. The string needs an owner and a group. An access control entry
+with <code class="docutils literal notranslate"><span class="pre">GA</span></code>, <code class="docutils literal notranslate"><span class="pre">GW</span></code>, or the access mask <code class="docutils literal notranslate"><span class="pre">0x1</span></code> admits its account:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LmqLocator</span> <span class="o">-</span><span class="n">publisher</span> <span class="mi">5</span><span class="n">a1c7a9e</span><span class="o">-</span><span class="mi">0</span><span class="n">d1b</span><span class="o">-</span><span class="mi">4</span><span class="n">c56</span><span class="o">-</span><span class="mi">9</span><span class="n">f0e</span><span class="o">-</span><span class="mi">2</span><span class="n">a4d6b8c0e11</span><span class="o">=</span><span class="n">O</span><span class="p">:</span><span class="n">SYG</span><span class="p">:</span><span class="n">SYD</span><span class="p">:(</span><span class="n">A</span><span class="p">;;</span><span class="n">GA</span><span class="p">;;;</span><span class="n">SY</span><span class="p">)(</span><span class="n">A</span><span class="p">;;</span><span class="n">GA</span><span class="p">;;;</span><span class="n">S</span><span class="o">-</span><span class="mi">1</span><span class="o">-</span><span class="mi">5</span><span class="o">-</span><span class="mi">21</span><span class="o">-</span><span class="mi">1004336348</span><span class="o">-</span><span class="mi">1177238915</span><span class="o">-</span><span class="mi">682003330</span><span class="o">-</span><span class="mi">1104</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Repeat the option for up to 64 services. The policy applies to all
+namespaces of the host and to registrations on this node. A registration
+of a listed service by another account returns <code class="docutils literal notranslate"><span class="pre">E_ACCESSDENIED</span></code>. Services
+without an entry stay open. A policy on one node does not control the
+registrations on other nodes of the mesh. So applications authenticate
+the endpoint that they resolve, for example with a TLS server name or the
+Windows identity of the peer.</p>
+<p>A record carries the flag <code class="docutils literal notranslate"><span class="pre">LMQ_LOCATOR_PUBLISHER_TRUSTED</span></code> when one of
+these accounts registered its instance:</p>
+<ul class="simple">
+<li><p>The account of the locator.</p></li>
+<li><p>SYSTEM.</p></li>
+<li><p>An enabled member of Administrators.</p></li>
+<li><p>An account that the publisher policy of the service names.</p></li>
+</ul>
+<p>The flag travels with the record to every node of the mesh. When a service
+has instances with the flag and instances without it, route resolution uses
+the instances with the flag. Cost and load decide among those. A query
+returns the flag in <code class="docutils literal notranslate"><span class="pre">PublisherFlags</span></code>. The flag states what the locator of
+the publishing node saw: every node that holds the mesh key can set it in
+its own records.</p>
+<p>Mesh peers share a 32-byte binary HMAC-SHA256 key and one namespace GUID.
+Protect the key for the service account and its administrators. Key-holding
+peers form one trusted directory administration domain. The key
+authenticates the sender of each packet. Each packet carries the UTC time
+of its sender. A locator discards a packet whose time differs from its own
+clock by more than 120 seconds, and reports <code class="docutils literal notranslate"><span class="pre">ERROR_TIME_SKEW</span></code>. Keep the
+clocks of the mesh members synchronized, for example with the Windows Time
+service.</p>
+<p>A host that can send to the multicast group, or inject into a peer link,
+can replay a captured packet within that interval. A replayed packet can
+cause snapshot re-sends. At a locator that has no record of a node, it can
+also restore the records of that node if it left the mesh less than 120
+seconds earlier. When metadata needs confidentiality or full replay
+protection, use protected network segments or encrypted tunnels. Give
+separate trust domains different keys.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">-listen</span></code> or <code class="docutils literal notranslate"><span class="pre">-peer</span></code> link carries directory records when its peer
+proves the mesh key. The locator sends its hello packet on the link. It
+sends directory records after an authentic packet arrives from the peer,
+and stops after five seconds without one. A <code class="docutils literal notranslate"><span class="pre">-listen</span></code> endpoint closes a
+connection that supplies no authentic packet for ten seconds, and accepts
+again. A host without the key that can reach a listener can hold its
+connection for that interval and connect again. Use <code class="docutils literal notranslate"><span class="pre">tls://</span></code> peer links
+or a protected network segment when other hosts can reach the port. TLS
+authenticates the listener to the connecting side.</p>
+<p>Use configured TCP peer links for bulk directory replication on networks
+with packet loss. A fragmented MUDP snapshot needs every fragment before
+its owner update becomes visible; loss can delay convergence.</p>
+<p>IPC peer links require both locator processes to use the same Windows account
+at medium integrity or higher. XDP requires its runtime and administrator rights. LLDP requires its separate driver and
+device access. Host Hyper-V service registration requires administrative
+setup. See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> for transport access requirements.</p>
+</section>
+<section id="local-client-capacity">
+<h2>Local client capacity<a class="headerlink" href="#local-client-capacity" title="Link to this heading"></a></h2>
+<p>The host serves 4,096 local connections and reserves 256 of those for
+accounts with locator administration rights. An account without those rights
+can hold 256 connections, 256 service registrations across its connections,
+and 64 active change-wait calls. Administrative callers use the host-wide
+limits. Exceeding a quota returns
+<code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_NOT_ENOUGH_QUOTA)</span></code>. Reuse connections and close them
+when their owner finishes. Use a separate connection for a change wait that
+runs alongside registration, query, or route operations.</p>
+</section>
+<section id="capacity-and-timing">
+<h2>Capacity and timing<a class="headerlink" href="#capacity-and-timing" title="Link to this heading"></a></h2>
+<p>The default owner lease is 10,000 ms. <code class="docutils literal notranslate"><span class="pre">-lease</span></code> accepts 3,000 through 3,600,000
+ms. Include heartbeat intervals, network delays, and expected burst queueing
+when selecting the lease.</p>
+<p>One running locator accepts up to 64 configured peer links across its
+namespaces. Each namespace accepts 4,096 distinct node identities and 32,768
+service records. In each namespace, a publisher can advertise 1,024 services
+and 512 links. Node identity capacity counts distinct GUIDs observed in that
+namespace during the process lifetime. Routes contain at most 32 nodes in each direction.
+Endpoint strings contain at most 511 UTF-16 code units plus the terminator.</p>
+<p>Directory traffic uses small control buffers independently of application
+data-channel capacities. Larger service advertisements use several buffers;
+the complete publisher update becomes visible together. Directory size, peer
+count, and transport resources contribute to process memory use. Local queries
+can return records from several publishers. See <a class="reference internal" href="../api/locator-wire.html"><span class="doc">Locator Wire Contracts</span></a> for
+the packet sizes and fragmentation rules needed by interoperable peers.</p>
+</section>
+<section id="scenario-tests">
+<h2>Scenario tests<a class="headerlink" href="#scenario-tests" title="Link to this heading"></a></h2>
+<p>The SDK includes locator scenarios in <code class="docutils literal notranslate"><span class="pre">LwMQ.ScenarioTests.dll</span></code>. They cover
+client-owned registrations, abrupt client and node loss, restart, mixed
+TCP/named-pipe relays, key separation, and fragmented MUDP discovery. Additional
+scenarios send maximum publisher snapshots through a two-switch tree, recover
+after a partition, and exchange routed messages and raw envelopes after service
+discovery. A startup-failure scenario checks port and identity-file cleanup.
+These switch paths use TCP and named pipes with small buffer pools. Run them
+with x64 TAEF:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">te</span><span class="p">.</span><span class="n">exe</span> <span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">select</span><span class="p">:</span><span class="s2">&quot;@Name=&#39;LocatorScenarios::*&#39;&quot;</span>
+</pre></div>
+</div>
+<p>The loopback locator scenarios use ordinary user access. The SDK supplies
+<code class="docutils literal notranslate"><span class="pre">LmqLocator.ScenarioHost.exe</span></code> beside the scenario DLL to simulate several
+isolated realms. Set <code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_LOCATOR_EXE</span></code> to select a matching scenario
+host. The production-singleton scenario uses the matching installed <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code>
+and needs a realm with no active production locator. See <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a>
+for TAEF installation and execution. The complete scenario suite requires
+elevation and each tested transport’s prerequisites.</p>
+<section id="performance-counters">
+<h3>Performance counters<a class="headerlink" href="#performance-counters" title="Link to this heading"></a></h3>
+<p>The runtime and SDK installers register the <code class="docutils literal notranslate"><span class="pre">LwMQ</span> <span class="pre">Locator</span></code> counter set.
+Each host publishes an instance identified by its configured name and process ID.
+Cumulative totals start at zero in each process. Windows calculates rates from
+successive samples. Values can have small collection-time skews.</p>
+<p>Registered Services counts service instances across all served namespaces.
+Local Services counts instances owned by this node across those namespaces.
+Known Peers counts active remote node entries across the namespaces; a node
+present in two namespaces contributes to both. Heartbeat totals include relayed packets. Service queries
+and route-resolution requests have separate totals and rates.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Counter</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Registered</span> <span class="pre">Services</span></code></p></td>
+<td><p>Current service instances in the replicated directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Local</span> <span class="pre">Services</span></code></p></td>
+<td><p>Current service instances owned by this locator node.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Known</span> <span class="pre">Peers</span></code></p></td>
+<td><p>Active remote owner nodes in the replicated directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Heartbeats</span> <span class="pre">Sent</span></code></p></td>
+<td><p>Authenticated heartbeat packets submitted to mesh transports, including relayed copies.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Heartbeats</span> <span class="pre">Received</span></code></p></td>
+<td><p>Authenticated and structurally valid heartbeat packets received, including duplicate or expired records.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Queries</span></code></p></td>
+<td><p>Service-directory queries processed by the local RPC server.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Queries/sec</span></code></p></td>
+<td><p>Service-directory queries per second.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Query</span> <span class="pre">Failures</span></code></p></td>
+<td><p>Service-directory queries that return a failure status.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Route</span> <span class="pre">Resolutions</span></code></p></td>
+<td><p>Route-resolution requests processed by the local RPC server.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Route</span> <span class="pre">Resolutions/sec</span></code></p></td>
+<td><p>Route-resolution requests per second.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Route</span> <span class="pre">Resolution</span> <span class="pre">Failures</span></code></p></td>
+<td><p>Route-resolution requests that return a failure status.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Peer</span> <span class="pre">Expirations</span></code></p></td>
+<td><p>Remote owner leases that expired.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Snapshots</span> <span class="pre">Sent</span></code></p></td>
+<td><p>Completed owner snapshots submitted to mesh transports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Snapshots</span> <span class="pre">Received</span></code></p></td>
+<td><p>Complete owner snapshots applied successfully, including unchanged records.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Mesh</span> <span class="pre">Buffers</span> <span class="pre">Sent</span></code></p></td>
+<td><p>Mesh packets submitted successfully to transports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Mesh</span> <span class="pre">Buffers</span> <span class="pre">Received</span></code></p></td>
+<td><p>Mesh packets with valid transport-buffer contents, before authentication.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Mesh</span> <span class="pre">Bytes</span> <span class="pre">Sent</span></code></p></td>
+<td><p>Mesh packet bytes submitted successfully, including packet headers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Mesh</span> <span class="pre">Bytes</span> <span class="pre">Received</span></code></p></td>
+<td><p>Mesh packet bytes received, including packet headers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Rejected</span> <span class="pre">Mesh</span> <span class="pre">Buffers</span></code></p></td>
+<td><p>Malformed, oversized, or unauthorized mesh packets discarded.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Uptime</span></code></p></td>
+<td><p>Seconds since locator startup completed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Process</span> <span class="pre">ID</span></code></p></td>
+<td><p>Process identifier of this locator instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Error</span> <span class="pre">Events</span></code></p></td>
+<td><p>Error events reported by this locator process.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Collect samples from PowerShell:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Get</span><span class="o">-</span><span class="n">Counter</span> <span class="s1">&#39;\LwMQ Locator(*)\Queries/sec&#39;</span> <span class="o">-</span><span class="n">SampleInterval</span> <span class="mi">1</span> <span class="o">-</span><span class="n">MaxSamples</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<p>For manual deployment, put <code class="docutils literal notranslate"><span class="pre">LmqLocatorCounters.man</span></code> beside <code class="docutils literal notranslate"><span class="pre">LmqLocator.exe</span></code>.
+Use elevated 64-bit PowerShell to register its counter descriptions:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$Manifest = Join-Path $env:SystemRoot &#39;System32\LwMQ\LmqLocatorCounters.man&#39;
+&amp; &quot;$env:SystemRoot\System32\lodctr.exe&quot; &quot;/m:$Manifest&quot;
+</pre></div>
+</div>
+<p>This command changes the protected Windows performance-counter catalog under
+HKLM. Use <strong>Run as administrator</strong>. Host execution after registration uses its
+ordinary account permissions. Counter access follows Windows performance-data
+permissions. Before removing a manual deployment, unregister the manifest:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span> <span class="s2">&quot;$env:SystemRoot\System32\unlodctr.exe&quot;</span> <span class="s2">&quot;/m:$Manifest&quot;</span>
+</pre></div>
+</div>
+<p>The MSI manages registration and removal for its installed files.</p>
+</section>
+<section id="application-events">
+<h3>Application events<a class="headerlink" href="#application-events" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">LmqLocator</span></code> source in the Application log records host starting, ready,
+stopped, and error events. Errors include an HRESULT and process ID. The stopped
+event includes the local endpoint and final HRESULT. The runtime and SDK
+installers register the source and the executable’s message resource.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LmqLocator</span></code> limits its failure reports, on the console and in the event log.
+In each 60-second interval it writes up to 4 reports for one HRESULT and up to
+32 reports in total. It counts the other failures. The next report of the same
+HRESULT after the interval states that count.</p>
+<p>View recent events with PowerShell:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Get</span><span class="o">-</span><span class="n">WinEvent</span> <span class="o">-</span><span class="n">FilterHashtable</span> <span class="o">@</span><span class="p">{</span> <span class="n">LogName</span> <span class="o">=</span> <span class="s1">&#39;Application&#39;</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="o">=</span> <span class="s1">&#39;LmqLocator&#39;</span> <span class="p">}</span> <span class="o">-</span><span class="n">MaxEvents</span> <span class="mi">20</span>
+</pre></div>
+</div>
+<p>For a manual deployment, register the source with <code class="docutils literal notranslate"><span class="pre">EventMessageFile</span></code> set to the
+full executable path and <code class="docutils literal notranslate"><span class="pre">TypesSupported</span></code> set to 7 under
+<code class="docutils literal notranslate"><span class="pre">HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\LmqLocator</span></code>.
+This changes protected Event Log settings and requires <strong>Run as administrator</strong>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lmqswitch.html" class="btn btn-neutral float-left" title="LmqSwitch Command" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="locator-switch-scenarios.html" class="btn btn-neutral float-right" title="Locator and Switch Scenarios" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

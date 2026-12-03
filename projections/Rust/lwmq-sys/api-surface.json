@@ -1,0 +1,786 @@
+{
+  "target": "x86_64-pc-windows-msvc",
+  "bindgen_version": "0.72.1",
+  "pointer_aliases": {
+    "SIZE_T": "usize",
+    "ULONG_PTR": "usize",
+    "UINT_PTR": "usize",
+    "DWORD_PTR": "usize",
+    "LONG_PTR": "isize",
+    "INT_PTR": "isize",
+    "SSIZE_T": "isize"
+  },
+  "exported_functions": [
+    {
+      "function": "LmqBytesToCrc16",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToCrc32",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToCrc64",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToHash64",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToHash",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqAreEqualHashes",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqComputeHMAC",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqVerifyHMAC",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqInitHMACEx",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqComputeHMACEx",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqVerifyHMACEx",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqDestroyHMACEx",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqAreEqualHMACs",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqStringToKeyA",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqStringToKeyW",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToKey",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqMakeRfc4122Key",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqMakeEntropy",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqProtectKey",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqUnprotectKey",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqEraseKey",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqGuidToStringA",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqGuidToStringW",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqGuidToBracedStringA",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqGuidToBracedStringW",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqAreEqualStringGuidsA",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqAreEqualStringGuidsW",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToHexStringA",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToHexStringW",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToBase64",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBase64ToBytes",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqCreateCache",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqClearCache",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqDestroyCache",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqGetCacheMetrics",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAddCacheEntry",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAddCacheEntryFromCallback",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqRemoveCacheEntry",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqLookupCacheEntry",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqRetrieveCacheEntry",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqRetrieveCacheEntryFromCallback",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAdvCacheMemAlloc",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAdvCacheMemFree",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAdvAddCacheExtent",
+      "header": "api-lwmq-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqCleanupFiles",
+      "header": "api-lwmq-files.h",
+      "feature": "files"
+    },
+    {
+      "function": "LmqGetFileSizeBytes",
+      "header": "api-lwmq-files.h",
+      "feature": "files"
+    },
+    {
+      "function": "LmqHashFile",
+      "header": "api-lwmq-files.h",
+      "feature": "files"
+    },
+    {
+      "function": "LmqInitialize",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqTerminate",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCreateChannel",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqOpenChannel",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqChannelControl",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqFlushChannel",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCloseChannel",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqDestroyChannel",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqAddSendQueue",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqQueryTransportBufferLimits",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqAddTransport",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqSetTransportRole",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqTransportControl",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelGetBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelSendBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelReceiveBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelDisposeBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCreateMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCreateMessageRef",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqAppendFrame",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqAppendStaticFrame",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqAppendExternalFrame",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqGetFrameCount",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqGetFrameData",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqInitFrameEnumHint",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqQueryMaxInlineFrameSize",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCreateMessageBarrier",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCreateCallbackMessageBarrier",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCreateApcMessageBarrier",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqCreateUserWorkItemMessageBarrier",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqPostMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqPostMessageWithTag",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqDestroyUnpostedMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqReceiveMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqDisposeReceivedMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqPostMessageBarrier",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqPostMessageBarrierWithTag",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqDestroyUnpostedMessageBarrier",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqWriteIpcDirectMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqReadIpcDirectMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqLocatorConnect",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorConnectEx",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorConnectNamespace",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorClose",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorGetNodeInfo",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorRegisterService",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorUpdateService",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorUnregisterService",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorQueryServices",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorGetQueryCount",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorGetQueryService",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorCloseQuery",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorResolveRoute",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteGetInfo",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteGetHop",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteFormatMoniker",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteParseMoniker",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteClose",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteGetNextHop",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteWriteEnvelope",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqRouteParseEnvelope",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqCreateRoutedMessage",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqGetMessageRoute",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorRegisterLink",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorUnregisterLink",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorWaitForChange",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorGetGeneration",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqCreateSegmentedCache",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqClearSegmentedCache",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqDestroySegmentedCache",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqGetSegmentedCacheMetrics",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAddSegmentedCacheEntry",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAddSegmentedCacheEntryFromCallback",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqRemoveSegmentedCacheEntry",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqLookupSegmentedCacheEntry",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqRetrieveSegmentedCacheEntry",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqRetrieveSegmentedCacheEntryFromCallback",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAdvSegmentedCacheMemAlloc",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAdvSegmentedCacheMemFree",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqAdvSegmentedCacheAddExtent",
+      "header": "api-lwmq-segmented-cache.h",
+      "feature": "cache"
+    },
+    {
+      "function": "LmqOpenKvStore",
+      "header": "api-lwmq-storage.h",
+      "feature": "storage"
+    },
+    {
+      "function": "LmqAddKvStoreEntry",
+      "header": "api-lwmq-storage.h",
+      "feature": "storage"
+    },
+    {
+      "function": "LmqLookupKvStoreEntry",
+      "header": "api-lwmq-storage.h",
+      "feature": "storage"
+    },
+    {
+      "function": "LmqRetrieveKvStoreEntry",
+      "header": "api-lwmq-storage.h",
+      "feature": "storage"
+    },
+    {
+      "function": "LmqDeleteKvStoreEntry",
+      "header": "api-lwmq-storage.h",
+      "feature": "storage"
+    },
+    {
+      "function": "LmqCloseKvStore",
+      "header": "api-lwmq-storage.h",
+      "feature": "storage"
+    },
+    {
+      "function": "LmqAllocateCompressionWorkspace",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqFreeCompressionWorkspace",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqCompressBuffer",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqDecompressBuffer",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqCompressData",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqDecompressData",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqGetCompressedDataSize",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqFreeCompressedData",
+      "header": "api-lwmq-storage.h",
+      "feature": "compression"
+    },
+    {
+      "function": "LmqTimeElapsed",
+      "header": "api-lwmq-time.h",
+      "feature": "time"
+    },
+    {
+      "function": "LmqTimeElapsedNs",
+      "header": "api-lwmq-time.h",
+      "feature": "time"
+    },
+    {
+      "function": "LmqTimeElapsedNsSince",
+      "header": "api-lwmq-time.h",
+      "feature": "time"
+    },
+    {
+      "function": "LmqGetTickCountNs",
+      "header": "api-lwmq-time.h",
+      "feature": "time"
+    }
+  ],
+  "headers": [
+    {
+      "name": "api-lwmq-cache.h",
+      "sha256": "668e41d2a11020cf1a4b9c4551c2711eff866a403ee441b726246fa08b327852"
+    },
+    {
+      "name": "api-lwmq-common.h",
+      "sha256": "aedf49bab0ec07729ab0aaed3362260abd9084980296a2691093ea522df7a8c3"
+    },
+    {
+      "name": "api-lwmq-files.h",
+      "sha256": "f003a0ec9454f2040839148e63f9f1039807faa203a6e80e7e6a03028ff8c9c2"
+    },
+    {
+      "name": "api-lwmq-hash.h",
+      "sha256": "5c58388711fcae12bf0d3a1c78e069ed35828c14cd168b060872ac0b42352e80"
+    },
+    {
+      "name": "api-lwmq-locator.h",
+      "sha256": "8dcf598091b32834c3018a22bcc220532c199784536ef12ede62a746d6507391"
+    },
+    {
+      "name": "api-lwmq-messaging-wireformat.h",
+      "sha256": "23b801231ab52a047ee02340dab26f585b9f638e6de6dda36fffb334ce83c678"
+    },
+    {
+      "name": "api-lwmq-messaging.h",
+      "sha256": "8f69e4ee2dde2d845ef74fef867bcb4aa8a5be5975de2d06d592990e5f2324ff"
+    },
+    {
+      "name": "api-lwmq-routing.h",
+      "sha256": "481573b23428a7d125469ab0bfada9a0a1e607776282a129f186544260acdac9"
+    },
+    {
+      "name": "api-lwmq-segmented-cache.h",
+      "sha256": "8674825e47349ea612253fe3661b601ca8e78c05d108655972b77057b940749b"
+    },
+    {
+      "name": "api-lwmq-storage.h",
+      "sha256": "da58a70279eccbc657287f09735d6e0053bd9d794c681e4ffefe3169dbad35d3"
+    },
+    {
+      "name": "api-lwmq-time.h",
+      "sha256": "da935460a155076eb09f5f4b50dce6c0070d5db6c48a1ed95140ababffb7c7f9"
+    }
+  ]
+}

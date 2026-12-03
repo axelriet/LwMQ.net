@@ -1,0 +1,830 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pub/Sub with Network Multicast &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Channel Types and Topology" href="channel-types.html" />
+    <link rel="prev" title="Message Barrier Workflows" href="barriers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Pub/Sub with Network Multicast</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#one-feed-many-subscribers">One Feed, Many Subscribers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-convention">Message Convention</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#last-pending-value-per-topic">Last Pending Value per Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#python-publisher">Python Publisher</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#python-subscriber-and-client-filtering">Python Subscriber and Client Filtering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mudp-mudp-rio-or-pgm">MUDP, MUDP+RIO, or PGM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#timing-and-skew">Timing and Skew</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#recovery-and-access-policy">Recovery and Access Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
+      <li class="breadcrumb-item active">Pub/Sub with Network Multicast</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/pub-sub.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pub-sub-with-network-multicast">
+<h1>Pub/Sub with Network Multicast<a class="headerlink" href="#pub-sub-with-network-multicast" title="Link to this heading"></a></h1>
+<p>Use one multicast publication feed and filter topics in each subscriber.
+This pattern fits market data, simulation state, telemetry, and other data
+that many applications consume. Choose <code class="docutils literal notranslate"><span class="pre">mudp://</span></code> or <code class="docutils literal notranslate"><span class="pre">mudp+rio://</span></code> for
+lossy UDP multicast, or <code class="docutils literal notranslate"><span class="pre">pgm://</span></code> for Windows Reliable Multicast with
+packet repair within its configured window.</p>
+<p>Build this application pattern from LwMQ message frames and multicast
+transports. The application defines topic names, matching rules, and payloads.</p>
+<section id="one-feed-many-subscribers">
+<h2>One Feed, Many Subscribers<a class="headerlink" href="#one-feed-many-subscribers" title="Link to this heading"></a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    P[&quot;Publisher&lt;br/&gt;One send-capable multicast transport&quot;]
+    M[&quot;Multicast-capable network&lt;br/&gt;Switches / routers replicate the feed&quot;]
+    P --&gt;|&quot;Topic frame + payload frames&quot;| M
+    M --&gt; A[&quot;Subscriber A&lt;br/&gt;Accept: quotes/ABC&quot;]
+    M --&gt; B[&quot;Subscriber B&lt;br/&gt;Accept: quotes/XYZ&quot;]
+    M --&gt; N[&quot;Additional subscribers&lt;br/&gt;Local topic filters&quot;]
+    </pre><p>The publisher posts a message once to its multicast transport. The network
+replicates traffic along the multicast distribution tree. The publisher
+does not need a separate application send or TCP connection for every
+subscriber. A subscriber joins the IP multicast group and then applies its
+topic filter to received messages.</p>
+<p>LwMQ imposes no fixed recipient-count limit on that group. The model can
+serve groups with thousands of recipients where network and endpoint
+capacity permit. Size the deployment for its traffic rate, multicast
+support, bandwidth, receiver resources, and recovery requirements.</p>
+<p>Use a <strong>1:1 application channel</strong> at a publisher or subscriber with one
+multicast transport. The channel cardinality counts local transport handles.
+One such handle can serve many network recipients. A <strong>1:n channel</strong> copies
+buffers to its individual sending transports and suits smaller dispatch groups.
+See <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> and <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a>.</p>
+</section>
+<section id="message-convention">
+<h2>Message Convention<a class="headerlink" href="#message-convention" title="Link to this heading"></a></h2>
+<p>A simple application convention is:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Frame</p></th>
+<th class="head"><p>Content</p></th>
+<th class="head"><p>Application rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Topic bytes, for example <code class="docutils literal notranslate"><span class="pre">quotes/ABC</span></code></p></td>
+<td><p>Agree on encoding, case, and exact/prefix matching.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1..n</p></td>
+<td><p>Payload bytes</p></td>
+<td><p>Agree on schema, version, and required fields.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The publisher and its subscribers agree to use frame zero as their topic
+field. A topic frame can be UTF-8 or an
+application-defined binary identifier. For several publishers, include
+publisher identity and sequence information where the application needs
+them. A topic can use its own sequence if gaps must be detected after
+unwanted topics have been filtered out.</p>
+<p>Keep every complete encoded message, including its frame metadata, within
+the selected transport buffer capacity. Query
+<code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code>. Size buffers for the UDP path MTU and
+the Windows PGM record limit. See
+<a class="reference internal" href="../transports/mudp.html"><span class="doc">LwMQ UDP Multicast Transport</span></a> and <a class="reference internal" href="../transports/pgm.html"><span class="doc">LwMQ PGM Transport</span></a>.</p>
+</section>
+<section id="last-pending-value-per-topic">
+<h2>Last Pending Value per Topic<a class="headerlink" href="#last-pending-value-per-topic" title="Link to this heading"></a></h2>
+<p>For an absolute current-price feed, a publisher can use a tagged send queue
+and a topic ID as the local tag. A new value replaces a matching update
+that is still pending in that queue. Include topic and revision in the
+message frames for subscribers. The queue tag stays local to the send queue. Keep trades, orders, and
+other must-preserve events on a separate policy.</p>
+<p>Late joiners obtain their initial snapshot through an application exchange.
+Include freshness checks and recovery logic for the feed.
+See <a class="reference internal" href="queues.html#queue-tags"><span class="std std-ref">Tags: Last Pending Value per Key</span></a> for capacity behavior, concurrency, and a runnable
+<code class="docutils literal notranslate"><span class="pre">TaggedTopics</span></code> example.</p>
+</section>
+<section id="python-publisher">
+<h2>Python Publisher<a class="headerlink" href="#python-publisher" title="Link to this heading"></a></h2>
+<p>The following MUDP example uses the Python projection from <a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a>.
+Install the matching native runtime and configure its DLL location as
+described there. The group and port are illustrative; choose an address,
+interface, and scope suitable for the deployment.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lwmq.messaging</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Channel</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Message</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">Runtime</span><span class="p">,</span> <span class="n">TransportOptions</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Runtime</span><span class="p">()</span> <span class="k">as</span> <span class="n">runtime</span><span class="p">,</span> <span class="n">Channel</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span> <span class="k">as</span> <span class="n">publisher</span><span class="p">:</span>
+    <span class="n">publisher</span><span class="o">.</span><span class="n">add_transport</span><span class="p">(</span>
+        <span class="s2">&quot;mudp://239.255.42.99:5555&quot;</span><span class="p">,</span>
+        <span class="n">TransportOptions</span><span class="p">(</span>
+            <span class="n">buffer_size</span><span class="o">=</span><span class="mi">1400</span><span class="p">,</span>
+            <span class="n">send_buffers</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+            <span class="n">receive_buffers</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">direction</span><span class="o">=</span><span class="n">Direction</span><span class="o">.</span><span class="n">SEND</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">sender</span> <span class="o">=</span> <span class="n">publisher</span><span class="o">.</span><span class="n">add_sender</span><span class="p">()</span>
+    <span class="n">publisher</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">Role</span><span class="o">.</span><span class="n">CLIENT</span><span class="p">,</span> <span class="n">receive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">Message</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span> <span class="k">as</span> <span class="n">message</span><span class="p">:</span>
+        <span class="n">message</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;quotes/ABC&quot;</span><span class="p">)</span>
+        <span class="n">message</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">b</span><span class="s1">&#39;{&quot;sequence&quot;: 1, &quot;value&quot;: 123}&#39;</span><span class="p">)</span>
+        <span class="n">sender</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+
+    <span class="n">publisher</span><span class="o">.</span><span class="n">flush</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The sender does not wait for subscribers. Start receivers before the
+publisher when they must receive this publication. Include receiver replies
+when the application must confirm receipt. Run a continuing publication loop
+in an actual feed; this small example sends one message.</p>
+</section>
+<section id="python-subscriber-and-client-filtering">
+<h2>Python Subscriber and Client Filtering<a class="headerlink" href="#python-subscriber-and-client-filtering" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lwmq.messaging</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Channel</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">Runtime</span><span class="p">,</span> <span class="n">TransportOptions</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">wanted_topic</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">&quot;quotes/ABC&quot;</span>
+
+<span class="k">with</span> <span class="n">Runtime</span><span class="p">()</span> <span class="k">as</span> <span class="n">runtime</span><span class="p">,</span> <span class="n">Channel</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span> <span class="k">as</span> <span class="n">subscriber</span><span class="p">:</span>
+    <span class="n">subscriber</span><span class="o">.</span><span class="n">add_transport</span><span class="p">(</span>
+        <span class="s2">&quot;mudp://239.255.42.99:5555&quot;</span><span class="p">,</span>
+        <span class="n">TransportOptions</span><span class="p">(</span>
+            <span class="n">buffer_size</span><span class="o">=</span><span class="mi">1400</span><span class="p">,</span>
+            <span class="n">send_buffers</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">receive_buffers</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+            <span class="n">direction</span><span class="o">=</span><span class="n">Direction</span><span class="o">.</span><span class="n">RECEIVE</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">subscriber</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">Role</span><span class="o">.</span><span class="n">SERVER</span><span class="p">)</span>
+
+    <span class="n">message</span> <span class="o">=</span> <span class="n">subscriber</span><span class="o">.</span><span class="n">receive</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">frames</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span> <span class="o">==</span> <span class="n">wanted_topic</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Run the subscriber first. To keep receiving, repeat receive/filter in the
+application’s service loop and handle timeout and shutdown errors. The
+wrapper returns Python-owned frame bytes and disposes the native received
+message. The raw C API requires explicit received-message disposal.</p>
+<p>This example uses the default receive-queue policy. In a long-running
+application, choose queue capacity and overflow behavior deliberately.
+A discard policy can discard complete messages even when the network
+transport uses PGM repair. Receiver processing, queue limits, and recovery
+are part of end-to-end delivery design. The Python wrapper copies frames;
+its call overhead is part of the application workload.</p>
+</section>
+<section id="mudp-mudp-rio-or-pgm">
+<h2>MUDP, MUDP+RIO, or PGM<a class="headerlink" href="#mudp-mudp-rio-or-pgm" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Transport</p></th>
+<th class="head"><p>Delivery behavior</p></th>
+<th class="head"><p>Setup</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MUDP</p></td>
+<td><p>UDP multicast; lost data is not retransmitted.</p></td>
+<td><p>Multicast-capable interface/network and firewall access.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MUDP+RIO</p></td>
+<td><p>The same multicast behavior, using Winsock Registered I/O.</p></td>
+<td><p>MUDP requirements plus a RIO-capable Winsock provider.</p></td>
+</tr>
+<tr class="row-even"><td><p>PGM</p></td>
+<td><p>Reliable multicast protocol with repair bounded by the sender’s window.</p></td>
+<td><p>Windows MSMQ Multicasting Support and sender access rights; senders
+can require elevation.</p></td>
+</tr>
+</tbody>
+</table>
+<p>MUDP and MUDP+RIO can share a group. PGM is a different protocol, so changing
+only one endpoint’s scheme does not create a compatible peer. Multicast
+roles do not determine direction: explicitly create send-only or
+receive-only transports. For replies, use a separate application path.</p>
+<p>Select the interface, group scope, TTL/hop limit, and firewall rules before
+deployment. Do not assume a routed network or a cloud virtual network
+carries IP multicast. Verify the path and its multicast configuration.</p>
+<p>See <a class="reference internal" href="../transports/mudp.html"><span class="doc">LwMQ UDP Multicast Transport</span></a>, <a class="reference internal" href="../transports/mudp%2Brio.html"><span class="doc">LwMQ MUDP+RIO Transport</span></a>,
+<a class="reference internal" href="../transports/pgm.html"><span class="doc">LwMQ PGM Transport</span></a>, and <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> for controls, buffer limits,
+privileges, and feature installation.</p>
+</section>
+<section id="timing-and-skew">
+<h2>Timing and Skew<a class="headerlink" href="#timing-and-skew" title="Link to this heading"></a></h2>
+<p>A multicast publisher needs no application send loop for each subscriber.
+As a result, it has no added send-order skew from such a loop when the
+receiver count increases. The network distributes the publication through
+its multicast tree and makes the copies.</p>
+<p>Path length, switches, congestion, adapter queues, interrupt moderation,
+Windows scheduling, application queues, and receiver work can still produce
+different arrival and processing times. PGM repair can delay a receiver
+further. If execution must align to an application time, distribute that
+time explicitly and supply the required clock synchronization separately.</p>
+<p>Measure publisher-to-receiver latency and inter-receiver skew with the
+intended recipient count and traffic. Use clocks with a known relationship;
+timestamps from unsynchronized machines cannot establish one-way latency.
+Include bursts, slow receivers, loss, and receiver restarts in the assessment.
+See <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for the SDK tests and workload tools.</p>
+</section>
+<section id="recovery-and-access-policy">
+<h2>Recovery and Access Policy<a class="headerlink" href="#recovery-and-access-policy" title="Link to this heading"></a></h2>
+<p>Late joiners receive the live feed after joining. Provide sequence checks,
+snapshots, replay, or acknowledgments when the application requires history
+or processing confirmation. Separate replaceable
+state updates from events that must all be processed.</p>
+<p>Client topic filtering selects what a subscriber processes. A participant
+with access to the multicast group
+can receive traffic for other topics. Use separate groups, network policy,
+and application authentication/encryption for restricted data.</p>
+<p>See <a class="reference internal" href="scenarios.html"><span class="doc">Application Scenarios</span></a> for distribution architectures and
+<a class="reference external" href="https://learn.microsoft.com/en-us/windows/win32/winsock/multicast-programming">Microsoft’s multicast programming guide</a> for Windows group management.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="barriers.html" class="btn btn-neutral float-left" title="Message Barrier Workflows" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="channel-types.html" class="btn btn-neutral float-right" title="Channel Types and Topology" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

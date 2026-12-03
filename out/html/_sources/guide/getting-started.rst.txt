@@ -2,22 +2,30 @@
 Getting Started
 ###############
 
-LwMQ is deployed in seconds using Windows Installer packages, and can be
-used in any application by referencing the appropriate header files and
-linking against the provided libraries.
+Install the :doc:`sdk` on the development machine. It contains the headers,
+import libraries, symbols, test tools, and runtime installer. Restart command
+prompts and Visual Studio after installation so that they receive the SDK
+environment variables.
 
-Installation
-============
+1. Add ``%LMQ_SDK_INCLUDE%`` to the compiler's include directories.
+2. Add ``%LMQ_SDK_LIB%`` to the linker's library directories.
+3. Include the header for the required component and link its import library.
+4. Install the runtime on each target machine. See :doc:`installation`.
 
-LwMQ ships in two distinct packages: the "Runtime" package,
-which contains the DLLs and other files needed to run applications
-that use LwMQ, and the "SDK" package which contains the header files,
-libraries, and other files needed to develop applications that use LwMQ.
+For messaging, include ``api-lwmq-messaging.h`` and link
+``api-lwmq-messaging-1-0.lib``. Call
+``LmqInitialize(LMQ_CURRENT_API_VERSION)`` before other messaging calls.
+For a message endpoint, create a channel, add its transports and send
+queues, then open it with the required role and receive queue. Check every
+returned ``HRESULT``. See :doc:`channel-types` for raw endpoints and
+forwarding channels.
 
-LwMQ is Datacenter and Host OS-ready: all LwMQ binaries and setup packages
-are `digitally signed`_ with our DigiCert Extended Validation (EV) code
-signing certificate to ensure their authenticity and integrity with the
-highest level of trust.
+Use matching transport descriptors on the two sides, with local and remote
+addresses appropriate to their roles. ``tcp://127.0.0.1:5555`` is suitable
+for a first test between two processes on one machine. IPC is also suitable
+when both processes use the same Windows account at medium integrity or higher.
+See :doc:`tools` for commands that check connectivity before you write code.
 
-.. _digitally signed: https://learn.microsoft.com/en-us/windows-hardware/drivers/install/authenticode
-
+When finished, close and destroy channels, release messages, and call
+``LmqTerminate()``. Observe message ownership and thread lifetime rules in
+:doc:`../api/messaging`. The :doc:`samples` show complete applications.

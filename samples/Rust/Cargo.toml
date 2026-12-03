@@ -1,0 +1,16 @@
+[package]
+name = "lwmq-samples"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+
+[dependencies]
+lwmq = { path = "../../projections/Rust/lwmq" }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[profile.release]
+overflow-checks = true

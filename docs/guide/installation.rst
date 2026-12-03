@@ -2,14 +2,14 @@
 Installation
 ############
 
-LwMQ is deployed through standard Windows Installer (MSI) packages, which
-can be easily installed and managed on any Windows system.
+LwMQ provides Windows Installer (MSI) packages for the SDK and runtime.
+Use an elevated installation process or the organization's deployment system.
 
 Installers
 """"""""""
 
-LwMQ is packaged in two distinct MSIs: one for the SDK, and one
-for the redistributable runtime components.
+LwMQ has two MSIs: one for the SDK, and one for the redistributable
+runtime components.
 
 .. table::
    :width: 95%
@@ -23,16 +23,17 @@ for the redistributable runtime components.
    ==================  =============================================
 
 This MSI installation database deploys the development files (headers,
-libraries, debug symbols, samples) needed to develop applications that use LwMQ.
+import libraries, Windows metadata, debug symbols, tests, and tools).
+Get the MIT-licensed samples and language projections from the
+`public repository <https://github.com/axelriet/LwMQ.net>`_.
 
-The SDK *also* deploys the runtime components, so installing the SDK
-is a one-stop solution for development and CI/CD build machines. However,
-the SDK is not meant to be deployed on production systems.
+The SDK *also* deploys the runtime components. As a result, the SDK alone
+is sufficient for development and CI/CD build machines. Do not deploy the
+SDK on production systems.
 
-Finally, the SDK includes the redistributable **lwmq.setup.msi** package
-so the application being built, and in particular its setup system, can
-reference the runtime from a well-known location and include it with
-the application.
+The SDK also includes the redistributable **lwmq.setup.msi** package.
+The application, and in particular its setup system, can reference the
+runtime from a well-known location and include it with the application.
 
 .. table::
    :width: 95%
@@ -45,24 +46,73 @@ the application.
    lwmq.setup.msi  Runtime components for applications using LwMQ
    ==============  ==============================================
 
-This MSI installation database deploys the runtime components of LwMQ to
-the target computer. Every application *should* deploy the runtime package
-to ensure the correct version of the runtime components. The LwMQ installer
-takes care of counting references and to make sure the latest version of
-the runtime components is present on the system.
+The runtime MSI installs the LwMQ runtime DLLs and the private MsQuic DLL
+used by QUIC. Include the appropriate runtime version in the application's
+deployment process. The SDK installer also installs these runtime components
+on development machines.
 
-Similarly, applications *should* uninstall the runtime package when they
-are uninstalled: the Windows Installer subsystem takes care of removing
-the components when they are no longer needed after the last application
-that installed them gets uninstalled.
+Both packages place ``LmqSwitch.exe``, ``LmqLocator.exe``, their guides, and
+counter manifests in ``%SystemRoot%\System32\LwMQ``. They register the
+hosts' Application Event Log sources and performance-counter descriptions.
+Administrators create each required service and supply its deployment
+configuration. See :doc:`lmqswitch` and :doc:`locator` for the SCM commands.
+Stop configured services before replacing or removing these executables.
 
-Alternatively, system administrators can also install the runtime package
-in their system image or application layer and manage it through their
-standard fleet update and maintenance process, for example through
-`Microsoft Configuration Manager`_ or other endpoint management system.
+Windows Installer manages installed products, components, repair, and
+upgrades. Do not assume that installing the runtime MSI records a dependency
+for each application that uses it. The application's deployment system must
+manage that dependency. Remove the shared runtime only when no installed
+application needs it.
+
+The XDP for Windows driver and the LwMQ LLDP protocol driver are separate
+prerequisites. The runtime and SDK installers do not install them. The LLDP
+kernel driver remains a separate driver installation. See :doc:`../transports/xdp`
+and :doc:`../transports/lldp` for setup. TLS and QUIC servers also need a
+certificate and access to its private key.
+
+System administrators can also deploy the runtime package with their
+standard fleet update and maintenance process, for example with
+`Microsoft Configuration Manager`_ or another endpoint management system
+that runs the installer on each target machine. A system image or
+application layer that contains the runtime must follow the rules in
+:ref:`machine-specific-installation`.
 
 .. _Microsoft Configuration Manager: https://learn.microsoft.com/en-us/intune/configmgr/
 
-The installer and all binary files it contains are digitally signed
-using our DigiCert Extended Validation (EV) code signing certificate.
+Check the package's digital signature and publisher before installation.
 
+.. _machine-specific-installation:
+
+Machine-specific installation
+"""""""""""""""""""""""""""""
+
+.. important::
+
+   The runtime installer performs a machine-specific installation: it adapts
+   the installed LwMQ binaries to the processor of the target machine. The
+   SDK installer installs the runtime components in the same way.
+
+   Do not copy the installed LwMQ binaries to other machines, and do not
+   redistribute them. Always deploy the LwMQ runtime with the official,
+   digitally signed runtime installer, **lwmq.setup.msi**.
+
+Run the runtime installer on each target machine. This is the preferred
+deployment method in all cases.
+
+There is one exception. An OS image that is deployed only on machines with
+one processor family can get its runtime layer from one machine of that
+family: run the runtime installer on that machine, produce the baseline
+layer of the image from it, and replicate the image only to machines that
+have identical processors. Do not deploy such an image on machines with
+other processors. When the target machines do not all have identical
+processors, run the runtime installer on each target machine.
+
+The installer adapts the binaries when it installs or reinstalls them. A
+machine can lose processor features after the installation, for example a
+virtual machine that moves to a host with an older processor. On such a
+machine, a normal repair keeps the installed binaries. Run a full repair,
+which reinstalls all files, to adapt the binaries to the new processor:
+
+.. code-block:: powershell
+
+   msiexec.exe /fa lwmq.setup.msi

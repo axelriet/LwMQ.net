@@ -1,0 +1,265 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LwMQ WebSocket Transport &mdash; LwMQ 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LwMQ Secure WebSocket Transport" href="wss.html" />
+    <link rel="prev" title="LwMQ QUIC Transport" href="quic.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            LwMQ
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ WebSocket Transport</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uri-and-roles">URI and Roles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#raw-buffer-compatibility">Raw Buffer Compatibility</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-codes">Control Codes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#forwarding-and-peer-loss">Forwarding and Peer Loss</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">LwMQ</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">LwMQ Transports</a></li>
+      <li class="breadcrumb-item active">LwMQ WebSocket Transport</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transports/ws.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lwmq-websocket-transport">
+<h1>LwMQ WebSocket Transport<a class="headerlink" href="#lwmq-websocket-transport" title="Link to this heading"></a></h1>
+<p>The WS transport connects applications and gateways that use WebSocket.
+Use it for protocol compatibility. It supports message channels and raw
+buffer access.</p>
+<p>WS does not encrypt traffic or authenticate the server. Use <a class="reference internal" href="wss.html"><span class="doc">LwMQ Secure WebSocket Transport</span></a>
+when those protections are needed. Application authorization remains a
+separate responsibility.</p>
+<section id="uri-and-roles">
+<h2>URI and Roles<a class="headerlink" href="#uri-and-roles" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ws://address:port/path?query</span></code>. An omitted port is 80 and an
+omitted path is <code class="docutils literal notranslate"><span class="pre">/</span></code>. Put IPv6 addresses in brackets; scoped IPv6 addresses
+are not accepted. Configure the same path and query at both endpoints.
+Credentials and fragments are not accepted in the descriptor.</p>
+<p>The complete descriptor must fit in 239 UTF-8 bytes. Percent-encode
+non-ASCII path and query bytes; raw Unicode targets are rejected. The
+encoded path and query are preserved. For example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ws://127.0.0.1:5555/lwmq
+ws://[::1]:5555/lwmq
+</pre></div>
+</div>
+<p>A server listens and a client connects using HTTP/1.1 WebSocket Upgrade.
+Each transport has one peer at a time. No WebSocket subprotocol or
+extensions are negotiated. A different request target is rejected.</p>
+<p>The server reads at most 16 KB of request headers, with at most 64 header
+lines. It rejects a request that has a <code class="docutils literal notranslate"><span class="pre">Transfer-Encoding</span></code> header or a
+nonzero <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code>. It answers a different request target with
+<code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code> and closes the connection. The server does not check the
+<code class="docutils literal notranslate"><span class="pre">Origin</span></code> header or the value of the <code class="docutils literal notranslate"><span class="pre">Host</span></code> header. Restrict access to a
+<code class="docutils literal notranslate"><span class="pre">ws://</span></code> endpoint that a browser can reach with network and application
+controls. A server gives a new connection 5 seconds to complete the
+Upgrade. A client waits 20 seconds for the response.</p>
+</section>
+<section id="raw-buffer-compatibility">
+<h2>Raw Buffer Compatibility<a class="headerlink" href="#raw-buffer-compatibility" title="Link to this heading"></a></h2>
+<p>Raw channels exchange nonempty binary WebSocket messages. A binary message
+must fit the configured transport buffer. Fragmentation does not increase
+that capacity. Text and empty binary messages are not accepted. WebSocket
+control messages are not delivered as application buffers.</p>
+<p>Set compatible capacities at both ends; WebSocket does not negotiate the
+LwMQ buffer size. <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> reports local
+configuration bounds. Configure the peer capacity separately. When a message
+is larger than the configured buffer, the connection is dropped with close
+status 1009, and the transport waits for a new peer.</p>
+<p>Message channels use the encoding in <a class="reference internal" href="wire-format.html"><span class="doc">LwMQ Wire Format</span></a>. An independent
+WebSocket client can implement that encoding, or use a raw channel with an
+agreed application payload. See <a class="reference internal" href="transport-protocols.html"><span class="doc">Transport Wire Protocols</span></a> for the required
+binary-message boundaries.</p>
+</section>
+<section id="control-codes">
+<h2>Control Codes<a class="headerlink" href="#control-codes" title="Link to this heading"></a></h2>
+<p>Set options before opening the channel. Query an open transport with
+<code class="docutils literal notranslate"><span class="pre">LmqTransportControl()</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> (<code class="docutils literal notranslate"><span class="pre">ULONG</span></code>):
+client retry interval, in milliseconds; at least 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSERVICETHREAD</span></code> (<code class="docutils literal notranslate"><span class="pre">HANDLE</span></code>): I/O service thread.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETLOCALADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">LMQ_ADDRESSINFO</span></code>): local
+endpoint. A server can query it after opening; a client must be connected.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSTATISTICS</span></code> (<code class="docutils literal notranslate"><span class="pre">UINT64[8]</span></code>): transport counters.</p></li>
+</ul>
+<p>The local-address query returns the bound IP address and port. The
+statistics have these counters:</p>
+<ul class="simple">
+<li><p>Binary messages received.</p></li>
+<li><p>Binary messages queued for send.</p></li>
+<li><p>Incorrect or incomplete messages.</p></li>
+<li><p>Rejected connections.</p></li>
+<li><p>Receive errors.</p></li>
+<li><p>Send errors.</p></li>
+<li><p>Received network bytes.</p></li>
+<li><p>Connection attempts.</p></li>
+</ul>
+<p>To confirm receipt, use an application reply.</p>
+</section>
+<section id="forwarding-and-peer-loss">
+<h2>Forwarding and Peer Loss<a class="headerlink" href="#forwarding-and-peer-loss" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="../guide/switch.html"><span class="doc">forwarding channel</span></a> can copy raw buffers between
+WebSocket and other transports with the same buffer size. It does not
+translate payloads; both application endpoints must understand them.
+<code class="docutils literal notranslate"><span class="pre">LmqSwitch.exe</span></code> can use WS ports. Its current options do not configure
+certificates for a WSS listener; use an application for that endpoint.</p>
+<p>The transport waits for a new peer after a connection is lost. A server
+accepts another client, and a client retries its connection. Access errors
+and other permanent failures are reported to the application.</p>
+<p>Data in flight can be lost. Applications use acknowledgments, sequence
+checks, and retry policy to establish which earlier sends were processed
+and which require recovery after reconnection. Complete data already in a channel’s
+receive queue can remain available. Check send, receive, and disposal
+results, and follow the raw-channel buffer ownership rules when using raw
+access.</p>
+<p>See <a class="reference internal" href="addressing.html"><span class="doc">Network Names and Connection Recovery</span></a> for host-name retries, address changes, certificate
+names, and the listener or adapter limits that apply during recovery.</p>
+</section>
+<section id="performance-tips">
+<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Reuse WebSocket connections and compare application batch sizes with the
+latency budget. Keep each complete binary payload within the queried limits.</p></li>
+<li><p>Measure framing and handshake costs with the actual interoperating client.
+The WebSocket adapter supplies a compatibility path.</p></li>
+<li><p>Evaluate buffer counts and the underlying TCP settings in <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a>,
+including DCTCP/ECN where the endpoints and network support that configuration.</p></li>
+</ul>
+<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quic.html" class="btn btn-neutral float-left" title="LwMQ QUIC Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="wss.html" class="btn btn-neutral float-right" title="LwMQ Secure WebSocket Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

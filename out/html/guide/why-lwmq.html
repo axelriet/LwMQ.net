@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -28,7 +29,7 @@
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Process-to-Process Messaging" href="messaging.html" />
+    <link rel="next" title="Application Scenarios" href="scenarios.html" />
     <link rel="prev" title="LwMQ User Guide" href="index.html" /> 
 </head>
 
@@ -56,18 +57,30 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Why LwMQ?</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#actively-developed-and-cohesive">Actively Developed and Cohesive</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#key-differentiators">Key Differentiators</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#architectural-philosophy">Architectural Philosophy</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#more-on-applicability">More on Applicability</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#in-summary">In Summary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#messaging">Messaging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#service-discovery-and-buffer-forwarding">Service Discovery and Buffer Forwarding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#caching-and-storage">Caching and Storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#origins-and-scenarios">Origins and Scenarios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#application-responsibilities">Application Responsibilities</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -75,14 +88,15 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
@@ -118,163 +132,75 @@
              
   <section id="why-lwmq">
 <h1>Why LwMQ?<a class="headerlink" href="#why-lwmq" title="Link to this heading"></a></h1>
-<p>LwMQ is a lightweight, brokerless, DMA-first messaging IPC subsystem
-designed for ultra-high-performance, low-latency inter-process and
-inter-machine communication. It prioritizes simplicity, efficiency,
-and raw speed through modern hardware capabilities (including RDMA
-transports like Infiniband, RoCE, and iWARP, plus shared memory for
-local IPC), while remaining easy to integrate as a library.</p>
-<p>LwMQ was designed for architects and systems programmers who need more than a
-traditional message queue or IPC layer. It combines ultra-fast messaging,
-caching, key-value storage, compression, cryptographic primitives, and transport
-abstraction into a single coherent platform optimized for modern Windows
-systems.</p>
-<p>Unlike many messaging frameworks that evolved around a single transport model or
-deployment assumption, LwMQ was built as a modular systems foundation:
-lightweight, composable, high-performance, and suitable for everything from
-embedded devices to datacenter workloads.</p>
-<section id="actively-developed-and-cohesive">
-<h2>Actively Developed and Cohesive<a class="headerlink" href="#actively-developed-and-cohesive" title="Link to this heading"></a></h2>
-<p>LwMQ is under continuous development with a clear vision. This ensures
-a single, stable codebase  that evolves consistently, with reliable
-long-term support and improvements you can count on.</p>
+<p>LwMQ combines direct messaging with in-memory caching, persistent key-value
+storage, compression, hashing, and file utilities. Applications use these
+components through C APIs in Windows DLLs.</p>
+<section id="messaging">
+<h2>Messaging<a class="headerlink" href="#messaging" title="Link to this heading"></a></h2>
+<p>Applications select transports for communication within a process, between
+processes, between virtual machines and their host, or across a network.
+The available transports have different requirements and behavior. See
+<a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a> before choosing a transport.</p>
+<p>Channels provide message or raw-buffer access. A message channel can accept
+several send queues with different producer contracts, capacities, and
+priorities. Tagged queues can replace a pending current-state update for a
+topic or object; bounded blocking and discard policies let applications
+choose how to handle backlog. Raw channels let an application use its own
+payload format. See <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a> for policy selection and runnable samples.</p>
+<p>These are application building blocks, independent of the communication
+path. Combine ordered commands, replaceable state, and background data as
+the workload requires. Use <a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a> for local phase coordination and
+application replies when a next phase depends on remote completion.</p>
+<p>The API provides a common way to configure transports. Supported options,
+buffer limits, permissions, ordering, and loss behavior remain
+transport-dependent. Check these when changing a deployment.</p>
 </section>
-<section id="key-differentiators">
-<h2>Key Differentiators<a class="headerlink" href="#key-differentiators" title="Link to this heading"></a></h2>
-<ul>
-<li><p><strong>DMA-First Architecture for Minimal Overhead</strong>
-Engineered from the ground up around direct memory access principles.
-This delivers exceptional throughput and sub-microsecond latencies
-where hardware permits, avoiding unnecessary copies and kernel
-involvement in hot paths. Direct buffer access APIs are available for
-advanced, maximum-performance scenarios.</p></li>
-<li><p><strong>Transport-Agnostic Design with a Well-Defined TLI</strong>
-All transports implement a shared, stable Transport Layer Interface
-(TLI). Existing transports function as plug-ins, allowing new ones
-(or optimizations for emerging hardware) to be added in the future
-<em>without</em> changes to the core messaging superstructure, channels,
-queues, or application code. This ensures long-term extensibility
-and future-proofing.</p></li>
-<li><p><strong>Transport-Independent Application Design</strong></p>
-<p>Applications built on LwMQ are not tightly coupled to a specific transport
-technology. The same application architecture can evolve from local IPC to
-networked deployments without redesigning the surrounding messaging
-superstructure.</p>
-</li>
-<li><p><strong>Brokerless and Zero-Configuration</strong>
-No central broker or complex setup required. It focuses on direct,
-efficient IPC — local (shared memory) or remote — reducing latency,
-deployment complexity, and single points of failure or bottlenecks
-common in traditional brokered systems.</p></li>
-<li><p><strong>High-Performance, Message-Oriented API</strong>
-Messages consist of one or more frames with flexible handling
-(inline copies for small payloads, static/external frames for
-zero-copy where possible, timestamps, and reference counting for
-efficient multi-channel use). Supports send queues with priorities,
-multiple channel types/roles, and both standard and raw buffer
-operations.</p></li>
-<li><p><strong>Designed for Both Local and Distributed Systems</strong></p>
-<p>LwMQ scales naturally from intra-machine communication to distributed
-networked deployments, supporting use cases ranging from embedded systems and
-IoT devices to workstation software and server-side infrastructure.</p>
-</li>
-<li><p><strong>Optimized for Long-Running Mission-Critical Systems</strong></p>
-<p>The platform emphasizes correctness, reliability, deterministic behavior, and
-operational robustness in addition to raw performance.</p>
-</li>
-<li><p><strong>Rich Supporting Ecosystem in One Lightweight Package</strong>
-Beyond core messaging, it includes high-performance in-memory caching
-(LRU with TTL, read-through callbacks, encryption/compression support,
-segmented for high concurrency), on-disk key-value storage (based on
-customized LMDB with NTFS enhancements), compression, hashing, and
-utilities — all optimized for speed and low contention.</p></li>
-<li><p><strong>Windows-Native Excellence with Broad Compatibility</strong>
-Built by a former Windows Kernel engineer with contributions to the
-NT Kernel and container virtualization. It emphasizes seamless
-integration with the Windows ecosystem, huge-page/virtual memory
-optimizations, and hardware compatibility. Suitable for containers,
-VMs, and high-performance Windows workloads.</p></li>
-<li><p><strong>Embeddable Library Simplicity</strong>
-Delivered as lightweight DLLs with a clean C API. No dependencies,
-straightforward initialization, and designed for embedding into
-applications needing fast, reliable messaging without the resource
-footprint or operational overhead of full-fledged brokers or
-distributed streaming platforms.</p></li>
-<li><p><strong>Focus on Real-World Performance and Reliability</strong>
-Supports terabyte-scale caching, efficient memory management. It targets
-scenarios needing millions of operations per second with any level of
-contention while scaling to demanding use cases.</p></li>
-</ul>
+<section id="service-discovery-and-buffer-forwarding">
+<h2>Service Discovery and Buffer Forwarding<a class="headerlink" href="#service-discovery-and-buffer-forwarding" title="Link to this heading"></a></h2>
+<p>LmqLocator keeps a replicated directory of service instances. Applications
+query a local locator by service GUID, inspect the available endpoints, and
+resolve directed paths when a service spans several connection boundaries.
+Client-owned registrations follow their connection lifetimes. Peer heartbeats
+and owner leases control the eligibility of remote records.</p>
+<p>LmqSwitch connects transport endpoints and copies each received buffer to
+the other send-enabled ports. A deployment can combine IPC, HvSocket, RDMA,
+and network links, or use the same protocol on every link. Forwarding
+preserves opaque payload bytes, which keeps message decoding at application
+endpoints. A 1:n channel distributes a feed to a small set of destinations;
+an n:m channel forms a shared bus among cooperating participants.</p>
+<p>Together these capabilities support discoverable worker services, host-to-VM
+command paths, observed VM buses, multi-host acquisition systems, and routed
+services inside nested environments. See <a class="reference internal" href="distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> for
+architectures and deployment choices, <a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a> for discovery, and
+<a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> for forwarding behavior. <a class="reference internal" href="scenario-patterns.html"><span class="doc">Advanced Application Architecture Patterns</span></a> develops worker
+fleets, RDMA pipelines, current-state feeds, coordinated phases, rolling
+replacement, and fleet diagnostics.</p>
 </section>
-<section id="architectural-philosophy">
-<h2>Architectural Philosophy<a class="headerlink" href="#architectural-philosophy" title="Link to this heading"></a></h2>
-<p>LwMQ approaches messaging and IPC as a systems architecture problem rather than
-simply a queueing problem. The goal is to provide a high-performance substrate
-upon which larger distributed systems can be constructed without forcing
-applications into rigid deployment models, heavyweight runtime assumptions, or
-transport lock-in.</p>
-<p>This makes LwMQ particularly attractive for:</p>
-<ul class="simple">
-<li><p>AI training and inference</p></li>
-<li><p>High-frequency and low-latency systems</p></li>
-<li><p>Real-time or near-real-time processing</p></li>
-<li><p>Multi-process local architectures</p></li>
-<li><p>Hybrid local/distributed systems</p></li>
-<li><p>Edge and embedded deployments</p></li>
-<li><p>High-concurrency services</p></li>
-<li><p>Systems software and infrastructure components</p></li>
-<li><p>Performance-critical Windows applications</p></li>
-</ul>
+<section id="caching-and-storage">
+<h2>Caching and Storage<a class="headerlink" href="#caching-and-storage" title="Link to this heading"></a></h2>
+<p>The cache APIs provide expiration, replacement policies, read-through
+callbacks, compression, and encryption options. The persistent key-value
+store provides local storage that threads in one process can share.
+See <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> and <a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a> for their limits and usage.</p>
 </section>
-<section id="more-on-applicability">
-<h2>More on Applicability<a class="headerlink" href="#more-on-applicability" title="Link to this heading"></a></h2>
-<p>LwMQ is particularly well-suited for performance-critical applications
-where low latency, high throughput, and minimal overhead are essential.</p>
-<p>Key use cases include:</p>
-<ul class="simple">
-<li><p><strong>AI Training and Inference</strong>
-High-speed messaging between training nodes, parameter servers, and
-workers in distributed training. Ultra-low-latency inference serving,
-model shard synchronization, and high-performance in-memory caching
-of embeddings, activations, or intermediate results.</p></li>
-<li><p><strong>High-Frequency Trading and Financial Systems</strong>
-Low-latency market data distribution, order execution, and risk
-calculation pipelines.</p></li>
-<li><p><strong>Real-Time Data Processing and Streaming</strong>
-High-throughput telemetry, sensor data ingestion, and live analytics
-pipelines.</p></li>
-<li><p><strong>Gaming and Multiplayer Servers</strong>
-Fast state synchronization, matchmaking, and authoritative game servers.</p></li>
-<li><p><strong>HPC and Scientific Computing</strong>
-Efficient inter-node communication in clusters with RDMA hardware.</p></li>
-<li><p><strong>Microservices and Containerized Environments</strong>
-Lightweight, brokerless IPC for latency-sensitive services in
-Kubernetes, Docker, or bare-metal deployments.</p></li>
-<li><p><strong>Embedded and Resource-Constrained High-Performance Applications</strong>
-Where a full messaging broker would be too heavy.</p></li>
-</ul>
+<section id="origins-and-scenarios">
+<h2>Origins and Scenarios<a class="headerlink" href="#origins-and-scenarios" title="Link to this heading"></a></h2>
+<p>The original idea came from a need around 2008: control image viewers on
+separate computers and keep their displayed state in sync. A later need, in
+2023, was a C2 bus for a locally distributed system. That bus manages nodes
+and VM lifecycles, requests crash dumps, and collects TraceLogging data.</p>
+<p>These needs inform the choice of local, network, and Hyper-V transports.
+See <a class="reference internal" href="scenarios.html"><span class="doc">Application Scenarios</span></a> for deployment diagrams covering isolated workers,
+image viewers, node management, multicast distribution, local services,
+data pipelines, and independently implemented clients.</p>
 </section>
-<section id="in-summary">
-<h2>In Summary<a class="headerlink" href="#in-summary" title="Link to this heading"></a></h2>
-<p>LwMQ combines:</p>
-<ul class="simple">
-<li><p>Extremely high-performance messaging</p></li>
-<li><p>Unified infrastructure services</p></li>
-<li><p>Transport abstraction through a stable TLI</p></li>
-<li><p>Plugin-style transport extensibility</p></li>
-<li><p>Advanced concurrent caching</p></li>
-<li><p>Small deployment footprint</p></li>
-<li><p>Mission-critical reliability</p></li>
-<li><p>Windows-first systems engineering</p></li>
-</ul>
-<p>LwMQ is ideal for developers and organizations seeking the raw speed
-and simplicity of lightweight libraries (with modern DMA/RDMA
-capabilities) combined with practical production features, without the
-complexity, latency tax, or infrastructure demands of heavier messaging
-systems. It fills the gap for high-performance, low-latency IPC in
-modern distributed and containerized environments.</p>
-<p>For more details, explore the <a class="reference external" href="https://www.lwmq.net/docs/">documentation</a>
-or download the SDK demo.</p>
+<section id="application-responsibilities">
+<h2>Application Responsibilities<a class="headerlink" href="#application-responsibilities" title="Link to this heading"></a></h2>
+<p>Define application acknowledgments, recovery, access policy, and persistence
+according to the workload’s requirements.</p>
+<p>Evaluate the intended workload with Release builds,
+including normal traffic, bursts, slow consumers, and connection loss.</p>
+<p>See <a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a> for setup and <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> for examples.</p>
 </section>
 </section>
 
@@ -283,13 +209,13 @@ or download the SDK demo.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="LwMQ User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="messaging.html" class="btn btn-neutral float-right" title="Process-to-Process Messaging" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="scenarios.html" class="btn btn-neutral float-right" title="Application Scenarios" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    

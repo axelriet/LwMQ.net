@@ -1,0 +1,26 @@
+[package]
+name = "lwmq-sys"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+description = "Raw Windows FFI bindings for the LwMQ public API"
+links = "lwmq"
+build = "build.rs"
+
+[features]
+default = ["hash", "cache", "storage", "compression", "files", "time", "messaging", "locator"]
+hash = []
+cache = []
+storage = []
+compression = []
+files = []
+time = []
+messaging = []
+locator = []
+
+[lints]
+workspace = true

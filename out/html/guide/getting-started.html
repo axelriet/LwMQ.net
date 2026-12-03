@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b23a867" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
@@ -29,7 +30,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Installation" href="installation.html" />
-    <link rel="prev" title="Architecture" href="architecture.html" /> 
+    <link rel="prev" title="Telemetry" href="telemetry.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -56,11 +57,23 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
 <li class="toctree-l3"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
 <li class="toctree-l3"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
 <li class="toctree-l3"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="implementation.html">Implementation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api.html">API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
@@ -68,17 +81,15 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
 <li class="toctree-l3"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Getting Started</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#installation">Installation</a></li>
-</ul>
-</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Getting Started</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="licensing.html">Licensing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="platform.html">Platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
@@ -114,34 +125,45 @@
              
   <section id="getting-started">
 <h1>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
-<p>LwMQ is deployed in seconds using Windows Installer packages, and can be
-used in any application by referencing the appropriate header files and
-linking against the provided libraries.</p>
-<section id="installation">
-<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<p>LwMQ ships in two distinct packages: the “Runtime” package,
-which contains the DLLs and other files needed to run applications
-that use LwMQ, and the “SDK” package which contains the header files,
-libraries, and other files needed to develop applications that use LwMQ.</p>
-<p>LwMQ is Datacenter and Host OS-ready: all LwMQ binaries and setup packages
-are <a class="reference external" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/install/authenticode">digitally signed</a> with our DigiCert Extended Validation (EV) code
-signing certificate to ensure their authenticity and integrity with the
-highest level of trust.</p>
-</section>
+<p>Install the <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> on the development machine. It contains the headers,
+import libraries, symbols, test tools, and runtime installer. Restart command
+prompts and Visual Studio after installation so that they receive the SDK
+environment variables.</p>
+<ol class="arabic simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">%LMQ_SDK_INCLUDE%</span></code> to the compiler’s include directories.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">%LMQ_SDK_LIB%</span></code> to the linker’s library directories.</p></li>
+<li><p>Include the header for the required component and link its import library.</p></li>
+<li><p>Install the runtime on each target machine. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>.</p></li>
+</ol>
+<p>For messaging, include <code class="docutils literal notranslate"><span class="pre">api-lwmq-messaging.h</span></code> and link
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-messaging-1-0.lib</span></code>. Call
+<code class="docutils literal notranslate"><span class="pre">LmqInitialize(LMQ_CURRENT_API_VERSION)</span></code> before other messaging calls.
+For a message endpoint, create a channel, add its transports and send
+queues, then open it with the required role and receive queue. Check every
+returned <code class="docutils literal notranslate"><span class="pre">HRESULT</span></code>. See <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> for raw endpoints and
+forwarding channels.</p>
+<p>Use matching transport descriptors on the two sides, with local and remote
+addresses appropriate to their roles. <code class="docutils literal notranslate"><span class="pre">tcp://127.0.0.1:5555</span></code> is suitable
+for a first test between two processes on one machine. IPC is also suitable
+when both processes use the same Windows account at medium integrity or higher.
+See <a class="reference internal" href="tools.html"><span class="doc">LwMQ SDK Tools</span></a> for commands that check connectivity before you write code.</p>
+<p>When finished, close and destroy channels, release messages, and call
+<code class="docutils literal notranslate"><span class="pre">LmqTerminate()</span></code>. Observe message ownership and thread lifetime rules in
+<a class="reference internal" href="../api/messaging.html"><span class="doc">LwMQ Messaging API</span></a>. The <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> show complete applications.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="architecture.html" class="btn btn-neutral float-left" title="Architecture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="telemetry.html" class="btn btn-neutral float-left" title="Telemetry" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="installation.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC.</p>
+    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
   </div>
 
    
