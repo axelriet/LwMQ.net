@@ -31,6 +31,9 @@ Use single-dash options. Quote a URI or service name that contains spaces.
      - Send-only port. Connects by default.
    * - ``-inout URI``
      - Bidirectional port. Listens by default.
+   * - ``-tap URI``
+     - Send-only copy port. The switch sends a copy of every forwarded buffer
+       to this port. Tap ports cannot inject traffic. See `Tap Ports and Plug-Ins`_.
    * - ``-listen`` or ``-connect``
      - Override the role of the next port only.
    * - ``-admit VALUE``
@@ -55,6 +58,8 @@ Use single-dash options. Quote a URI or service name that contains spaces.
      - When no instance has a free buffer: drop the buffer, or wait for one (``block``, the default).
    * - ``-worker-tls-name NAME``
      - Server name that a balancing switch validates on TLS instances.
+   * - ``-plugin PATH``
+     - Absolute path of a plug-in DLL. See `Tap Ports and Plug-Ins`_.
    * - ``-buffer-size BYTES``
      - Buffer capacity on every port. Alias: ``-size``.
    * - ``-buffer-count COUNT``
@@ -748,6 +753,59 @@ instances of the service, and a copy of each buffer to a named-pipe peer.
 The ``BalancedWorkers`` sample (see :doc:`samples`) runs two workers and a
 producer with a balancing switch.
 
+Tap Ports and Plug-Ins
+======================
+
+A tap port receives a read-only copy of every buffer that the switch
+forwards. Use ``-tap URI`` to add one or more tap ports. Each tap port gets
+a copy of every buffer that the switch forwards, served after the regular
+egress ports. A tap port cannot inject traffic; it is always send-only.
+Tap ports work with both mirroring and balancing topologies.
+
+The switch connects to or listens on each tap URI by the URI's default role.
+Use ``-listen`` or ``-connect`` before a ``-tap`` to override the role.
+A permanent failure on a tap port stops the switch.
+
+A plug-in DLL extends the switch with a tap callback, a screener, or both.
+Use ``-plugin PATH`` with an absolute path to the DLL. LmqSwitch verifies
+the Authenticode signature of the DLL and rejects it when the signature is
+absent or its chain leads to an untrusted root.
+
+The DLL exports any subset of these named entry points:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Entry point
+     - Description
+   * - ``LmqSwitchPluginInitialize``
+     - Called once before the channel opens. The DLL writes its opaque
+       context pointer. Return failure to abort startup.
+   * - ``LmqSwitchPluginUninitialize``
+     - Called once after the channel closes. Required when
+       ``Initialize`` is present.
+   * - ``LmqSwitchPluginPeerEvent``
+     - Called when an admitted peer arrives or leaves. The event is
+       ``LMQ_PEEREVENT_ARRIVE`` or ``LMQ_PEEREVENT_LEAVE``.
+   * - ``LmqSwitchPluginTapBuffer``
+     - Called with a read-only view of each buffer before it is
+       forwarded. Use for auditing; must return quickly. Keep the
+       buffer pointer only for the duration of this call.
+   * - ``LmqSwitchPluginScreenBuffer``
+     - Called after ``TapBuffer``. Return
+       ``LMQ_SWITCH_SCREENACTION_ALLOW`` to forward the buffer or
+       ``LMQ_SWITCH_SCREENACTION_DROP`` to discard it. Any value
+       other than ``ALLOW`` discards the buffer (fail-closed). A
+       dropped buffer reaches no egress port and no tap port.
+
+At least one of ``LmqSwitchPluginTapBuffer`` and
+``LmqSwitchPluginScreenBuffer`` must be present. Buffer callbacks are
+called on the forwarding thread and must not block or propagate C++
+exceptions. For asynchronous logging, copy to a lock-free ring and drain
+it on a separate thread. See ``api-lwmq-switch-plugin.h`` in the SDK
+include directory for the complete interface declaration.
+
 Registry Format
 ===============
 
@@ -761,7 +819,8 @@ The service name is one nonempty key component, up to 255 UTF-16 code units.
 It cannot contain a slash, backslash, or control character.
 
 Each URI is a ``REG_SZ`` value named ``in0``, ``in1``, ``out0``, ``out1``,
-``inout0``, and so on. Indices within each group are contiguous from zero.
+``inout0``, ``tap0``, ``tap1``, and so on. Indices within each group are
+contiguous from zero.
 Each entry has a ``<entry>.Role`` ``REG_DWORD``: 1 means connect (client),
 and 2 means listen (server). The tool also writes these metadata values:
 
@@ -817,6 +876,12 @@ and 2 means listen (server). The tool also writes these metadata values:
    * - ``BalancePolicy``
      - ``REG_DWORD``
      - With ``BalanceService``: 0 for drop, 1 for block.
+   * - ``tap0``, ``tap1``, ...
+     - ``REG_SZ``
+     - Tap port URIs in command-line order; ``<entry>.Role`` applies.
+   * - ``Plugin``
+     - ``REG_SZ``
+     - Optional. ``-plugin``: the absolute path of the plug-in DLL.
 
 Use ``LmqSwitch -service`` with a complete set of ports to maintain saved
 configuration. Do not edit the key by hand or modify recovery metadata.
