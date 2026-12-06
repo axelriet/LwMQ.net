@@ -72,6 +72,12 @@ one connection for each namespace.
 epoch, local revision, silence age, service/link counts, and load factor.
 ``NamespaceId`` is optional and receives the namespace GUID of the connection.
 
+``LMQ_LOCATOR_NODE_INFO`` is a Size-versioned structure. Set ``Size`` to
+``sizeof(LMQ_LOCATOR_NODE_INFO)`` before you call ``GetNodeInfo`` or
+``QueryNode``. ``LMQ_LOCATOR_NODE_INFO_V1_SIZE`` (72 bytes) is the size of the
+first layout. A call writes no more than ``Size`` bytes and leaves the
+structure unchanged on failure. Any other ``Size`` returns ``E_INVALIDARG``.
+
 ``QueryNode`` returns the same information for any node that the directory of
 the connection's namespace holds: the local node when ``NodeId`` is null, or
 another node, for example the ``HostingNodeId`` of a service record.
@@ -81,8 +87,9 @@ without an active record returns ``HRESULT_FROM_WIN32(ERROR_NOT_FOUND)``.
 ``Load`` is the load factor of the node, from 0 to ``LMQ_LOCATOR_MAX_LOAD``
 (10,000, hundredths of a percent); zero means that the node published no
 load. The load of another node is that of its last heartbeat, about one
-second old: an application that spreads work over nodes reads it about once
-a second rather than for each unit of work. See :doc:`../guide/locator` for
+second old (up to a quarter of the owner lease in a mesh of more than about
+1,200 nodes): an application that spreads work over nodes reads it about
+once a second rather than for each unit of work. See :doc:`../guide/locator` for
 how a locator measures it. Keep the node identity file across restarts. Use a distinct identity
 for each running locator.
 

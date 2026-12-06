@@ -6,6 +6,8 @@ Use the command-line tools to check connectivity, measure messaging
 performance, and test the runtime. The SDK installs the messaging
 performance tools below. See ``Tools.txt`` and ``RunningTests.txt`` in the
 SDK's ``tools`` folder for the files included with your SDK version.
+Use the :doc:`LwMQ dissector for Wireshark <../transports/wireshark>` to
+inspect packet captures of supported transports.
 
 Messaging Performance Tools
 ===========================

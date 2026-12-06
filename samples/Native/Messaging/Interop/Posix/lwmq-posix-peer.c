@@ -13,7 +13,7 @@ Abstract:
     LwMQ). It connects to an LwMQ endpoint or accepts one, decodes the
     messages it receives and sends messages that the LwMQ side decodes.
 
-    This program is a proof of concept of interoperability, not a port
+    This program is a sample of interoperability, not a port
     of LwMQ. It has one peer, one thread and blocking sockets. It has no
     queues, no locator, no switch and no TLS, and it exits when its peer
     is lost.
@@ -837,8 +837,11 @@ SendUdpControl (
 //
 // The UDP handshake. A client says HELLO with its session id until the server
 // answers HELLO_ACK, which carries the session id of the server and echoes
-// the one of the client in Sequence. A server waits for the HELLO of a client,
-// learns its address and its session id, and answers.
+// the one of the client in Sequence. The client then says HEARTBEAT, with the
+// session id of the server in Sequence, until it hears the server. A server
+// answers the HELLO of a client, and starts the session when the HEARTBEAT
+// comes that echoes its session id from the address of the HELLO: a HELLO
+// alone does not show that the client receives at its source address.
 //
 
 static
@@ -899,6 +902,10 @@ OpenUdp (
     {
         printf("Waiting for the HELLO of a client...\n");
 
+        struct sockaddr_storage Client;
+        socklen_t ClientSize = 0;
+        uint32_t ClientSessionId = 0;
+
         for (;;)
         {
             struct sockaddr_storage From;
@@ -928,8 +935,52 @@ OpenUdp (
             if ((Received != LMQW_UDP_TRAILER_SIZE) ||
                 !LmqwReadUdpTrailer(Link.Received,
                                     (size_t)Received,
-                                    &Trailer) ||
-                (Trailer.Kind != LMQW_UDP_KIND_HELLO))
+                                    &Trailer))
+            {
+                continue;
+            }
+
+            if (Trailer.Kind == LMQW_UDP_KIND_HELLO)
+            {
+                //
+                // Answer, and remember who said it. No session starts yet.
+                //
+
+                uint8_t Ack[LMQW_UDP_TRAILER_SIZE];
+
+                LmqwWriteUdpTrailer(Ack,
+                                    LMQW_UDP_KIND_HELLO_ACK,
+                                    Link.SessionId,
+                                    Trailer.SessionId);
+
+                if (sendto(Link.Socket,
+                           Ack,
+                           sizeof(Ack),
+                           MSG_NOSIGNAL,
+                           (const struct sockaddr*)&From,
+                           FromSize) >= 0)
+                {
+                    Client = From;
+                    ClientSize = FromSize;
+                    ClientSessionId = Trailer.SessionId;
+                }
+
+                continue;
+            }
+
+            //
+            // The HEARTBEAT of that client, which echoes the session id of the
+            // answer: the client receives what is sent to its address.
+            //
+
+            if ((Trailer.Kind != LMQW_UDP_KIND_HEARTBEAT) ||
+                (ClientSize == 0) ||
+                (FromSize != ClientSize) ||
+                (memcmp(&From,
+                        &Client,
+                        FromSize) != 0) ||
+                (Trailer.SessionId != ClientSessionId) ||
+                (Trailer.Sequence != Link.SessionId))
             {
                 continue;
             }
@@ -949,9 +1000,13 @@ OpenUdp (
                 return -1;
             }
 
-            Link.PeerSessionId = Trailer.SessionId;
+            Link.PeerSessionId = ClientSessionId;
 
-            if (SendUdpControl(LMQW_UDP_KIND_HELLO_ACK,
+            //
+            // The client says its HEARTBEAT until it hears the server.
+            //
+
+            if (SendUdpControl(LMQW_UDP_KIND_HEARTBEAT,
                                Link.PeerSessionId) != 0)
             {
                 return -1;
@@ -1008,6 +1063,64 @@ OpenUdp (
             {
                 fprintf(stderr,
                         "The server did not answer HELLO.\n");
+
+                return -1;
+            }
+        }
+
+        //
+        // The server starts the session when the HEARTBEAT comes that echoes
+        // its session id. Say it until the server is heard in the session. The
+        // datagram that shows it stays in the socket for the receive loop.
+        //
+
+        for (;;)
+        {
+            if (SendUdpControl(LMQW_UDP_KIND_HEARTBEAT,
+                               Link.PeerSessionId) != 0)
+            {
+                return -1;
+            }
+
+            if (WaitReadable(Link.Socket,
+                             UDP_HELLO_INTERVAL_MS) == 1)
+            {
+                const ssize_t Peeked = recv(Link.Socket,
+                                            Link.Received,
+                                            sizeof(Link.Received),
+                                            MSG_PEEK);
+
+                if ((Peeked >= LMQW_UDP_TRAILER_SIZE) &&
+                    LmqwReadUdpTrailer(Link.Received,
+                                       (size_t)Peeked,
+                                       &Trailer) &&
+                    (Trailer.Kind != LMQW_UDP_KIND_HELLO_ACK) &&
+                    (Trailer.SessionId == Link.PeerSessionId))
+                {
+                    break;
+                }
+
+                if (Peeked >= 0)
+                {
+                    //
+                    // Another answer to HELLO, or a datagram of no session.
+                    //
+
+                    (void)recv(Link.Socket,
+                               Link.Received,
+                               sizeof(Link.Received),
+                               0);
+                }
+                else
+                {
+                    SleepMs(UDP_HELLO_INTERVAL_MS);
+                }
+            }
+
+            if (NowMs() >= DeadlineMs)
+            {
+                fprintf(stderr,
+                        "The server did not start the session.\n");
 
                 return -1;
             }
@@ -1158,7 +1271,8 @@ ReceiveUdpBuffer (
             case LMQW_UDP_KIND_HELLO:
 
                 //
-                // The client did not get the answer to its HELLO: say it again.
+                // The client did not hear the server in the session: say the
+                // answer to its HELLO again, and then a HEARTBEAT of the session.
                 //
 
                 if (Link.Server && (Trailer.SessionId == Link.PeerSessionId) && (Received == LMQW_UDP_TRAILER_SIZE))
@@ -1166,6 +1280,12 @@ ReceiveUdpBuffer (
                     Link.LastReceiveMs = Now;
 
                     if (SendUdpControl(LMQW_UDP_KIND_HELLO_ACK,
+                                       Link.PeerSessionId) != 0)
+                    {
+                        return -1;
+                    }
+
+                    if (SendUdpControl(LMQW_UDP_KIND_HEARTBEAT,
                                        Link.PeerSessionId) != 0)
                     {
                         return -1;
@@ -1655,7 +1775,7 @@ main (
             _IOLBF,
             0);
 
-    printf("\nlwmq-posix-peer 1.0 - LwMQ POSIX Interoperability Proof of Concept.\n\n");
+    printf("\nlwmq-posix-peer 1.0 - LwMQ POSIX Interoperability Sample.\n\n");
 
     if ((Argc < 3) || ((strcmp(Argv[1],
                                "server") != 0) && (strcmp(Argv[1],

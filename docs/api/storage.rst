@@ -109,7 +109,7 @@ Compression of Entries
     mode that encodes the value with its storage header. See :doc:`../guide/storage`.
 
 With compression enabled, values must not exceed
-``LMQ_MAX_UNCOMPRESSED_DATA_SIZE``. With compression disabled, the API accepts
+``LMQ_MAX_COMPRESSION_DATA_SIZE``. With compression disabled, the API accepts
 sizes up to ``ULONG_MAX``, subject to the store's capacity and available memory.
 
 Return Codes
@@ -157,7 +157,7 @@ Constants
 
     #define LMQ_KVSTORE_64GB_MAX_SIZE           (65536 * LMQ_KVSTORE_1MB_MAX_SIZE)
 
-The ``LMQ_COMPRESSIONTYPE`` values and ``LMQ_MAX_UNCOMPRESSED_DATA_SIZE`` are
+The ``LMQ_COMPRESSIONTYPE`` values and ``LMQ_MAX_COMPRESSION_DATA_SIZE`` are
 described in :doc:`compression`.
 
 Types
@@ -216,7 +216,7 @@ Functions
 
     :param Data: A pointer to the data of the entry. A null pointer with a nonzero DataSize returns E_INVALIDARG.
 
-    :param DataSize: The size of the data in bytes. Without compression, the maximum is ULONG_MAX. With compression, the maximum is LMQ_MAX_UNCOMPRESSED_DATA_SIZE. A larger size returns E_INVALIDARG, and the function stores nothing. An entry with a DataSize of zero is stored without compression.
+    :param DataSize: The size of the data in bytes. Without compression, the maximum is ULONG_MAX. With compression, the maximum is LMQ_MAX_COMPRESSION_DATA_SIZE. A larger size returns E_INVALIDARG, and the function stores nothing. An entry with a DataSize of zero is stored without compression.
 
     :param CompressionType: LMQ_COMPRESSION_NONE, LMQ_COMPRESSION_LZ4, or LMQ_COMPRESSION_DEFLATE. LMQ_COMPRESSION_DEFLATE stores a raw DEFLATE stream, without a zlib or gzip header. Another value returns E_INVALIDARG. If compression does not make the data smaller, the function stores the original data.
 

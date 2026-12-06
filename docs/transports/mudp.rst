@@ -120,7 +120,7 @@ Receive operations honor the caller's timeout.
 
 Received traffic is ordered per sender, with duplicate and stale input
 discarded. There is no ordering across senders. Loss estimates do not
-repair gaps or prove complete delivery. Data can be lost when receivers
+repair gaps or confirm complete delivery. Data can be lost when receivers
 cannot keep up, hold all their raw buffers, or lose network connectivity.
 Dispose of received raw buffers promptly and size the receive capacity for
 the expected bursts.

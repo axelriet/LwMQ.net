@@ -43,14 +43,16 @@ independently of guest IP networking.
 A host :doc:`LmqSwitch instance <../guide/lmqswitch>` can receive a local
 ``ipc://`` connection and forward to one ``hvsocket://`` port per VM.
 See :doc:`../guide/switch` for send-only control distribution and duplex
-bus topologies. Protocols can differ across the forwarding channel.
+bus topologies. A host switch can also screen traffic in both directions
+and copy allowed buffers to an audit listener. See
+:ref:`lmqswitch-screened-vm`.
 
 Linux Guest Interoperability
 ============================
 
 A Linux guest with the Hyper-V ``hv_sock`` driver uses ``AF_VSOCK`` for
 the same host/guest socket path. Its numeric port maps to the service GUID
-described below. The POSIX proof-of-concept peer implements the HvSocket
+described below. The POSIX sample peer implements the HvSocket
 preamble and buffer framing for message exchange and replies. See
 :doc:`../guide/linux-interop` for the sample, setup, and platform scope.
 
@@ -74,18 +76,18 @@ URI Format
 Use ``hvsocket://vm:service``. The VM part can be:
 
 - A VM or container GUID.
-- A compute-system name, or its index, resolved through HCS.
 - ``*`` or ``any``: wildcard partition, for a listener.
 - ``children``: guests of this host, for a listener.
 - ``local``, ``localhost``, or ``loopback``: this partition.
 - ``parent``: the host from a guest or container.
 - ``silohost``: the host of a container.
+- A compute-system name, or its index, resolved through HCS.
 
 Aliases are lowercase. A client cannot connect to the wildcard or to
 ``children``. ``*`` is resolved first. The other forms are resolved in the
-order of the list: a GUID, then a compute-system name or index through HCS,
-then the aliases. A compute system that has the name of an alias other than
-``*`` takes precedence over the alias.
+order of the list: a GUID, then the aliases, then a compute-system name or
+index through HCS. Use the GUID of a compute system that has the name of an
+alias. A name that two compute systems have does not resolve: use the GUID.
 
 Use the hyphenated GUID format for both the VM and the service. Braces are
 optional in each part.

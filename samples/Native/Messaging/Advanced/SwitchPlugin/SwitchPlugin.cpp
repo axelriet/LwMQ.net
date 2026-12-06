@@ -11,16 +11,17 @@ Abstract:
     Sample plug-in DLL for LmqSwitch.  Demonstrates the
     LmqSwitchPlugin* entry points declared in api-lwmq-switch-plugin.h.
 
-    Tap: counts forwarded buffers and total bytes.  Writes a summary to
-    the debug output every 100 buffers and when the plug-in unloads.
+    Tap callback: counts buffers and bytes before screening. Writes a summary
+    to the debug output every 100 buffers and when the plug-in unloads.
 
-    Screen: allows every buffer (passthrough screener).
+    Screen callback: drops buffers larger than 1,024 bytes.
 
-    Usage:
+    See samples/README.md for the producer, destination, and tap listener.
 
-        LmqSwitch -plugin C:\path\to\SwitchPlugin.dll -in ... -out ...
-
-    The DLL must be Authenticode-signed before LmqSwitch will load it.
+    The project builds the DLL with the extension .lmq, which LmqSwitch
+    requires. SwitchPlugin.rc gives the DLL the Comments string that
+    LmqSwitch requires in the version resource of a plug-in. The DLL
+    must be Authenticode-signed before LmqSwitch will load it.
 
 Author:
 
@@ -33,12 +34,21 @@ Environment:
 --*/
 
 #include <Windows.h>
-#include <wil/result.h>
+#include <intsafe.h>
 #include <strsafe.h>
+
+// Scope diagnostics from the vendored WIL headers to those headers.
+#pragma warning(push)
+#pragma warning(disable: 26403 26426 26429 26432 26440 26446 26447 26455 26457 26461 26462 26471 26472 26473 26474 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
+#include <wil/result.h>
+#pragma warning(pop)
+
 #include <api-lwmq-switch-plugin.h>
 
+static constexpr SIZE_T MaximumAllowedBufferSizeBytes{ 1024 };
+
 //
-// Tap counters.  Written on the forwarding thread; read on the
+// Tap counters. Written on the forwarding thread; read on the
 // uninitialize call after forwarding has stopped, so no fence is
 // needed between the last tap call and the uninitialize read.
 //
@@ -50,28 +60,33 @@ static
 VOID
 LmqiWriteSummary (
     VOID
-    )
+    ) noexcept
 {
-    WCHAR Text[128];
-    LONG64 Bytes{ InterlockedAdd64(&g_ByteCount,
-                                   0) };
-    LONG64 Buffers{ InterlockedAdd64(&g_BufferCount,
-                                     0) };
+    WCHAR Text[128]{};
+    const LONG64 Bytes{ InterlockedAdd64(&g_ByteCount,
+                                         0) };
+    const LONG64 Buffers{ InterlockedAdd64(&g_BufferCount,
+                                           0) };
 
-    HRESULT Result = StringCchPrintfW(Text,
-                                      ARRAYSIZE(Text),
-                                      L"[SwitchPlugin] %I64d buffers, %I64d bytes\n",
-                                      Buffers,
-                                      Bytes);
+    // StrSafe reports errors as HRESULTs.
+#pragma warning(suppress: 26447)
+    const HRESULT Result{ StringCchPrintfW(&Text[0],
+                                           ARRAYSIZE(Text),
+                                           L"[SwitchPlugin] %I64d buffers, %I64d bytes\n",
+                                           Buffers,
+                                           Bytes) };
 
-    if (FAILED(Result))
+    // WIL logs failures and returns the HRESULT.
+#pragma warning(suppress: 26447)
+    if (FAILED(LOG_IF_FAILED(Result)))
     {
         return;
     }
 
-    OutputDebugStringW(Text);
+    OutputDebugStringW(&Text[0]);
 }
 
+extern "C" __declspec(dllexport)
 HRESULT
 CALLBACK
 LmqSwitchPluginInitialize (
@@ -79,13 +94,15 @@ LmqSwitchPluginInitialize (
     _Out_ PVOID* Context
     ) LMQ_NOEXCEPT
 {
-    UNREFERENCED_PARAMETER(Version);
+    RETURN_HR_IF_NULL(E_POINTER, Context);
+    RETURN_HR_IF(E_NOTIMPL, Version != LMQ_SWITCH_PLUGIN_VERSION);
 
     *Context = nullptr;
 
     return S_OK;
 }
 
+extern "C" __declspec(dllexport)
 VOID
 CALLBACK
 LmqSwitchPluginUninitialize (
@@ -97,6 +114,7 @@ LmqSwitchPluginUninitialize (
     LmqiWriteSummary();
 }
 
+extern "C" __declspec(dllexport)
 VOID
 CALLBACK
 LmqSwitchPluginPeerEvent (
@@ -124,6 +142,7 @@ LmqSwitchPluginPeerEvent (
     }
 }
 
+extern "C" __declspec(dllexport)
 VOID
 CALLBACK
 LmqSwitchPluginTapBuffer (
@@ -137,11 +156,21 @@ LmqSwitchPluginTapBuffer (
     UNREFERENCED_PARAMETER(From);
     UNREFERENCED_PARAMETER(Buffer);
 
-    LONG64 Count{ InterlockedAdd64(&g_BufferCount,
-                                   1) };
+    LONG64 Bytes{};
+
+    // IntSafe and WIL report errors as HRESULTs.
+#pragma warning(suppress: 26447)
+    if (FAILED(LOG_IF_FAILED(ULongPtrToLongLong(BufferSizeBytes,
+                                               &Bytes))))
+    {
+        return;
+    }
+
+    const LONG64 Count{ InterlockedAdd64(&g_BufferCount,
+                                         1) };
 
     InterlockedAdd64(&g_ByteCount,
-                     static_cast<LONG64>(BufferSizeBytes));
+                     Bytes);
 
     if (Count % 100 == 0)
     {
@@ -149,19 +178,26 @@ LmqSwitchPluginTapBuffer (
     }
 }
 
+extern "C" __declspec(dllexport)
 LMQ_SWITCH_SCREENACTION
 CALLBACK
 LmqSwitchPluginScreenBuffer (
     _In_ PVOID    Context,
     _In_ LMQ_PEER From,
     _In_reads_bytes_(BufferSizeBytes) PCVOID Buffer,
-    _In_ SIZE_T   BufferSizeBytes
+    _In_ SIZE_T   BufferSizeBytes,
+    _Out_ UINT32* RuleId,
+    _Out_ UINT32* PolicyVersion
     ) LMQ_NOEXCEPT
 {
     UNREFERENCED_PARAMETER(Context);
     UNREFERENCED_PARAMETER(From);
     UNREFERENCED_PARAMETER(Buffer);
-    UNREFERENCED_PARAMETER(BufferSizeBytes);
 
-    return LMQ_SWITCH_SCREENACTION_ALLOW;
+    *RuleId = 1;
+    *PolicyVersion = 1;
+
+    return (BufferSizeBytes <= MaximumAllowedBufferSizeBytes)
+        ? LMQ_SWITCH_SCREENACTION_ALLOW
+        : LMQ_SWITCH_SCREENACTION_DROP;
 }

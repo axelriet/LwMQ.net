@@ -12,6 +12,8 @@ The definitions describe the current runtime and the published
 when implementing another client to preserve the byte offsets and bit positions
 across compilers and languages.
 
+See :doc:`wireshark` to inspect this encoding in a packet capture.
+
 Buffer Boundaries and Byte Order
 ================================
 

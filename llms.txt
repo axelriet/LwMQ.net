@@ -46,7 +46,7 @@ Rust, Python, and C# projections provide bindings and ownership wrappers.
 - [Performance](https://www.lwmq.net/docs/guide/performance.html): Transport choice, queue and buffer tuning, and measurement practice.
 - [Permissions](https://www.lwmq.net/docs/guide/permissions.html): Privileges, elevation, and endpoint access.
 - [Transport wire contracts](https://www.lwmq.net/docs/transports/transport-protocols.html): Interoperable framing and protocol limits.
-- [Linux interoperability proof of concept](https://www.lwmq.net/docs/guide/linux-interop.html): Minimal C peer, multipart decoding and replies over TCP/UDP; Hyper-V VSOCK mapping and platform limits.
+- [Linux interoperability sample](https://www.lwmq.net/docs/guide/linux-interop.html): Minimal C peer, multipart decoding and replies over TCP/UDP; Hyper-V VSOCK mapping and platform limits.
 
 ## Discovery, routing, and forwarding
 

@@ -169,3 +169,4 @@ separately.
    performance
    wire-format
    transport-protocols
+   wireshark

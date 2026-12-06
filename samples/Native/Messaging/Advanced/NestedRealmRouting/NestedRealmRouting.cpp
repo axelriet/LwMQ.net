@@ -267,7 +267,7 @@ RunService (
     )
 {
     LMQ_LOCATOR Locator{};
-    LMQ_LOCATOR_NODE_INFO Node{};
+    LMQ_LOCATOR_NODE_INFO Node{ sizeof(LMQ_LOCATOR_NODE_INFO) };
     ENDPOINT Ingress{};
 
     const auto Cleanup{ wil::scope_exit([&]()
@@ -379,7 +379,7 @@ RunRouter (
     )
 {
     LMQ_LOCATOR Locator{};
-    LMQ_LOCATOR_NODE_INFO Node{};
+    LMQ_LOCATOR_NODE_INFO Node{ sizeof(LMQ_LOCATOR_NODE_INFO) };
     ENDPOINT Ingress{};
     ENDPOINT Egress{};
     GUID LinkId{};
@@ -510,7 +510,7 @@ RunClient (
     )
 {
     LMQ_LOCATOR Locator{};
-    LMQ_LOCATOR_NODE_INFO Node{};
+    LMQ_LOCATOR_NODE_INFO Node{ sizeof(LMQ_LOCATOR_NODE_INFO) };
     ENDPOINT Egress{};
     LMQ_ROUTE Route{};
     GUID LinkId{};

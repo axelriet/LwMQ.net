@@ -29,7 +29,7 @@ Every mesh buffer starts with this 104-byte header and its payload:
      - Magic = ``0x4d6c714c``
    * - 4
      - 2
-     - Version = 1
+     - Version = 4
    * - 6
      - 2
      - Kind
@@ -74,35 +74,109 @@ version.
 Packet kinds
 ------------
 
-* **1, HELLO**: payload is the sender's positive 64-bit durable epoch.
-  ``Total = 8``, ``Offset = 0``, and the payload has 8 bytes. ``TransferId`` is the
+* **1, HELLO**: payload is the 48-byte HELLO payload (see `HELLO payload`_).
+  ``Total = 48``, ``Offset = 0``, and the payload has 48 bytes. ``TransferId`` is the
   sender's current incarnation GUID. A peer responds with its known owner
   state. Repeated HELLO packets identify the same sender incarnation.
 * **2, snapshot**: payload fragments form one complete owner snapshot.
   ``TransferId`` is a fresh GUID for this transmission. ``Total`` is in
-  104..2,097,152. Offsets are multiples of 1,024 and are less than ``Total``.
+  112..2,097,152. Offsets are multiples of 1,024 and are less than ``Total``.
   The payload has ``min(1024, Total - Offset)`` bytes. Fragments with the same sender
   and transfer GUID identify one assembly and must agree on ``Total``.
-* **3, heartbeat**: payload is one 104-byte snapshot header.
-  ``Total = 104``, ``Offset = 0``, and the payload has 104 bytes. The embedded header's
-  ``Size`` describes the full owner snapshot, including its advertised
-  record counts. The matching owner revision and counts identify the state
-  renewed by this heartbeat.
+* **3, heartbeat**: payload is the 16-byte directory digest of the sender
+  (see `Directory digest`_) followed by 1 to 21 owner heartbeats of 48 bytes
+  each (see `Owner heartbeat`_). ``Total`` is the payload size,
+  ``Offset = 0``, and the payload has ``16 + 48 * n`` bytes for ``n``
+  heartbeats.
 * **4, snapshot request**: payload is the 16-byte owner node GUID whose full
   snapshot is requested. ``Total = 16``, ``Offset = 0``, and the payload has
   16 bytes.
   A peer with that owner state sends its snapshot.
+* **5, change**: payload fragments form one owner change (see
+  `Owner change`_). ``TransferId`` is a fresh GUID for this transmission.
+  ``Total`` is in 136..2,097,152. Fragments follow the rules of snapshot
+  fragments.
+* **6, digest request**: payload is the 16-byte node GUID of the neighbor
+  that is asked. ``Total = 16``, ``Offset = 0``, and the payload has 16
+  bytes. The node with that GUID sends its digest buckets to the peer that
+  sent the request. Other nodes ignore the request.
+* **7, buckets**: payload is the 256 digest buckets of the sender, 4 bytes
+  each, bucket 0 first (see `Digest buckets`_). ``Total = 1024``,
+  ``Offset = 0``, and the payload has 1,024 bytes.
+* **8, bucket request**: payload is the 16-byte node GUID of the neighbor
+  that is asked, followed by a 32-byte bucket set. ``Total = 48``,
+  ``Offset = 0``, and the payload has 48 bytes. The node with that GUID
+  sends heartbeat packets with the heartbeats of its active owners in the
+  buckets of the set to the peer that sent the request. Other nodes ignore
+  the request.
 
-LmqLocator sends HELLO and local heartbeats at intervals of about one
-second. It sends changed owner snapshots, and sends the full state again at
-intervals of about 30 seconds. Receivers can request missing revisions.
+LmqLocator sends HELLO at intervals of about one second. It sends the
+heartbeat of its own owner every second while the heartbeats of all the
+active owners that it knows fit in 65,536 bytes per second of a link, with
+21 heartbeats in each 1,128-byte buffer (about 1,200 owners). With more
+active owners it sends the heartbeat less often, so that they fit, and at
+least once in a quarter of its lease. A relay sends each heartbeat that it
+accepts once, together with others in the same packet. It sends the changes
+of its own records as owner changes, at most one every 100 ms. It sends
+owner snapshots to a peer that sends HELLO and to a peer that requests one.
+A receiver requests the snapshot of an owner whose heartbeat shows an owner
+checksum, or whose change shows a revision or a records checksum, that it
+does not have.
+On a multicast link, a locator waits a random time of less than 300 ms
+before it answers a HELLO or a snapshot request, and omits each owner whose
+complete snapshot it receives on that link in that time, when that snapshot
+has the revision of its own state of the owner or a later one.
 Applications set owner leases that are longer than the expected delays and
 backpressure.
+
+HELLO payload
+=============
+
+.. list-table::
+   :header-rows: 1
+
+   * - Offset
+     - Bytes
+     - Field
+   * - 0
+     - 8
+     - Epoch: the sender's positive 64-bit durable epoch
+   * - 8
+     - 4
+     - Role: 0 on a multicast link, 1 for the listen side of a peer link,
+       2 for the connect side of a peer link
+   * - 12
+     - 4
+     - Reserved: zero. A receiver ignores it.
+   * - 16
+     - 16
+     - Nonce
+   * - 32
+     - 16
+     - Echo
+
+A receiver discards a HELLO whose epoch is zero.
+
+On a multicast link, ``Role``, ``Nonce`` and ``Echo`` are zero.
+
+The listen side of a peer link sends ``Role = 1``, a random nonzero ``Nonce``
+GUID, and ``Echo = 0``. It uses one nonce for each connection, and makes a new
+nonce when the confirmation of the connection lapses.
+
+The connect side of a peer link sends ``Role = 2`` and ``Nonce = 0``. Its
+``Echo`` is the ``Nonce`` of a HELLO with ``Role = 1`` that arrived on the
+connection in the last five seconds. It keeps at most four such nonces, and
+sends one HELLO for each of them. When it holds none, it sends one HELLO
+with ``Echo = 0``.
+
+A HELLO confirms the mesh key to the listen side when it has ``Role = 2`` and
+its ``Echo`` is the nonce of the listener for that connection. Any authentic
+packet of another node confirms the mesh key to the connect side.
 
 Owner snapshot
 ==============
 
-The 104-byte header is followed by ``ServiceCount`` service records and then
+The 112-byte header is followed by ``ServiceCount`` service records and then
 ``LinkCount`` link records, with no padding between records.
 
 .. list-table::
@@ -113,10 +187,10 @@ The 104-byte header is followed by ``ServiceCount`` service records and then
      - Field
    * - 0
      - 4
-     - Version = 1
+     - Version = 2
    * - 4
      - 4
-     - Size = 104 + ServiceCount * 1136 + LinkCount * 72
+     - Size = 112 + ServiceCount * 1136 + LinkCount * 72
    * - 8
      - 16
      - MeshId: namespace GUID of the mesh
@@ -151,6 +225,12 @@ The 104-byte header is followed by ``ServiceCount`` service records and then
      - 4
      - Load, 0 to 10,000: the load factor of the owner node, in hundredths of
        a percent, at the time of the packet
+   * - 104
+     - 4
+     - RecordsCrc: the records checksum of the owner
+   * - 108
+     - 4
+     - Reserved: zero. A receiver ignores it.
 
 Mesh, node, and incarnation GUIDs are nonzero. Epoch, revision, and sequence
 are positive. Persist the node GUID and increase its epoch across restarts;
@@ -159,17 +239,196 @@ records change. Sequence advances for newly emitted owner state and
 heartbeats. Compare the owner epoch first, then its incarnation and sequence.
 An equal epoch with a different incarnation is an identity conflict.
 
-The maximum service and link counts produce a 1,200,232-byte owner snapshot.
+The maximum service and link counts produce a 1,200,240-byte owner snapshot.
 It is carried in 1,173 fragments with 1,024 payload bytes per full fragment.
 Each owner has its own snapshot and transfer GUID.
 
 A newer accepted snapshot replaces that owner's services and links together.
-A heartbeat renews a known matching revision and record counts. Unknown or
-different state requires a complete snapshot. Relays preserve epoch,
+A heartbeat renews an owner whose owner checksum matches (see
+`Owner heartbeat`_). Unknown or different state requires a complete snapshot. Relays preserve epoch,
 incarnation, revision, and sequence. ``AgeMs`` accumulates owner silence,
 including time spent queued and being reassembled. An owner is expired when
 its age reaches its lease. Replaying an older sequence retains the existing
 freshness decision. An expired empty snapshot represents owner departure.
+
+Records checksum
+----------------
+
+``RecordsCrc`` is the sum, modulo 2\ :sup:`32`, of the CRC-32C of each
+service record (1,136 bytes) and each link record (72 bytes) of the owner, as
+the records appear on the wire. It is zero for an owner without records.
+CRC-32C is CRC-32/ISCSI: polynomial ``0x1EDC6F41`` (reflected
+``0x82F63B78``), initial value ``0xFFFFFFFF``, reflected input and output,
+final XOR ``0xFFFFFFFF``; the CRC-32C of the ASCII string ``123456789`` is
+``0xE3069283``. ``LmqBytesToCrc32C`` computes it.
+
+The owner computes the value over its records. A relay sends the value that
+it received with the records. A receiver computes the value over the records
+that a snapshot carries, and discards the snapshot when the value differs
+from ``RecordsCrc``. A receiver computes the value of its records of the owner
+after a change, and requests the owner snapshot instead of applying the
+change when that value differs from ``RecordsCrc``. Emit records in their
+normalized form (zero bytes after the endpoint terminator and in reserved
+fields), because receivers compute the value over the records that they
+store.
+
+Owner checksum
+--------------
+
+The owner checksum of an owner is the CRC-32C of 60 bytes of its snapshot
+header, in this order: bytes 24 to 71 (``NodeId``, ``IncarnationId``,
+``Epoch``, ``Revision``), bytes 92 to 99 (``ServiceCount``, ``LinkCount``),
+and bytes 104 to 107 (``RecordsCrc``). An active owner is an owner whose age
+is below its lease.
+
+Owner heartbeat
+---------------
+
+A heartbeat packet carries the 48-byte heartbeats of active owners. The
+sender is the owner or a relay of the owner.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Offset
+     - Size
+     - Field
+   * - 0
+     - 16
+     - NodeId: owner node GUID
+   * - 16
+     - 8
+     - Epoch: owner epoch
+   * - 24
+     - 8
+     - Sequence: owner sequence
+   * - 32
+     - 4
+     - AgeMs: owner silence, below ``LeaseMs``
+   * - 36
+     - 4
+     - LeaseMs: 100 to 3,600,000
+   * - 40
+     - 4
+     - Load: node load, 0 to 10,000
+   * - 44
+     - 4
+     - OwnerCrc: the owner checksum of the owner as the sender has it
+
+The node GUID is nonzero, and the epoch and the sequence are positive. A
+receiver ignores a heartbeat whose age reached its lease, whose epoch is
+older than its own state of the owner, or whose sequence is not greater for
+the same epoch. It renews the lease of an active owner that it has with the
+same epoch and owner checksum, and takes ``AgeMs``, ``LeaseMs``, ``Load`` and
+``Sequence`` from the heartbeat. It requests the owner snapshot when it does
+not have the owner active, or has it with another epoch or owner checksum. A
+heartbeat with the receiver's own node GUID and another epoch is an identity
+conflict.
+
+Directory digest
+----------------
+
+A heartbeat packet starts with the directory digest of the node that sends
+the packet.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Offset
+     - Size
+     - Field
+   * - 0
+     - 4
+     - Digest: the sum, modulo 2\ :sup:`32`, of the owner checksums of the
+       active owners of the sender, the sender included
+   * - 4
+     - 4
+     - OwnerCount: active owners of the sender
+   * - 8
+     - 4
+     - ServiceCount: service records of those owners
+   * - 12
+     - 4
+     - LinkCount: link records of those owners
+
+Digest buckets
+--------------
+
+Bucket ``B``, for ``B`` from 0 to 255, is the sum, modulo 2\ :sup:`32`, of
+the owner checksums of the active owners whose node GUID starts with byte
+``B`` (the low byte of ``Data1``). The 256 buckets add up to the digest. A
+bucket set has one bit for each bucket: bucket ``B`` is bit ``B % 8`` of byte
+``B / 8``.
+
+A node compares the digest of each neighbor with its own. When the two
+differ for 15 seconds while neither changes, the node sends a digest request
+to that neighbor, at most one request every 60 seconds. The neighbor answers
+with its buckets. Within 10 seconds of its request, the node compares those
+buckets with its own, sends a bucket request for the buckets that differ,
+and sends the heartbeats of its own active owners in those buckets to that
+neighbor. The heartbeats in both directions go through the ordinary
+heartbeat checks: each side requests the snapshot of each owner that it does
+not have, or has with another owner checksum. Digests differ for a short
+time after every change, expiry, and departure; a node acts on a difference
+only after it stays the same.
+
+Owner change
+============
+
+An owner change carries the records that an owner added, changed, or removed
+between two of its revisions. It starts with a 136-byte header:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Offset
+     - Size
+     - Field
+   * - 0
+     - 112
+     - Owner snapshot header after the change. ``Size``, ``ServiceCount``,
+       ``LinkCount``, and ``RecordsCrc`` describe the full owner snapshot at
+       ``Revision``.
+   * - 112
+     - 8
+     - BaseRevision: the owner revision before the change, positive and less
+       than ``Revision``
+   * - 120
+     - 4
+     - ServiceCount: added or changed service records, at most the header's
+       ``ServiceCount``
+   * - 124
+     - 4
+     - RemovedServiceCount, maximum 256
+   * - 128
+     - 4
+     - LinkCount: added or changed link records, at most the header's
+       ``LinkCount``
+   * - 132
+     - 4
+     - RemovedLinkCount, maximum 256
+
+The header is followed, with no padding, by the service records, the 16-byte
+registration GUIDs of the removed service records, the link records, and the
+16-byte link GUIDs of the removed link records. The total size is
+``136 + ServiceCount * 1136 + RemovedServiceCount * 16 + LinkCount * 72 +
+RemovedLinkCount * 16``. Removed GUIDs are nonzero.
+
+A receiver applies a change when it has the owner with the same epoch and
+incarnation at a revision from ``BaseRevision`` up to, and not including,
+``Revision``. A record whose registration GUID or link
+GUID it has replaces that record; any other record is added. The record
+counts after the change must equal the counts of the embedded header. All
+records of one change become visible together, and the owner then has the
+revision, sequence, lease, load, and records checksum of the embedded
+header. A relay sends an
+applied change to its other peers unchanged. A receiver that has the owner at
+a revision before ``BaseRevision``, or does not have the owner, requests the
+owner snapshot from the sending peer. A receiver that has the owner at
+``Revision`` or later discards the change. An owner sends a change before
+a heartbeat that carries the revision of that change. An owner
+sends its snapshot in place of a change that it cannot describe within
+these limits.
 
 The receiver accepts wire leases in 100..3,600,000 ms; the executable's
 ``-lease`` setting accepts 3,000..3,600,000 ms. Limits are per owner and per

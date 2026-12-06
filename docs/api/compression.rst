@@ -148,7 +148,7 @@ Constants
 
 .. code:: cpp
 
-    #define LMQ_MAX_UNCOMPRESSED_DATA_SIZE      0x7F000000
+    #define LMQ_MAX_COMPRESSION_DATA_SIZE      0x7F000000
 
     typedef enum : DWORD // DWORD values in C.
     {
@@ -158,10 +158,12 @@ Constants
     }
     LMQ_COMPRESSIONTYPE;
 
-``LMQ_MAX_UNCOMPRESSED_DATA_SIZE`` is the largest data size that the
+``LMQ_MAX_COMPRESSION_DATA_SIZE`` is the largest data size that the
 functions compress or decompress: 2,130,706,432 bytes (2,032 MB). It is
 also the largest size of a compressed data buffer. Every function returns
-``E_INVALIDARG`` for a larger size.
+``E_INVALIDARG`` for a larger size argument. A BLOB whose header holds a
+size of zero or a larger size returns
+``HRESULT_FROM_WIN32(ERROR_INVALID_DATA)``.
 
 ``LMQ_COMPRESSION_LZ4`` selects LZ4 compression. ``LMQ_COMPRESSION_DEFLATE``
 selects DEFLATE compression and produces a raw DEFLATE stream, without a zlib
@@ -221,11 +223,11 @@ Functions
 
     :param Bytes: A pointer to the data to compress.
 
-    :param Count: The size of the data in bytes, from 1 to LMQ_MAX_UNCOMPRESSED_DATA_SIZE.
+    :param Count: The size of the data in bytes, from 1 to LMQ_MAX_COMPRESSION_DATA_SIZE.
 
     :param CompressedBuffer: A pointer to the buffer that receives the compressed data.
 
-    :param CompressedBufferSize: The size of the output buffer in bytes, from 1 to LMQ_MAX_UNCOMPRESSED_DATA_SIZE.
+    :param CompressedBufferSize: The size of the output buffer in bytes, from 1 to LMQ_MAX_COMPRESSION_DATA_SIZE.
 
     :param CompressionType: LMQ_COMPRESSION_LZ4 or LMQ_COMPRESSION_DEFLATE.
 
@@ -237,7 +239,7 @@ Functions
 
     - S_OK on success.
     - E_NOT_SUFFICIENT_BUFFER if the compressed data does not fit in the output buffer. This is normal for data that does not compress.
-    - E_INVALIDARG for a Count or CompressedBufferSize of zero or larger than LMQ_MAX_UNCOMPRESSED_DATA_SIZE.
+    - E_INVALIDARG for a Count or CompressedBufferSize of zero or larger than LMQ_MAX_COMPRESSION_DATA_SIZE.
     - E_INVALIDARG for an unknown compression type, or for a workspace of the other compression type.
 
 .. code:: cpp
@@ -258,11 +260,11 @@ Functions
 
     :param CompressedBuffer: A pointer to the compressed data.
 
-    :param CompressedBufferSize: The size of the compressed data in bytes, at most LMQ_MAX_UNCOMPRESSED_DATA_SIZE.
+    :param CompressedBufferSize: The size of the compressed data in bytes, at most LMQ_MAX_COMPRESSION_DATA_SIZE.
 
     :param Bytes: A pointer to the buffer that receives the decompressed data.
 
-    :param Count: The size of the output buffer in bytes, at most LMQ_MAX_UNCOMPRESSED_DATA_SIZE.
+    :param Count: The size of the output buffer in bytes, at most LMQ_MAX_COMPRESSION_DATA_SIZE.
 
     :param CompressionType: The compression type that compressed the data: LMQ_COMPRESSION_LZ4 or LMQ_COMPRESSION_DEFLATE.
 
@@ -272,7 +274,7 @@ Functions
 
     - S_OK on success.
     - E_NOT_SUFFICIENT_BUFFER if the decompressed data does not fit in the output buffer.
-    - E_INVALIDARG for a size larger than LMQ_MAX_UNCOMPRESSED_DATA_SIZE or an unknown compression type.
+    - E_INVALIDARG for a size larger than LMQ_MAX_COMPRESSION_DATA_SIZE or an unknown compression type.
     - An error for data that is not a correct stream of the selected type.
 
     .. note:: The compressed data does not record its original size. Keep the original size with the compressed data, and compare it with FinalDecompressedSize. A truncated stream can decompress to fewer bytes than the original data.
@@ -296,7 +298,7 @@ Functions
 
     :param Bytes: A pointer to the data to compress.
 
-    :param Count: The size of the data in bytes, from 1 to LMQ_MAX_UNCOMPRESSED_DATA_SIZE.
+    :param Count: The size of the data in bytes, from 1 to LMQ_MAX_COMPRESSION_DATA_SIZE.
 
     :param CompressionType: LMQ_COMPRESSION_LZ4 or LMQ_COMPRESSION_DEFLATE.
 
@@ -306,7 +308,7 @@ Functions
 
     The function returns S_OK on success, E_INVALIDARG for an invalid size or compression type, or an out-of-memory error.
 
-    .. note:: The function allocates the worst-case output size of the compressor, up to LMQ_MAX_UNCOMPRESSED_DATA_SIZE. Data that does not compress can be too large for that output. This occurs when its size is within a few MB of LMQ_MAX_UNCOMPRESSED_DATA_SIZE. The function then returns E_NOT_SUFFICIENT_BUFFER.
+    .. note:: The function allocates the worst-case output size of the compressor, up to LMQ_MAX_COMPRESSION_DATA_SIZE. Data that does not compress can be too large for that output. This occurs when its size is within a few MB of LMQ_MAX_COMPRESSION_DATA_SIZE. The function then returns E_NOT_SUFFICIENT_BUFFER.
 
 .. code:: cpp
 
@@ -329,7 +331,7 @@ Functions
 
     :param Count: A pointer to a variable. On input, it holds the size of the buffer in bytes. On output, it holds the number of bytes written. To get the necessary size, pass a null Bytes pointer and set the variable to zero.
 
-    The function returns S_OK on success. It returns E_NOT_SUFFICIENT_BUFFER if the buffer is null or smaller than the original data; the variable then receives the necessary size. A null Bytes pointer with a nonzero size returns E_INVALIDARG. A damaged BLOB, and a BLOB with an incorrect header signature, return HRESULT_FROM_WIN32(ERROR_INVALID_DATA).
+    The function returns S_OK on success. It returns E_NOT_SUFFICIENT_BUFFER if the buffer is null or smaller than the original data; the variable then receives the necessary size. A null Bytes pointer with a nonzero size returns E_INVALIDARG. A null handle, a handle whose BLOB header cannot be read, a BLOB with an incorrect header signature, a BLOB whose header holds a size of zero or a size larger than LMQ_MAX_COMPRESSION_DATA_SIZE, and a damaged BLOB return HRESULT_FROM_WIN32(ERROR_INVALID_DATA).
 
 .. code:: cpp
 
@@ -349,7 +351,7 @@ Functions
 
     :param UncompressedDataSize: An optional pointer to a variable that receives the size of the original data in bytes.
 
-    The function returns S_OK on success. A BLOB with an incorrect header signature returns HRESULT_FROM_WIN32(ERROR_INVALID_DATA).
+    The function returns S_OK on success. A null handle, a handle whose BLOB header cannot be read, a BLOB with an incorrect header signature, and a BLOB whose header holds a size of zero or a size larger than LMQ_MAX_COMPRESSION_DATA_SIZE return HRESULT_FROM_WIN32(ERROR_INVALID_DATA).
 
 .. code:: cpp
 

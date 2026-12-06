@@ -33,6 +33,6 @@ The ownership wrappers cover common byte-oriented calls. Use `sys` for advanced
 COM ownership, cache fill/eviction callbacks, cache-allocator transfer, custom
 segment selection, static/external frames, native message references, message
 barriers, APC dispatch, work-item callbacks, and transport controls. These APIs
-need explicit lifetime, callback, or threading proofs and remain unsafe. No
+need explicit lifetime, callback, or threading confirmations and remain unsafe. No
 callback supplied to native code may unwind. Raw buffers have no message model;
 forwarding channels keep the native buffer-level routing behavior.

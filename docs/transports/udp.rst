@@ -83,7 +83,7 @@ UDP does not provide flow control or retransmission. Input can be lost when
 the network drops it or receive resources are unavailable. Complete buffers
 already received can remain queued. Delivery follows receive-queue order;
 late or duplicate datagrams are not reordered or suppressed. Loss counters
-are estimates, not proof that all other data arrived. Reconnection does not
+are estimates, not confirmation that all other data arrived. Reconnection does not
 replay lost data.
 
 See :doc:`addressing` for host-name retries, address changes, certificate

@@ -78,7 +78,7 @@ impl Drop for Workspace {
 }
 
 fn validate_input(input: &[u8]) -> Result<()> {
-    if input.is_empty() || input.len() > sys::LMQ_MAX_UNCOMPRESSED_DATA_SIZE as usize {
+    if input.is_empty() || input.len() > sys::LMQ_MAX_COMPRESSION_DATA_SIZE as usize {
         Err(Error::INVALID_ARGUMENT)
     } else {
         Ok(())

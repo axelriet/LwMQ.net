@@ -218,7 +218,7 @@ block as it is, and restore it without other information. The optional
 ``LmqGetCompressedDataSize()`` reads both sizes from the handle. The block
 has space for the compressed form of data that does not get smaller, which
 is larger than the input. Only data that does not compress, and whose size
-is within a few MB of ``LMQ_MAX_UNCOMPRESSED_DATA_SIZE``, does not fit. The
+is within a few MB of ``LMQ_MAX_COMPRESSION_DATA_SIZE``, does not fit. The
 function then returns ``E_NOT_SUFFICIENT_BUFFER``. Free the block with
 ``LmqFreeCompressedData()``, which sets the handle to null.
 
@@ -412,7 +412,7 @@ already compressed data and for tiny values. The store then keeps the
 original data, flagged as uncompressed, and ``LmqRetrieveKvStoreEntry()``
 returns it as it is. In both cases, the size reported for the entry is the
 size of the original data. With compression, a value can have up to
-``LMQ_MAX_UNCOMPRESSED_DATA_SIZE`` bytes. Without compression, it can have
+``LMQ_MAX_COMPRESSION_DATA_SIZE`` bytes. Without compression, it can have
 up to ``ULONG_MAX`` bytes, subject to the capacity of the store. A larger
 value returns ``E_INVALIDARG`` and stores nothing. An empty value is stored
 without compression.

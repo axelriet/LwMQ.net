@@ -1,5 +1,5 @@
 #
-# LwMQ POSIX interoperability proof of concept.
+# LwMQ POSIX interoperability sample.
 #
 #     make
 #     make clean

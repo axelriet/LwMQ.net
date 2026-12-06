@@ -1,11 +1,11 @@
-# POSIX interoperability proof of concept
+# POSIX interoperability sample
 
 `lwmq-posix-peer` is a small C program for Linux and other POSIX systems. It
 exchanges messages with an LwMQ message channel on Windows. It shows that a
 peer written from the published wire formats can connect to an LwMQ endpoint,
 decode its messages, and send messages that LwMQ decodes.
 
-Use the sample as a minimal proof of concept and as source for an
+Use the sample as a minimal example and as source for an
 application-specific peer. The LwMQ runtime, queue APIs, Locator, and Switch
 run on Windows. The sample uses one blocking socket peer and implements
 the wire-level message exchange. See the [Linux interoperability guide](../../../../../docs/guide/linux-interop.rst)
@@ -17,8 +17,9 @@ Implemented:
 
 - `tcp://`: connection preamble and per-buffer frame header, as a client or
   as a server that accepts one connection.
-- `udp://`: datagram trailer, HELLO and HELLO_ACK handshake, HEARTBEAT, BYE,
-  and the peer timeout, as a client or as a server with one client.
+- `udp://`: datagram trailer, HELLO, HELLO_ACK and HEARTBEAT handshake,
+  HEARTBEAT, BYE, and the peer timeout, as a client or as a server with one
+  client.
 - `vsock://` (Linux): `AF_VSOCK` stream with the Hyper-V socket preamble and
   frame header. The LwMQ peer uses `hvsocket://`.
 - Message encoding and decoding: single-frame messages, messages with zero or

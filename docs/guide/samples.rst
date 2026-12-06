@@ -158,11 +158,11 @@ The ``Native/Messaging/Advanced`` group contains:
    - ``PeerRecovery`` - One process, TCP loopback. A receiver closes while the sender channel stays open and posts 20 messages. A new receiver opens on the same endpoint, the flow resumes on the same sender channel, and the sample verifies 20 messages in order. See :doc:`reliability`.
    - ``MulticastFeed`` - One publisher sends a MUDP multicast feed with 10 messages on each of three topics. Three subscribers select an exact topic, a topic class, and every message. The sample verifies each subscriber count. Run it on a multicast-capable interface. See :doc:`pub-sub`.
    - ``PeerRelay`` - A raw broadcast channel with a TCP listener. Its peer callback admits the loopback peers with their gate closed. A peer whose first buffer is the greeting has its gate opened; another peer is disconnected. The relay sends each other buffer to every peer whose gate is open, except the sender. Option: ``-port``.
-   - ``SwitchPlugin`` - A DLL plug-in that demonstrates the LmqSwitch tap
-     and screen interface. ``LmqSwitchPluginTapBuffer`` counts forwarded
-     buffers and bytes; ``LmqSwitchPluginScreenBuffer`` allows every buffer.
-     Load it with ``LmqSwitch -plugin PATH``. See :doc:`lmqswitch` for the
-     complete plug-in interface and security requirements.
+   - ``SwitchPlugin`` - An in-process DLL plug-in that counts accepted
+     buffers before screening and drops buffers larger than 1,024 bytes.
+     The project builds ``SwitchPlugin.lmq`` with the required interface
+     marker. Authenticode-sign it before loading. See :ref:`sample-switch-tap`
+     for the sender and audit listener.
    - ``FanInBuffers`` - Two named-pipe inputs feed one raw n:1 endpoint. The application drains each transport handle and validates every buffer.
    - ``BufferLimits`` - Query ``LmqQueryTransportBufferLimits()`` for ``inproc://``, ``npipe://``, ``tcp://``, and ``udp://`` descriptors. Size the buffers of a TCP loopback channel from the limits, and show ``LmqQueryMaxInlineFrameSize()``. The post rejects a message larger than a buffer, and the caller keeps the message. The sample builds a multipart message and enumerates its frames with an enumeration hint. It sends the message over TCP loopback, and verifies the frame count and contents on receipt. Options: ``-frames COUNT``, ``-bytes SIZE``, ``-port PORT``.
    - ``ExternalFrames`` - Zero-copy external frames with an acquire and release callback. The application lends one large buffer to each message with ``LmqAppendExternalFrame()``, and keeps it valid until ``RELEASE_DATA``. The sample shows a refused ``ACQUIRE_DATA`` and counts every callback. A server channel and a client channel run on two threads over TCP loopback. Options: ``-count``, ``-size``, ``-port``.
@@ -255,7 +255,7 @@ helpers use 256-byte buffers. Use that common capacity on relay ports when
 connecting these examples through a switch.
 
 The ``Native/Messaging/Interop/Posix`` folder contains ``lwmq-posix-peer``, a minimal
-C proof of concept for Linux message exchange and replies. It connects to
+C sample for Linux message exchange and replies. It connects to
 ``SwitchMessages`` over TCP or UDP. On a Linux Hyper-V guest, its
 ``AF_VSOCK`` mode uses the Windows ``hvsocket://`` wire protocol. The peer
 uses one blocking connection and implements message framing and decoding.
@@ -386,3 +386,20 @@ commands and diagrams.
 
 First-party sample and projection source uses the MIT license. The native
 runtime and SDK use the terms described in :doc:`licensing`.
+
+.. _sample-switch-tap:
+
+Screen and Audit With LmqSwitch
+===============================
+
+The ``samples/Python/switch_tap.py`` sample sends a multipart message or
+listens for decoded messages. Use two listeners, one on a regular
+destination port and one on a send-only tap port. The ``SwitchPlugin``
+sample demonstrates a real-time screen based on the complete buffer size.
+
+Build and sign ``SwitchPlugin.lmq`` with a code-signing certificate trusted
+on the host. Run the four-terminal walkthrough in the
+`sample README <https://github.com/axelriet/LwMQ.net/tree/main/samples#screen-and-audit-messages-through-lmqswitch>`_.
+A small message reaches both listeners. A message that exceeds the sample
+screen limit reaches neither. See :doc:`lmqswitch` for the plug-in
+interface, tap delivery limits, and the Hyper-V deployment.

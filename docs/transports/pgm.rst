@@ -80,7 +80,7 @@ these problems:
 
 **Keep the default.** LwMQ reads this value; it does not write it. If an
 administrator changes it, **restart Windows** before using the new limit,
-and use the **same value on all peers**. Reading the registry cannot prove
+and use the **same value on all peers**. Reading the registry cannot confirm
 that the running driver loaded a recent change. Restart LwMQ processes
 after changing the configuration and completing the required reboot.
 
@@ -134,7 +134,7 @@ returns to waiting when its last active sender is gone.
 PGM repair is limited by the sender's retained repair window and network
 conditions. A sender reset or exhausted repair window can lose data.
 Complete buffers already received can remain queued. Repeated reception
-after a restart is not proof that earlier traffic was delivered.
+after a restart is not confirmation that earlier traffic was delivered.
 
 Topic-Based Pub/Sub
 ===================

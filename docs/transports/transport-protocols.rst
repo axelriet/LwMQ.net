@@ -222,12 +222,32 @@ trailer. A control datagram contains only the trailer.
      - Meaning depends on Kind, as described below.
 
 The client sends HELLO with its session ID and Sequence=0, repeating until
-it receives HELLO_ACK. The server learns the client's source address and
-session ID, creates its own nonzero session ID, and replies with HELLO_ACK.
-That reply contains the server session ID and echoes the client session ID
-in Sequence. A repeat HELLO for the same active client session receives
-another acknowledgment; a different client session starts a new server
-session.
+it receives HELLO_ACK. The server replies to each HELLO with HELLO_ACK, which
+contains a nonzero server session ID for that client and echoes the client
+session ID in Sequence. The server starts no session at a HELLO.
+
+The client then sends HEARTBEAT at once, with its session ID and the server
+session ID of the HELLO_ACK in Sequence. The server starts the session when
+that HEARTBEAT arrives from the source address of the HELLO, and answers with
+one HEARTBEAT. The client starts the session when it receives that HEARTBEAT,
+or DATA, from the server in the session. Until then it repeats HELLO, and
+sends the HEARTBEAT again for each HELLO_ACK. Each side accepts and sends DATA
+only after its session started. A client that restarts at the same address
+with a new session ID starts a new server session in the same way.
+
+A server implementation must make the session ID of its HELLO_ACK
+unpredictable for a host that does not receive the datagram, and must accept
+it only from the address that it was sent to: the source address of a HELLO
+is not authenticated. The LwMQ server derives the ID from the client address,
+the client session ID, and a secret key, and an ID stops being valid when the
+server starts another session.
+
+While the peer of a session is alive, a server drops HELLO and the first
+HEARTBEAT from another address. A repeat HELLO for the active client session
+receives HELLO_ACK with the session ID of that session again, and then a
+HEARTBEAT of the session: the client that repeats HELLO did not hear the
+server. A server must send both. HELLO and HELLO_ACK do not count as traffic
+for the heartbeat interval.
 
 DATA contains one nonempty transport buffer and the sender's session ID.
 Its Sequence starts at one and advances once per data buffer in that session.
@@ -236,7 +256,7 @@ Accept data and liveness traffic only for the established peer address and
 session. Use session identifiers to correlate connection traffic and
 application security mechanisms to authenticate peers.
 
-Peers send HEARTBEAT when no other traffic was sent during the heartbeat
+Peers send HEARTBEAT when no DATA or HEARTBEAT was sent during the heartbeat
 interval, and return to connection setup after the peer timeout. BYE announces
 closure. Use the configured retry, heartbeat, and peer-timeout values described
 in :doc:`udp`. UDP can lose, duplicate, or reorder datagrams.

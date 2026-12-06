@@ -1690,7 +1690,7 @@ returns ``LMQ_PEERADMISSION_ALLOW``, or ``LMQ_PEERADMISSION_ALLOW_GATED``,
 which admits it with its gate closed (see
 ``LMQ_CHANNELCONTROLCODE_SETPEERGATE``). Admit with the gate closed a peer
 that the application authenticates after the admission, and open the gate
-once the peer proved who it is. Any other value denies the peer: the channel closes the connection, sends
+once the peer confirmed who it is. Any other value denies the peer: the channel closes the connection, sends
 nothing to the peer, and counts it in ``PeersDenied``. A peer that arrives
 while the channel closes is denied. Each connection is decided once: a peer
 that connects again is a new peer, with a new ``LMQ_PEER`` value.
@@ -1855,7 +1855,8 @@ Functions
 
     :param Topics: An array of topics.
 
-    :param TopicCount: The number of topics, at least one.
+    :param TopicCount: The number of topics, from 1 to
+        ``LMQ_MAX_TOPICS_PER_CALL`` (65536).
 
     :param Match: ``LMQ_TOPICMATCH_EXACT`` or ``LMQ_TOPICMATCH_CLASS``, for
         every topic of the call.
@@ -1871,8 +1872,9 @@ Functions
     The plural functions change all the topics or none. A function returns
     ``S_FALSE`` when nothing changed: the subscription existed, or did not
     exist. It fails with ``E_INVALIDARG`` for an all-zero topic, a class
-    subscription with a zero ``QWord0``, an unknown match, a zero count, or a
-    channel that does not receive messages. The functions can be called from
+    subscription with a zero ``QWord0``, an unknown match, a zero count or a
+    count above ``LMQ_MAX_TOPICS_PER_CALL``, or a channel that does not
+    receive messages. The functions can be called from
     any thread, before or after the channel is opened. A change applies from
     the next received buffer.
 

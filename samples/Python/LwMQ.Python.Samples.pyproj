@@ -25,6 +25,7 @@
     <Compile Include="peer.py" />
     <Compile Include="raw_buffers.py" />
     <Compile Include="storage.py" />
+    <Compile Include="switch_tap.py" />
     <Compile Include="timing.py" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />

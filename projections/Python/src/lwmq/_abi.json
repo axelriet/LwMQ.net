@@ -5875,7 +5875,7 @@
       "value": 68719476736
     },
     {
-      "name": "LMQ_MAX_UNCOMPRESSED_DATA_SIZE",
+      "name": "LMQ_MAX_COMPRESSION_DATA_SIZE",
       "type": "u32",
       "value": 2130706432
     },

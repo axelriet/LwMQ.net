@@ -413,7 +413,7 @@ Relay (
 Routine Description:
 
     Receives one buffer from any peer and handles it: the first buffer
-    of a gated peer is its proof, which opens its gate or disconnects
+    of a gated peer is its confirmation, which opens its gate or disconnects
     it; any other buffer goes to every other peer whose gate is open.
 
 Arguments:
@@ -450,15 +450,15 @@ Return Value:
     if ((Info.Flags & LMQ_PEERINFO_FLAG_GATED) != 0)
     {
         //
-        // The proof of a gated peer: the greeting opens its gate.
+        // The confirmation of a gated peer: the greeting opens its gate.
         //
 
-        const BOOL Proven{ (Buffer->BufferSizeBytes == (sizeof(GREETING) - 1)) &&
+        const BOOL Confirmed{ (Buffer->BufferSizeBytes == (sizeof(GREETING) - 1)) &&
                            RtlEqualMemory(Buffer->Buffer,
                                           &GREETING[0],
                                           sizeof(GREETING) - 1) };
 
-        if (Proven != FALSE)
+        if (Confirmed != FALSE)
         {
             const LMQ_PEERGATE Gate{ From,
                                      TRUE,
@@ -609,7 +609,7 @@ Return Value:
                               (Index < 2) ? &GREETING[0] : "guess"));
     }
 
-    for (ULONG Proof = 0; Proof < CLIENTS; Proof++)
+    for (ULONG Confirmation = 0; Confirmation < CLIENTS; Confirmation++)
     {
         CHECK_RETURN(Relay(Server));
     }

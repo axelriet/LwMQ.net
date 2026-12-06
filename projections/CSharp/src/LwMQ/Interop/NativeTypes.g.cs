@@ -674,7 +674,7 @@ public static class NativeConstants
     public const ulong LMQ_KVSTORE_16GB_MAX_SIZE = 17179869184UL;
     public const ulong LMQ_KVSTORE_32GB_MAX_SIZE = 34359738368UL;
     public const ulong LMQ_KVSTORE_64GB_MAX_SIZE = 68719476736UL;
-    public const uint LMQ_MAX_UNCOMPRESSED_DATA_SIZE = 2130706432U;
+    public const uint LMQ_MAX_COMPRESSION_DATA_SIZE = 2130706432U;
     public const int QUEUE_USER_APC_FLAGS_NONE = 0;
     public const int QUEUE_USER_APC_FLAGS_SPECIAL_USER_APC = 1;
     public const int QUEUE_USER_APC_CALLBACK_DATA_CONTEXT = 65536;

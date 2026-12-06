@@ -215,7 +215,7 @@ VerifyMessage (
                      "Unexpected sequence number.");
 
     //
-    // The received message owns its copy of the data. The pattern proves
+    // The received message owns its copy of the data. The pattern confirms
     // that the whole buffer arrived unchanged.
     //
 

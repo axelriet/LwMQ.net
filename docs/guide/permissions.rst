@@ -147,7 +147,7 @@ check the certificate chain, expected server name, and trust settings.
 
 Likewise, a named pipe, Unix socket path, file, or registry key can deny an
 account even when it is elevated. Check the denied resource and its ACL.
-Do not treat every ``E_ACCESSDENIED`` or ``WSAEACCES`` as proof that a UAC
+Do not treat every ``E_ACCESSDENIED`` or ``WSAEACCES`` as confirmation that a UAC
 restart will solve it.
 
 Tests, Drivers, and VM Labs
@@ -167,7 +167,7 @@ the transport table; parser, frame-builder, and simulated tests can have
 fewer requirements.
 
 A test that prints *INCONCLUSIVE*, *unavailable*, or a similar environment
-notice has not proved that hardware-dependent path, even if the framework
+notice has not confirmed that hardware-dependent path, even if the framework
 reports a pass. Check both the test summary and the notices. Missing
 hardware, a missing driver, a stopped service, access denial, and a product
 failure are different results. Record the unavailable path and its reason.

@@ -1113,7 +1113,7 @@ A peer that the callback admits with ``LMQ_PEERADMISSION_ALLOW_GATED`` joins
 the channel with its gate closed: it receives what the channel addresses to
 it, and the channel receives what it sends, but it takes no part in the shared
 traffic (round-robin messages with ``LMQ_PEER_ANY``, broadcast messages and
-buffers). Run the application's own proof with the peer, then open its gate,
+buffers). Run the application's own confirmation with the peer, then open its gate,
 or disconnect it:
 
 .. code:: cpp
@@ -1130,7 +1130,7 @@ or disconnect it:
                                    0,
                                    nullptr));
 
-    // Or, when the peer failed the proof:
+    // Or, when the peer failed the confirmation:
 
     CHECK_RETURN(LmqChannelControl(Server,
                                    LMQ_CHANNELCONTROLCODE_DISCONNECTPEER,

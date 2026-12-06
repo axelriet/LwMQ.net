@@ -32,8 +32,8 @@ Use single-dash options. Quote a URI or service name that contains spaces.
    * - ``-inout URI``
      - Bidirectional port. Listens by default.
    * - ``-tap URI``
-     - Send-only copy port. The switch sends a copy of every forwarded buffer
-       to this port. Tap ports cannot inject traffic. See `Tap Ports and Plug-Ins`_.
+     - Send-only copy port. The switch dials a collector at this URI and
+       attempts one copy of each buffer allowed by screening. See `Tap Ports and Plug-Ins`_.
    * - ``-listen`` or ``-connect``
      - Override the role of the next port only.
    * - ``-admit VALUE``
@@ -59,7 +59,7 @@ Use single-dash options. Quote a URI or service name that contains spaces.
    * - ``-worker-tls-name NAME``
      - Server name that a balancing switch validates on TLS instances.
    * - ``-plugin PATH``
-     - Absolute path of a plug-in DLL. See `Tap Ports and Plug-Ins`_.
+     - Path of a signed plug-in DLL. See `Tap Ports and Plug-Ins`_.
    * - ``-buffer-size BYTES``
      - Buffer capacity on every port. Alias: ``-size``.
    * - ``-buffer-count COUNT``
@@ -539,6 +539,16 @@ a route selects has no free send buffer, the buffer waits for one, in order,
 behind the buffers already waiting for that port. Up to eight buffers wait
 per port; a further buffer for that port is discarded and counted.
 
+A directed switch takes ``-tap URI`` and ``-plugin PATH`` after
+``-namespace {GUID}``, before, between, or after the port mappings.
+Configure at least two port mappings. A tap port counts toward the 64 ports
+of the switch, has no link, and is not registered with the locator. The
+plug-in receives each buffer that the switch accepts for one of its ports,
+with the hop index that the next node receives. A tap port receives a copy
+of each of these buffers that the plug-in allows. A buffer that the switch
+rejects reaches neither the plug-in nor a tap port. See
+`Tap Ports and Plug-Ins`_.
+
 Give the directed service an SCM dependency on its local locator. Run
 the switch with an account that the local locator can authenticate and
 that can publish links. The switch reads its own identity and publishes
@@ -756,22 +766,85 @@ producer with a balancing switch.
 Tap Ports and Plug-Ins
 ======================
 
-A tap port receives a read-only copy of every buffer that the switch
-forwards. Use ``-tap URI`` to add one or more tap ports. Each tap port gets
-a copy of every buffer that the switch forwards, served after the regular
-egress ports. A tap port cannot inject traffic; it is always send-only.
-Tap ports work with both mirroring and balancing topologies.
+A tap port adds a send-only branch to a mirroring, balancing, or directed
+switch. For each buffer allowed by the screening hook, the switch attempts
+one copy per tap port, regardless of how many ordinary egress ports get the
+buffer. Use ``-tap URI`` once per collector. The switch connects to the
+collector using any supported transport that can act as a send-only client.
+Start the collector as the receive-side listener. A disconnected or slow
+collector can miss copies. The switch does not wait for the tap collector. The ``-listen``, ``-admit``,
+``-admit-any``, and ``-origins`` options do not apply to tap ports.
+The switch sends the tap copies of a buffer before the other copies. The
+``Tap Copies Dropped`` performance counter of a mirroring or balancing
+switch counts the missed copies. The stop summary of the switch gives the
+sent and missed copies in every mode.
 
-The switch connects to or listens on each tap URI by the URI's default role.
-Use ``-listen`` or ``-connect`` before a ``-tap`` to override the role.
-A permanent failure on a tap port stops the switch.
+On the tap connection, the switch sends complete buffers. When the source
+uses LwMQ message channels, those buffers contain messages packed in the
+LwMQ :doc:`message wire format <../transports/wire-format>`. A compatible LwMQ receive-only message channel
+decodes the buffers and delivers messages and frames to the audit application.
+A raw-channel collector can read the bytes directly. Configure collectors
+for the actual buffer format, including any application-specific data or
+directed routing envelope.
 
-A plug-in DLL extends the switch with a tap callback, a screener, or both.
-Use ``-plugin PATH`` with an absolute path to the DLL. LmqSwitch verifies
-the Authenticode signature of the DLL and rejects it when the signature is
-absent or its chain leads to an untrusted root.
+A plug-in runs in the LmqSwitch process under the switch account. A
+screening plug-in can implement an antivirus inspection step or another
+real-time policy. The screen callback receives a read-only pointer and byte
+length for each buffer the switch accepts for forwarding. A plug-in can decode
+the bytes if it knows the buffer's wire format. Only ``LMQ_SWITCH_SCREENACTION_ALLOW``
+permits fan-out. A drop or any unrecognized result discards the entire
+buffer before ordinary egress and external tap delivery. The optional
+in-process tap callback runs before the screen callback and can observe
+buffers that the screener later drops. A directed switch validates the
+route and advances the hop index before these callbacks.
 
-The DLL exports any subset of these named entry points:
+.. mermaid::
+
+   flowchart LR
+       I["Ingress buffer"] --> T["In-process tap callback (optional)"]
+       T --> S{"In-process screen callback (optional)"}
+       S -->|"Allow or no screener"| F["Fan-out"]
+       S -->|"Drop"| D["Discard entire buffer"]
+       F --> E["Forwarding destination(s)"]
+       F -->|"Send-only tap: encoded buffer"| L["Audit listener: decode and log messages"]
+
+Use the :ref:`LwMQ dissector for Wireshark <lwmq-wireshark>` to inspect a
+packet capture of a supported switch link, such as a TCP tap connection.
+The audit collector remains the receive-side endpoint for that tap.
+
+Plug-in Loading
+---------------
+
+Specify one ``-plugin PATH``. Use an absolute path for a service. Relative
+paths resolve from the current directory. A plug-in can reside on a local
+drive or a share. The switch expands the path to its long form, which
+requires access to list the containing folders. The file name must end
+in ``.lmq``. The DLL needs a trusted Authenticode signature and a version
+resource with the exact ``Comments`` value
+``LwMQ Switch Plug-In Interface v1.0.0.0``.
+
+The switch verifies the signature and reads the interface marker from the
+verified file before running plug-in code. It holds the file open for
+read-only sharing through the load. Dependency search is limited to the
+plug-in folder and System32. Restrict write access to the plug-in and
+dependency folders to trusted administrators or deployment accounts.
+
+Windows checks revocation for the signing chain using available network
+or cached data. With the default Windows Authenticode policy, an otherwise
+trusted signature can be accepted when revocation data is unavailable.
+The check runs at startup and can wait for network responses. The distributed switch reports a generic startup failure for an invalid
+extension or interface marker.
+
+The switch writes an information event that names the plug-in when the
+plug-in is loaded and initialized. When the plug-in does not load, the
+switch does not start, and writes an error event that names the plug-in.
+A service writes these events to the Application event log with source
+**LmqSwitch**.
+
+Plug-In Callbacks
+-----------------
+
+The SDK header ``api-lwmq-switch-plugin.h`` declares these entry points.
 
 .. list-table::
    :header-rows: 1
@@ -780,31 +853,171 @@ The DLL exports any subset of these named entry points:
    * - Entry point
      - Description
    * - ``LmqSwitchPluginInitialize``
-     - Called once before the channel opens. The DLL writes its opaque
-       context pointer. Return failure to abort startup.
+     - Required. Called once before the channel opens. The DLL writes its
+       opaque context pointer. Return failure to abort startup.
    * - ``LmqSwitchPluginUninitialize``
-     - Called once after the channel closes. Required when
-       ``Initialize`` is present.
+     - Required. Called once after the channel closes.
    * - ``LmqSwitchPluginPeerEvent``
-     - Called when an admitted peer arrives or leaves. The event is
-       ``LMQ_PEEREVENT_ARRIVE`` or ``LMQ_PEEREVENT_LEAVE``.
+     - Optional. Called by a mirroring or balancing switch when a peer
+       that a port admitted with ``-admit`` or ``-admit-any`` arrives or
+       leaves. The event is ``LMQ_PEEREVENT_ARRIVE`` or
+       ``LMQ_PEEREVENT_LEAVE``. A peer that is connected when the switch
+       stops gets no ``LEAVE`` event. The buffer entry points can name a
+       peer after its ``LEAVE`` event: the switch still delivers the
+       buffers that it received from the peer before the peer left.
    * - ``LmqSwitchPluginTapBuffer``
-     - Called with a read-only view of each buffer before it is
-       forwarded. Use for auditing; must return quickly. Keep the
-       buffer pointer only for the duration of this call.
+     - Observes each accepted buffer before screening, including buffers
+       that the screener later drops. The read-only pointer and byte
+       length are valid for the duration of the call.
    * - ``LmqSwitchPluginScreenBuffer``
-     - Called after ``TapBuffer``. Return
+     - Receives a read-only pointer and byte length. A plug-in can decode
+       the bytes using the applicable wire format. Called after ``TapBuffer``. Return
        ``LMQ_SWITCH_SCREENACTION_ALLOW`` to forward the buffer or
        ``LMQ_SWITCH_SCREENACTION_DROP`` to discard it. Any value
        other than ``ALLOW`` discards the buffer (fail-closed). A
        dropped buffer reaches no egress port and no tap port.
 
-At least one of ``LmqSwitchPluginTapBuffer`` and
+The switch emits one ``ScreenDecision`` ETW event for each screening
+decision through provider ``ARSD.LwMQ.Switch``
+(``{58e4dea8-bb15-5619-8096-23f58ff9cfb6}``). ``IngressPort`` is the
+zero-based index of the incoming port in configuration order. Preceding
+tap ports count toward this index. ``Verdict`` is 0 for allow and 1 for
+drop. The plug-in supplies integer ``RuleId`` and ``PolicyVersion``
+values, or zero if unavailable. The event includes
+no buffer payload. A dropped buffer produces a decision event when the
+provider is enabled. Capture it in an ETW session to retain decisions.
+ETW can lose events under load.
+
+A plug-in that exports only ``LmqSwitchPluginTapBuffer`` produces no
+``ScreenDecision`` events.
+
+``LmqSwitchPluginInitialize``, ``LmqSwitchPluginUninitialize``, and at
+least one of ``LmqSwitchPluginTapBuffer`` and
 ``LmqSwitchPluginScreenBuffer`` must be present. Buffer callbacks are
 called on the forwarding thread and must not block or propagate C++
-exceptions. For asynchronous logging, copy to a lock-free ring and drain
-it on a separate thread. See ``api-lwmq-switch-plugin.h`` in the SDK
-include directory for the complete interface declaration.
+exceptions. For asynchronous logging, copy the bytes during the callback
+and process the copy on a separate thread.
+
+The switch calls each plug-in entry point, and loads and unloads the
+plug-in DLL, inside a structured exception handler. When an exception
+escapes the plug-in, the switch writes an error event that names the
+plug-in, the entry point, and the exception code, and then stops the
+process with a fail-fast exit. The switch does not call the plug-in
+again.
+
+Capture Screening Decisions
+---------------------------
+
+Run these commands in PowerShell with permission to control ETW sessions.
+Performance Log Users membership or delegated access can provide that right.
+If session creation is denied, use **Run as administrator**; Windows protects
+control of trace sessions. Start the trace before sending traffic through a
+switch with a screening plug-in:
+
+.. code-block:: powershell
+
+   $Session = "LmqSwitchScreen-$([guid]::NewGuid().ToString('N'))"
+   $Trace = Join-Path $env:TEMP "$Session.etl"
+   $Decoded = Join-Path $env:TEMP "$Session.xml"
+   $Logman = Join-Path $env:SystemRoot 'System32\logman.exe'
+   & $Logman create trace $Session -p '{58e4dea8-bb15-5619-8096-23f58ff9cfb6}' 0xFFFFFFFF 5 -o $Trace -ets
+
+   # Send screened traffic, then stop and decode the trace.
+   & $Logman stop $Session -ets
+   & "$env:SystemRoot\System32\tracerpt.exe" $Trace -o $Decoded -of XML
+
+The decoded XML names each ``ScreenDecision`` field. Count ``Verdict`` 0 for
+screening allows and 1 for screening drops. For example:
+
+.. code-block:: powershell
+
+   [xml]$Events = Get-Content -LiteralPath $Decoded -Raw
+   $Events.Events.Event |
+       Where-Object { $_.RenderingInfo.Task -eq 'ScreenDecision' } |
+       ForEach-Object { ($_.EventData.Data | Where-Object Name -eq 'Verdict').InnerText.Trim() } |
+       Group-Object
+
+ETW capture is best effort. Lost trace events make these counts incomplete.
+
+Tap and Screen Example
+----------------------
+
+Start a receive-only LwMQ listener on ``npipe://Audit`` and the destination
+listener on ``npipe://Consumer``. Run the peers under the switch account for
+this named-pipe example. Then start the switch and connect a message
+producer to TCP port 5555. Use 4,096-byte buffers at every endpoint.
+
+.. code-block:: powershell
+
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   & $Switch -in 'tcp://127.0.0.1:5555' -out 'npipe://Consumer' `
+       -tap 'npipe://Audit' -plugin 'C:\Program Files\Vendor\Screen.lmq' `
+       -buffer-size 4096 -buffer-count 8
+
+See :ref:`sample-switch-tap` for a message producer, listening collector,
+plug-in build instructions, and a screening check.
+
+.. _lmqswitch-screened-vm:
+
+Screen and Audit a VM Without Guest Networking
+==============================================
+
+Run the agent in a Hyper-V VM with no virtual network adapter. Configure
+its LwMQ application to listen on a dedicated Hyper-V socket service.
+Register the service GUID on the host as described in
+:doc:`../transports/hvsocket`, and run the host switch with a duplex
+connection to the guest's specific VM GUID. HvSocket uses VMBus,
+independently of guest networking. Put the screening DLL and audit
+listener on the host partition and restrict access to the registered
+endpoint and host configuration. Keep alternate guest communication paths
+disabled wherever policy requires this switch to mediate the traffic.
+
+.. mermaid::
+
+   flowchart LR
+       subgraph VM["Hyper-V VM with no network adapter"]
+           A["Agent"]
+       end
+       subgraph HOST["Hyper-V host partition"]
+           S["LmqSwitch with in-process screener"]
+           L["Host audit listener"]
+           S -->|"Send-only tap"| L
+       end
+       subgraph REMOTE["Another node"]
+           R["LmqSwitch with its own screener (optional)"]
+           Q["Remote audit listener (optional)"]
+           E["Application or next hop"]
+           R -->|"Send-only tap"| Q
+           R <--> E
+       end
+       A <-->|"HvSocket over VMBus"| S
+       S <-->|"LwMQ RDMA or another supported transport"| R
+
+On the host, set the guest VM GUID and the registered service GUID:
+
+.. code-block:: powershell
+
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   $GuestVm = '<GUEST-VM-GUID>'
+   $ServiceId = '<SERVICE-GUID>'
+   $GuestEndpoint = 'hvsocket://{0}:{1}' -f $GuestVm, $ServiceId
+   & $Switch -connect -inout $GuestEndpoint -connect -inout 'rdma://192.0.2.20:5555' `
+       -tap 'npipe://Audit' -plugin 'C:\Program Files\Vendor\Screen.lmq' `
+       -buffer-size 4096 -buffer-count 8
+
+Replace the example RDMA address with the remote listener's address. Use
+RDMA-capable hardware and providers on the host and remote node, or
+configure both ends for another supported transport. Start both the remote
+listener and the audit collector. Use the same compatible buffer format and
+capacity on the data path.
+
+The host switch applies its screen to accepted traffic in both directions.
+The host can inspect or drop a buffer before it reaches the opposite
+partition or the remote link. Each downstream switch can apply its own
+screening and tap policy. The deployment depends on keeping the switch on
+every permitted data path. The tap is best effort.
+``ScreenDecision`` ETW events record screening verdicts, including drops,
+without buffer payloads.
 
 Registry Format
 ===============
@@ -878,10 +1091,10 @@ and 2 means listen (server). The tool also writes these metadata values:
      - With ``BalanceService``: 0 for drop, 1 for block.
    * - ``tap0``, ``tap1``, ...
      - ``REG_SZ``
-     - Tap port URIs in command-line order; ``<entry>.Role`` applies.
+     - Tap port URIs in command-line order. A tap port dials its collector.
    * - ``Plugin``
      - ``REG_SZ``
-     - Optional. ``-plugin``: the absolute path of the plug-in DLL.
+     - Optional. ``-plugin``: the path of the plug-in DLL.
 
 Use ``LmqSwitch -service`` with a complete set of ports to maintain saved
 configuration. Do not edit the key by hand or modify recovery metadata.
@@ -918,6 +1131,9 @@ The runtime and SDK installers register the ``LwMQ Switch`` counter set.
 Each host publishes an instance identified by its configured name and process ID.
 Cumulative totals start at zero in each process. Windows calculates rates from
 successive samples. Values can have small collection-time skews.
+
+The PerfLib provider GUID is ``{2e30acf5-7834-489c-a18c-ed820e7a8791}``;
+it is separate from the ``ScreenDecision`` ETW provider.
 
 Switch totals count valid ingress buffers and accepted egress submissions.
 Each destination copy adds to the egress totals. Byte counters measure raw buffer
@@ -983,6 +1199,15 @@ contents. Transport acceptance and peer delivery follow the selected protocol.
      - Instances that the balancing switch disconnected because the locator no longer listed them as READY.
    * - ``Buffers Rejected``
      - Received buffers that the balancing switch discarded: larger than the buffer size, or from a discarded IPC window.
+   * - ``Tap Copies Dropped``
+     - Copies that a tap port missed because it had no free buffer or no connection.
+
+There is no performance counter for screening allows or drops. ``Buffers
+Sent`` counts accepted egress copies, so one allowed buffer can add more
+than one. ``Buffers Dropped`` counts a peer that had no free buffer;
+``Buffers Without Instance``, ``Copies Dropped``, ``Buffers Rejected``, and
+``Tap Copies Dropped`` describe other failures. None counts screening verdicts. Use captured
+``ScreenDecision`` events for that breakdown.
 
 The balancing counters are zero for a switch without ``-balance``. A
 balancing switch counts its buffers in ``Buffers Received`` and ``Buffers

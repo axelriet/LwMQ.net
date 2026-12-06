@@ -59,7 +59,7 @@ flowchart LR
         O -->|Shared commands over IPC| S
         S -->|Send-only HvSocket| A
     end
-    P[Linux proof-of-concept peer] <-->|TCP or UDP| O
+    P[Linux sample peer] <-->|TCP or UDP| O
 ```
 
 The guest's Hyper-V socket links use VMBus. Windows and Hyper-V provide the
@@ -271,7 +271,7 @@ TCP or UDP. Its Linux VSOCK mode uses Hyper-V socket framing with the `hv_sock`
 driver. Examples cover WSL 2, Linux machines, and VM host/guest deployments.
 A Windows switch can bridge the peer's wire traffic to another transport.
 
-This is a **minimal interoperability proof of concept** with one blocking peer
+This is a **minimal interoperability sample** with one blocking peer
 and a finite exchange. The runtime, queue APIs, Locator, and Switch run on
 Windows. See the [Linux interoperability guide](docs/guide/linux-interop.rst)
 for the implemented subset, commands, diagrams, and limits. The sample is grouped
@@ -317,7 +317,7 @@ See [how to obtain and run `TE.exe`](docs/guide/sdk.rst#running-tests).
 | Path | Contents | License |
 | --- | --- | --- |
 | [`docs/`](docs) | RST user guide, tutorials, API reference, and wire contracts | See the repository and documentation terms |
-| [`samples/`](samples/README.md) | Native examples and the POSIX interoperability proof of concept | [MIT for first-party sample source](samples/LICENSE) |
+| [`samples/`](samples/README.md) | Native examples and the POSIX interoperability sample | [MIT for first-party sample source](samples/LICENSE) |
 | [`projections/`](projections/README.md) | Rust, Python, and C# bindings, wrappers, examples, and tests | [MIT for projection source](projections/LICENSE) |
 
 The **LwMQ native runtime and SDK are proprietary, copyrighted software** and

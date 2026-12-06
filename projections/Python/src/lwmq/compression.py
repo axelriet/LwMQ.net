@@ -18,7 +18,7 @@ class Compression(IntEnum):
 
 def _input(data):
     data, buffer = input_bytes(data)
-    if not 1 <= len(data) <= raw.LMQ_MAX_UNCOMPRESSED_DATA_SIZE:
+    if not 1 <= len(data) <= raw.LMQ_MAX_COMPRESSION_DATA_SIZE:
         raise ValueError("input is outside the native compression size limits")
     return data, buffer
 
@@ -60,7 +60,7 @@ class Workspace(_Owned):
 def decompress(data, algorithm: Compression, *, capacity: int, library=None) -> bytes:
     library = library or raw.NativeLibrary()
     data, buffer = input_bytes(data)
-    if not data or not 1 <= capacity <= raw.LMQ_MAX_UNCOMPRESSED_DATA_SIZE:
+    if not data or not 1 <= capacity <= raw.LMQ_MAX_COMPRESSION_DATA_SIZE:
         raise ValueError("compressed input and bounded output must be nonempty")
     output = output_bytes(capacity)
     size = raw.SIZE_T()

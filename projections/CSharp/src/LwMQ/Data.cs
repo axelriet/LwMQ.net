@@ -113,7 +113,7 @@ public sealed unsafe class CompressedData : IDisposable
     internal static void Validate(ReadOnlySpan<byte> data, Compression algorithm)
     {
         Check.Nonempty(data);
-        if ((nuint)data.Length > NativeConstants.LMQ_MAX_UNCOMPRESSED_DATA_SIZE)
+        if ((nuint)data.Length > NativeConstants.LMQ_MAX_COMPRESSION_DATA_SIZE)
             throw new ArgumentOutOfRangeException(nameof(data));
         if (algorithm is not (Compression.Lz4 or Compression.Deflate))
             throw new ArgumentOutOfRangeException(nameof(algorithm));
@@ -178,7 +178,7 @@ public sealed unsafe class CompressionWorkspace : IDisposable
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity);
         if (algorithm is not (Compression.Lz4 or Compression.Deflate))
             throw new ArgumentOutOfRangeException(nameof(algorithm));
-        if ((nuint)capacity > NativeConstants.LMQ_MAX_UNCOMPRESSED_DATA_SIZE)
+        if ((nuint)capacity > NativeConstants.LMQ_MAX_COMPRESSION_DATA_SIZE)
             throw new ArgumentOutOfRangeException(nameof(capacity));
         var result = new byte[capacity];
         nuint size;

@@ -46,6 +46,7 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)bin\$(ProjectName)\$(Platform)\$(Configuration)\</OutDir>
+    <TargetExt>.lmq</TargetExt>
     <IntDir>$(SolutionDir).obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <IncludePath>C:\Program Files\LwMQ.SDK\inc;$(LMQ_SDK_INCLUDE);$(SolutionDir)Native\Assets;$(IncludePath)</IncludePath>
     <RunCodeAnalysis>true</RunCodeAnalysis>
@@ -53,6 +54,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)bin\$(ProjectName)\$(Platform)\$(Configuration)\</OutDir>
+    <TargetExt>.lmq</TargetExt>
     <IntDir>$(SolutionDir).obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <IncludePath>C:\Program Files\LwMQ.SDK\inc;$(LMQ_SDK_INCLUDE);$(SolutionDir)Native\Assets;$(IncludePath)</IncludePath>
     <RunCodeAnalysis>true</RunCodeAnalysis>
@@ -100,6 +102,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="SwitchPlugin.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="SwitchPlugin.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

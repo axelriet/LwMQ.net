@@ -51,13 +51,15 @@ CRC Functions
 
 - The Crc16 function produces a T10-DIF CRC.
 - The Crc32 function produces a CRC-32 ISO/HDLC CRC.
+- The Crc32C function produces a CRC-32C (CRC-32/ISCSI) CRC. It uses the
+  CRC32 instructions of the processor when the processor has them.
 - The Crc64 function produces a CRC-64/XZ (CRC-64/GO-ECMA) CRC.
 
 As for the hashing functions, the count of bytes must be at least 1: a count
 of zero returns ``E_INVALIDARG``.
 
 Use CRCs to detect accidental data corruption. Choose the CRC type required
-by the application protocol and its error-detection requirements. The three
+by the application protocol and its error-detection requirements. The four
 functions implement the named standards. Match the algorithm as well as
 the output width to the protocol.
 
@@ -78,6 +80,13 @@ For LwMQ's authentication format, see the keyed functions below.
         PCVOID Bytes,
         SIZE_T Count,
         PUINT32 Crc32
+        );
+
+    LMQAPI
+    LmqBytesToCrc32C (
+        PCVOID Bytes,
+        SIZE_T Count,
+        PUINT32 Crc32c
         );
 
     LMQAPI
@@ -527,6 +536,28 @@ CRC Functions
     HRESULT hr = LmqBytesToCrc32(Data,
                                  DataSize,
                                  &Crc32);
+
+.. c:function:: LMQAPI LmqBytesToCrc32C(PCVOID Bytes, SIZE_T Count, PUINT32 Crc32c)
+
+    Computes the CRC-32C (CRC-32/ISCSI, Castagnoli polynomial ``0x1EDC6F41``)
+    of a buffer. The CRC-32C of the ASCII string ``123456789`` is
+    ``0xE3069283``.
+
+    :param Bytes: A pointer to the data.
+
+    :param Count: The size of the data in bytes, at least 1.
+
+    :param Crc32c: A pointer to a variable that receives the CRC.
+
+    The function returns S_OK on success, and E_INVALIDARG for a Count of zero.
+
+.. code:: cpp
+
+    UINT32 Crc32c;
+
+    HRESULT hr = LmqBytesToCrc32C(Data,
+                                  DataSize,
+                                  &Crc32c);
 
 .. c:function:: LMQAPI LmqBytesToCrc64(PCVOID Bytes, SIZE_T Count, PUINT64 Crc64)
 

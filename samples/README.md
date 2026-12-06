@@ -44,8 +44,9 @@ function declarations, ownership, return values, and limits.
 | Use externally owned frame data | [ExternalFrames](Native/Messaging/Advanced/ExternalFrames/ExternalFrames.cpp) |
 | Exchange raw buffers with explicit ownership | [RawPingPong](Native/Messaging/Advanced/RawPingPong/RawPingPong.cpp) |
 | Forward buffers across transports | [TransportSwitch](Native/Messaging/Advanced/TransportSwitch/TransportSwitch.cpp) |
+| Screen buffers and decode tapped messages | [SwitchPlugin](Native/Messaging/Advanced/SwitchPlugin/SwitchPlugin.cpp) and [switch_tap.py](Python/switch_tap.py) |
 | Send multipart requests through a switch | [SwitchMessages](Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp) |
-| Exchange messages with a Linux or POSIX peer (proof of concept) | [lwmq-posix-peer](Native/Messaging/Interop/Posix/lwmq-posix-peer.c) |
+| Exchange messages with a Linux or POSIX peer (sample) | [lwmq-posix-peer](Native/Messaging/Interop/Posix/lwmq-posix-peer.c) |
 | Merge several message producers | [FanInMessages](Native/Messaging/Advanced/FanInMessages/FanInMessages.cpp) |
 | Hand work to several peers, address one peer, and select broadcast messages by topic | [MultiPeerChannels](Native/Messaging/Advanced/MultiPeerChannels/MultiPeerChannels.cpp) |
 | Admit the peers that connect to a TCP listener with a peer callback | [PeerAdmission](Native/Messaging/Advanced/PeerAdmission/PeerAdmission.cpp) |
@@ -82,6 +83,49 @@ function declarations, ownership, return values, and limits.
 | Hash a file | [HashFile](Native/Files/HashFile/HashFile.cpp) |
 | Remove selected files | [CleanupFiles](Native/Files/CleanupFiles/CleanupFiles.cpp) |
 | Measure an elapsed interval | [Stopwatch](Native/Time/Stopwatch/Stopwatch.cpp) |
+
+## Screen and audit messages through LmqSwitch
+
+The `SwitchPlugin` DLL counts buffers before screening. Its sample policy
+allows buffers up to 1,024 bytes and drops larger buffers. The limit
+applies to the whole encoded buffer, including framing and any packed
+messages. `switch_tap.py` uses a receive-only LwMQ message channel, which
+decodes buffers from the switch and prints the sizes of the decoded frames.
+
+Install the matching LwMQ SDK, build `SwitchPlugin` with the sample
+solution, and Authenticode-sign `SwitchPlugin.lmq` with a code-signing
+certificate trusted by the switch host. The project embeds the version
+resource required by LmqSwitch. Use the installed Python projection or run
+these commands from `samples\Python` after setting
+`$env:PYTHONPATH = (Resolve-Path '..\..\projections\Python\src').Path`.
+
+Run the commands in separate PowerShell terminals under the same Windows
+account. Start the audit listener and destination first. Use unused names on
+the host if the example pipe names are already in use.
+
+| Terminal | Command |
+| --- | --- |
+| Audit listener | `python switch_tap.py -receive npipe://SwitchSampleAudit` |
+| Destination | `python switch_tap.py -receive npipe://SwitchSampleConsumer` |
+| Switch | `LmqSwitch.exe -in npipe://SwitchSampleInput -out npipe://SwitchSampleConsumer -tap npipe://SwitchSampleAudit -plugin "C:\path\to\SwitchPlugin.lmq" -buffer-size 4096 -buffer-count 8` |
+| Producer | `python switch_tap.py -send npipe://SwitchSampleInput -bytes 16` |
+
+Run `LmqSwitch.exe` by its full installed path if needed. Both listeners
+report two decoded frames of 13 and 16 bytes for the accepted message.
+Repeat with fresh listeners and `-bytes 2048`. Both receive calls time
+out because the switch screens out the entire buffer. Stop the switch
+with Ctrl+C and check the screened and tap counts in its summary. The
+plug-in also reports its pre-screen counts through debugger output.
+
+To inspect the tap connection with the LwMQ dissector for Wireshark, replace
+`npipe://SwitchSampleAudit` in both the audit listener and switch commands
+with an unused loopback TCP endpoint such as `tcp://127.0.0.1:7000`. Start a
+loopback capture before starting the switch, then apply the `lwmq` display
+filter. The audit listener still receives and decodes the messages. See the
+[Wireshark dissector guide](../docs/transports/wireshark.rst) for setup.
+
+See the [LmqSwitch command guide](../docs/guide/lmqswitch.rst) for the
+forwarding diagram, signing requirements, and Hyper-V deployment.
 
 ## C++20 projection
 

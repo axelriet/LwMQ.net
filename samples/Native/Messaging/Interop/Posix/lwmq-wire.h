@@ -14,7 +14,7 @@ Abstract:
     transports (tcp://, hvsocket://), and the trailer of the datagram
     transport (udp://).
 
-    This header is a proof of concept of interoperability. It is plain
+    This header is a sample of interoperability. It is plain
     C99 with explicit byte operations, and depends on the C library only.
     The layouts are specified in docs/transports/wire-format.rst and
     docs/transports/transport-protocols.rst in this repository.

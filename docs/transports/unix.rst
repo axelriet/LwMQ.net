@@ -9,14 +9,13 @@ it when the socket directory and file permissions permit access.
 URI Format
 ==========
 
-Use ``unix://path``, where ``path`` is an absolute path with a drive
-letter, for example ``unix://C:/ProgramData/MyProduct/channel.sock``.
-Forward slashes and backslashes are accepted. The path must fit in 107
-UTF-8 bytes; non-ASCII characters can use more than one byte each.
+Use ``unix://path``, where ``path`` is the path of the socket file, for
+example ``unix://C:\ProgramData\MyProduct\channel.sock``. The transport
+gives the path to Windows as it is. Windows accepts or refuses the path
+when the socket is bound or connected, and the transport reports that
+result. The path must fit in 107 UTF-8 bytes; non-ASCII characters can use
+more than one byte each.
 
-Relative paths, UNC and device paths, empty components, a trailing
-separator, and ``.`` or ``..`` components are not accepted. Control
-characters and ``< > : " | ? *`` after the drive are not accepted.
 The Linux abstract socket namespace is not supported.
 
 The server creates the socket file; the client connects to that path.

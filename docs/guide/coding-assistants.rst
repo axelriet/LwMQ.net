@@ -59,7 +59,7 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Send multipart requests through a switch
      - :doc:`switch`
      - `SwitchMessages <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp>`_
-   * - Exchange messages with a Linux or POSIX peer (proof of concept)
+   * - Exchange messages with a Linux or POSIX peer (sample)
      - :doc:`linux-interop`
      - `lwmq-posix-peer <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Interop/Posix/lwmq-posix-peer.c>`_
    * - Merge several message producers

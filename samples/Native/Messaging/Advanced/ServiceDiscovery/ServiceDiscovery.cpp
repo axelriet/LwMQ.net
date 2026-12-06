@@ -241,7 +241,7 @@ Run (
                                         nullptr,
                                         nullptr));
 
-    LMQ_LOCATOR_NODE_INFO Node{};
+    LMQ_LOCATOR_NODE_INFO Node{ sizeof(LMQ_LOCATOR_NODE_INFO) };
     LMQ_ROUTE_HOP Hop{};
     GUID NextNode{};
 

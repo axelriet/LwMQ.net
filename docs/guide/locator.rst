@@ -67,8 +67,11 @@ registrations. A proxy publisher can advertise a service hosted on another
 node. The proxy owns the registration lifetime and reports its service state.
 Host liveness also affects that service's eligibility.
 
-Locators exchange compact heartbeats and complete owner updates. A peer that
-joins receives the directory's advertised state. Owner leases control when
+Each locator keeps a replica of the directory. A registration, an update,
+or an unregistration sends that one record to the other locators. An update
+that changes no field of the record sends nothing. Locators exchange compact
+heartbeats, which carry the node load. A peer that joins receives the
+directory's advertised state. Owner leases control when
 silent-node records become ineligible. Relayed records retain the owner's
 silence age. A directory mesh can include cycles and alternate paths. Each
 resolved data path lists distinct nodes.
@@ -100,8 +103,17 @@ A peer gets HELLO packets only until it sends an authentic packet with the
 mesh key. A listener disconnects a peer that sends no authentic packet for 10
 seconds. When that peer never sent one, the listener refuses its address for
 60 seconds: the IP address without the port, the VM GUID of a Hyper-V socket,
-or the user SID of a named pipe or IPC client. Locators behind one NAT address
-share that refusal.
+or the user SID of a named pipe or IPC client. The listener also refuses, for
+60 seconds, an address whose connections left three times within 60 seconds
+before they sent an authentic packet. Locators behind one NAT address share
+that refusal.
+
+A listener holds at most 16 connections that have not sent an authentic
+packet, 4 from one address, and refuses the others until one sends an
+authentic packet or leaves. An address that sent an authentic packet to the
+listener before has 8 more: connections without the key do not keep a known
+node out. A listener remembers the 64 addresses that sent an authentic packet
+last, until the locator stops.
 
 Namespaces
 ==========
@@ -392,7 +404,7 @@ protection, use protected network segments or encrypted tunnels. Give
 separate trust domains different keys.
 
 A ``-listen`` or ``-peer`` link carries directory records when its peer
-proves the mesh key. The locator sends its hello packet on the link. It
+confirms the mesh key. The locator sends its hello packet on the link. It
 sends directory records after an authentic packet arrives from the peer,
 and stops after five seconds without one. A ``-listen`` endpoint closes a
 connection that supplies no authentic packet for ten seconds, and accepts
@@ -400,6 +412,13 @@ again. A host without the key that can reach a listener can hold its
 connection for that interval and connect again. Use ``tls://`` peer links
 or a protected network segment when other hosts can reach the port. TLS
 authenticates the listener to the connecting side.
+
+A ``-peer`` link accepts authentic packets that another host forwards. A
+host without the key that answers at the address of a ``-peer`` link, and
+that can reach a listener of the mesh, can forward the packets between the
+two and read the directory records that both send. Use a ``tls://`` peer
+link with the server name of the listener when another host can answer at
+that address.
 
 Use configured TCP peer links for bulk directory replication on networks
 with packet loss. A fragmented MUDP snapshot needs every fragment before
@@ -427,7 +446,10 @@ Capacity and timing
 
 The default owner lease is 10,000 ms. ``-lease`` accepts 3,000 through 3,600,000
 ms. Include heartbeat intervals, network delays, and expected burst queueing
-when selecting the lease.
+when selecting the lease. A locator sends the heartbeat of its node every
+second. In a mesh of more than about 1,200 nodes it sends it less often, up
+to once in a quarter of the lease, so that the heartbeats of all nodes stay
+within 64 KiB per second on each mesh link.
 
 Each locator measures the load factor of its node about once a second and
 publishes it with its heartbeats: the weighted mean of processor use (all
@@ -492,7 +514,8 @@ successive samples. Values can have small collection-time skews.
 Registered Services counts service instances across all served namespaces.
 Local Services counts instances owned by this node across those namespaces.
 Known Peers counts active remote node entries across the namespaces; a node
-present in two namespaces contributes to both. Heartbeat totals include relayed packets. Service queries
+present in two namespaces contributes to both. Heartbeat totals count owner heartbeats, relayed ones
+included; a heartbeat packet carries up to 21 of them. Service queries
 and route-resolution requests have separate totals and rates.
 
 .. list-table::
@@ -508,9 +531,9 @@ and route-resolution requests have separate totals and rates.
    * - ``Known Peers``
      - Active remote owner nodes in the replicated directory.
    * - ``Heartbeats Sent``
-     - Authenticated heartbeat packets submitted to mesh transports, including relayed copies.
+     - Owner heartbeats in authenticated heartbeat packets submitted to mesh transports, including relayed ones.
    * - ``Heartbeats Received``
-     - Authenticated and structurally valid heartbeat packets received, including duplicate or expired records.
+     - Owner heartbeats in authenticated and structurally valid heartbeat packets received, including duplicate or expired ones.
    * - ``Queries``
      - Service-directory queries processed by the local RPC server.
    * - ``Queries/sec``
