@@ -109,14 +109,22 @@ Packet kinds
   sends heartbeat packets with the heartbeats of its active owners in the
   buckets of the set to the peer that sent the request. Other nodes ignore
   the request.
+* **9, probe**: payload is 1 to 64 owner node GUIDs of 16 bytes each.
+  ``Total`` is the payload size, ``Offset = 0``, and the payload has
+  ``16 * n`` bytes for ``n`` owners (see `Probes`_).
+* **10, neighbors**: payload is a 16-byte header followed by 0 to 42
+  neighbor items of 24 bytes each (see `Relay selection`_). ``Total`` is the
+  payload size, ``Offset = 0``, and the payload has ``16 + 24 * n`` bytes
+  for ``n`` neighbors.
 
 LmqLocator sends HELLO at intervals of about one second. It sends the
 heartbeat of its own owner every second while the heartbeats of all the
 active owners that it knows fit in 65,536 bytes per second of a link, with
 21 heartbeats in each 1,128-byte buffer (about 1,200 owners). With more
 active owners it sends the heartbeat less often, so that they fit, and at
-least once in a quarter of its lease. A relay sends each heartbeat that it
-accepts once, together with others in the same packet. It sends the changes
+least once in a quarter of its lease. A node relays each heartbeat that it
+accepts once, together with others in the same packet, when the neighbor
+that sent it selected the node as a relay (see `Relay selection`_). It sends the changes
 of its own records as owner changes, at most one every 100 ms. It sends
 owner snapshots to a peer that sends HELLO and to a peer that requests one.
 A receiver requests the snapshot of an owner whose heartbeat shows an owner
@@ -321,9 +329,99 @@ older than its own state of the owner, or whose sequence is not greater for
 the same epoch. It renews the lease of an active owner that it has with the
 same epoch and owner checksum, and takes ``AgeMs``, ``LeaseMs``, ``Load`` and
 ``Sequence`` from the heartbeat. It requests the owner snapshot when it does
-not have the owner active, or has it with another epoch or owner checksum. A
-heartbeat with the receiver's own node GUID and another epoch is an identity
-conflict.
+not have the owner active, or has it with another epoch or owner checksum,
+at most once in 2 seconds for each owner, and not while it receives a
+snapshot or a change of that owner. A heartbeat with the receiver's own node
+GUID and an older epoch is ignored; one with a later epoch is an identity
+conflict. A heartbeat that fails these checks is ignored, and the other
+heartbeats of its packet still count.
+
+A receiver takes heartbeat packets only from a peer that has confirmed the
+mesh key (any peer of a multicast link).
+
+Probes
+------
+
+An active owner is a suspect when its silence (its heartbeat age at receipt
+plus the time since the receiver accepted that heartbeat) reaches half its
+lease. Every second, LmqLocator sends a probe packet with its suspects, up
+to 64, to all its peers. A node that receives a probe:
+
+* sends the heartbeat of its own owner to all its peers at once when the
+  probe names its own node GUID, at most once a second;
+* sends the probe of an owner that it has active to its other peers;
+* ignores the probe of an owner that it does not have active.
+
+A node sends or relays at most one probe of an owner in a second, probes at
+most 64 of its own suspects in a second, and relays the probes of at most 64
+owners in a second. It takes probes only from a peer that has
+confirmed the mesh key (any peer of a multicast link). A probe asks for a
+heartbeat and does not change the directory: an owner leaves the directory
+only when its lease expires.
+
+Relay selection
+---------------
+
+A neighbor of a node is a node whose authentic packet the node received on
+a confirmed connection (any peer of a multicast link) in the last 4 seconds,
+on a connection that is still open. A packet counts only when its packet
+time is later than that of every packet already taken from the same sender.
+LmqLocator sends a neighbors packet to all its peers every second, and
+within 250 ms after a neighbor comes or leaves or the list of a neighbor
+changes.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Offset
+     - Size
+     - Field
+   * - 0
+     - 4
+     - Count: number of neighbor items, 0 to 42
+   * - 4
+     - 4
+     - Flags: bit 0, relay all (the sender has more neighbors than a packet
+       holds; Count is 0)
+   * - 8
+     - 8
+     - Reserved: zero, and the receiver ignores it
+
+Each neighbor item:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Offset
+     - Size
+     - Field
+   * - 0
+     - 16
+     - NodeId: the node GUID of the neighbor
+   * - 16
+     - 4
+     - Flags: bit 0, symmetric (the last neighbors packet of the neighbor
+       names the sender); bit 1, relay (the sender selected the neighbor as
+       a relay)
+   * - 20
+     - 4
+     - Reserved: zero, and the receiver ignores it
+
+A node selects its relays among its symmetric neighbors, so that their
+lists together name every node two hops away: each node that a symmetric
+neighbor lists and that is not itself a symmetric neighbor. A node relays
+the heartbeats that it receives from a neighbor when the last neighbors
+packet of that neighbor marks it relay, and also when that neighbor sent no
+neighbors packet in the last 4 seconds, sent one that does not name the
+node or names it without the symmetric flag, or sent one with the
+relay-all flag. A node that sends the relay-all flag relays every heartbeat
+until 6 seconds after its last neighbors packet with that flag. A node
+relays the heartbeat that it has for an owner of another node once: when it accepts it, or
+when a copy arrives later from a neighbor that selected the node. A
+receiver takes neighbors packets only from a peer that has confirmed the
+mesh key (any peer of a multicast link), and only when the packet time is
+later than that of the last neighbors packet of the same sender. Owner
+changes, snapshots and probes go to every peer.
 
 Directory digest
 ----------------
@@ -371,6 +469,14 @@ heartbeat checks: each side requests the snapshot of each owner that it does
 not have, or has with another owner checksum. Digests differ for a short
 time after every change, expiry, and departure; a node acts on a difference
 only after it stays the same.
+
+A node compares digests only with neighbors on links that confirmed the mesh
+key, and keeps the digests of at most 64 neighbors. It takes buckets only
+from the peer that it sent its digest request to, on the same connection.
+The neighbor answers at most one digest request from a peer in 15 seconds,
+and takes one bucket request after each buckets packet, within 10 seconds of
+it, from the node that sent the digest request. It sends the heartbeats of the requested buckets in packets of up to 21
+heartbeats, at most 16 packets at a time.
 
 Owner change
 ============

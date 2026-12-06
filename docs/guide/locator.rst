@@ -128,8 +128,9 @@ One locator serves one namespace by default. ``-namespace GUID`` selects the
 namespace; a locator without the option uses the default namespace GUID
 ``28bb018f-761c-47ce-a44d-b8441cd392b1``. Repeat ``-namespace`` to serve up to
 16 namespaces from the same host. ``-keyfile``, ``-peer``, ``-listen``,
-``-discover``, and ``-interface`` apply to the most recent ``-namespace``. Give
-each namespace that has links its own ``-keyfile`` option. The node GUID,
+``-discover``, ``-interface``, ``-advertise``, ``-autolink``, and
+``-autolink-allow`` apply to the most recent ``-namespace``. Give each
+namespace that has links its own ``-keyfile`` option. The node GUID,
 epoch, lease, local endpoint, and state file are common to the namespaces of
 the host.
 
@@ -166,6 +167,58 @@ Create and protect the shared key file before starting the mesh. Select the
 local interface and permit the chosen transport and port through the firewall.
 ``-discover`` also accepts ``mudp+rio://``. Local client RPC uses its configured
 endpoint name. See :ref:`locator-operation-access` for access and key settings.
+
+Automatic links
+===============
+
+Multicast discovery reaches the locators of one network. Across routed
+networks, a locator can make more links by itself to locators that advertise
+a link URI. Automatic links are off by default.
+
+- ``-advertise URI`` publishes the URI of a ``-listen`` link of the locator.
+  The URI is a scheme, a numeric IPv4 address or a bracketed IPv6 address,
+  and a port, with nothing after the port, for example
+  ``tcp://192.168.1.10:21057``. It must be an address that other locators can
+  connect to. The directory carries it to every locator of the namespace as
+  an instance of the service ``4573233f-85b3-442d-8b22-c1fb021d369e``, with
+  the node GUID of the locator as the instance GUID. The service is reserved
+  for the locator: ``LmqLocatorRegisterService()`` refuses it with
+  ``E_ACCESSDENIED``.
+- ``-autolink COUNT`` keeps up to ``COUNT`` (1 to 8) automatic links.
+- ``-autolink-allow ENTRY`` gives the URIs that automatic links can connect
+  to, case ignored. An entry that ends with ``.``, ``:``, ``/`` or ``]`` is a
+  prefix, such as ``tcp://10.1.0.``; any other entry is one complete URI
+  with a numeric address and a port, such as ``tcp://10.1.0.10:21057``. The
+  locator does not start with an entry that is neither. Repeat it up to 8
+  times. ``-autolink`` needs at least one entry.
+
+``-advertise`` and ``-autolink`` need ``-keyfile``. Every 5 seconds, a
+locator with a free automatic link connects to one advertised URI that an
+entry admits, of a locator that is not already its neighbor. Each scan starts
+after the locator that the last scan took. A locator connects only to URIs
+with a numeric address and a port, and not to ``mudp://`` or ``mudp+rio://``
+URIs.
+
+An automatic link carries the packets of the locator that advertised the URI
+only. The locator closes an automatic link when:
+
+- the link closes;
+- a packet of another locator arrives on it;
+- the advertising locator does not confirm the mesh key within 10 seconds of
+  the connection, or within 30 seconds of its last confirmation.
+
+The locator then waits 30 seconds before it connects to that locator again,
+twice as long after each failure, up to 10 minutes.
+
+Give the narrowest entries that cover the locators of the mesh, such as the
+address of each remote site.
+
+.. code-block:: powershell
+
+   LmqLocator.exe -keyfile C:\LwMQ\mesh.key `
+       -listen tcp://10.1.0.10:21057 -advertise tcp://10.1.0.10:21057 `
+       -peer tcp://10.2.0.10:21057 `
+       -autolink 2 -autolink-allow tcp://10.1.0. -autolink-allow tcp://10.2.0.
 
 Nested VMs and containers
 =========================
