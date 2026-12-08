@@ -27,15 +27,10 @@ Environment:
 
 --*/
 
-#include <api-lwmq-locator.h>
-
 #include <api-lwmq-samples-common.h>
-#include <objbase.h>
 
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
+#include <api-lwmq-locator.h>
+#include <api-lwmq-messaging.h>
 
 #pragma comment(lib, "ole32.lib")
 
@@ -44,6 +39,26 @@ HRESULT
 Run (
     _In_opt_ PCWSTR LocatorEndpoint
     )
+
+/*++
+
+Routine Description:
+
+    Registers a service, resolves a route to it, and demonstrates a routed
+    exchange.
+
+Arguments:
+
+    LocatorEndpoint - Supplies the optional locator endpoint descriptor.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqInitialize(LMQ_CURRENT_API_VERSION));
 

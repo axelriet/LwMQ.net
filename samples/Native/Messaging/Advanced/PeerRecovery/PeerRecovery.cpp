@@ -29,9 +29,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 //
 // The Windows C helpers have no C++ exception paths. Their declarations do
@@ -59,16 +59,33 @@ struct RECOVERY_SAMPLE
     UINT32 Next;
 };
 
-//
-// The receiver is the peer that comes and goes. Each call builds a new
-// receiving channel on the same endpoint, as a restarted process would.
-//
-
 static
 HRESULT
 OpenReceiver (
     _Inout_ RECOVERY_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates and opens the receiver side of the recovery sample.
+
+    The receiver is the peer that comes and goes. Each call builds a new
+    receiving channel on the same endpoint, as a restarted process would.
+
+Arguments:
+
+    Sample - Supplies and receives the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqCreateChannel(LMQ_CHANNELTYPE_ONE_TO_ONE,
                                       &Sample->Receiver));
@@ -94,6 +111,25 @@ HRESULT
 CloseReceiver (
     _Inout_ RECOVERY_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Closes and destroys the receiver to simulate a peer going away.
+
+Arguments:
+
+    Sample - Supplies and receives the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqCloseChannel(Sample->Receiver,
                                      0));
@@ -103,15 +139,32 @@ CloseReceiver (
     return S_OK;
 }
 
-//
-// The sender channel opens once. It stays open for the whole run.
-//
-
 static
 HRESULT
 OpenSender (
     _Inout_ RECOVERY_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates and opens the sender and its queue.
+
+    The sender channel opens once. It stays open for the whole run.
+
+Arguments:
+
+    Sample - Supplies and receives the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqCreateChannel(LMQ_CHANNELTYPE_ONE_TO_ONE,
                                       &Sample->Sender));
@@ -144,6 +197,27 @@ Pause (
     _In_ HANDLE Delay,
     _In_ UINT32 Milliseconds
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for the pacing interval using the sample's delay event.
+
+Arguments:
+
+    Delay        - Supplies the event used for the timed wait.
+
+    Milliseconds - Supplies the delay in milliseconds.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     ULONGLONG Ticks{};
 
@@ -167,16 +241,34 @@ Pause (
     return S_OK;
 }
 
-//
-// A message has one frame with its sequence number. The post transfers the
-// message to the channel. A failed post leaves the message with the caller.
-//
-
 static
 HRESULT
 PostNext (
     _Inout_ RECOVERY_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts the next sequence number from the recovery sample.
+
+    A message has one frame with its sequence number. The post transfers the
+    message to the channel. A failed post leaves the message with the
+    caller.
+
+Arguments:
+
+    Sample - Supplies and receives the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
 
@@ -209,11 +301,6 @@ PostNext (
     return S_OK;
 }
 
-//
-// A timeout is a normal result: no message arrived in the interval. The
-// loss of a peer is not an error either. The call waits for the next peer.
-//
-
 static
 HRESULT
 ReceiveNext (
@@ -222,6 +309,36 @@ ReceiveNext (
     _Out_ bool* Received,
     _Out_ UINT32* Sequence
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for a sequence and reports whether a message arrived before the
+    timeout.
+
+    A timeout is a normal result: no message arrived in the interval. The
+    loss of a peer is not an error either. The call waits for the next peer.
+
+Arguments:
+
+    Sample    - Supplies the sample state.
+
+    TimeoutMs - Supplies the timeout in milliseconds.
+
+    Received  - Receives a flag indicating whether a message arrived before
+                the timeout.
+
+    Sequence  - Receives the message sequence number.
+
+Return Value:
+
+    HRESULT
+
+    S_OK if the receive succeeded or timed out, or an HRESULT failure.
+
+--*/
+
 {
     *Received = false;
     *Sequence = 0;
@@ -274,15 +391,32 @@ ReceiveNext (
     return S_OK;
 }
 
-//
-// Phase 1. Both peers are connected. Every message arrives, in order.
-//
-
 static
 HRESULT
 RunConnected (
     _Inout_ RECOVERY_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Exchanges the initial sequence while the receiver is connected.
+
+    Phase 1. Both peers are connected. Every message arrives, in order.
+
+Arguments:
+
+    Sample - Supplies and receives the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (UINT32 Index = 0; Index < BATCH_SIZE; Index++)
     {
@@ -310,17 +444,37 @@ RunConnected (
     return S_OK;
 }
 
-//
-// Phase 2. The receiver leaves. The sender channel stays open and keeps
-// accepting posts while it waits for a peer.
-//
-
 static
 HRESULT
 RunPeerAway (
     _Inout_ RECOVERY_SAMPLE* Sample,
     _Out_ UINT32* FirstAway
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Closes the receiver and posts while the peer is absent.
+
+    Phase 2. The receiver leaves. The sender channel stays open and keeps
+    accepting posts while it waits for a peer.
+
+Arguments:
+
+    Sample    - Supplies and receives the sample state.
+
+    FirstAway - Receives the first sequence posted while the peer was
+                absent.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *FirstAway = Sample->Next;
 
@@ -342,12 +496,6 @@ RunPeerAway (
     return S_OK;
 }
 
-//
-// Phase 3. A new receiver opens on the same endpoint. The sender posts a
-// probe every poll interval until a message arrives. Messages posted while
-// the peer was away are best effort: report how many arrive.
-//
-
 static
 HRESULT
 RunPeerReturns (
@@ -355,6 +503,36 @@ RunPeerReturns (
     _In_ UINT32 FirstAway,
     _Out_ UINT32* Delivered
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reopens the receiver, waits for delivery to resume, and counts the
+    messages received from the batch posted while the peer was away.
+
+    Phase 3. A new receiver opens on the same endpoint. The sender posts a
+    probe every poll interval until a message arrives. Messages posted while
+    the peer was away are best effort: report how many arrive.
+
+Arguments:
+
+    Sample    - Supplies and receives the sample state.
+
+    FirstAway - Supplies the first sequence posted while the peer was
+                absent.
+
+    Delivered - Receives the number of messages delivered from the batch
+                posted while the peer was away.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Delivered = 0;
 
@@ -429,15 +607,32 @@ RunPeerReturns (
     return S_OK;
 }
 
-//
-// Phase 4. The flow is back to normal. Every message arrives, in order.
-//
-
 static
 HRESULT
 RunResumed (
     _Inout_ RECOVERY_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies that normal delivery resumes after the peer reconnects.
+
+    Phase 4. The flow is back to normal. Every message arrives, in order.
+
+Arguments:
+
+    Sample - Supplies and receives the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (UINT32 Index = 0; Index < BATCH_SIZE; Index++)
     {
@@ -465,16 +660,33 @@ RunResumed (
     return S_OK;
 }
 
-//
-// A lost peer is not a failure. The failure status reports permanent
-// transport failures only, and it stays clear.
-//
-
 static
 HRESULT
 CheckNoFailure (
     _In_ LMQ_CHANNEL Channel
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Queries the channel and verifies that it reports no failure.
+
+    A lost peer is not a failure. The failure status reports permanent
+    transport failures only, and it stays clear.
+
+Arguments:
+
+    Channel - Supplies the channel handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_CHANNELFAILURESTATUS Status{};
 

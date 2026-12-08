@@ -26,6 +26,9 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-queues.h>
 
 HRESULT
@@ -37,6 +40,37 @@ RunPolicy (
     _In_ UINT32 FirstExpected,
     _In_ UINT32 SecondExpected
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Fills a paused send queue and verifies delivery under the selected queue
+    policy.
+
+Arguments:
+
+    Name           - Supplies the name used by the sample.
+
+    Type           - Supplies the send queue policy to exercise.
+
+    Blocking       - Specifies whether the queue can block on a full
+                     submission.
+
+    Tagged         - Specifies whether to exercise tagged posts.
+
+    FirstExpected  - Supplies the first expected revision.
+
+    SecondExpected - Supplies the second expected revision.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE Sample{};
     LMQ_SENDQUEUE Queue{};

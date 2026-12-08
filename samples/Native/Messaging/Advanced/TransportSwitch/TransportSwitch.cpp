@@ -28,14 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
 
-//
-// These finite peers exercise the relay. They exchange buffers through a
-// RAW_ONE_TO_ONE endpoint; the channel below performs all forwarding.
-//
+#include <api-lwmq-messaging.h>
 
 static
 int
@@ -43,6 +38,31 @@ RunEndpoint (
     _In_ bool Receiver,
     _In_ PCWSTR Uri
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Runs a finite sender or receiver to exercise forwarding through the
+    switch.
+
+    These finite peers exercise the relay. They exchange buffers through a
+    RAW_ONE_TO_ONE endpoint; the channel below performs all forwarding.
+
+Arguments:
+
+    Receiver - Specifies whether to run the receiving endpoint.
+
+    Uri      - Supplies the transport URI.
+
+Return Value:
+
+    int
+
+    Zero on success or one if the role or payload check fails.
+
+--*/
+
 {
     CHECK(LmqInitialize(LMQ_CURRENT_API_VERSION));
 

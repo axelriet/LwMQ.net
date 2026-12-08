@@ -33,15 +33,7 @@ Environment:
 
 --*/
 
-#include <Windows.h>
-#include <intsafe.h>
-#include <strsafe.h>
-
-// Scope diagnostics from the vendored WIL headers to those headers.
-#pragma warning(push)
-#pragma warning(disable: 26403 26426 26429 26432 26440 26446 26447 26455 26457 26461 26462 26471 26472 26473 26474 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/result.h>
-#pragma warning(pop)
+#include <api-lwmq-samples-common.h>
 
 #include <api-lwmq-switch-plugin.h>
 
@@ -61,6 +53,15 @@ VOID
 LmqiWriteSummary (
     VOID
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Writes the cumulative tapped buffer and byte counts to the debugger.
+
+--*/
+
 {
     WCHAR Text[128]{};
     const LONG64 Bytes{ InterlockedAdd64(&g_ByteCount,
@@ -93,6 +94,27 @@ LmqSwitchPluginInitialize (
     _In_  ULONG  Version,
     _Out_ PVOID* Context
     ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Validates the switch plugin API version and initializes the context.
+
+Arguments:
+
+    Version - Supplies the ABI version provided by the switch.
+
+    Context - Receives the context to pass to subsequent callbacks.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF_NULL(E_POINTER, Context);
     RETURN_HR_IF(E_NOTIMPL, Version != LMQ_SWITCH_PLUGIN_VERSION);
@@ -108,6 +130,19 @@ CALLBACK
 LmqSwitchPluginUninitialize (
     _In_ PVOID Context
     ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Writes the final tap summary after forwarding has stopped.
+
+Arguments:
+
+    Context - Unused.
+
+--*/
+
 {
     UNREFERENCED_PARAMETER(Context);
 
@@ -125,6 +160,29 @@ LmqSwitchPluginPeerEvent (
     _In_reads_bytes_(AddressSizeBytes) PCVOID PeerAddress,
     _In_ ULONG         AddressSizeBytes
     ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Logs when a peer arrives or leaves.
+
+Arguments:
+
+    Context          - Unused.
+
+    Event            - Supplies the event handle.
+
+    Peer             - Unused.
+
+    Reason           - Unused.
+
+    PeerAddress      - Unused.
+
+    AddressSizeBytes - Unused.
+
+--*/
+
 {
     UNREFERENCED_PARAMETER(Context);
     UNREFERENCED_PARAMETER(Peer);
@@ -151,6 +209,25 @@ LmqSwitchPluginTapBuffer (
     _In_reads_bytes_(BufferSizeBytes) PCVOID Buffer,
     _In_ SIZE_T   BufferSizeBytes
     ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Counts received buffers and bytes and periodically logs a summary.
+
+Arguments:
+
+    Context         - Unused.
+
+    From            - Unused.
+
+    Buffer          - Unused.
+
+    BufferSizeBytes - Supplies the transport buffer size in bytes.
+
+--*/
+
 {
     UNREFERENCED_PARAMETER(Context);
     UNREFERENCED_PARAMETER(From);
@@ -189,6 +266,36 @@ LmqSwitchPluginScreenBuffer (
     _Out_ UINT32* RuleId,
     _Out_ UINT32* PolicyVersion
     ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Applies the sample size rule and reports the rule metadata.
+
+Arguments:
+
+    Context         - Unused.
+
+    From            - Unused.
+
+    Buffer          - Unused.
+
+    BufferSizeBytes - Supplies the transport buffer size in bytes.
+
+    RuleId          - Receives the identifier of the applied screening rule.
+
+    PolicyVersion   - Receives the version of the applied screening policy.
+
+Return Value:
+
+    LMQ_SWITCH_SCREENACTION
+
+    LMQ_SWITCH_SCREENACTION_ALLOW if the buffer fits the limit, or
+    LMQ_SWITCH_SCREENACTION_DROP otherwise.
+
+--*/
+
 {
     UNREFERENCED_PARAMETER(Context);
     UNREFERENCED_PARAMETER(From);

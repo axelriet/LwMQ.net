@@ -31,13 +31,10 @@ Environment:
 
 #define USE_PRECISE_BUT_SLOWER_TIMESTAMPS
 
-#include <io.h>
-#include <fcntl.h>
+#include <api-lwmq-samples-common.h>
 
 #include <api-lwmq-time.h>
 #include <api-lwmq-messaging.h>
-
-#include <api-lwmq-samples-common.h>
 
 HRESULT
 PostOneMessage (
@@ -188,6 +185,32 @@ PostOneMessage (
     _In_ SIZE_T MessagePayloadSizeBytes,
     _In_ ULONG64 Timestamp
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a timestamped chat payload on the send queue.
+
+Arguments:
+
+    SendQueue               - Supplies the queue used to post the message.
+
+    MessagePayload          - Supplies the UTF-16 message text.
+
+    MessagePayloadSizeBytes - Supplies the payload size in bytes.
+
+    Timestamp               - Supplies the timestamp carried by the frame or
+                              segment.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     HRESULT hr{};
     LMQ_MESSAGE Message{};
@@ -227,6 +250,31 @@ ReceiveOneMessage(_In_ LMQ_CHANNEL Channel,
                   _In_ SIZE_T ExpectedPayloadSizeBytes,
                   _In_ BOOL PrintData
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives a chat message and measures elapsed time using the frame
+    timestamp.
+
+Arguments:
+
+    Channel                  - Supplies the channel handle.
+
+    ExpectedPayloadSizeBytes - Supplies the expected payload size in bytes.
+
+    PrintData                - Specifies whether to print the received
+                               payload.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     USHORT FrameCount{};
     LMQ_MESSAGE Message{};
@@ -368,6 +416,25 @@ NTAPI
 SenderThread (
     _In_ PVOID Param
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reads chat lines from the console and posts them to the peer.
+
+Arguments:
+
+    Param - Supplies the sender thread context.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     LMQ_SENDQUEUE SendQueue{ static_cast<LMQ_SENDQUEUE>(Param) };
 

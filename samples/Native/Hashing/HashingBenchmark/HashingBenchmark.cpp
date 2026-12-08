@@ -28,10 +28,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-time.h>
 #include <api-lwmq-hash.h>
-
-#include <api-lwmq-samples-common.h>
 
 #include <PayloadText.inc>
 
@@ -40,6 +40,21 @@ PrintTime (
     _In_ PCSTR Label,
     _In_ UINT64 ElapsedNs
     )
+
+/*++
+
+Routine Description:
+
+    Prints the elapsed time for a benchmark measurement.
+
+Arguments:
+
+    Label     - Supplies the display label.
+
+    ElapsedNs - Supplies the elapsed time in nanoseconds.
+
+--*/
+
 {
     CHAR Elapsed[64]{};
 

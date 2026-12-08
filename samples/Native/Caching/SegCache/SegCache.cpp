@@ -28,10 +28,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-time.h>
 #include <api-lwmq-segmented-cache.h>
-
-#include <api-lwmq-samples-common.h>
 
 #define TINY_PAYLOAD     // Forces small payload, uncomment for 1KB
 
@@ -77,6 +77,27 @@ NTAPI
 InsertThread (
     PVOID Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for the start signal and inserts the entries assigned to this
+    thread.
+
+Arguments:
+
+    Context - Supplies the cache, start event, and insertion range for the
+              thread.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     //
     // Grab a local copy of the key.
@@ -131,6 +152,27 @@ NTAPI
 QueryThread (
     PVOID Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for the start signal and retrieves the entries assigned to this
+    thread.
+
+Arguments:
+
+    Context - Supplies the cache, start event, and retrieval range for the
+              thread.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     //
     // Grab a local copy of the key.

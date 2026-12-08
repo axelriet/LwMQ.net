@@ -28,10 +28,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-time.h>
 #include <api-lwmq-storage.h>
-
-#include <api-lwmq-samples-common.h>
 
 #include <ntrtl.inc>
 #include <PayloadText.inc>
@@ -42,6 +42,23 @@ PrintTimeAndSize (
     _In_ UINT64 ElapsedNs,
     _In_ SIZE_T DataSize
     )
+
+/*++
+
+Routine Description:
+
+    Prints the elapsed time and resulting size for a compression benchmark.
+
+Arguments:
+
+    Label     - Supplies the display label.
+
+    ElapsedNs - Supplies the elapsed time in nanoseconds.
+
+    DataSize  - Supplies the resulting data size in bytes.
+
+--*/
+
 {
     CHAR Elapsed[64]{};
     CHAR Kilobytes[64]{};

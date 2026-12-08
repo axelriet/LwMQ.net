@@ -31,9 +31,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 constexpr UINT64 DEFAULT_COUNT{ 16 };
 constexpr UINT64 DEFAULT_SIZE{ 1024 * 1024 };
@@ -82,6 +82,32 @@ FrameCallback (
     _In_ UINT64 DataSize,
     _In_opt_ PVOID Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Records when an externally owned frame can be released and signals the
+    event.
+
+Arguments:
+
+    Reason   - Supplies the reason for the callback or notification.
+
+    Data     - Supplies the buffer associated with the callback.
+
+    DataSize - Supplies the data size in bytes.
+
+    Context  - Supplies the externally owned frame's tracking record.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     const auto Frame{ static_cast<FRAME_CONTEXT*>(Context) };
 
@@ -159,6 +185,25 @@ HRESULT
 WaitForRelease (
     _In_ HANDLE ReleasedEvent
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for the frame release callback with a bounded timeout.
+
+Arguments:
+
+    ReleasedEvent - Supplies the event signaled by the frame callback.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // Fixed 30-second timeout in native 100-nanosecond units.
@@ -185,6 +230,31 @@ VerifyMessage (
     _In_ UINT64 Sequence,
     _In_ UINT64 DataSize
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies frame contents and sequence against the sample pattern.
+
+Arguments:
+
+    Message    - Supplies the message handle.
+
+    FrameCount - Supplies the number of message frames.
+
+    Sequence   - Supplies the message sequence number.
+
+    DataSize   - Supplies the data size in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF_MSG(E_UNEXPECTED,
                      FrameCount != 2,
@@ -249,6 +319,29 @@ ReceiveMessages (
     _In_ LMQ_CHANNEL Channel,
     _Inout_ SERVER_CONTEXT* Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives, validates, and disposes of the messages expected by the
+    server.
+
+Arguments:
+
+    Channel - Supplies the channel handle.
+
+    Context - Supplies and receives the server's expected frame count and
+              receive state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (UINT64 Sequence = 0; Sequence < Context->Count; Sequence++)
     {
@@ -292,6 +385,25 @@ NTAPI
 ServerThread (
     _In_ PVOID Parameter
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Opens the receiving channel and runs the server side of the exchange.
+
+Arguments:
+
+    Parameter - Supplies the server context for the receive loop.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     const auto Context{ static_cast<SERVER_CONTEXT*>(Parameter) };
     LMQ_CHANNEL Channel{};
@@ -335,6 +447,15 @@ VOID
 PrintUsage (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: ExternalFrames [-count MESSAGES] [-size BYTES] [-port PORT]\n\n"
            "  -count MESSAGES  Messages to send. Default: %llu.\n"

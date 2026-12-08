@@ -28,10 +28,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-storage.h>
 #include <api-lwmq-files.h>
-
-#include <api-lwmq-samples-common.h>
 
 #include <PayloadText.inc>
 
@@ -96,6 +96,31 @@ OpenBlobFile (
     _In_ BOOL Write,
     _Out_ PHANDLE File
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Opens a blob file for synchronous reading or writing.
+
+    Close the returned file handle with SampleClose.
+
+Arguments:
+
+    Path  - Supplies the file path.
+
+    Write - Specifies whether to open the file for writing.
+
+    File  - Receives the open file handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *File = nullptr;
 
@@ -137,6 +162,29 @@ WriteFileBytes (
     _In_reads_bytes_(Length) PCVOID Bytes,
     _In_ ULONG Length
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Writes the entire byte buffer or reports a short write.
+
+Arguments:
+
+    File   - Supplies the open file handle.
+
+    Bytes  - Supplies the byte buffer.
+
+    Length - Supplies the number of bytes to write.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LARGE_INTEGER Offset{};
     IO_STATUS_BLOCK Status{};
@@ -163,6 +211,29 @@ ReadFileBytes (
     _Out_writes_bytes_(Length) PVOID Bytes,
     _In_ ULONG Length
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reads the requested number of bytes or reports a short read.
+
+Arguments:
+
+    File   - Supplies the open file handle.
+
+    Bytes  - Receives the byte buffer.
+
+    Length - Supplies the number of bytes to read.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LARGE_INTEGER Offset{};
     IO_STATUS_BLOCK Status{};
@@ -188,6 +259,27 @@ MakeRandomBytes (
     _Out_writes_bytes_(Length) PVOID Bytes,
     _In_ ULONG Length
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Fills a buffer with random bytes.
+
+Arguments:
+
+    Bytes  - Receives the byte buffer.
+
+    Length - Supplies the number of random bytes to generate.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF_MSG(E_FAIL,
                      SystemFunction036(Bytes,
@@ -197,16 +289,35 @@ MakeRandomBytes (
     return S_OK;
 }
 
-//
-// Checks that a call returned the expected result. Another failure is
-// returned as it is. An unexpected success becomes E_UNEXPECTED.
-//
-
 HRESULT
 ExpectResult (
     _In_ HRESULT Result,
     _In_ HRESULT Expected
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks that an HRESULT matches the expected value.
+
+    An unexpected failure is propagated. An unexpected success becomes
+    E_UNEXPECTED.
+
+Arguments:
+
+    Result   - Supplies the status of the operation.
+
+    Expected - Supplies the expected status code.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF(Result,
                  FAILED(Result) && (Result != Expected));
@@ -220,10 +331,6 @@ ExpectResult (
     return S_OK;
 }
 
-//
-// Decompresses a BLOB received as bytes: here, read from a file.
-//
-
 HRESULT
 DecompressReceivedBlob (
     _In_reads_bytes_(ReceivedSize) PCVOID Received,
@@ -231,6 +338,36 @@ DecompressReceivedBlob (
     _Outptr_result_bytebuffer_(*DataSize) PVOID* Data,
     _Out_ PSIZE_T DataSize
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Validates and decompresses a serialized blob read from a file.
+
+    Decompresses a BLOB received as bytes: here, read from a file.
+
+    The caller releases the output buffer with SampleFree.
+
+Arguments:
+
+    Received     - Supplies the serialized compressed blob.
+
+    ReceivedSize - Supplies the serialized blob size in bytes.
+
+    Data         - Receives the allocated buffer containing the decompressed
+                   bytes.
+
+    DataSize     - Receives the decompressed size in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Data = nullptr;
     *DataSize = 0;
@@ -299,6 +436,15 @@ VOID
 PrintUsage (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: CompressedBlobs [-deflate] [-file <file>]\n"
            "  -deflate      Use DEFLATE compression. The default is LZ4.\n"

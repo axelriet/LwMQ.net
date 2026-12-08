@@ -28,19 +28,30 @@ Environment:
 
 --*/
 
-#include <api-lwmq-hash.h>
-
 #include <api-lwmq-samples-common.h>
 
-//
-// LMQ_KEY, LMQ_HASH, LMQ_HMAC, and LMQ_ENTROPY are 16-byte values.
-//
+#include <api-lwmq-hash.h>
 
 VOID
 PrintValue (
     _In_ PCSTR Label,
     _In_reads_bytes_(sizeof(LMQ_KEY)) PCVOID Value
     )
+
+/*++
+
+Routine Description:
+
+    Prints a 16-byte key, hash, HMAC, or entropy value in hexadecimal.
+
+Arguments:
+
+    Label - Supplies the display label.
+
+    Value - Supplies the 16 bytes to print.
+
+--*/
+
 {
     CHAR Hex[(sizeof(LMQ_KEY) * 2) + 1]{};
 
@@ -57,6 +68,15 @@ VOID
 PrintUsage (
     VOID
 )
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: KeyProtection [-name TEXT]\n\n"
            "  -name TEXT  Derives the lookup key from TEXT. The default is orders/2026/11/07.\n"

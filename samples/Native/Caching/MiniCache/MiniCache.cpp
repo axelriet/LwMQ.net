@@ -28,10 +28,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-time.h>
 #include <api-lwmq-cache.h>
-
-#include <api-lwmq-samples-common.h>
 
 #define TINY_PAYLOAD     // Forces small payload, uncomment for 1KB
 

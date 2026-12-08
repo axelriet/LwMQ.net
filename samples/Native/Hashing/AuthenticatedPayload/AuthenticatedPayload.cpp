@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-hash.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-hash.h>
 
 int
 main (

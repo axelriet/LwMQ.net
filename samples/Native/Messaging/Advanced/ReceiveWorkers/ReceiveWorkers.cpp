@@ -26,9 +26,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 constexpr UINT32 TASK_COUNT{ 64 };
 
@@ -47,6 +47,27 @@ PostTask (
     _In_ LMQ_SENDQUEUE Queue,
     _In_ UINT32 Task
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a task number to the shared receiver.
+
+Arguments:
+
+    Queue - Supplies the send queue handle.
+
+    Task  - Supplies the task number.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
 
@@ -79,6 +100,25 @@ HRESULT
 ReceiveTasks (
     _Inout_ WORKER_CONTEXT* Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Consumes tasks on one worker and records the results in its context.
+
+Arguments:
+
+    Context - Supplies and receives the context supplied by the caller.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (;;)
     {
@@ -153,6 +193,25 @@ NTAPI
 WorkerThread (
     _In_ PVOID Parameter
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Runs the receive loop for one worker.
+
+Arguments:
+
+    Parameter - Supplies the context passed to the thread.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     const auto Context{ static_cast<WORKER_CONTEXT*>(Parameter) };
 

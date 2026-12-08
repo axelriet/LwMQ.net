@@ -22,19 +22,29 @@ Environment:
 
 #pragma once
 
+#include <winsock2.h>
+#include <ws2ipdef.h>
+#include <windows.h>
+#include <winternl.h>
+#include <objbase.h>
+
 #include <stdio.h>
 #include <stdlib.h>
-#include <winternl.h>
+#include <fcntl.h>
+#include <io.h>
+
 #include <strsafe.h>
 #include <pathcch.h>
 #include <intsafe.h>
 
+// Scope diagnostics from the WIL headers to those headers.
 #pragma warning(push)
 #pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446)
 #pragma warning(disable: 26447 26455 26457 26460 26461 26462 26471 26493 26496 26472)
 #pragma warning(disable: 26473 26474 26481 26482 26485 26490 26497 26492 26814 26826)
 #pragma warning(disable: 28182)
 #include <wil/result.h>
+#include <wil/resource.h>
 #pragma warning(pop)
 
 #pragma comment(lib, "ntdll.lib")
@@ -161,6 +171,25 @@ HRESULT
 SampleResult (
     _In_ HRESULT Result
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks an HRESULT through WIL.
+
+Arguments:
+
+    Result - Supplies the status of the operation.
+
+Return Value:
+
+    HRESULT
+
+    S_OK for a successful input HRESULT, or the original failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(Result);
 
@@ -172,6 +201,25 @@ HRESULT
 SampleNtResult (
     _In_ NTSTATUS Result
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks an NTSTATUS through WIL and converts any failure to an HRESULT.
+
+Arguments:
+
+    Result - Supplies the status of the operation.
+
+Return Value:
+
+    HRESULT
+
+    S_OK for a successful NTSTATUS, or the failure converted to an HRESULT.
+
+--*/
+
 {
     RETURN_IF_NTSTATUS_FAILED(Result);
 
@@ -183,6 +231,20 @@ void
 SamplePrintResult (
     _In_ HRESULT Result
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints an operation failure and logs diagnostics for common permission
+    errors.
+
+Arguments:
+
+    Result - Supplies the status of the operation.
+
+--*/
+
 {
     printf("Operation failed: 0x%08lx\n",
            Result);
@@ -227,6 +289,21 @@ HANDLE
 SampleCurrentProcess (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Gets the process pseudo-handle used by the NT sample helpers.
+
+Return Value:
+
+    HANDLE
+
+    The pseudo-handle for the current process.
+
+--*/
+
 {
     return reinterpret_cast<HANDLE>(static_cast<LONG_PTR>(-1));
 }
@@ -237,6 +314,29 @@ SampleAllocate (
     _In_ SIZE_T Bytes,
     _Outptr_result_bytebuffer_(Bytes) PVOID* Memory
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Allocates zero-initialized memory from the process heap.
+
+    Release the allocation with SampleFree.
+
+Arguments:
+
+    Bytes  - Supplies the number of bytes to allocate.
+
+    Memory - Receives the process heap allocation.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Memory = RtlAllocateHeap(GetProcessHeap(),
                               HEAP_ZERO_MEMORY,
@@ -253,6 +353,27 @@ HRESULT
 SampleFree (
     _Inout_ PVOID* Memory
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Frees a process heap allocation and clears the caller's pointer on
+    success.
+
+Arguments:
+
+    Memory - Supplies the allocation and receives NULL after a successful
+             free.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     if (*Memory != nullptr)
     {
@@ -274,6 +395,31 @@ SampleCreateThread (
     _In_opt_ PVOID Context,
     _Outptr_ PHANDLE Thread
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Starts a native thread in the current process.
+
+    Close the returned thread handle with SampleClose.
+
+Arguments:
+
+    Routine - Supplies the thread's entry point.
+
+    Context - Supplies the context supplied by the caller.
+
+    Thread  - Receives the handle of the created thread.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_NTSTATUS_FAILED(NtCreateThreadEx(Thread,
                                                THREAD_ALL_ACCESS,
@@ -295,6 +441,27 @@ HRESULT
 SampleCreateEvent (
     _Outptr_ PHANDLE Event
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates an initially nonsignaled synchronization event.
+
+    Close the returned event handle with SampleClose.
+
+Arguments:
+
+    Event - Receives the handle of the newly created event.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_NTSTATUS_FAILED(NtCreateEvent(Event,
                                             EVENT_ALL_ACCESS,
@@ -310,6 +477,25 @@ HRESULT
 SampleWait (
     _In_ HANDLE Object
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits indefinitely for one object.
+
+Arguments:
+
+    Object - Supplies the native object handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_NTSTATUS_FAILED(NtWaitForSingleObject(Object,
                                                     FALSE,
@@ -324,6 +510,27 @@ SampleWaitAll (
     _In_reads_(Count) HANDLE* Objects,
     _In_ ULONG Count
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits indefinitely for all the supplied objects.
+
+Arguments:
+
+    Objects - Supplies the array of native object handles.
+
+    Count   - Supplies the number of entries to process.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF(E_INVALIDARG,
                  (Count == 0) || (Count > MAXIMUM_WAIT_OBJECTS));
@@ -342,6 +549,25 @@ HRESULT
 SampleClose (
     _In_ HANDLE Object
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Closes a native handle.
+
+Arguments:
+
+    Object - Supplies the handle to close.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_NTSTATUS_FAILED(NtClose(Object));
 
@@ -356,6 +582,31 @@ SampleStringBytes (
     _In_ bool IncludeTerminator,
     _Out_ SIZE_T* Bytes
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Computes the byte length of a bounded UTF-16 string.
+
+Arguments:
+
+    Text              - Supplies the UTF-16 string.
+
+    Capacity          - Supplies the capacity of the input string in WCHARs.
+
+    IncludeTerminator - Specifies whether to include the UTF-16 terminator.
+
+    Bytes             - Receives the computed length in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SIZE_T Length{};
 
@@ -383,6 +634,27 @@ SampleParsePositiveInteger (
     _In_ PCWSTR Text,
     _Out_ UINT64* Value
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Parses a nonzero decimal integer without allowing overflow.
+
+Arguments:
+
+    Text  - Supplies the null-terminated decimal string.
+
+    Value - Receives the parsed positive integer.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Value = 0;
 
@@ -434,6 +706,31 @@ SampleFormatNumber (
     _Out_writes_z_(Capacity) PSTR Output,
     _In_ SIZE_T Capacity
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Formats a decimal string with US English separators.
+
+Arguments:
+
+    Input    - Supplies the input decimal string.
+
+    Digits   - Supplies the requested number of fractional digits.
+
+    Output   - Receives the output text buffer.
+
+    Capacity - Supplies the capacity of the output buffer in CHARs.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     CHAR Decimal[]{ "." };
     CHAR Thousands[]{ "," };
@@ -462,6 +759,29 @@ SampleFormatUnsigned (
     _Out_writes_z_(Capacity) PSTR Output,
     _In_ SIZE_T Capacity
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Formats an unsigned integer with thousands separators.
+
+Arguments:
+
+    Value    - Supplies the integer to format.
+
+    Output   - Receives the output text buffer.
+
+    Capacity - Supplies the capacity of the output buffer in CHARs.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     CHAR Input[32]{};
 
@@ -486,6 +806,31 @@ SampleFormatFloat (
     _Out_writes_z_(Capacity) PSTR Output,
     _In_ SIZE_T Capacity
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Formats a floating-point number with up to nine fractional digits.
+
+Arguments:
+
+    Value    - Supplies the floating-point value to format.
+
+    Digits   - Supplies the requested number of fractional digits.
+
+    Output   - Receives the output text buffer.
+
+    Capacity - Supplies the capacity of the output buffer in CHARs.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF(E_INVALIDARG,
                  Digits > 9);
@@ -530,6 +875,21 @@ double
 ComputeTimingOverhead (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Measures the average cost of a precise system time query.
+
+Return Value:
+
+    double
+
+    The average query overhead in nanoseconds.
+
+--*/
+
 {
     //
     // Time the time function so we can subtract its
@@ -584,6 +944,21 @@ ULONGLONG
 SampleGetSystemTime (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reads the current system time as a 64-bit FILETIME value.
+
+Return Value:
+
+    ULONGLONG
+
+    The system time in 100-nanosecond intervals since the FILETIME epoch.
+
+--*/
+
 {
     FILETIME Now{};
 
@@ -596,16 +971,33 @@ SampleGetSystemTime (
 
 __declspec(selectany) double g_TimingAdjustmentNs{};
 
-//
-// Check the privilege needed by the global IPC objects without changing it.
-//
-
 inline
 HRESULT
 CheckPrivilege (
     _In_ PCWSTR Privilege,
     _Out_ PBOOL Result
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks whether the current process token has a privilege enabled.
+
+Arguments:
+
+    Privilege - Supplies the name of the privilege to check.
+
+    Result    - Receives a flag indicating whether the privilege is enabled.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Result = FALSE;
 
@@ -652,6 +1044,27 @@ HRESULT
 CanCreateGlobalNames (
     _In_ PCSTR Argv0
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks the privilege needed for global IPC sections and prints setup
+    guidance on failure.
+
+Arguments:
+
+    Argv0 - Unused.
+
+Return Value:
+
+    HRESULT
+
+    S_OK if the privilege is enabled, E_ACCESSDENIED if it is absent, or an
+    HRESULT failure if the check fails.
+
+--*/
+
 {
     static_cast<void>(Argv0);
 
@@ -678,16 +1091,28 @@ CanCreateGlobalNames (
     return S_OK;
 }
 
-//
-// Lists runtime schemes and the limits of the descriptor-based samples.
-//
-
 inline
 void
 SamplePrintTransportSchemes (
     _In_ BOOL RawBuffers,
     _In_ BOOL Duplex
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the transport schemes and the limits of the descriptor-based
+    samples.
+
+Arguments:
+
+    RawBuffers - Specifies whether the sample uses raw buffers.
+
+    Duplex     - Specifies whether the sample needs bidirectional traffic.
+
+--*/
+
 {
     printf("\nAvailable LwMQ schemes:\n"
            "  ipc://, alpc://, inproc://, npipe://, unix://,\n"

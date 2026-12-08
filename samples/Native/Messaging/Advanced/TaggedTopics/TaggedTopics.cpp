@@ -26,6 +26,9 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-queues.h>
 
 int

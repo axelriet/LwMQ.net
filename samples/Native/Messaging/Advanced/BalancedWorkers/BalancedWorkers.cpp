@@ -37,14 +37,11 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-locator.h>
-
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-locator.h>
-
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
 
 //
 // The service whose instances the switch dials, and the buffer size of
@@ -62,6 +59,30 @@ RunWorker (
     _In_opt_ PCWSTR LocatorEndpoint,
     _In_ ULONG Count
     )
+
+/*++
+
+Routine Description:
+
+    Runs a worker that receives jobs from the producer and optionally
+    publishes its presence.
+
+Arguments:
+
+    Uri             - Supplies the transport URI.
+
+    LocatorEndpoint - Supplies the optional locator endpoint descriptor.
+
+    Count           - Supplies the maximum number of items to receive.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqInitialize(LMQ_CURRENT_API_VERSION));
 
@@ -202,6 +223,28 @@ RunProducer (
     _In_ PCWSTR Uri,
     _In_ ULONG Count
     )
+
+/*++
+
+Routine Description:
+
+    Sends the requested number of jobs for distribution across connected
+    workers.
+
+Arguments:
+
+    Uri   - Supplies the transport URI.
+
+    Count - Supplies the number of items to send.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqInitialize(LMQ_CURRENT_API_VERSION));
 
@@ -319,6 +362,34 @@ ParseOptions (
     _Out_ ULONG* Items,
     _Out_ PCWSTR* Locator
     )
+
+/*++
+
+Routine Description:
+
+    Parses the item count and the optional worker locator endpoint.
+
+Arguments:
+
+    Count     - Supplies the number of command-line arguments.
+
+    Arguments - Supplies the command-line argument vector.
+
+    Worker    - Specifies whether to parse the arguments for a worker.
+
+    Items     - Receives the requested number of work items.
+
+    Locator   - Receives the locator endpoint selected for the worker, if
+                any.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Items = Worker ? 100 : 20;
     *Locator = nullptr;

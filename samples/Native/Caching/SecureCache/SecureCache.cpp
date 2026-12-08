@@ -29,14 +29,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-cache.h>
-
 #include <api-lwmq-samples-common.h>
 
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
+#include <api-lwmq-cache.h>
 
 #include <PayloadText.inc>
 
@@ -57,6 +52,27 @@ PrintMetrics (
     _In_ LMQ_CACHE Cache,
     _In_ PCSTR Label
     )
+
+/*++
+
+Routine Description:
+
+    Queries and prints cache metrics under a display label.
+
+Arguments:
+
+    Cache - Supplies the cache handle.
+
+    Label - Supplies the display label.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_CACHEMETRICS Metrics{ sizeof(LMQ_CACHEMETRICS) };
 
@@ -78,6 +94,29 @@ DemonstrateEncryption (
     _In_ WORD CacheFlags,
     _In_ PCSTR CompressionName
     )
+
+/*++
+
+Routine Description:
+
+    Creates an encrypted cache and verifies a round trip with the selected
+    compression.
+
+Arguments:
+
+    CacheFlags      - Supplies the flags used to create the cache.
+
+    CompressionName - Supplies the display name of the compression
+                      algorithm.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     const LMQ_CACHEPARAMETERS Parameters
     {
@@ -281,6 +320,21 @@ HRESULT
 DemonstrateQuota (
     VOID
 )
+
+/*++
+
+Routine Description:
+
+    Demonstrates the cache's quota with repeated insertions.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // The quota is 32 KB of cached data: four 8 KB blocks. The cache has 16
@@ -375,6 +429,21 @@ HRESULT
 DemonstrateExtents (
     VOID
 )
+
+/*++
+
+Routine Description:
+
+    Demonstrates cache growth across extents.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // The cache maintains the EntryCount metric only with
@@ -492,6 +561,21 @@ HRESULT
 DemonstrateTtl (
     VOID
 )
+
+/*++
+
+Routine Description:
+
+    Demonstrates lookup after a cache entry expires.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     constexpr LMQ_CACHEPARAMETERS Parameters
     {

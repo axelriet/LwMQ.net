@@ -35,13 +35,10 @@ Environment:
 
 #define USE_PRECISE_BUT_SLOWER_TIMESTAMPS
 
-#include <io.h>
-#include <fcntl.h>
+#include <api-lwmq-samples-common.h>
 
 #include <api-lwmq-time.h>
 #include <api-lwmq-messaging.h>
-
-#include <api-lwmq-samples-common.h>
 
 #pragma warning(disable: 26481) // Don't use pointer arithmetic.
 
@@ -180,6 +177,30 @@ SendOneBuffer (
     _In_ PCWSTR MessagePayload,
     _In_ SIZE_T MessagePayloadSizeBytes
     )
+
+/*++
+
+Routine Description:
+
+    Copies a payload into a raw transport buffer and sends it.
+
+Arguments:
+
+    Transport               - Supplies the transport handle.
+
+    MessagePayload          - Supplies the UTF-16 text to copy to the raw
+                              buffer.
+
+    MessagePayloadSizeBytes - Supplies the payload size in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     PLMQ_TRANSPORTBUFFER TransportBuffer{};
 
@@ -274,6 +295,29 @@ ReceiveOneBuffer (
     _In_ LMQ_TRANSPORT Transport,
     _In_ BOOL PrintData
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives and releases a raw transport buffer, optionally printing its
+    contents.
+
+Arguments:
+
+    Transport - Supplies the transport handle.
+
+    PrintData - Specifies whether to print the received payload.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success, S_FALSE if the buffer no longer belongs to the
+    connection, or an HRESULT failure.
+
+--*/
+
 {
     PLMQ_TRANSPORTBUFFER TransportBuffer{};
 
@@ -380,6 +424,26 @@ NTAPI
 SenderThread (
     _In_ PVOID Param
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reads console input into raw transport buffers and sends them to the
+    peer.
+
+Arguments:
+
+    Param - Supplies the transport handle used by the console sender.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     LMQ_TRANSPORT Transport{ static_cast<LMQ_TRANSPORT>(Param) };
 

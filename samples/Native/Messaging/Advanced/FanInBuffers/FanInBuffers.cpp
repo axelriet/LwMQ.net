@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 struct PAYLOAD
 {
@@ -49,6 +49,26 @@ NTAPI
 ProducerThread (
     _In_ PVOID Parameter
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Acquires and sends raw buffers carrying the producer ID and sequence
+    number.
+
+Arguments:
+
+    Parameter - Supplies the context passed to the thread.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     const auto Context{ static_cast<const PRODUCER_CONTEXT*>(Parameter) };
 
@@ -91,6 +111,34 @@ CreateProducer (
     _Outptr_ LMQ_TRANSPORT* SendPort,
     _Outptr_ LMQ_TRANSPORT* ReceivePort
     )
+
+/*++
+
+Routine Description:
+
+    Connects a raw producer to the receiver and returns both transport
+    handles.
+
+Arguments:
+
+    Receiver    - Supplies the receiving channel handle.
+
+    Producer    - Supplies the producer identifier.
+
+    Sender      - Receives the sending channel handle.
+
+    SendPort    - Receives the transport handle on the sending channel.
+
+    ReceivePort - Receives the transport handle on the receiving channel.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Uri[80]{};
 
@@ -128,6 +176,24 @@ Receive (
     _In_ UINT32 Producer,
     _In_ UINT32 Sequence
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives a raw buffer, verifies the producer and sequence, and disposes
+    of it.
+
+Arguments:
+
+    Transport - Supplies the transport handle.
+
+    Producer  - Supplies the producer identifier.
+
+    Sequence  - Supplies the message sequence number.
+
+--*/
+
 {
     PLMQ_TRANSPORTBUFFER Buffer{};
     PAYLOAD Payload{};

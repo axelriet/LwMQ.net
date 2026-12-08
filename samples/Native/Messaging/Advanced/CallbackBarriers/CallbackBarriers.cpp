@@ -26,6 +26,9 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-queues.h>
 
 constexpr UINT32 TOPIC_BEFORE{ 1 };
@@ -51,6 +54,20 @@ REENTRANT_CALLBACK
 RecordBarrier (
     _In_ ULONG_PTR Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Records the thread and invocation count and signals the callback event.
+
+Arguments:
+
+    Context - Supplies the address of the barrier record encoded as an
+              integer.
+
+--*/
+
 {
     const auto Record{ reinterpret_cast<BARRIER_RECORD*>(Context) };
 
@@ -67,6 +84,25 @@ HRESULT
 RecordCreate (
     _Out_ BARRIER_RECORD* Record
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Initializes the barrier callback record and creates its event.
+
+Arguments:
+
+    Record - Receives the sample record.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Record = {};
 
@@ -79,6 +115,25 @@ HRESULT
 RecordClose (
     _Inout_ BARRIER_RECORD* Record
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Closes the event held by a barrier callback record.
+
+Arguments:
+
+    Record - Supplies and receives the sample record.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(SampleClose(Record->Done));
 
@@ -91,6 +146,25 @@ HRESULT
 WaitForBarrier (
     _In_ HANDLE Event
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for the barrier event with a bounded timeout.
+
+Arguments:
+
+    Event - Supplies the event handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // Fixed five-second observation timeout in native 100-nanosecond units.
@@ -116,6 +190,31 @@ PostBarrier (
     _Inout_ PLMQ_MESSAGEBARRIER Barrier,
     _In_ LONG_PTR Tag
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a barrier with an optional tag and destroys it if the post fails.
+
+Arguments:
+
+    Queue   - Supplies the send queue handle.
+
+    Barrier - Supplies the barrier and receives the cleared handle when
+              ownership is consumed.
+
+    Tag     - Supplies the optional queue tag, with zero for an untagged
+              entry.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     const HRESULT hr{ Tag == 0 ? LmqPostMessageBarrier(Queue,
                                                        Barrier,
@@ -150,6 +249,31 @@ PostRange (
     _In_ UINT32 First,
     _In_ UINT32 Last
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts the inclusive range of revisions for one topic.
+
+Arguments:
+
+    Queue - Supplies the send queue handle.
+
+    Topic - Supplies the message topic.
+
+    First - Supplies the first revision in the range.
+
+    Last  - Supplies the last revision in the range.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (UINT32 Revision = First; Revision <= Last; Revision++)
     {
@@ -167,6 +291,29 @@ ReceiveExpected (
     _In_ UINT32 Topic,
     _In_ UINT32 Revision
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives one topic revision and verifies its fields.
+
+Arguments:
+
+    Sample   - Supplies the sample state.
+
+    Topic    - Supplies the message topic.
+
+    Revision - Supplies the revision number for the topic.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE_VALUE Value{};
 
@@ -187,6 +334,31 @@ ReceiveRange (
     _In_ UINT32 First,
     _In_ UINT32 Last
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives and verifies the inclusive range of revisions for one topic.
+
+Arguments:
+
+    Sample - Supplies the sample state.
+
+    Topic  - Supplies the message topic.
+
+    First  - Supplies the first revision in the range.
+
+    Last   - Supplies the last revision in the range.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (UINT32 Revision = First; Revision <= Last; Revision++)
     {
@@ -204,6 +376,30 @@ OpenScenario (
     _In_ LMQ_SENDQUEUETYPE Type,
     _Outptr_result_nullonfailure_ PLMQ_SENDQUEUE Queue
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates the configured send queue and pauses transmission before the
+    test.
+
+Arguments:
+
+    Sample - Receives the sample state.
+
+    Type   - Supplies the send queue policy for the barrier test.
+
+    Queue  - Receives the send queue handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Queue = nullptr;
 
@@ -233,6 +429,22 @@ HRESULT
 RunSignalBarrier (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies that the signal barrier sets the event at the expected point in
+    the send queue.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE Sample{};
     LMQ_SENDQUEUE Queue{};
@@ -298,6 +510,22 @@ HRESULT
 RunWaitBarrier (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies that a wait barrier holds later messages until its event is
+    signaled.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE Sample{};
     LMQ_SENDQUEUE Queue{};
@@ -366,6 +594,21 @@ HRESULT
 RunCallbackBarrier (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies callback execution and the delivery order across the barrier.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE Sample{};
     LMQ_SENDQUEUE Queue{};
@@ -438,6 +681,21 @@ HRESULT
 RunApcBarrier (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies that the APC barrier runs on the designated thread.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE Sample{};
     LMQ_SENDQUEUE Queue{};
@@ -532,6 +790,21 @@ HRESULT
 RunWorkItemBarrier (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies that the work-item barrier runs its callback.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE Sample{};
     LMQ_SENDQUEUE Queue{};
@@ -603,6 +876,21 @@ HRESULT
 RunTaggedBarrier (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies the interaction between a tagged barrier and tagged messages.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     QUEUE_SAMPLE Sample{};
     LMQ_SENDQUEUE Queue{};

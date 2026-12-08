@@ -31,26 +31,32 @@ Environment:
 
 --*/
 
-#include <api-lwmq-locator.h>
+#include <api-lwmq-samples-common.h>
 
+#include <api-lwmq-locator.h>
 #include <api-lwmq-samples-locator.h>
 
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
-
 constexpr UINT32 CallTimeoutMs{ 5000 };
-
-//
-// Load is in hundredths of a percent, from 0 to LMQ_LOCATOR_MAX_LOAD.
-//
 
 static
 VOID
 PrintLoad (
     _In_ ULONG Load
     )
+
+/*++
+
+Routine Description:
+
+    Prints a published load as a percentage or reports its absence.
+
+Arguments:
+
+    Load - Supplies the load in hundredths of a percent, from 0 to
+           LMQ_LOCATOR_MAX_LOAD.
+
+--*/
+
 {
     if (Load == 0)
     {
@@ -70,6 +76,27 @@ PrintNode (
     _In_ const LMQ_LOCATOR_NODE_INFO& Node,
     _In_ BOOL IsLocal
     )
+
+/*++
+
+Routine Description:
+
+    Formats a locator node record for display.
+
+Arguments:
+
+    Node    - Supplies the locator node record.
+
+    IsLocal - Specifies whether the record describes the local locator node.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR NodeText[SAMPLE_GUID_CCH]{};
 
@@ -105,6 +132,27 @@ PrintService (
     _In_ const LMQ_LOCATOR_SERVICE_INFO& Service,
     _In_ BOOL ShowServiceId
     )
+
+/*++
+
+Routine Description:
+
+    Formats a locator service instance record for display.
+
+Arguments:
+
+    Service       - Supplies the service record or identity.
+
+    ShowServiceId - Specifies whether to print the service identifier.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Text[SAMPLE_GUID_CCH]{};
 
@@ -152,12 +200,6 @@ PrintService (
     return S_OK;
 }
 
-//
-// QueryNode returns the last heartbeat of a node, about a second old. An
-// application that balances work over nodes reads it about once a second, not
-// for each unit of work.
-//
-
 static
 HRESULT
 PrintHostingNodes (
@@ -166,6 +208,35 @@ PrintHostingNodes (
     _In_ ULONG Count,
     _In_ const GUID& LocalNodeId
     )
+
+/*++
+
+Routine Description:
+
+    Prints the nodes hosting the instances in a service query.
+
+    QueryNode returns the last heartbeat of a node, about a second old. An
+    application that balances work over nodes reads it about once a second,
+    not for each unit of work.
+
+Arguments:
+
+    Locator     - Supplies the locator connection.
+
+    Query       - Supplies the service query snapshot.
+
+    Count       - Supplies the number of service records in the query.
+
+    LocalNodeId - Supplies the identifier of the local locator node.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (ULONG Index = 0; Index < Count; Index++)
     {
@@ -234,6 +305,29 @@ Inspect (
     _In_opt_ PCGUID NamespaceId,
     _In_opt_ PCGUID FilterServiceId
     )
+
+/*++
+
+Routine Description:
+
+    Connects to the locator and prints the visible nodes and services.
+
+Arguments:
+
+    LocatorEndpoint - Supplies the optional locator endpoint descriptor.
+
+    NamespaceId     - Supplies the optional namespace identifier.
+
+    FilterServiceId - Supplies the optional service ID to filter the query.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Locator{};
     LMQ_LOCATOR_QUERY Query{};

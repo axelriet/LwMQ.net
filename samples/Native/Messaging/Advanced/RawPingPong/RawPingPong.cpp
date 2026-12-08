@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 int
 wmain (

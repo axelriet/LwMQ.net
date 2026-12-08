@@ -30,14 +30,11 @@ Environment:
 
 --*/
 
-#include <io.h>
-#include <fcntl.h>
+#include <api-lwmq-samples-common.h>
 
 #include <api-lwmq-time.h>
 #include <api-lwmq-hash.h>
 #include <api-lwmq-messaging.h>
-
-#include <api-lwmq-samples-common.h>
 
 HRESULT
 PostOneMessage (
@@ -205,6 +202,32 @@ PostOneMessage (
     _In_ SIZE_T MessagePayloadSizeBytes,
     _In_ ULONG64 Timestamp
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Computes the payload HMAC and posts it with the timestamped chat data.
+
+Arguments:
+
+    SendQueue               - Supplies the queue used to post the message.
+
+    MessagePayload          - Supplies the UTF-16 message text.
+
+    MessagePayloadSizeBytes - Supplies the payload size in bytes.
+
+    Timestamp               - Supplies the timestamp carried by the frame or
+                              segment.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     HRESULT hr{};
     LMQ_HMAC Hmac{};
@@ -280,6 +303,30 @@ ReceiveOneMessage (
     _In_ SIZE_T ExpectedPayloadSizeBytes,
     _In_ BOOL PrintData
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives a chat message and verifies its payload HMAC.
+
+Arguments:
+
+    Channel                  - Supplies the channel handle.
+
+    ExpectedPayloadSizeBytes - Supplies the expected payload size in bytes.
+
+    PrintData                - Specifies whether to print the received
+                               payload.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     PCLMQ_HMAC Hmac{};
     const BYTE* Data{};
@@ -451,6 +498,25 @@ NTAPI
 SenderThread (
     _In_ PVOID Param
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reads console lines and posts authenticated chat messages.
+
+Arguments:
+
+    Param - Supplies the sender thread context.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     LMQ_SENDQUEUE SendQueue{ static_cast<LMQ_SENDQUEUE>(Param) };
 

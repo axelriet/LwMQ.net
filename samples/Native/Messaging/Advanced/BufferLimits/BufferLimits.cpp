@@ -27,14 +27,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
 
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
+#include <api-lwmq-messaging.h>
 
 struct SAMPLE_OPTIONS
 {
@@ -50,6 +45,29 @@ FormatCount (
     _Out_writes_z_(Capacity) PSTR Output,
     _In_ SIZE_T Capacity
     )
+
+/*++
+
+Routine Description:
+
+    Formats a transport buffer count for display.
+
+Arguments:
+
+    Count    - Supplies the transport buffer count.
+
+    Output   - Receives the output text buffer.
+
+    Capacity - Supplies the capacity of the output buffer in CHARs.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     ULONGLONG Value{};
 
@@ -63,16 +81,33 @@ FormatCount (
     return S_OK;
 }
 
-//
-// The query does not create a transport. For most transports, only the
-// scheme of the descriptor selects the limits.
-//
-
 static
 HRESULT
 PrintLimits (
     _In_ PCWSTR Descriptor
     )
+
+/*++
+
+Routine Description:
+
+    Queries and prints a transport's buffer limits.
+
+    The query does not create a transport. For most transports, only the
+    scheme of the descriptor selects the limits.
+
+Arguments:
+
+    Descriptor - Supplies the transport descriptor.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_TRANSPORTBUFFERLIMITS Limits{};
     CHAR BufferSize[32]{};
@@ -104,12 +139,6 @@ PrintLimits (
     return S_OK;
 }
 
-//
-// Enumerates the frames in order with an enumeration hint. The hint lets each
-// LmqGetFrameData() call continue from the previous frame instead of starting
-// from the first one. Initialize the hint once for each message.
-//
-
 static
 HRESULT
 CheckFrames (
@@ -118,6 +147,37 @@ CheckFrames (
     _In_ SIZE_T FrameSize,
     _Inout_updates_bytes_(FrameSize) PVOID Pattern
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies the count and contents of a message's frames in enumeration
+    order.
+
+    Enumerates the frames in order with an enumeration hint. The hint lets
+    each LmqGetFrameData() call continue from the previous frame instead of
+    starting from the first one. Initialize the hint once for each message.
+
+Arguments:
+
+    Message        - Supplies the message handle.
+
+    ExpectedFrames - Supplies the expected frame count.
+
+    FrameSize      - Supplies the size of each frame in bytes.
+
+    Pattern        - Supplies and receives the scratch buffer used to verify
+                     frame contents.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     USHORT Frames{};
     UINT64 PayloadBytes{};
@@ -176,18 +236,37 @@ CheckFrames (
     return S_OK;
 }
 
-//
-// A message that does not fit in one transport buffer is rejected when it is
-// posted, and the caller keeps it. One frame of BufferSize bytes leaves no
-// room for the message encoding.
-//
-
 static
 HRESULT
 PostOversizedMessage (
     _In_ LMQ_SENDQUEUE Queue,
     _In_ SIZE_T BufferSize
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies that posting a message larger than a transport buffer fails.
+
+    A message that does not fit in one transport buffer is rejected when it
+    is posted, and the caller keeps it. One frame of BufferSize bytes leaves
+    no room for the message encoding.
+
+Arguments:
+
+    Queue      - Supplies the send queue handle.
+
+    BufferSize - Supplies the transport buffer size in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
     PVOID Data{};
@@ -236,6 +315,29 @@ Run (
     _In_ UINT64 FrameSize,
     _In_ UINT64 Port
     )
+
+/*++
+
+Routine Description:
+
+    Exchanges a multipart message and tests the transport's size limit.
+
+Arguments:
+
+    FrameCount - Supplies the number of message frames.
+
+    FrameSize  - Supplies the size of each frame in bytes.
+
+    Port       - Supplies the TCP port used by the test.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqInitialize(LMQ_CURRENT_API_VERSION));
 
@@ -476,6 +578,15 @@ void
 PrintUsage (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: BufferLimits [-frames COUNT] [-bytes SIZE] [-port PORT] [-help]\n"
            "  -frames COUNT  Number of frames in the message, 1 to 256. Default: 4.\n"
@@ -492,6 +603,29 @@ ParseValue (
     _In_ UINT64 Maximum,
     _Out_ UINT64* Value
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Parses a positive numeric option within its allowed range.
+
+Arguments:
+
+    Text    - Supplies the numeric option text.
+
+    Maximum - Supplies the largest accepted value.
+
+    Value   - Receives the parsed value.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(SampleParsePositiveInteger(Text,
                                                 Value));
@@ -505,10 +639,6 @@ ParseValue (
     return S_OK;
 }
 
-//
-// Returns S_OK to run, S_FALSE for -help or -?, and a failure for a bad option.
-//
-
 static
 HRESULT
 ParseOptions (
@@ -516,6 +646,31 @@ ParseOptions (
     _In_reads_(Count) PWSTR* Arguments,
     _Out_ SAMPLE_OPTIONS* Options
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Parses the frame count, frame size, and TCP port, or detects a request
+    for help.
+
+Arguments:
+
+    Count     - Supplies the number of command-line arguments.
+
+    Arguments - Supplies the command-line argument vector.
+
+    Options   - Receives the options for the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK to run, S_FALSE for -help or -?, or an HRESULT failure for invalid
+    input.
+
+--*/
+
 {
     Options->FrameCount = 4;
     Options->FrameSize = 1000;

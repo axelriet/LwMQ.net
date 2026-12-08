@@ -52,14 +52,11 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-locator.h>
-
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-locator.h>
-
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
 
 #pragma warning(disable: 26446 26482) // Bounded indexes into fixed arrays.
 
@@ -103,6 +100,34 @@ OpenEndpoint (
     _In_ SIZE_T BufferBytes,
     _Out_ ENDPOINT* Endpoint
     )
+
+/*++
+
+Routine Description:
+
+    Opens a raw endpoint for the selected direction and connection role.
+
+Arguments:
+
+    Uri         - Supplies the transport URI.
+
+    Send        - Specifies whether to run the sending side.
+
+    Listen      - Specifies whether the endpoint listens for a peer.
+
+    BufferBytes - Supplies the requested transport buffer capacity in bytes.
+
+    Endpoint    - Receives the endpoint state containing the channel and
+                  transport.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Endpoint = {};
 
@@ -136,6 +161,22 @@ CloseEndpoint (
     _Inout_ ENDPOINT* Endpoint,
     _In_ UINT32 TimeoutMs
     )
+
+/*++
+
+Routine Description:
+
+    Closes and destroys the channel underlying a raw endpoint.
+
+Arguments:
+
+    Endpoint  - Supplies and receives the endpoint state containing the
+                channel and transport.
+
+    TimeoutMs - Supplies the timeout in milliseconds.
+
+--*/
+
 {
     if (Endpoint->Channel != nullptr)
     {
@@ -151,8 +192,32 @@ HRESULT
 ConnectLocator (
     _In_ const OPTIONS& Options,
     _Out_ LMQ_LOCATOR* Locator,
-    _Out_ PLMQ_LOCATOR_NODE_INFO Node
+    _Inout_ PLMQ_LOCATOR_NODE_INFO Node
     )
+
+/*++
+
+Routine Description:
+
+    Connects to the selected namespace and retrieves the local node record.
+
+Arguments:
+
+    Options - Supplies the options for the sample.
+
+    Locator - Receives the locator connection.
+
+    Node    - Supplies a record with its Size field initialized and receives
+              the locator node information.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqLocatorConnectNamespace(Options.Locator,
                                                 Options.NamespaceSet != FALSE ? &Options.Namespace : nullptr,
@@ -175,11 +240,6 @@ ConnectLocator (
     return S_OK;
 }
 
-//
-// Advertises the directed link from this node to the next node of the path.
-// The link GUID identifies the egress of this process in every route.
-//
-
 static
 HRESULT
 RegisterEgressLink (
@@ -187,6 +247,33 @@ RegisterEgressLink (
     _In_ const OPTIONS& Options,
     _Out_ GUID* LinkId
     )
+
+/*++
+
+Routine Description:
+
+    Registers the egress link used to resolve the sample route.
+
+    Advertises the directed link from this node to the next node of the
+    path. The link GUID identifies the egress of this process in every
+    route.
+
+Arguments:
+
+    Locator - Supplies the locator connection.
+
+    Options - Supplies the options for the sample.
+
+    LinkId  - Receives the identifier of the registered egress link.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR_LINK_INFO Link{};
     GUID Registration{};
@@ -213,17 +300,36 @@ RegisterEgressLink (
     return S_OK;
 }
 
-//
-// Receives one buffer and copies it. The copy is valid when the disposal
-// returns S_OK; S_FALSE reports a buffer of a lost IPC connection.
-//
-
 static
 HRESULT
 ReceiveCopy (
     _In_ const ENDPOINT& Ingress,
     _Out_ ULONG* Size
     )
+
+/*++
+
+Routine Description:
+
+    Copies a received raw buffer into sample storage before releasing it.
+
+    Receives one buffer and copies it. The copy is valid when the disposal
+    returns S_OK; S_FALSE reports a buffer of a lost IPC connection.
+
+Arguments:
+
+    Ingress - Supplies the raw ingress endpoint.
+
+    Size    - Receives the size of the copied transport buffer in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Size = 0;
 
@@ -265,6 +371,25 @@ HRESULT
 RunService (
     _In_ const OPTIONS& Options
     )
+
+/*++
+
+Routine Description:
+
+    Publishes the service, receives a routed request, and sends the reply.
+
+Arguments:
+
+    Options - Supplies the options for the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Locator{};
     LMQ_LOCATOR_NODE_INFO Node{ sizeof(LMQ_LOCATOR_NODE_INFO) };
@@ -377,6 +502,26 @@ HRESULT
 RunRouter (
     _In_ const OPTIONS& Options
     )
+
+/*++
+
+Routine Description:
+
+    Registers the egress link and forwards the request and reply through the
+    raw endpoints.
+
+Arguments:
+
+    Options - Supplies the options for the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Locator{};
     LMQ_LOCATOR_NODE_INFO Node{ sizeof(LMQ_LOCATOR_NODE_INFO) };
@@ -508,6 +653,25 @@ HRESULT
 RunClient (
     _In_ const OPTIONS& Options
     )
+
+/*++
+
+Routine Description:
+
+    Resolves the service route, sends the request, and verifies the reply.
+
+Arguments:
+
+    Options - Supplies the options for the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Locator{};
     LMQ_LOCATOR_NODE_INFO Node{ sizeof(LMQ_LOCATOR_NODE_INFO) };

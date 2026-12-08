@@ -28,14 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
 
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
+#include <api-lwmq-messaging.h>
 
 constexpr USHORT DEFAULT_PORT{ 5556 };
 
@@ -67,6 +62,27 @@ PostPayload (
     _In_ LMQ_SENDQUEUE Queue,
     _In_ UINT64 Bytes
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a message with the requested number of payload bytes.
+
+Arguments:
+
+    Queue - Supplies the send queue handle.
+
+    Bytes - Supplies the number of payload bytes to post.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF(E_INVALIDARG,
                  Bytes > sizeof(g_Payload));
@@ -102,12 +118,6 @@ PostPayload (
     return S_OK;
 }
 
-//
-// Without an input, GETSTATISTICS returns the counters of the channel. With
-// the LMQ_TRANSPORT of one of its transports as the input, it returns the share
-// of that transport. The counters cover the whole life of the channel.
-//
-
 static
 HRESULT
 PrintStatistics (
@@ -116,6 +126,37 @@ PrintStatistics (
     _In_opt_ LMQ_TRANSPORT Transport,
     _Out_ PLMQ_CHANNELSTATISTICS Statistics
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reads and prints statistics for the channel or one transport.
+
+    Without an input, GETSTATISTICS returns the counters of the channel.
+    With the LMQ_TRANSPORT of one of its transports as the input, it returns
+    the share of that transport. The counters cover the whole life of the
+    channel.
+
+Arguments:
+
+    Title      - Supplies the heading printed before the results.
+
+    Channel    - Supplies the channel handle.
+
+    Transport  - Supplies the optional transport whose counters are
+                 requested.
+
+    Statistics - Receives the returned channel statistics.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     ULONG BytesReturned{};
 
@@ -162,11 +203,6 @@ PrintStatistics (
     return S_OK;
 }
 
-//
-// GETFAILURESTATUS takes no input. It reports the permanent transport failures
-// since the last open. A lost peer and a timeout are not failures.
-//
-
 static
 HRESULT
 PrintFailureStatus (
@@ -174,6 +210,33 @@ PrintFailureStatus (
     _In_ LMQ_CHANNEL Channel,
     _Out_ PLMQ_CHANNELFAILURESTATUS Status
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reads and prints the channel's failure status.
+
+    GETFAILURESTATUS takes no input. It reports the permanent transport
+    failures since the last open. A lost peer and a timeout are not
+    failures.
+
+Arguments:
+
+    Title   - Supplies the heading printed before the results.
+
+    Channel - Supplies the channel handle.
+
+    Status  - Receives the returned channel failure status.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqChannelControl(Channel,
                                        LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS,
@@ -201,18 +264,35 @@ PrintFailureStatus (
     return S_OK;
 }
 
-//
-// The two placement controls act on the send service thread of an open
-// channel. Make the highest processor of the group of the calling thread the
-// ideal processor of the thread, then restrict the thread to that processor.
-// Each control returns the previous value in its output buffer.
-//
-
 static
 HRESULT
 PlaceServiceThread (
     _In_ LMQ_CHANNEL Channel
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Pins the channel service thread within the caller's processor group.
+
+    The two placement controls act on the send service thread of an open
+    channel. Make the highest processor of the group of the calling thread
+    the ideal processor of the thread, then restrict the thread to that
+    processor. Each control returns the previous value in its output buffer.
+
+Arguments:
+
+    Channel - Supplies the channel handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     GROUP_AFFINITY Current{};
 
@@ -282,6 +362,25 @@ HRESULT
 Run (
     _In_ USHORT Port
     )
+
+/*++
+
+Routine Description:
+
+    Exchanges messages and queries channel statistics and failure status.
+
+Arguments:
+
+    Port - Supplies the transport port.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqInitialize(LMQ_CURRENT_API_VERSION));
 
@@ -671,6 +770,15 @@ void
 PrintUsage (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: ChannelStatistics [-port PORT]\n\n"
            "  -port PORT   The TCP port of the loopback server (default %hu).\n"

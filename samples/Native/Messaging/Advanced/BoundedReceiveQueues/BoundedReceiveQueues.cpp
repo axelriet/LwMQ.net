@@ -27,9 +27,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 //
 // The receive queue capacity is a LONG. The burst limit keeps the unbounded run short.
@@ -49,6 +49,25 @@ HRESULT
 CreateEndpoints (
     _Out_ SAMPLE_ENDPOINTS* Endpoints
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates the sender, receiver, and send queue for a receive policy test.
+
+Arguments:
+
+    Endpoints - Receives the sample's sender and receiver state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Endpoints = {};
 
@@ -87,6 +106,26 @@ HRESULT
 CloseEndpoints (
     _Inout_ SAMPLE_ENDPOINTS* Endpoints
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Closes and destroys the test channels.
+
+Arguments:
+
+    Endpoints - Supplies and receives the sample's sender and receiver
+                state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqCloseChannel(Endpoints->Sender,
                                      5'000));
@@ -107,6 +146,27 @@ PostSequence (
     _In_ LMQ_SENDQUEUE Queue,
     _In_ UINT32 Sequence
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a single sequence number in a message.
+
+Arguments:
+
+    Queue    - Supplies the send queue handle.
+
+    Sequence - Supplies the message sequence number.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
 
@@ -144,6 +204,27 @@ ReceiveSequence (
     _In_ LMQ_CHANNEL Receiver,
     _Out_ UINT32* Sequence
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Copies the sequence number out of a received message and disposes of it.
+
+Arguments:
+
+    Receiver - Supplies the receiving channel handle.
+
+    Sequence - Receives the message sequence number.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Sequence = 0;
 
@@ -198,6 +279,25 @@ HRESULT
 ExpectEmpty (
     _In_ LMQ_CHANNEL Receiver
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks that the receive queue has no pending message.
+
+Arguments:
+
+    Receiver - Supplies the receiving channel handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
     const HRESULT hr{ LmqReceiveMessage(Receiver,
@@ -228,6 +328,32 @@ RunPolicy (
     _In_ LONG Capacity,
     _In_ UINT32 Burst
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Sends a burst and verifies the sequences retained by the receive queue
+    policy.
+
+Arguments:
+
+    Name     - Supplies the name used by the sample.
+
+    Type     - Supplies the receive queue policy to verify.
+
+    Capacity - Supplies the receive queue capacity in messages.
+
+    Burst    - Supplies the number of messages posted in the test burst.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SAMPLE_ENDPOINTS Endpoints{};
 
@@ -317,6 +443,25 @@ HRESULT
 CheckCapacityRules (
     _In_ LONG Capacity
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks which channel and queue combinations accept a bounded capacity.
+
+Arguments:
+
+    Capacity - Supplies the bounded receive queue capacity in messages.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SAMPLE_ENDPOINTS Endpoints{};
 
@@ -382,6 +527,29 @@ ParseOption (
     _In_ UINT64 Maximum,
     _Out_ UINT64* Value
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Parses a positive numeric option within its allowed range.
+
+Arguments:
+
+    Text    - Supplies the numeric option text.
+
+    Maximum - Supplies the largest accepted value.
+
+    Value   - Receives the parsed value.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(SampleParsePositiveInteger(Text,
                                                 Value));
@@ -399,6 +567,15 @@ VOID
 PrintUsage (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: BoundedReceiveQueues [-capacity N] [-burst N]\n"
            "  -capacity N  The number of messages a bounded receive queue holds (default 4, at most %llu).\n"

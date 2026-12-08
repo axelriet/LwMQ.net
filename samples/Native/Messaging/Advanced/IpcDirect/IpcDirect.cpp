@@ -18,14 +18,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
 
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26474 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
+#include <api-lwmq-messaging.h>
 
 constexpr ULONG ProducerLimit = 8;
 constexpr ULONG MessagesPerProducer = 128;
@@ -58,6 +53,27 @@ LmqiSendMessages (
     _In_ LMQ_SENDQUEUE Queue,
     _In_ ULONG Producer
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Writes the numbered messages for one producer directly to IPC.
+
+Arguments:
+
+    Queue    - Supplies the send queue handle.
+
+    Producer - Supplies the producer identifier.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (ULONG Sequence = 0; Sequence < MessagesPerProducer; ++Sequence)
     {
@@ -79,6 +95,25 @@ NTAPI
 LmqiProducerThread (
     _In_ PVOID Parameter
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for the start signal and writes messages on its producer queue.
+
+Arguments:
+
+    Parameter - Supplies the context passed to the thread.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     const auto Context{ static_cast<PRODUCER_CONTEXT*>(Parameter) };
     Context->Result = SampleWait(Context->Start);
@@ -97,6 +132,26 @@ HRESULT
 LmqiSendFromThreads (
     _In_reads_(ProducerLimit) const LMQ_SENDQUEUE* Queues
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Starts independent producers, releases their start event, and joins
+    them.
+
+Arguments:
+
+    Queues - Supplies the array of producer send queues.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     HANDLE Start{};
     HANDLE Threads[ProducerLimit]{};
@@ -168,6 +223,30 @@ LmqiCheckMessage (
     _In_reads_bytes_(Size) PCVOID Data,
     _In_ UINT64 Size
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies one IPC message and advances the producer's receive state.
+
+Arguments:
+
+    State - Supplies and receives the per-producer state used to verify
+            sequence and count.
+
+    Data  - Supplies the data buffer.
+
+    Size  - Supplies the data size in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SAMPLE_MESSAGE Message{};
 
@@ -204,6 +283,26 @@ LmqiCheckBorrowedMessage (
     _In_ ULONG64,
     _In_opt_ PVOID Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Validates a message while the IPC receive callback holds the borrowed
+    data.
+
+    The callback ignores the frame timestamp.
+
+Arguments:
+
+    Data    - Supplies the data buffer.
+
+    Size    - Supplies the data size in bytes.
+
+    Context - Supplies the receive state updated during the callback.
+
+--*/
+
 {
     auto* const State{ static_cast<RECEIVE_STATE*>(Context) };
     if (State != nullptr)
@@ -220,6 +319,28 @@ LmqiReadRetainedMessage (
     _In_ LMQ_CHANNEL Channel,
     _Inout_ RECEIVE_STATE* State
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Validates a retained message and disposes of it after use.
+
+Arguments:
+
+    Channel - Supplies the channel handle.
+
+    State   - Supplies and receives the per-producer state used to verify
+              sequence and count.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
     PCVOID Data{};
@@ -263,6 +384,31 @@ LmqiReceiveAndReply (
     _In_ ULONG Producers,
     _In_ ULONG Total
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Validates the incoming IPC sequence and replies with the received count.
+
+Arguments:
+
+    Channel    - Supplies the channel handle.
+
+    ReplyQueue - Supplies the send queue used for the reply.
+
+    Producers  - Supplies the number of producers.
+
+    Total      - Supplies the total number of messages expected.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RECEIVE_STATE State{};
     State.Producers = Producers;
@@ -306,6 +452,25 @@ LmqiReadReply (
     _In_ ULONG64,
     _In_opt_ PVOID Context
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Copies the reply value from borrowed IPC data to the callback context.
+
+    The callback ignores the frame timestamp.
+
+Arguments:
+
+    Data    - Supplies the data buffer.
+
+    Size    - Supplies the data size in bytes.
+
+    Context - Supplies the storage for the reply count.
+
+--*/
+
 {
     if (Context != nullptr && Data != nullptr && Size == sizeof(ULONG))
     {
@@ -322,6 +487,29 @@ LmqiRun (
     _In_ BOOL Send,
     _In_ BOOL Many
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Opens the named IPC connection and runs the chosen side of the exchange.
+
+Arguments:
+
+    Name - Supplies the name used to construct the IPC descriptor.
+
+    Send - Specifies whether to run the sending side.
+
+    Many - Specifies whether the sample uses multiple producer threads.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Descriptor[sizeof(L"ipc+direct://") / sizeof(WCHAR) + 80]{};
     constexpr ULONG MultiProducerTotal = ProducerLimit * MessagesPerProducer;

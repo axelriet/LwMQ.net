@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 static
 HRESULT
@@ -38,6 +38,28 @@ Send (
     LMQ_SENDQUEUE Queue,
     UINT32 Sequence
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a multipart message containing the sequence number and sample
+    payload.
+
+Arguments:
+
+    Queue    - Supplies the send queue handle.
+
+    Sequence - Supplies the message sequence number.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
 
@@ -84,6 +106,27 @@ Receive (
     LMQ_CHANNEL Channel,
     UINT32 Sequence
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Verifies a received message against the expected sequence and payload.
+
+Arguments:
+
+    Channel  - Supplies the channel handle.
+
+    Sequence - Supplies the message sequence number.
+
+Return Value:
+
+    HRESULT
+
+    An HRESULT indicating the result of the operation.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
     USHORT Frames{};
@@ -153,6 +196,25 @@ HRESULT
 ReceivePostedMessage (
     LMQ_CHANNEL Channel
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives, prints, and disposes of a message posted by the switch.
+
+Arguments:
+
+    Channel - Supplies the channel handle.
+
+Return Value:
+
+    HRESULT
+
+    An HRESULT indicating the result of the operation.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
     USHORT Frames{};

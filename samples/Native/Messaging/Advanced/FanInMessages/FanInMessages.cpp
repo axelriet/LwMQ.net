@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 struct PAYLOAD
 {
@@ -51,6 +51,25 @@ NTAPI
 ProducerThread (
     _In_ PVOID Parameter
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts the producer's numbered messages and signals completion.
+
+Arguments:
+
+    Parameter - Supplies the context passed to the thread.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     const auto Context{ static_cast<const PRODUCER_CONTEXT*>(Parameter) };
 
@@ -88,6 +107,31 @@ CreateProducer (
     _Outptr_ LMQ_CHANNEL* Sender,
     _Outptr_ LMQ_SENDQUEUE* Queue
     )
+
+/*++
+
+Routine Description:
+
+    Connects a message producer to the receiver and creates the send queue.
+
+Arguments:
+
+    Receiver - Supplies the receiving channel handle.
+
+    Producer - Supplies the producer identifier.
+
+    Sender   - Receives the sending channel handle.
+
+    Queue    - Receives the send queue handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Uri[80]{};
 

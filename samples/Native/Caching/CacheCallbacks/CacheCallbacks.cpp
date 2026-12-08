@@ -29,10 +29,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-cache.h>
 #include <api-lwmq-hash.h>
-
-#include <api-lwmq-samples-common.h>
 
 //
 // The backing store stands in for a database or a file. On a cache miss,
@@ -74,6 +74,29 @@ FindRecord (
     _In_ PCLMQ_KEY Key,
     _Outptr_ STORE_RECORD** Record
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Finds a backing-store record by its cache key.
+
+Arguments:
+
+    Store  - Supplies the backing store.
+
+    Key    - Supplies the cache key of the record to find.
+
+    Record - Receives the matching backing-store record.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Record = nullptr;
 
@@ -107,6 +130,49 @@ StoreCallback (
     _Out_opt_ PWORD FailureEntryFlags,
     _Out_opt_ PFLOAT FailureTTLSec
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Loads a backing-store record on a cache miss or writes it back on
+    eviction.
+
+Arguments:
+
+    Cache               - Supplies the cache handle.
+
+    Cookie              - Supplies the cache callback cookie.
+
+    Key                 - Supplies the key of the missed or evicted entry.
+
+    DataSize            - Supplies the data size in bytes.
+
+    CacheContext        - Supplies the context registered with the cache.
+
+    CacheMissContext    - Supplies the caller's context for the cache miss.
+
+    IsCacheEviction     - Specifies whether this invocation is an eviction
+                          notification.
+
+    CacheErrorOnFailure - Receives a flag indicating whether to cache a
+                          failed retrieval.
+
+    FailureEntryFlags   - Receives the flags for an entry that caches a
+                          failure.
+
+    FailureTTLSec       - Receives the lifetime of a cached failure in
+                          seconds.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure. The cache ignores the result of
+    an eviction callback.
+
+--*/
+
 {
     //
     // The cache calls this function on the thread that caused the miss or
@@ -219,6 +285,30 @@ SetRecordText (
     _In_ ULONG Index,
     _In_ ULONG Version
     )
+
+/*++
+
+Routine Description:
+
+    Formats the backing-store record text and updates its stored length.
+
+Arguments:
+
+    Record  - Supplies and receives the backing-store record whose text is
+              updated.
+
+    Index   - Supplies the zero-based sample index.
+
+    Version - Supplies the version embedded in the record text.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SIZE_T Length{};
 
@@ -245,6 +335,28 @@ InitializeStore (
     _Inout_ BACKING_STORE* Store,
     _In_ ULONG RecordCount
     )
+
+/*++
+
+Routine Description:
+
+    Populates the in-memory backing store with the requested number of
+    records.
+
+Arguments:
+
+    Store       - Supplies and receives the backing store.
+
+    RecordCount - Supplies the number of records to create.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF(E_INVALIDARG,
                  (RecordCount == 0) || (RecordCount > MAX_RECORDS));
@@ -285,6 +397,27 @@ Expect (
     _In_ bool Condition,
     _In_ PCSTR Description
     )
+
+/*++
+
+Routine Description:
+
+    Reports a failed verification with the supplied description.
+
+Arguments:
+
+    Condition   - Supplies the condition to verify.
+
+    Description - Supplies the description of the verification.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     if (!Condition)
     {
@@ -304,6 +437,25 @@ PCSTR
 Plural (
     _In_ ULONG Count
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Selects a plural suffix for a record count.
+
+Arguments:
+
+    Count - Supplies the number of entries to process.
+
+Return Value:
+
+    PCSTR
+
+    An empty suffix for one record, or "s" otherwise.
+
+--*/
+
 {
     return (Count == 1) ? "" : "s";
 }
@@ -314,6 +466,28 @@ IsOption (
     _In_ PCWSTR Argument,
     _In_ PCWSTR Name
     )
+
+/*++
+
+Routine Description:
+
+    Compares a command-line argument to an option name without regard to
+    case.
+
+Arguments:
+
+    Argument - Supplies the command-line argument to examine.
+
+    Name     - Supplies the option name to match.
+
+Return Value:
+
+    bool
+
+    true if the option matches, or false otherwise.
+
+--*/
+
 {
     return CompareStringOrdinal(Argument,
                                 -1,
@@ -328,6 +502,27 @@ ParseCount (
     _In_ PCWSTR Text,
     _Out_ ULONG* Count
     )
+
+/*++
+
+Routine Description:
+
+    Parses a positive record count within the sample's limit.
+
+Arguments:
+
+    Text  - Supplies the text associated with the operation.
+
+    Count - Receives the parsed record count.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     UINT64 Value{};
 
@@ -350,6 +545,15 @@ void
 PrintUsage (
     VOID
 )
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: CacheCallbacks [-records N] [-slots N]\n\n"
            "  -records N  The number of records in the backing store, 1 to %lu. Default: %lu.\n"

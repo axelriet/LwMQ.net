@@ -138,6 +138,21 @@ int64_t
 NowMs (
     void
     )
+
+/*++
+
+Routine Description:
+
+    Reads the monotonic clock in milliseconds.
+
+Return Value:
+
+    int64_t
+
+    The monotonic time in milliseconds.
+
+--*/
+
 {
     struct timespec Now;
 
@@ -152,6 +167,19 @@ void
 SleepMs (
     long Milliseconds
     )
+
+/*++
+
+Routine Description:
+
+    Pauses the current thread for the requested interval.
+
+Arguments:
+
+    Milliseconds - Supplies the delay in milliseconds.
+
+--*/
+
 {
     struct timespec Delay = { Milliseconds / 1000, (Milliseconds % 1000) * 1000000L };
 
@@ -159,17 +187,33 @@ SleepMs (
               NULL);
 }
 
-//
-// Waits until the socket is readable. Returns 1 if it is, 0 after the timeout
-// and -1 on failure.
-//
-
 static
 int
 WaitReadable (
     int Socket,
     int64_t TimeoutMs
     )
+
+/*++
+
+Routine Description:
+
+    Waits until a socket has data or an event to read.
+
+Arguments:
+
+    Socket    - Supplies the socket descriptor.
+
+    TimeoutMs - Supplies the timeout in milliseconds.
+
+Return Value:
+
+    int
+
+    1 for readiness, 0 for timeout or interruption, or -1 on failure.
+
+--*/
+
 {
     struct pollfd Poll = { Socket, POLLIN, 0 };
 
@@ -197,6 +241,29 @@ SendAll (
     const uint8_t* Data,
     size_t SizeBytes
     )
+
+/*++
+
+Routine Description:
+
+    Sends the entire byte buffer on a stream socket.
+
+Arguments:
+
+    Socket    - Supplies the socket descriptor.
+
+    Data      - Supplies the data buffer.
+
+    SizeBytes - Supplies the number of bytes in the buffer.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     while (SizeBytes != 0)
     {
@@ -226,12 +293,6 @@ SendAll (
     return 0;
 }
 
-//
-// Receives exactly SizeBytes from a stream: a read can hold a part of a
-// header, a part of a payload, or several frames. Returns 1 when done, 0 if
-// the peer closed the connection and -1 on failure or after the deadline.
-//
-
 static
 int
 ReceiveAll (
@@ -240,6 +301,36 @@ ReceiveAll (
     size_t SizeBytes,
     int64_t DeadlineMs
     )
+
+/*++
+
+Routine Description:
+
+    Reads exactly the requested byte count from a stream before the
+    deadline.
+
+    Receives exactly SizeBytes from a stream: a read can hold a part of a
+    header, a part of a payload, or several frames.
+
+Arguments:
+
+    Socket     - Supplies the socket descriptor.
+
+    Data       - Receives the data buffer.
+
+    SizeBytes  - Supplies the number of bytes in the buffer.
+
+    DeadlineMs - Supplies the absolute monotonic deadline in milliseconds.
+
+Return Value:
+
+    int
+
+    1 when the buffer is full, 0 if the peer closed the stream, or -1 on
+    failure or timeout.
+
+--*/
+
 {
     while (SizeBytes != 0)
     {
@@ -304,15 +395,27 @@ ReceiveAll (
     return 1;
 }
 
-//
-// A session id is never zero.
-//
-
 static
 uint32_t
 GenerateSessionId (
     void
     )
+
+/*++
+
+Routine Description:
+
+    Uses random bytes for a session identifier and falls back to a value
+    derived from the monotonic clock and process ID.
+
+Return Value:
+
+    uint32_t
+
+    A nonzero session identifier.
+
+--*/
+
 {
     uint32_t SessionId = 0;
 
@@ -339,11 +442,6 @@ GenerateSessionId (
     return (SessionId != 0) ? SessionId : 1;
 }
 
-//
-// Splits scheme://address:port. The address can be an IPv6 address in
-// brackets. Returns zero if the descriptor is not one of this program.
-//
-
 static
 int
 ParseDescriptor (
@@ -354,6 +452,39 @@ ParseDescriptor (
     char* Port,
     size_t PortSize
     )
+
+/*++
+
+Routine Description:
+
+    Splits a transport descriptor into its scheme, address, and port.
+
+    Splits scheme://address:port. The address can be an IPv6 address in
+    brackets. Returns zero if the descriptor is not one of this program.
+
+Arguments:
+
+    Descriptor  - Supplies the transport descriptor.
+
+    Kind        - Receives the transport kind identified by the scheme.
+
+    Address     - Receives the address text without IPv6 brackets.
+
+    AddressSize - Supplies the capacity of the address string buffer in
+                  bytes.
+
+    Port        - Receives the port text.
+
+    PortSize    - Supplies the capacity of the port string buffer in bytes.
+
+Return Value:
+
+    int
+
+    1 for a supported descriptor or 0 for an invalid one.
+
+--*/
+
 {
     const char* Rest;
 
@@ -420,11 +551,6 @@ ParseDescriptor (
     return 1;
 }
 
-//
-// Resolves the address of a tcp:// or udp:// descriptor. A server can use *
-// for all its IPv4 addresses, or [::] for IPv6.
-//
-
 static
 struct addrinfo*
 ResolveAddress (
@@ -433,6 +559,34 @@ ResolveAddress (
     const char* Address,
     const char* Port
     )
+
+/*++
+
+Routine Description:
+
+    Resolves a TCP or UDP address for binding or connecting.
+
+    Resolves the address of a tcp:// or udp:// descriptor. A server can use
+    * for all its IPv4 addresses, or [::] for IPv6.
+
+Arguments:
+
+    Server     - Specifies whether to resolve an address for binding.
+
+    SocketType - Supplies the requested socket type.
+
+    Address    - Supplies the endpoint address.
+
+    Port       - Supplies the transport port.
+
+Return Value:
+
+    addrinfo*
+
+    The address list to free with freeaddrinfo, or NULL on failure.
+
+--*/
+
 {
     struct addrinfo Hints;
     struct addrinfo* Result = NULL;
@@ -472,16 +626,29 @@ ResolveAddress (
     return Result;
 }
 
-//
-// Stream transports: both ends send their preamble first, without waiting for
-// the one of the other end, then read the one of the peer.
-//
-
 static
 int
 StreamHandshake (
     void
     )
+
+/*++
+
+Routine Description:
+
+    Exchanges the stream preambles before sending or receiving frames.
+
+    Stream transports: both ends send their preamble first, without waiting
+    for the one of the other end, then read the one of the peer.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     uint8_t Ours[LMQW_STREAM_PREAMBLE_SIZE];
     uint8_t Theirs[LMQW_STREAM_PREAMBLE_SIZE];
@@ -542,11 +709,6 @@ StreamHandshake (
     return 0;
 }
 
-//
-// Connects to a stream server, or accepts one client. A client retries while
-// the server is not there yet.
-//
-
 static
 int
 OpenStream (
@@ -554,6 +716,32 @@ OpenStream (
     const struct sockaddr* Address,
     socklen_t AddressSize
     )
+
+/*++
+
+Routine Description:
+
+    Accepts one stream peer or connects to a stream listener.
+
+    Connects to a stream server, or accepts one client. A client retries
+    while the server is not there yet.
+
+Arguments:
+
+    Family      - Supplies the socket address family.
+
+    Address     - Supplies the resolved socket address to bind or connect.
+
+    AddressSize - Supplies the size of the socket address in bytes.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     if (Link.Server)
     {
@@ -680,6 +868,27 @@ OpenTcp (
     const char* Address,
     const char* Port
     )
+
+/*++
+
+Routine Description:
+
+    Resolves a TCP endpoint and opens its stream connection.
+
+Arguments:
+
+    Address - Supplies the endpoint address.
+
+    Port    - Supplies the transport port.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     struct addrinfo* Resolved = ResolveAddress(Link.Server,
                                                SOCK_STREAM,
@@ -703,20 +912,39 @@ OpenTcp (
     return Result;
 }
 
-//
-// AF_VSOCK is the Linux face of a Hyper-V socket. A port is the first field
-// of the service id that the Windows side derives from it: port 5000 is
-// service 00001388-facb-11e6-bd58-64006a7986d3, hvsocket://vm:5000 in LwMQ.
-// The address is a context id (CID): host is the Windows host of this VM,
-// any is every CID for a server.
-//
-
 static
 int
 OpenVsock (
     const char* Address,
     const char* Port
     )
+
+/*++
+
+Routine Description:
+
+    Opens the corresponding Hyper-V socket endpoint from Linux.
+
+    AF_VSOCK is the Linux face of a Hyper-V socket. A port is the first
+    field of the service id that the Windows side derives from it: port 5000
+    is service 00001388-facb-11e6-bd58-64006a7986d3, hvsocket://vm:5000 in
+    LwMQ. The address is a context id (CID): host is the Windows host of
+    this VM, any is every CID for a server.
+
+Arguments:
+
+    Address - Supplies the VM context identifier or a supported alias.
+
+    Port    - Supplies the Hyper-V service port in decimal.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
 #if defined(__linux__) && defined(AF_VSOCK)
 
@@ -801,6 +1029,28 @@ SendUdpControl (
     uint8_t Kind,
     uint32_t Sequence
     )
+
+/*++
+
+Routine Description:
+
+    Sends a UDP control datagram for the current session.
+
+Arguments:
+
+    Kind     - Supplies the UDP control kind to send.
+
+    Sequence - Supplies the value to encode in the UDP trailer's sequence
+               field.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     uint8_t Trailer[LMQW_UDP_TRAILER_SIZE];
 
@@ -834,22 +1084,42 @@ SendUdpControl (
     return 0;
 }
 
-//
-// The UDP handshake. A client says HELLO with its session id until the server
-// answers HELLO_ACK, which carries the session id of the server and echoes
-// the one of the client in Sequence. The client then says HEARTBEAT, with the
-// session id of the server in Sequence, until it hears the server. A server
-// answers the HELLO of a client, and starts the session when the HEARTBEAT
-// comes that echoes its session id from the address of the HELLO: a HELLO
-// alone does not show that the client receives at its source address.
-//
-
 static
 int
 OpenUdp (
     const char* Address,
     const char* Port
     )
+
+/*++
+
+Routine Description:
+
+    Establishes a UDP session with a peer.
+
+    The UDP handshake. A client says HELLO with its session id until the
+    server answers HELLO_ACK, which carries the session id of the server and
+    echoes the one of the client in Sequence. The client then says
+    HEARTBEAT, with the session id of the server in Sequence, until it hears
+    the server. A server answers the HELLO of a client, and starts the
+    session when the HEARTBEAT comes that echoes its session id from the
+    address of the HELLO: a HELLO alone does not show that the client
+    receives at its source address.
+
+Arguments:
+
+    Address - Supplies the endpoint address.
+
+    Port    - Supplies the transport port.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     struct addrinfo* Resolved = ResolveAddress(Link.Server,
                                                SOCK_DGRAM,
@@ -1136,21 +1406,41 @@ OpenUdp (
     return 0;
 }
 
-//
-// Receives the next transport buffer of a UDP session, and keeps the session
-// alive meanwhile: a HEARTBEAT goes to the peer when nothing was sent for the
-// heartbeat interval, and the peer is lost when nothing came from it for the
-// peer timeout. HEARTBEAT and BYE carry the session id of their receiver in
-// Sequence. Returns 1 with a buffer, 0 if the peer said BYE and -1 on failure,
-// loss of the peer or timeout.
-//
-
 static
 int
 ReceiveUdpBuffer (
     int64_t TimeoutMs,
     int Quiet
     )
+
+/*++
+
+Routine Description:
+
+    Receives the next UDP transport buffer and services the session
+    heartbeat.
+
+    Receives the next transport buffer of a UDP session, and keeps the
+    session alive meanwhile: a HEARTBEAT goes to the peer when nothing was
+    sent for the heartbeat interval, and the peer is lost when nothing came
+    from it for the peer timeout. HEARTBEAT and BYE carry the session id of
+    their receiver in Sequence.
+
+Arguments:
+
+    TimeoutMs - Supplies the timeout in milliseconds.
+
+    Quiet     - Specifies whether to suppress timeout diagnostics.
+
+Return Value:
+
+    int
+
+    1 with a buffer, 0 if the peer sent BYE, or -1 on failure, peer loss, or
+    timeout.
+
+--*/
+
 {
     const int64_t DeadlineMs = NowMs() + TimeoutMs;
 
@@ -1301,16 +1591,34 @@ ReceiveUdpBuffer (
     }
 }
 
-//
-// Receives the next transport buffer of a stream: a frame header, then the
-// payload, which is the buffer. Same results as ReceiveUdpBuffer().
-//
-
 static
 int
 ReceiveStreamBuffer (
     int64_t TimeoutMs
     )
+
+/*++
+
+Routine Description:
+
+    Reads a stream frame header and its transport buffer.
+
+    Receives the next transport buffer of a stream: a frame header, then the
+    payload, which is the buffer.
+
+Arguments:
+
+    TimeoutMs - Supplies the timeout in milliseconds.
+
+Return Value:
+
+    int
+
+    1 with a buffer, 0 if the peer closed the stream, or -1 on failure or
+    timeout.
+
+--*/
+
 {
     uint8_t Header[LMQW_STREAM_FRAME_HEADER_SIZE];
     uint32_t PayloadSizeBytes;
@@ -1355,6 +1663,25 @@ int
 OpenLink (
     const char* Descriptor
     )
+
+/*++
+
+Routine Description:
+
+    Opens the sample transport selected by the descriptor.
+
+Arguments:
+
+    Descriptor - Supplies the transport descriptor.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     char Address[256];
     char Port[32];
@@ -1394,16 +1721,23 @@ OpenLink (
     }
 }
 
-//
-// Gives the peer the time to take what was sent and to close its end, then
-// closes. A UDP peer is told with BYE.
-//
-
 static
 void
 CloseLink (
     void
     )
+
+/*++
+
+Routine Description:
+
+    Ends the exchange and closes the transport socket.
+
+    Gives the peer the time to take what was sent and to close its end, then
+    closes. A UDP peer is told with BYE.
+
+--*/
+
 {
     if (Link.Socket < 0)
     {
@@ -1445,17 +1779,37 @@ CloseLink (
     Link.Socket = -1;
 }
 
-//
-// Encodes a message into the transport buffer to send, and sends the buffer:
-// after a frame header on a stream, before a trailer in a datagram.
-//
-
 static
 int
 SendMessage (
     const LMQW_FRAME* Frames,
     size_t FrameCount
     )
+
+/*++
+
+Routine Description:
+
+    Encodes a message and sends it inside a stream frame or datagram.
+
+    Encodes a message into the transport buffer to send, and sends the
+    buffer: after a frame header on a stream, before a trailer in a
+    datagram.
+
+Arguments:
+
+    Frames     - Supplies the array of frame descriptors.
+
+    FrameCount - Supplies the number of message frames.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     const int Stream = (Link.Kind != LINK_UDP);
 
@@ -1514,12 +1868,6 @@ SendMessage (
     return 0;
 }
 
-//
-// Decodes the next message. A transport buffer can hold several messages:
-// the next buffer is received when the current one is consumed. Returns 1
-// with a message, 0 if the peer closed and -1 on failure.
-//
-
 static
 int
 ReceiveMessage (
@@ -1527,6 +1875,33 @@ ReceiveMessage (
     size_t FrameCapacity,
     size_t* FrameCount
     )
+
+/*++
+
+Routine Description:
+
+    Decodes the next message from the current or next transport buffer.
+
+    Decodes the next message. A transport buffer can hold several messages:
+    the next buffer is received when the current one is consumed.
+
+Arguments:
+
+    Frames        - Receives the array of frame descriptors.
+
+    FrameCapacity - Supplies the number of entries available in the frame
+                    array.
+
+    FrameCount    - Receives the number of message frames.
+
+Return Value:
+
+    int
+
+    1 with a decoded message, 0 if the peer closed, or -1 on failure.
+
+--*/
+
 {
     for (;;)
     {
@@ -1578,11 +1953,6 @@ ReceiveMessage (
     }
 }
 
-//
-// Prints a decoded message: each frame with its size, its timestamp if it has
-// one, and its data as text if it is text, or else its first bytes.
-//
-
 static
 void
 PrintMessage (
@@ -1590,6 +1960,27 @@ PrintMessage (
     const LMQW_FRAME* Frames,
     size_t FrameCount
     )
+
+/*++
+
+Routine Description:
+
+    Prints a decoded message's frame sizes, timestamps, and contents.
+
+    Prints a decoded message: each frame with its size, its timestamp if it
+    has one, and its data as text if it is text, or else its first bytes.
+
+Arguments:
+
+    Direction  - Supplies the display label for the direction of the
+                 message.
+
+    Frames     - Supplies the array of frame descriptors.
+
+    FrameCount - Supplies the number of message frames.
+
+--*/
+
 {
     printf("%s: %zu frame%s",
            Direction,
@@ -1653,18 +2044,37 @@ PrintMessage (
     printf("\n");
 }
 
-//
-// The message of the exchange: the sequence number in four little-endian
-// bytes, then the text. Both frames have the sequence number as their
-// timestamp. A zero timestamp is not encoded.
-//
-
 static
 int
 SendExchangeMessage (
     uint32_t Sequence,
     int Verbose
     )
+
+/*++
+
+Routine Description:
+
+    Sends the numbered two-frame message used in the sample exchange.
+
+    The message of the exchange: the sequence number in four little-endian
+    bytes, then the text. Both frames have the sequence number as their
+    timestamp. A zero timestamp is not encoded.
+
+Arguments:
+
+    Sequence - Supplies the message sequence number.
+
+    Verbose  - Specifies whether to print the exchanged message.
+
+Return Value:
+
+    int
+
+    0 on success or -1 on failure.
+
+--*/
+
 {
     uint8_t Counter[4];
 
@@ -1695,6 +2105,27 @@ ReceiveExchangeMessage (
     uint32_t Sequence,
     int Verbose
     )
+
+/*++
+
+Routine Description:
+
+    Receives and validates the expected numbered message.
+
+Arguments:
+
+    Sequence - Supplies the message sequence number.
+
+    Verbose  - Specifies whether to print the exchanged message.
+
+Return Value:
+
+    int
+
+    0 on success or -1 if receiving or validating the message fails.
+
+--*/
+
 {
     LMQW_FRAME Frames[MAX_FRAMES];
     size_t FrameCount;
@@ -1739,6 +2170,15 @@ void
 Usage (
     void
     )
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: lwmq-posix-peer <server|client> <descriptor> [-count N] [-quiet]\n\n"
            "A server listens and replies to each request. A client connects and sends\n"

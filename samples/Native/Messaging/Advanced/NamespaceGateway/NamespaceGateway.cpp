@@ -36,14 +36,11 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-locator.h>
-
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-locator.h>
-
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
 
 constexpr GUID GatewayServiceId{ 0x1f0b7d34, 0x6a52, 0x4c8e, { 0xb1, 0x27, 0x5d, 0x90, 0x3e, 0x4a, 0x6c, 0x71 } };
 constexpr GUID BackendServiceId{ 0x9a41c6e8, 0x03d7, 0x4b5f, { 0x8c, 0x62, 0x7e, 0x15, 0xa9, 0x2b, 0x40, 0xd3 } };
@@ -58,10 +55,6 @@ struct OPTIONS
     UINT64 Count;
 };
 
-//
-// A receive endpoint and its registration in the namespace of one connection.
-//
-
 static
 HRESULT
 Publish (
@@ -70,6 +63,35 @@ Publish (
     _In_ PCWSTR Name,
     _Out_ LMQ_CHANNEL* Receiver
     )
+
+/*++
+
+Routine Description:
+
+    Opens a receiving channel and publishes its descriptor in the active
+    namespace.
+
+    A receive endpoint and its registration in the namespace of one
+    connection.
+
+Arguments:
+
+    Locator  - Supplies the locator connection.
+
+    Service  - Supplies the service identifier to advertise.
+
+    Name     - Supplies the name used by the sample.
+
+    Receiver - Receives the receiving channel handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Receiver = nullptr;
 
@@ -119,11 +141,6 @@ Publish (
     return S_OK;
 }
 
-//
-// Waits for a READY instance in the namespace of the connection, then opens a
-// send channel to its endpoint.
-//
-
 static
 HRESULT
 Connect (
@@ -133,6 +150,37 @@ Connect (
     _Out_ LMQ_CHANNEL* Sender,
     _Out_ LMQ_SENDQUEUE* Queue
     )
+
+/*++
+
+Routine Description:
+
+    Waits for a service instance and opens a sender to its published
+    endpoint.
+
+    Waits for a READY instance in the namespace of the connection, then
+    opens a send channel to its endpoint.
+
+Arguments:
+
+    Locator  - Supplies the locator connection.
+
+    Service  - Supplies the service identifier to resolve.
+
+    Instance - Receives the service instance identifier.
+
+    Sender   - Receives the sending channel handle.
+
+    Queue    - Receives the send queue handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Instance = GUID_NULL;
     *Sender = nullptr;
@@ -205,11 +253,6 @@ Connect (
     return S_OK;
 }
 
-//
-// Sends one text frame behind a route that the locator resolves in the
-// namespace of the connection.
-//
-
 static
 HRESULT
 SendWork (
@@ -219,6 +262,36 @@ SendWork (
     _In_ LMQ_SENDQUEUE Queue,
     _In_reads_(TextCch) PCWSTR Text
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Resolves a route and posts a routed message carrying the supplied text.
+
+    Sends one text frame behind a route that the locator resolves in the
+    namespace of the connection.
+
+Arguments:
+
+    Locator  - Supplies the locator connection.
+
+    Service  - Supplies the identifier of the target service.
+
+    Instance - Supplies the service instance identifier.
+
+    Queue    - Supplies the send queue handle.
+
+    Text     - Supplies the work text to send.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_ROUTE Route{};
     LMQ_MESSAGE Message{};
@@ -257,10 +330,6 @@ SendWork (
     return S_OK;
 }
 
-//
-// Receives one routed message and copies its text frame and namespace GUID.
-//
-
 static
 HRESULT
 ReceiveWork (
@@ -268,6 +337,32 @@ ReceiveWork (
     _Out_writes_(TextCch) PWSTR Text,
     _Out_ GUID* Namespace
     )
+
+/*++
+
+Routine Description:
+
+    Extracts the work text and route namespace from a received message.
+
+    Receives one routed message and copies its text frame and namespace
+    GUID.
+
+Arguments:
+
+    Receiver  - Supplies the receiving channel handle.
+
+    Text      - Receives the work text extracted from the message.
+
+    Namespace - Receives the namespace identifier found in the route.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     Text[0] = L'\0';
     *Namespace = GUID_NULL;
@@ -334,6 +429,21 @@ CloseChannel (
     _Inout_ LMQ_CHANNEL* Channel,
     _In_ UINT32 TimeoutMs
     )
+
+/*++
+
+Routine Description:
+
+    Closes a channel with the supplied timeout and destroys it.
+
+Arguments:
+
+    Channel   - Supplies and receives the channel handle.
+
+    TimeoutMs - Supplies the timeout in milliseconds.
+
+--*/
+
 {
     if (*Channel != nullptr)
     {
@@ -344,15 +454,32 @@ CloseChannel (
     }
 }
 
-//
-// The backend takes part in the back namespace only.
-//
-
 static
 HRESULT
 RunBackend (
     _In_ const OPTIONS& Options
     )
+
+/*++
+
+Routine Description:
+
+    Publishes the backend service and handles work forwarded by the gateway.
+
+    The backend takes part in the back namespace only.
+
+Arguments:
+
+    Options - Supplies the options for the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Back{};
     LMQ_CHANNEL Receiver{};
@@ -396,16 +523,34 @@ RunBackend (
     return S_OK;
 }
 
-//
-// The gateway holds one connection for each namespace. It publishes in the
-// front namespace and looks up the backend in the back namespace.
-//
-
 static
 HRESULT
 RunGateway (
     _In_ const OPTIONS& Options
     )
+
+/*++
+
+Routine Description:
+
+    Connects to both namespaces and relays work from the client to the
+    backend.
+
+    The gateway holds one connection for each namespace. It publishes in the
+    front namespace and looks up the backend in the back namespace.
+
+Arguments:
+
+    Options - Supplies the options for the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Front{};
     LMQ_LOCATOR Back{};
@@ -504,15 +649,32 @@ RunGateway (
     return S_OK;
 }
 
-//
-// The client takes part in the front namespace only.
-//
-
 static
 HRESULT
 RunClient (
     _In_ const OPTIONS& Options
     )
+
+/*++
+
+Routine Description:
+
+    Looks up the gateway service and sends the sample work.
+
+    The client takes part in the front namespace only.
+
+Arguments:
+
+    Options - Supplies the options for the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Front{};
     LMQ_CHANNEL Sender{};

@@ -31,14 +31,11 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-locator.h>
-
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-locator.h>
-
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
 
 #pragma warning(disable: 26446 26482) // Bounded indexes into fixed arrays.
 
@@ -70,6 +67,30 @@ Join (
     _In_ ULONG Index,
     _In_opt_ PCWSTR LocatorEndpoint
     )
+
+/*++
+
+Routine Description:
+
+    Connects a participant to its namespace and publishes a receiving
+    endpoint.
+
+Arguments:
+
+    Participant     - Supplies and receives the namespace participant state.
+
+    Index           - Supplies the zero-based sample index.
+
+    LocatorEndpoint - Supplies the optional locator endpoint descriptor.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(SampleFormatGuid(Participant->NamespaceId,
                                       &Participant->NamespaceText[0]));
@@ -144,6 +165,20 @@ VOID
 Leave (
     _Inout_ PARTICIPANT* Participant
     )
+
+/*++
+
+Routine Description:
+
+    Closes the locator connection and releases the participant's receiving
+    channel.
+
+Arguments:
+
+    Participant - Supplies and receives the namespace participant state.
+
+--*/
+
 {
     //
     // Closing the connection withdraws the registration from its namespace.
@@ -160,17 +195,39 @@ Leave (
     }
 }
 
-//
-// Finds the instance of this process in the namespace of the connection and
-// verifies that the instances of the other namespaces are absent from it.
-//
-
 static
 HRESULT
 Discover (
     _In_ const PARTICIPANT* Participant,
     _Out_ PLMQ_LOCATOR_SERVICE_INFO Found
     )
+
+/*++
+
+Routine Description:
+
+    Queries services visible to the participant and retrieves a matching
+    record.
+
+    Finds the instance of this process in the namespace of the connection
+    and verifies that the instances of the other namespaces are absent from
+    it.
+
+Arguments:
+
+    Participant - Supplies the namespace participant state.
+
+    Found       - Receives a flag indicating whether a matching instance was
+                  found.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Found = {};
 
@@ -225,17 +282,37 @@ Discover (
     return S_OK;
 }
 
-//
-// Resolves a route in the namespace of the connection and sends one routed
-// message to the discovered endpoint.
-//
-
 static
 HRESULT
 Exchange (
     _In_ const PARTICIPANT* Participant,
     _In_ PCLMQ_LOCATOR_SERVICE_INFO Service
     )
+
+/*++
+
+Routine Description:
+
+    Resolves a route to the service and sends and verifies the sample
+    message.
+
+    Resolves a route in the namespace of the connection and sends one routed
+    message to the discovered endpoint.
+
+Arguments:
+
+    Participant - Supplies the namespace participant state.
+
+    Service     - Supplies the discovered service record.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_ROUTE Route{};
     LMQ_ROUTE ReceivedRoute{};
@@ -350,6 +427,26 @@ HRESULT
 Run (
     _In_opt_ PCWSTR LocatorEndpoint
     )
+
+/*++
+
+Routine Description:
+
+    Starts the participants and checks discovery and messaging across
+    namespace boundaries.
+
+Arguments:
+
+    LocatorEndpoint - Supplies the optional locator endpoint descriptor.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqInitialize(LMQ_CURRENT_API_VERSION));
 

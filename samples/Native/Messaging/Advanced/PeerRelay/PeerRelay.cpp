@@ -34,14 +34,9 @@ Environment:
 
 --*/
 
-#include <winsock2.h>
-#include <ws2ipdef.h>
-
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
 
-#include <stdlib.h>
+#include <api-lwmq-messaging.h>
 
 constexpr ULONG CLIENTS{ 3 };
 constexpr USHORT DEFAULT_PORT{ 5558 };

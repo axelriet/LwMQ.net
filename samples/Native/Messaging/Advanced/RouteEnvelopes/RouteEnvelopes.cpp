@@ -29,25 +29,37 @@ Environment:
 
 --*/
 
-#include <api-lwmq-locator.h>
-
 #include <api-lwmq-samples-common.h>
 
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
-
-//
-// Synthetic identities. A locator assigns the real GUIDs, epochs, and link
-// generations. The forward path is A -> B -> C. The reply path is C -> A.
-//
+#include <api-lwmq-locator.h>
 
 constexpr
 GUID
 SampleId (
     _In_ ULONG Value
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Builds a synthetic GUID for a sample route identity.
+
+    A locator assigns real GUIDs, epochs, and link generations. The forward
+    path is A -> B -> C. The reply path is C -> A.
+
+Arguments:
+
+    Value - Supplies the value to place in the GUID's Data1 field.
+
+Return Value:
+
+    GUID
+
+    A GUID with the supplied value in Data1.
+
+--*/
+
 {
     return GUID{ Value, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } };
 }
@@ -105,6 +117,25 @@ HRESULT
 BuildRequest (
     _Out_ SAMPLE_REQUEST* Request
     )
+
+/*++
+
+Routine Description:
+
+    Builds the synthetic request envelope and its payload.
+
+Arguments:
+
+    Request - Receives the sample request envelope and payload.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Request = {};
 
@@ -162,6 +193,29 @@ FormatId (
     _Out_writes_z_(Capacity) PSTR Text,
     _In_ SIZE_T Capacity
     )
+
+/*++
+
+Routine Description:
+
+    Formats a GUID in the abbreviated form used by the route demonstration.
+
+Arguments:
+
+    Id       - Supplies the GUID.
+
+    Text     - Receives the abbreviated GUID text.
+
+    Capacity - Supplies the capacity of the output buffer in CHARs.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(StringCchPrintfA(Text,
                                       Capacity,
@@ -191,6 +245,38 @@ PrintEnvelope (
     _In_ ULONG BufferSize,
     _In_ ULONG PayloadOffset
     )
+
+/*++
+
+Routine Description:
+
+    Prints the routed envelope identifiers and payload.
+
+Arguments:
+
+    Name          - Supplies the display label for the envelope.
+
+    ReplyPath     - Specifies whether to use the reply path.
+
+    MessageId     - Supplies the message identifier.
+
+    CorrelationId - Supplies the identifier used to correlate the request
+                    and reply.
+
+    Buffer        - Supplies the transport buffer.
+
+    BufferSize    - Supplies the transport buffer size in bytes.
+
+    PayloadOffset - Supplies the offset of the payload in bytes.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     CHAR Message[40]{};
     CHAR Correlation[40]{};
@@ -234,6 +320,27 @@ PrintRoute (
     _In_ LMQ_ROUTE Route,
     _Out_ PLMQ_ROUTE_INFO Info
     )
+
+/*++
+
+Routine Description:
+
+    Prints route metadata and the route's hops.
+
+Arguments:
+
+    Route - Supplies the route handle.
+
+    Info  - Receives the route metadata returned for further inspection.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     CHAR First[40]{};
     CHAR Second[40]{};
@@ -374,6 +481,27 @@ WalkPath (
     _In_ LMQ_ROUTE Route,
     _In_ BOOL ReplyPath
     )
+
+/*++
+
+Routine Description:
+
+    Walks and prints the forward or reply path in order.
+
+Arguments:
+
+    Route     - Supplies the route handle.
+
+    ReplyPath - Specifies whether to use the reply path.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_ROUTE_HOP Hop{};
     GUID Node{};
@@ -442,6 +570,22 @@ HRESULT
 Run (
     VOID
 )
+
+/*++
+
+Routine Description:
+
+    Builds a synthetic routed request and inspects its forward and reply
+    paths.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SAMPLE_REQUEST Request{};
     LMQ_ROUTE Route{};
@@ -719,6 +863,25 @@ HRESULT
 Inspect (
     _In_ PCWSTR Moniker
     )
+
+/*++
+
+Routine Description:
+
+    Parses a route moniker and prints the route it describes.
+
+Arguments:
+
+    Moniker - Supplies the textual route moniker.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_ROUTE Route{};
 
@@ -761,6 +924,15 @@ VOID
 PrintUsage (
     VOID
 ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the command-line options.
+
+--*/
+
 {
     printf("Usage: RouteEnvelopes [-moniker TEXT] [-help | -?]\n\n"
            "  -moniker TEXT  Parse the lmqroute:1: moniker TEXT and print its route.\n"

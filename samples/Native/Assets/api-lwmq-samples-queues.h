@@ -22,9 +22,9 @@ Environment:
 
 #pragma once
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 struct QUEUE_SAMPLE
 {
@@ -47,6 +47,27 @@ QueueSampleCreate (
     _Out_ QUEUE_SAMPLE* Sample,
     _In_ PCWSTR Address
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates the sample channel, transport, send queue, and event.
+
+Arguments:
+
+    Sample  - Receives the sample state.
+
+    Address - Supplies the endpoint address.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Sample = {};
 
@@ -89,6 +110,25 @@ HRESULT
 QueueSampleWait (
     _In_ HANDLE Event
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for a queue sample event with a bounded timeout.
+
+Arguments:
+
+    Event - Supplies the event the barrier signals.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // Fixed five-second observation timeout in native 100-nanosecond units.
@@ -113,6 +153,25 @@ HRESULT
 QueueSampleOpenAndPause (
     _In_ const QUEUE_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Opens the channel and posts a barrier that pauses transmission.
+
+Arguments:
+
+    Sample - Supplies the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqOpenChannel(Sample->Receiver,
                                     LMQ_CHANNELROLE_SERVER,
@@ -159,6 +218,25 @@ HRESULT
 QueueSampleResume (
     _In_ const QUEUE_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Signals the barrier event to resume transmission.
+
+Arguments:
+
+    Sample - Supplies the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_NTSTATUS_FAILED(NtSetEvent(Sample->Release,
                                          nullptr));
@@ -173,6 +251,29 @@ QueueSampleMakeMessage (
     _In_ UINT32 Revision,
     _Outptr_result_nullonfailure_ PLMQ_MESSAGE Message
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates an unposted message containing the topic and revision.
+
+Arguments:
+
+    Topic    - Supplies the message topic.
+
+    Revision - Supplies the revision number for the topic.
+
+    Message  - Receives the unposted message, or NULL on failure.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Message = nullptr;
 
@@ -214,6 +315,33 @@ QueueSamplePost (
     _In_ UINT32 Revision,
     _In_ LONG_PTR Tag = 0
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a topic revision, optionally with a tag, and destroys the message
+    on failure.
+
+Arguments:
+
+    Queue    - Supplies the send queue handle.
+
+    Topic    - Supplies the message topic.
+
+    Revision - Supplies the revision number for the topic.
+
+    Tag      - Supplies the optional queue tag, with zero for an untagged
+               entry.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
 
@@ -249,6 +377,27 @@ QueueSampleReceive (
     _In_ const QUEUE_SAMPLE* Sample,
     _Out_ QUEUE_SAMPLE_VALUE* Value
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Receives and copies a topic revision, then disposes of the message.
+
+Arguments:
+
+    Sample - Supplies the sample state.
+
+    Value  - Receives the decoded topic and revision.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Value = {};
 
@@ -325,6 +474,25 @@ HRESULT
 QueueSampleExpectEmpty (
     _In_ const QUEUE_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks that no message is ready to receive.
+
+Arguments:
+
+    Sample - Supplies the sample state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
     const HRESULT hr{ LmqReceiveMessage(Sample->Receiver,
@@ -353,6 +521,26 @@ HRESULT
 QueueSampleClose (
     _Inout_ QUEUE_SAMPLE* Sample
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Releases the barrier and closes the channel and event.
+
+Arguments:
+
+    Sample - Supplies and receives the sample with channel and event handles
+             to release.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // Release first so shutdown cannot depend on a paused channel.

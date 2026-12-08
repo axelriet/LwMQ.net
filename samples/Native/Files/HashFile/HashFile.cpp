@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-files.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-files.h>
 
 #pragma comment(lib, "advapi32.lib")
 

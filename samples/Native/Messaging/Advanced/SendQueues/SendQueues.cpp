@@ -28,15 +28,30 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 VOID
 Produce (
     _In_ LMQ_SENDQUEUE Queue,
     _In_ UINT64 Producer
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates and posts the numbered messages assigned to one producer.
+
+Arguments:
+
+    Queue    - Supplies the send queue handle.
+
+    Producer - Supplies the producer identifier.
+
+--*/
+
 {
     for (UINT64 Sequence = 0; Sequence < 100; Sequence++)
     {
@@ -68,6 +83,25 @@ NTAPI
 ProducerThread (
     _In_ PVOID Parameter
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Runs one producer on the send queue in its thread context.
+
+Arguments:
+
+    Parameter - Supplies the context passed to the thread.
+
+Return Value:
+
+    NTSTATUS
+
+    The thread exit status.
+
+--*/
+
 {
     const auto Context{ static_cast<const PRODUCER_CONTEXT*>(Parameter) };
 

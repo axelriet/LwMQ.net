@@ -28,10 +28,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-storage.h>
 #include <api-lwmq-hash.h>
-
-#include <api-lwmq-samples-common.h>
 
 int
 main (

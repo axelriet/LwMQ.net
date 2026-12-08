@@ -35,10 +35,10 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-storage.h>
 #include <api-lwmq-hash.h>
-
-#include <api-lwmq-samples-common.h>
 
 //
 // Repeated text compresses well. Random bytes do not.
@@ -71,14 +71,28 @@ PCSTR
 CompressionName (
     _In_ LMQ_COMPRESSIONTYPE Compression
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Returns the display name of the selected store compression algorithm.
+
+Arguments:
+
+    Compression - Supplies the compression algorithm identifier.
+
+Return Value:
+
+    PCSTR
+
+    The display name of the compression algorithm.
+
+--*/
+
 {
     return (Compression == LMQ_COMPRESSION_LZ4) ? "LZ4" : "DEFLATE";
 }
-
-//
-// Check that a call returned the expected result. Another failure is
-// returned as it is. An unexpected success becomes E_UNEXPECTED.
-//
 
 static
 HRESULT
@@ -86,6 +100,30 @@ ExpectResult (
     _In_ HRESULT Actual,
     _In_ HRESULT Expected
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks that an HRESULT matches the expected value.
+
+    An unexpected failure is propagated. An unexpected success becomes
+    E_UNEXPECTED.
+
+Arguments:
+
+    Actual   - Supplies the HRESULT returned by the operation.
+
+    Expected - Supplies the expected status code.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF(Actual,
                  FAILED(Actual) && (Actual != Expected));
@@ -96,18 +134,37 @@ ExpectResult (
     return S_OK;
 }
 
-//
-// Add an entry, then show what the store keeps. The store runs the same
-// compressor: when the compressed form is not smaller than the data, it
-// keeps the raw bytes, and a retrieval returns them as they are.
-//
-
 static
 HRESULT
 AddEntry (
     _In_ LMQ_KVSTORE Store,
     _Inout_ STORE_ENTRY& Entry
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Adds an entry and reports the compression result for its contents.
+
+    Add an entry, then show what the store keeps. The store runs the same
+    compressor: when the compressed form is not smaller than the data, it
+    keeps the raw bytes, and a retrieval returns them as they are.
+
+Arguments:
+
+    Store - Supplies the backing store.
+
+    Entry - Supplies and receives the store entry and its test data.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqMakeRfc4122Key(&Entry.Key));
 
@@ -157,17 +214,37 @@ AddEntry (
     return S_OK;
 }
 
-//
-// Look up an entry, ask for its size with a null buffer, retrieve it into a
-// buffer of that exact size, and compare it with the original data.
-//
-
 static
 HRESULT
 RetrieveEntry (
     _In_ LMQ_KVSTORE Store,
     _In_ const STORE_ENTRY& Entry
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Queries the required size, retrieves the entry, and verifies its
+    original data.
+
+    Look up an entry, ask for its size with a null buffer, retrieve it into
+    a buffer of that exact size, and compare it with the original data.
+
+Arguments:
+
+    Store - Supplies the backing store.
+
+    Entry - Supplies the store entry and its test data.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SIZE_T Found{};
 
@@ -225,16 +302,34 @@ RetrieveEntry (
     return S_OK;
 }
 
-//
-// Print the size of the backing file, the size allocated on disk, and the
-// sparse attribute.
-//
-
 static
 HRESULT
 PrintBackingFile (
     _In_z_ PCWSTR Path
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the backing file's logical size, disk allocation, and sparse
+    attribute.
+
+    Print the size of the backing file, the size allocated on disk, and the
+    sparse attribute.
+
+Arguments:
+
+    Path - Supplies the path of the store's backing file.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WIN32_FILE_ATTRIBUTE_DATA Attributes{};
 
@@ -286,16 +381,35 @@ PrintBackingFile (
     return S_OK;
 }
 
-//
-// The sparse-file flag needs a volume that supports sparse files. On another
-// volume, the open fails. Check the volume first, and name the fix.
-//
-
 static
 HRESULT
 CheckSparseFileSupport (
     _In_z_ PCWSTR Path
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks that the volume containing the backing file supports sparse
+    files.
+
+    The sparse-file flag needs a volume that supports sparse files. On
+    another volume, the open fails. Check the volume first, and name the
+    fix.
+
+Arguments:
+
+    Path - Supplies the path of the store's backing file.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Root[MAX_PATH]{};
     DWORD Flags{};

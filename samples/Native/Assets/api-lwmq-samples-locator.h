@@ -24,7 +24,6 @@ Environment:
 #pragma once
 
 #include <api-lwmq-samples-common.h>
-#include <objbase.h>
 #include <rpc.h>
 
 #pragma comment(lib, "ole32.lib")
@@ -48,6 +47,28 @@ SampleOption (
     _In_ PCWSTR Argument,
     _In_ PCWSTR Name
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Compares a command-line argument to an option name without regard to
+    case.
+
+Arguments:
+
+    Argument - Supplies the command-line argument to examine.
+
+    Name     - Supplies the option name to match.
+
+Return Value:
+
+    BOOL
+
+    TRUE if the option matches, or FALSE otherwise.
+
+--*/
+
 {
     return CompareStringOrdinal(Argument,
                                 -1,
@@ -56,16 +77,33 @@ SampleOption (
                                 TRUE) == CSTR_EQUAL;
 }
 
-//
-// Accepts a GUID with or without braces.
-//
-
 inline
 HRESULT
 SampleParseGuid (
     _In_ PCWSTR Text,
     _Out_ GUID* Id
     )
+
+/*++
+
+Routine Description:
+
+    Parses a nonzero GUID, accepting text with or without braces.
+
+Arguments:
+
+    Text - Supplies the text representation of the GUID.
+
+    Id   - Receives the parsed nonzero GUID.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Id = GUID_NULL;
 
@@ -110,6 +148,27 @@ SampleFormatGuid (
     _In_ const GUID& Id,
     _Out_writes_(SAMPLE_GUID_CCH) PWSTR Text
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Formats a GUID as a braced string.
+
+Arguments:
+
+    Id   - Supplies the GUID.
+
+    Text - Receives the null-terminated, braced GUID string.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     Text[0] = L'\0';
 
@@ -121,15 +180,30 @@ SampleFormatGuid (
     return S_OK;
 }
 
-//
-// The name of a service state, for output.
-//
-
 inline
 PCWSTR
 SampleStateName (
     _In_ ULONG State
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Returns the display name of a locator service state.
+
+Arguments:
+
+    State - Supplies the locator service state.
+
+Return Value:
+
+    PCWSTR
+
+    The display name of the service state.
+
+--*/
+
 {
     switch (State)
     {

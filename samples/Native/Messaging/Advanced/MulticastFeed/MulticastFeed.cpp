@@ -32,9 +32,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-messaging.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-messaging.h>
 
 //
 // The Windows C helpers have no C++ exception paths. Their declarations do
@@ -43,7 +43,7 @@ Environment:
 
 #pragma warning(disable: 26447)
 
-constexpr PCWSTR GROUP{ L"mudp://239.255.42.99:5602" };
+constexpr PCWSTR MULTICAST_GROUP{ L"mudp://239.255.42.99:5602" };
 constexpr UINT32 TRANSPORT_BUFFER_BYTES{ 1'400 };
 constexpr UINT32 TRANSPORT_BUFFER_COUNT{ 16 };
 constexpr UINT32 MESSAGES_PER_TOPIC{ 10 };
@@ -81,6 +81,27 @@ MakeTopic (
     _In_ UINT64 Class,
     _In_ UINT64 Item
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Forms a topic from a class and an item.
+
+Arguments:
+
+    Class - Supplies the class identifier for the topic.
+
+    Item  - Supplies the item identifier within the topic class.
+
+Return Value:
+
+    LMQ_TOPIC
+
+    The topic containing the class and item identifiers.
+
+--*/
+
 {
     LMQ_TOPIC Topic{};
 
@@ -96,6 +117,27 @@ Matches (
     _In_ FILTER Filter,
     _In_ const LMQ_TOPIC& Topic
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks whether a topic satisfies the subscriber's filter.
+
+Arguments:
+
+    Filter - Supplies the subscriber's topic selection.
+
+    Topic  - Supplies the message topic.
+
+Return Value:
+
+    bool
+
+    true if the topic matches the filter, or false otherwise.
+
+--*/
+
 {
     switch (Filter)
     {
@@ -116,6 +158,27 @@ Pause (
     _In_ HANDLE Delay,
     _In_ UINT32 Milliseconds
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Waits for the pacing interval using the sample's delay event.
+
+Arguments:
+
+    Delay        - Supplies the event used for the timed wait.
+
+    Milliseconds - Supplies the delay in milliseconds.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     ULONGLONG Ticks{};
 
@@ -139,22 +202,40 @@ Pause (
     return S_OK;
 }
 
-//
-// A subscriber channel receives from the group. Its subscriptions select the
-// messages it delivers; the publisher sends every message to every peer.
-//
-
 static
 HRESULT
 OpenSubscriber (
     _Inout_ SUBSCRIBER* Subscriber
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Opens the receiving channel and installs the subscriber's topic filter.
+
+    A subscriber channel receives from the group. Its subscriptions select
+    the messages it delivers; the publisher sends every message to every
+    peer.
+
+Arguments:
+
+    Subscriber - Supplies and receives the subscriber state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_IF_FAILED(LmqCreateChannel(LMQ_CHANNELTYPE_ONE_TO_ONE,
                                       &Subscriber->Channel));
 
     RETURN_IF_FAILED(LmqAddTransport(Subscriber->Channel,
-                                     GROUP,
+                                     MULTICAST_GROUP,
                                      TRANSPORT_BUFFER_BYTES,
                                      0,
                                      TRANSPORT_BUFFER_COUNT,
@@ -188,17 +269,36 @@ OpenSubscriber (
     return S_OK;
 }
 
-//
-// The publisher has one send-only multicast transport. The network copies
-// each packet to every receiver in the group.
-//
-
 static
 HRESULT
 OpenPublisher (
     _Out_ LMQ_CHANNEL* Channel,
     _Out_ LMQ_SENDQUEUE* Queue
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Opens the multicast sender and creates its send queue.
+
+    The publisher has one send-only multicast transport. The network copies
+    each packet to every receiver in the group.
+
+Arguments:
+
+    Channel - Receives the channel handle.
+
+    Queue   - Receives the send queue handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Channel = nullptr;
     *Queue = nullptr;
@@ -207,7 +307,7 @@ OpenPublisher (
                                       Channel));
 
     RETURN_IF_FAILED(LmqAddTransport(*Channel,
-                                     GROUP,
+                                     MULTICAST_GROUP,
                                      TRANSPORT_BUFFER_BYTES,
                                      TRANSPORT_BUFFER_COUNT,
                                      0,
@@ -235,6 +335,29 @@ Publish (
     _In_ const LMQ_TOPIC& Topic,
     _In_ UINT32 Sequence
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Posts a sequence number with its multicast topic.
+
+Arguments:
+
+    Queue    - Supplies the send queue handle.
+
+    Topic    - Supplies the message topic.
+
+    Sequence - Supplies the message sequence number.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_MESSAGE Message{};
 
@@ -269,16 +392,34 @@ Publish (
     return S_OK;
 }
 
-//
-// Read until the feed is quiet. Every delivered message must match the
-// subscriber's selection.
-//
-
 static
 HRESULT
 CountMessages (
     _Inout_ SUBSCRIBER* Subscriber
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Counts the received messages and verifies their topics against the
+    subscription.
+
+    Read until the feed is quiet. Every delivered message must match the
+    subscriber's selection.
+
+Arguments:
+
+    Subscriber - Supplies and receives the subscriber state.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     for (;;)
     {

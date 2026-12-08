@@ -39,14 +39,11 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-locator.h>
-
+#include <api-lwmq-messaging.h>
 #include <api-lwmq-samples-locator.h>
-
-#pragma warning(push)
-#pragma warning(disable: 26400 26401 26403 26409 26426 26429 26432 26436 26440 26446 26447 26455 26457 26460 26461 26462 26471 26472 26473 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/resource.h>
-#pragma warning(pop)
 
 constexpr GUID ServiceId{ 0x3b9d5e41, 0x0f27, 0x4c68, { 0x8a, 0x13, 0xd4, 0x57, 0x9e, 0x20, 0xb6, 0x7c } };
 
@@ -62,6 +59,25 @@ WINAPI
 ConsoleHandler (
     _In_ DWORD Event
     )
+
+/*++
+
+Routine Description:
+
+    Records a shutdown request from the console.
+
+Arguments:
+
+    Event - Unused.
+
+Return Value:
+
+    BOOL
+
+    TRUE to indicate that the handler accepted the notification.
+
+--*/
+
 {
     UNREFERENCED_PARAMETER(Event);
 
@@ -76,6 +92,25 @@ HRESULT
 PrintRecord (
     _In_ const LMQ_LOCATOR_SERVICE_INFO& Service
     )
+
+/*++
+
+Routine Description:
+
+    Formats one service instance and its lifecycle state.
+
+Arguments:
+
+    Service - Supplies the service record or identity.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Instance[SAMPLE_GUID_CCH]{};
 
@@ -91,16 +126,33 @@ PrintRecord (
     return S_OK;
 }
 
-//
-// A query returns a snapshot. Its entries stay valid until the query is
-// closed, whatever happens to the directory afterwards.
-//
-
 static
 HRESULT
 PrintInstances (
     _In_ LMQ_LOCATOR Locator
     )
+
+/*++
+
+Routine Description:
+
+    Queries a service snapshot and prints its instance records.
+
+    A query returns a snapshot. Its entries stay valid until the query is
+    closed, whatever happens to the directory afterwards.
+
+Arguments:
+
+    Locator - Supplies the locator connection.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR_QUERY Query{};
 
@@ -151,6 +203,32 @@ FindInstance (
     _Out_ PLMQ_LOCATOR_SERVICE_INFO Service,
     _Out_ BOOL* Found
     )
+
+/*++
+
+Routine Description:
+
+    Searches a service snapshot for a particular instance.
+
+Arguments:
+
+    Locator    - Supplies the locator connection.
+
+    InstanceId - Supplies the service instance identifier.
+
+    Service    - Receives the service record or identity.
+
+    Found      - Receives a flag indicating whether a matching instance was
+                 found.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     *Service = {};
     *Found = FALSE;
@@ -193,18 +271,6 @@ FindInstance (
     return S_OK;
 }
 
-//
-// Waits until the watcher sees the instance in the expected state. Zero
-// expects the instance to be absent.
-//
-// A change of the generation says that the directory changed, not what
-// changed, and other publishers can change it too. Read the generation first,
-// then read the directory, and test the condition. A change that lands after
-// the read of the generation makes the next wait return at once, so no change
-// is missed. The watcher connection serves only this wait: a waiting call
-// occupies its connection.
-//
-
 static
 HRESULT
 AwaitInstance (
@@ -212,6 +278,40 @@ AwaitInstance (
     _In_ const GUID& InstanceId,
     _In_ ULONG ExpectedState
     )
+
+/*++
+
+Routine Description:
+
+    Waits for the specified instance state or for the instance to disappear.
+
+    Waits until the watcher sees the instance in the expected state. Zero
+    expects the instance to be absent.  A change of the generation says that
+    the directory changed, not what changed, and other publishers can change
+    it too. Read the generation first, then read the directory, and test the
+    condition. A change that lands after the read of the generation makes
+    the next wait return at once, so no change is missed. The watcher
+    connection serves only this wait: a waiting call occupies its
+    connection.
+
+Arguments:
+
+    Watcher       - Supplies the locator connection reserved for waiting for
+                    changes.
+
+    InstanceId    - Supplies the service instance identifier.
+
+    ExpectedState - Supplies the target state, with zero indicating that the
+                    instance should be absent.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     UINT64 Generation{};
 
@@ -258,17 +358,37 @@ AwaitInstance (
     }
 }
 
-//
-// A route to an instance exists while the instance is READY. A default route
-// selects READY instances only.
-//
-
 static
 HRESULT
 Resolve (
     _In_ LMQ_LOCATOR Locator,
     _In_ const GUID& InstanceId
     )
+
+/*++
+
+Routine Description:
+
+    Attempts to resolve a route to the instance and reports its
+    availability.
+
+    A route to an instance exists while the instance is READY. A default
+    route selects READY instances only.
+
+Arguments:
+
+    Locator    - Supplies the locator connection.
+
+    InstanceId - Supplies the service instance identifier.
+
+Return Value:
+
+    HRESULT
+
+    An HRESULT indicating the result of the operation.
+
+--*/
+
 {
     LMQ_ROUTE Route{};
 
@@ -303,6 +423,25 @@ HRESULT
 Demonstrate (
     _In_opt_ PCWSTR LocatorEndpoint
     )
+
+/*++
+
+Routine Description:
+
+    Publishes a service and demonstrates its lifecycle transitions.
+
+Arguments:
+
+    LocatorEndpoint - Supplies the optional locator endpoint descriptor.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Publisher{};
     LMQ_LOCATOR Watcher{};
@@ -415,19 +554,37 @@ Demonstrate (
     return S_OK;
 }
 
-//
-// Prints the instances of the service at start, and again after each change
-// of the directory, until Ctrl+C. The generation counts changes, and the
-// snapshot shows the directory at the time of the read. Changes that follow
-// each other quickly can appear as one step: the printed generations can skip
-// numbers, and a short state can go unseen.
-//
-
 static
 HRESULT
 Watch (
     _In_opt_ PCWSTR LocatorEndpoint
     )
+
+/*++
+
+Routine Description:
+
+    Prints service snapshots as the directory generation changes until
+    Ctrl+C.
+
+    Prints the instances of the service at start, and again after each
+    change of the directory, until Ctrl+C. The generation counts changes,
+    and the snapshot shows the directory at the time of the read. Changes
+    that follow each other quickly can appear as one step: the printed
+    generations can skip numbers, and a short state can go unseen.
+
+Arguments:
+
+    LocatorEndpoint - Supplies the optional locator endpoint descriptor.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     LMQ_LOCATOR Watcher{};
 

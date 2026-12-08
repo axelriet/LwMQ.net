@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-storage.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-storage.h>
 
 //
 // This fixed-size demonstration uses 16 KiB of buffers on the main stack.

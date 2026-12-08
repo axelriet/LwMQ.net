@@ -29,10 +29,11 @@ Environment:
 
 --*/
 
+#include <api-lwmq-samples-common.h>
+
 #include <api-lwmq-files.h>
 #include <api-lwmq-time.h>
 
-#include <api-lwmq-samples-common.h>
 #include <winioctl.h>
 
 #pragma comment(lib, "advapi32.lib")
@@ -104,6 +105,29 @@ GetParentFolder (
     _Out_writes_z_(Capacity) PWSTR Parent,
     _In_ DWORD Capacity
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Resolves the selected parent folder or uses the system temporary folder.
+
+Arguments:
+
+    Selected - Supplies the optional parent folder selected by the caller.
+
+    Parent   - Receives the resolved parent path.
+
+    Capacity - Supplies the output capacity.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // LmqCleanupFiles() rejects a path that starts with "." or "..".
@@ -131,6 +155,27 @@ CreateFolder (
     _In_z_ PCWSTR Folder,
     _In_opt_z_ PCWSTR Name
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Creates a directory at the supplied path or beneath it.
+
+Arguments:
+
+    Folder - Supplies the directory path.
+
+    Name   - Supplies the optional subdirectory name.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Path[MAX_PATH]{};
 
@@ -153,6 +198,29 @@ WriteSampleFile (
     _In_z_ PCSTR Text,
     _In_ UINT64 Age
     )
+
+/*++
+
+Routine Description:
+
+    Writes the sample text and sets the file's last-write time.
+
+Arguments:
+
+    File - Supplies the open file handle.
+
+    Text - Supplies the text associated with the operation.
+
+    Age  - Supplies the sample file age in 100-nanosecond units.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     SIZE_T Length{};
     DWORD Size{};
@@ -213,6 +281,33 @@ CreateSampleFile (
     _In_ DWORD Attributes,
     _In_ UINT64 Age
     )
+
+/*++
+
+Routine Description:
+
+    Creates a file with the requested contents, attributes, and age.
+
+Arguments:
+
+    Folder     - Supplies the directory path.
+
+    Name       - Supplies the name of the file to create.
+
+    Text       - Supplies the text associated with the operation.
+
+    Attributes - Supplies the file attributes to apply.
+
+    Age        - Supplies the sample file age in 100-nanosecond units.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Path[MAX_PATH]{};
 
@@ -242,19 +337,38 @@ CreateSampleFile (
     return S_OK;
 }
 
-//
-// Create a directory junction. A junction needs no privilege: write
-// access to the parent folder is enough. A directory symbolic link
-// needs SeCreateSymbolicLinkPrivilege or Developer Mode.
-// LmqCleanupFiles() applies the same rules to both.
-//
-
 static
 HRESULT
 CreateJunction (
     _In_z_ PCWSTR Link,
     _In_z_ PCWSTR Target
     )
+
+/*++
+
+Routine Description:
+
+    Creates a directory junction for the cleanup demonstration.
+
+    Create a directory junction. A junction needs no privilege: write access
+    to the parent folder is enough. A directory symbolic link needs
+    SeCreateSymbolicLinkPrivilege or Developer Mode. LmqCleanupFiles()
+    applies the same rules to both.
+
+Arguments:
+
+    Link   - Supplies the path of the junction to create.
+
+    Target - Supplies the directory to which the junction points.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     MOUNT_POINT_REPARSE_BUFFER Buffer{};
     SIZE_T SubstituteChars{};
@@ -392,6 +506,27 @@ DescribeFile (
     _In_z_ PCWSTR Folder,
     _In_z_ PCWSTR Name
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the size, attributes, and age of a sample file.
+
+Arguments:
+
+    Folder - Supplies the directory path.
+
+    Name   - Supplies the name of the file to describe.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Path[MAX_PATH]{};
     ULONGLONG Size{};
@@ -435,6 +570,27 @@ ReportItem (
     _In_z_ PCWSTR Folder,
     _In_z_ PCWSTR Name
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reports whether a sample item survived cleanup.
+
+Arguments:
+
+    Folder - Supplies the directory path.
+
+    Name   - Supplies the name of the item to check.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     WCHAR Path[MAX_PATH]{};
     PCSTR State{ "present" };
@@ -471,6 +627,19 @@ void
 PrintStats (
     _In_ const LMQ_CLEANUPFILES_STATS& Stats
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Prints the cleanup counters.
+
+Arguments:
+
+    Stats - Supplies the statistics from the cleanup operation.
+
+--*/
+
 {
     printf("    Files: %u considered, %u removed, %llu bytes. Folders: %u visited, %u removed. Elapsed: %u ms.\n",
            Stats.FilesConsidered,
@@ -488,6 +657,29 @@ ExpectResult (
     _In_ HRESULT Expected,
     _In_z_ PCSTR Name
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Reports an unexpected HRESULT from a sample operation.
+
+Arguments:
+
+    Actual   - Supplies the HRESULT returned by the operation.
+
+    Expected - Supplies the expected status code.
+
+    Name     - Supplies the name used by the sample.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     if (Actual != Expected)
     {
@@ -514,6 +706,33 @@ PrintChecksum (
     _In_ ALG_ID AlgID,
     _In_reads_(4) const BYTE* Reference
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Computes a file checksum, verifies the reference bytes, and prints the
+    result.
+
+Arguments:
+
+    Algorithm - Supplies the display name of the checksum algorithm.
+
+    File      - Supplies the path of the file to hash.
+
+    AlgID     - Supplies the identifier of the checksum algorithm.
+
+    Reference - Supplies the checksum bytes expected from the reference
+                implementation.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     BYTE Checksum[4]{};
     UINT32 Length{ sizeof(Checksum) };
@@ -557,6 +776,28 @@ PrintSha256 (
     _In_z_ PCWSTR File,
     _In_ HCRYPTPROV Provider
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Computes the SHA-256 file hash with the supplied provider and checks
+    it against the reference digest.
+
+Arguments:
+
+    File     - Supplies the path of the file to hash.
+
+    Provider - Supplies the cryptographic provider handle.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     BYTE Digest[32]{};
     UINT32 Length{};
@@ -614,17 +855,31 @@ PrintSha256 (
     return S_OK;
 }
 
-//
-// Remove a folder that a stopped run leaves behind. The cleanup goes
-// through the link and removes it, not its target. The folder can be
-// gone already.
-//
-
 static
 HRESULT
 RemoveFolder (
     _In_z_ PCWSTR Folder
     ) noexcept
+
+/*++
+
+Routine Description:
+
+    Removes a leftover sample tree. The cleanup removes the junction
+    and preserves its target. A missing sample tree is accepted.
+
+Arguments:
+
+    Folder - Supplies the directory path.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     const HRESULT Result{ LmqCleanupFiles(Folder,
                                           nullptr,
@@ -643,16 +898,34 @@ RemoveFolder (
     return S_OK;
 }
 
-//
-// Create the temporary tree and run the demonstrations. On failure, the
-// caller removes what is left of the tree.
-//
-
 static
 HRESULT
 Demonstrate (
     _In_ const SAMPLE_TREE& Tree
     )
+
+/*++
+
+Routine Description:
+
+    Creates the sample tree and runs the file hashing and cleanup
+    demonstrations.
+
+    Create the temporary tree and run the demonstrations. On failure, the
+    caller removes what is left of the tree.
+
+Arguments:
+
+    Tree - Supplies the paths used for the sample tree.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     //
     // The temporary tree:

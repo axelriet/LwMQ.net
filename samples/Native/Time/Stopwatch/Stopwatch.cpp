@@ -28,9 +28,9 @@ Environment:
 
 --*/
 
-#include <api-lwmq-time.h>
-
 #include <api-lwmq-samples-common.h>
+
+#include <api-lwmq-time.h>
 
 int
 main (

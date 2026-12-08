@@ -47,15 +47,8 @@ Environment:
 
 --*/
 
-#include <Windows.h>
-#include <intsafe.h>
-#include <strsafe.h>
 
-// Scope diagnostics from the third-party WIL headers to those headers.
-#pragma warning(push)
-#pragma warning(disable: 26403 26426 26429 26432 26440 26446 26447 26455 26457 26461 26462 26471 26472 26473 26474 26481 26482 26485 26490 26492 26493 26496 26497 26814 26826 28182)
-#include <wil/result.h>
-#pragma warning(pop)
+#include <api-lwmq-samples-common.h>
 
 // The header declares the export of this DLL with __declspec(dllexport).
 #define LMQ_ALI_ADAPTER_EXPORTS
@@ -95,6 +88,27 @@ namespace
         _In_ MockAdapter* Adapter,
         _In_z_ PCSTR Line
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Writes a trace line to the debugger and optionally appends it to a file.
+
+Arguments:
+
+    Adapter - Supplies the adapter instance.
+
+    Line    - Supplies the null-terminated diagnostic line.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
     {
         if (Adapter->TracePath[0] == L'\0')
         {
@@ -158,6 +172,23 @@ namespace
         _In_z_ _Printf_format_string_ PCSTR Format,
         ...
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Formats a trace line and writes it through the adapter's trace sink.
+
+Arguments:
+
+    Adapter - Supplies the adapter instance.
+
+    Format  - Supplies the printf-compatible diagnostic format string.
+
+    ...     - Supplies the arguments consumed by the format string.
+
+--*/
+
     {
         CHAR Line[256]{};
         va_list Arguments;
@@ -187,6 +218,34 @@ namespace
         _Out_ PCWSTR* Value,
         _Out_ SIZE_T* ValueLength
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Checks for a profile key and returns a view of its value.
+
+Arguments:
+
+    Text        - Supplies the text associated with the operation.
+
+    Length      - Supplies the number of WCHARs in the profile option.
+
+    Key         - Supplies the key to match.
+
+    Value       - Receives a pointer to the start of the value within the
+                  profile text.
+
+    ValueLength - Receives the length of the profile value in WCHARs.
+
+Return Value:
+
+    bool
+
+    true if the key matches, or false otherwise.
+
+--*/
+
     {
         size_t KeyLength{};
 
@@ -234,6 +293,29 @@ namespace
         _In_ SIZE_T Length,
         _Out_ PLONG Number
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Parses a numeric adapter profile value.
+
+Arguments:
+
+    Value  - Supplies the numeric profile text.
+
+    Length - Supplies the number of WCHARs in the numeric value.
+
+    Number - Receives the parsed integer.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
     {
         LONG Result{};
 
@@ -261,6 +343,29 @@ namespace
         _In_reads_(ValueLength) PCWSTR Value,
         _In_ SIZE_T ValueLength
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Selects the simulated send outcome from a profile value.
+
+Arguments:
+
+    Adapter     - Supplies and receives the adapter instance.
+
+    Value       - Supplies the text naming the simulated send outcome.
+
+    ValueLength - Supplies the length of the profile value in WCHARs.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
     {
         struct Name
         {
@@ -307,6 +412,29 @@ namespace
         _In_reads_(Length) PCWSTR Text,
         _In_ SIZE_T Length
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Parses one key and value from the adapter profile.
+
+Arguments:
+
+    Adapter - Supplies and receives the adapter instance.
+
+    Text    - Supplies the text associated with the operation.
+
+    Length  - Supplies the number of WCHARs in the profile option.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
     {
         PCWSTR Value{};
         SIZE_T ValueLength{};
@@ -416,6 +544,27 @@ namespace
         _Inout_ MockAdapter* Adapter,
         _In_ const LMQ_ALI_BYTES& Profile
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Applies the adapter options encoded in a UTF-16 profile.
+
+Arguments:
+
+    Adapter - Supplies and receives the adapter instance.
+
+    Profile - Supplies the byte span holding the adapter profile.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
     {
         if ((Profile.Data == nullptr) || (Profile.SizeBytes == 0))
         {
@@ -449,6 +598,31 @@ namespace
         _In_ const LMQ_ALI_ROUTE_CONFIG* Config,
         _Out_ LMQ_ALI_ADAPTER_CONTEXT* Adapter
         ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Allocates the adapter context and applies the configured profile.
+
+Arguments:
+
+    HostApi - Supplies the host's table of callbacks.
+
+    Host    - Supplies the gateway host context.
+
+    Config  - Supplies the route configuration supplied by the host.
+
+    Adapter - Receives the context allocated for the new adapter instance.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
     {
         *Adapter = nullptr;
 
@@ -494,6 +668,25 @@ namespace
     LmqiStart (
         _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Reports that the adapter is ready to accept work.
+
+Arguments:
+
+    Adapter - Supplies the adapter instance.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
     {
         MockAdapter* const Mock{ reinterpret_cast<MockAdapter*>(Adapter) };
 
@@ -516,6 +709,24 @@ namespace
         _In_ const LMQ_ALI_FRAME_LIST* Message,
         _In_ const LMQ_ALI_SEND_INFO* Info
         ) noexcept
+
+/*++
+
+Routine Description:
+
+    Delivers the mock reply to the gateway host using the submitted message
+    metadata.
+
+Arguments:
+
+    Mock    - Supplies the mock adapter state.
+
+    Message - Supplies the submitted message frames.
+
+    Info    - Supplies the associated route or message metadata.
+
+--*/
+
     {
         LMQ_ALI_FRAME_LIST Copy{ *Message };
         LMQ_ALI_RECEIVE_INFO Receive{};
@@ -556,6 +767,33 @@ namespace
         _In_ const LMQ_ALI_FRAME_LIST* Message,
         _In_ const LMQ_ALI_SEND_INFO* Info
         ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Simulates submission, including the configured completion or retry
+    behavior.
+
+Arguments:
+
+    Adapter     - Supplies the adapter instance.
+
+    OperationId - Supplies the host's identifier for this send operation.
+
+    Message     - Supplies the frames submitted for sending.
+
+    Info        - Supplies the associated route or message metadata.
+
+Return Value:
+
+    HRESULT
+
+    S_OK for an accepted operation, or ERROR_RETRY converted to an HRESULT
+    when the host must retry.
+
+--*/
+
     {
         MockAdapter* const Mock{ reinterpret_cast<MockAdapter*>(Adapter) };
 
@@ -627,6 +865,19 @@ namespace
     LmqiStop (
         _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Records that the gateway host has stopped the adapter.
+
+Arguments:
+
+    Adapter - Supplies the adapter instance.
+
+--*/
+
     {
         LmqiTraceFormat(reinterpret_cast<MockAdapter*>(Adapter),
                         "stop\n");
@@ -637,6 +888,19 @@ namespace
     LmqiDestroy (
         _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Releases the adapter context allocated at creation.
+
+Arguments:
+
+    Adapter - Supplies the adapter instance.
+
+--*/
+
     {
         MockAdapter* const Mock{ reinterpret_cast<MockAdapter*>(Adapter) };
 
@@ -657,6 +921,29 @@ LmqGatewayGetAdapterApi (
     _In_ UINT32 ApiSizeBytes,
     _Out_writes_bytes_(ApiSizeBytes) LMQ_ALI_ADAPTER_API* Api
     ) LMQ_NOEXCEPT
+
+/*++
+
+Routine Description:
+
+    Returns the adapter entry points for a compatible ABI request.
+
+Arguments:
+
+    RequestedVersion - Supplies the interface version requested by the host.
+
+    ApiSizeBytes     - Supplies the size of the adapter API buffer in bytes.
+
+    Api              - Receives the adapter API table supported by this DLL.
+
+Return Value:
+
+    HRESULT
+
+    S_OK on success or an HRESULT failure.
+
+--*/
+
 {
     RETURN_HR_IF(E_NOINTERFACE,
                  RequestedVersion != LMQ_ALI_VERSION_1);
