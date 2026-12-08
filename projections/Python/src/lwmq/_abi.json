@@ -31,9 +31,13 @@
         "offset": 3,
         "width": 2
       },
-      "Reserved": {
+      "HasTopic": {
         "offset": 5,
-        "width": 3
+        "width": 1
+      },
+      "Reserved": {
+        "offset": 6,
+        "width": 2
       }
     },
     "_LMQ_WIREHEADER__LMQ_WIREHEADER_DATAFRAME": {
@@ -85,6 +89,7 @@
     "PBOOL": "*mut BOOL",
     "PBYTE": "*mut BYTE",
     "PWORD": "*mut WORD",
+    "INT": "::std::os::raw::c_int",
     "UINT8": "::std::os::raw::c_uchar",
     "UINT16": "::std::os::raw::c_ushort",
     "PUINT16": "*mut ::std::os::raw::c_ushort",
@@ -122,6 +127,7 @@
     "HCRYPTPROV": "ULONG_PTR",
     "PCGUID": "*const GUID",
     "PCVOID": "*const ::std::os::raw::c_void",
+    "__m128i": "[::std::os::raw::c_longlong; 2usize]",
     "LMQ_KEY": "_LMQ_KEY",
     "PLMQ_KEY": "*mut LMQ_KEY",
     "PCLMQ_KEY": "*const LMQ_KEY",
@@ -147,15 +153,6 @@
     "PLMQ_CACHEMETRICS": "*mut LMQ_CACHEMETRICS",
     "LMQ_CLEANUPFILES_STATS": "_LMQ_CLEANUPFILES_STATS",
     "PLMQ_CLEANUPFILES_STATS": "*mut _LMQ_CLEANUPFILES_STATS",
-    "LMQ_ROUTE": "PVOID",
-    "LMQ_ROUTE_HOP": "_LMQ_ROUTE_HOP",
-    "PLMQ_ROUTE_HOP": "*mut _LMQ_ROUTE_HOP",
-    "LMQ_ROUTE_INFO": "_LMQ_ROUTE_INFO",
-    "PLMQ_ROUTE_INFO": "*mut _LMQ_ROUTE_INFO",
-    "LMQ_ROUTE_WIRE": "_LMQ_ROUTE_WIRE",
-    "PLMQ_ROUTE_WIRE": "*mut _LMQ_ROUTE_WIRE",
-    "LMQ_ROUTING_ENVELOPE": "_LMQ_ROUTING_ENVELOPE",
-    "PLMQ_ROUTING_ENVELOPE": "*mut _LMQ_ROUTING_ENVELOPE",
     "LMQ_CHANNEL": "*mut _OPAQUE_LMQ_CHANNEL",
     "LMQ_SENDQUEUE": "*mut _OPAQUE_LMQ_SENDQUEUE",
     "LMQ_TRANSPORT": "*mut _OPAQUE_LMQ_TRANSPORT",
@@ -175,6 +172,8 @@
     "_LMQ_SENDQUEUEPRIORITY": "::std::os::raw::c_int",
     "_LMQ_RECEIVEQUEUETYPE": "::std::os::raw::c_int",
     "_LMQ_CHANNELCONTROLCODE": "::std::os::raw::c_int",
+    "_LMQ_ROUNDROBINPOLICY": "::std::os::raw::c_int",
+    "_LMQ_BROADCASTPOLICY": "::std::os::raw::c_int",
     "LMQ_CHANNELFORWARDINGSTATISTICS": "_LMQ_CHANNELFORWARDINGSTATISTICS",
     "PLMQ_CHANNELFORWARDINGSTATISTICS": "*mut _LMQ_CHANNELFORWARDINGSTATISTICS",
     "LMQ_CHANNELSTATISTICS": "_LMQ_CHANNELSTATISTICS",
@@ -186,6 +185,67 @@
     "_LMQ_MESSAGEBARRIERTYPE": "::std::os::raw::c_int",
     "LMQ_TRANSPORTBUFFERLIMITS": "_LMQ_TRANSPORTBUFFERLIMITS",
     "PLMQ_TRANSPORTBUFFERLIMITS": "*mut _LMQ_TRANSPORTBUFFERLIMITS",
+    "LMQ_ADDRESSFORMAT": "USHORT",
+    "LMQ_ADDRESSINFO": "_LMQ_ADDRESSINFO",
+    "PLMQ_ADDRESSINFO": "*mut _LMQ_ADDRESSINFO",
+    "PCLMQ_ADDRESSINFO": "*const LMQ_ADDRESSINFO",
+    "_LMQ_TRANSPORTCONTROLCODE": "::std::os::raw::c_int",
+    "LMQ_CERTIFICATEHASH": "_LMQ_CERTIFICATEHASH",
+    "PLMQ_CERTIFICATEHASH": "*mut _LMQ_CERTIFICATEHASH",
+    "LMQ_CERTIFICATEPKCS12": "_LMQ_CERTIFICATEPKCS12",
+    "PLMQ_CERTIFICATEPKCS12": "*mut _LMQ_CERTIFICATEPKCS12",
+    "LMQ_CERTIFICATEVALIDATION": "_LMQ_CERTIFICATEVALIDATION",
+    "PLMQ_CERTIFICATEVALIDATION": "*mut _LMQ_CERTIFICATEVALIDATION",
+    "LMQ_PEER": "UINT64",
+    "PLMQ_PEER": "*mut UINT64",
+    "LMQ_PEERINFO": "_LMQ_PEERINFO",
+    "PLMQ_PEERINFO": "*mut _LMQ_PEERINFO",
+    "_LMQ_PEERSTATE": "::std::os::raw::c_int",
+    "LMQ_PEERSTATEEVENT": "_LMQ_PEERSTATEEVENT",
+    "PLMQ_PEERSTATEEVENT": "*mut _LMQ_PEERSTATEEVENT",
+    "LMQ_PEERSTATEINFO": "_LMQ_PEERSTATEINFO",
+    "PLMQ_PEERSTATEINFO": "*mut _LMQ_PEERSTATEINFO",
+    "LMQ_PEERSTATESNAPSHOT": "_LMQ_PEERSTATESNAPSHOT",
+    "PLMQ_PEERSTATESNAPSHOT": "*mut _LMQ_PEERSTATESNAPSHOT",
+    "LMQ_TOPIC": "LMQ_KEY",
+    "PLMQ_TOPIC": "*mut LMQ_TOPIC",
+    "PCLMQ_TOPIC": "*const LMQ_TOPIC",
+    "_LMQ_TOPICMATCH": "::std::os::raw::c_int",
+    "_LMQ_PEEREVENT": "::std::os::raw::c_int",
+    "_LMQ_PEERADMISSION": "::std::os::raw::c_int",
+    "LMQ_PEERGATE": "_LMQ_PEERGATE",
+    "PLMQ_PEERGATE": "*mut _LMQ_PEERGATE",
+    "LMQ_PEERTRANSPORTCONTROL": "_LMQ_PEERTRANSPORTCONTROL",
+    "PLMQ_PEERTRANSPORTCONTROL": "*mut _LMQ_PEERTRANSPORTCONTROL",
+    "LMQ_ADDPEER": "_LMQ_ADDPEER",
+    "PLMQ_ADDPEER": "*mut _LMQ_ADDPEER",
+    "LMQ_NPIPE_PEERADDRESS": "_LMQ_NPIPE_PEERADDRESS",
+    "PLMQ_NPIPE_PEERADDRESS": "*mut _LMQ_NPIPE_PEERADDRESS",
+    "LMQ_IPC_PEERADDRESS": "_LMQ_IPC_PEERADDRESS",
+    "PLMQ_IPC_PEERADDRESS": "*mut _LMQ_IPC_PEERADDRESS",
+    "LMQ_PEERCALLBACKREGISTRATION": "_LMQ_PEERCALLBACKREGISTRATION",
+    "PLMQ_PEERCALLBACKREGISTRATION": "*mut _LMQ_PEERCALLBACKREGISTRATION",
+    "LMQ_BROADCASTRESULT": "_LMQ_BROADCASTRESULT",
+    "PLMQ_BROADCASTRESULT": "*mut _LMQ_BROADCASTRESULT",
+    "LMQ_ALI_ADAPTER_CONTEXT": "*mut _LMQ_ALI_ADAPTER_CONTEXT",
+    "LMQ_ALI_HOST_CONTEXT": "*mut _LMQ_ALI_HOST_CONTEXT",
+    "LMQ_ALI_BYTES": "_LMQ_ALI_BYTES",
+    "LMQ_ALI_FRAME": "_LMQ_ALI_FRAME",
+    "LMQ_ALI_FRAME_LIST": "_LMQ_ALI_FRAME_LIST",
+    "LMQ_ALI_ROUTE_CONFIG": "_LMQ_ALI_ROUTE_CONFIG",
+    "LMQ_ALI_RECEIVE_INFO": "_LMQ_ALI_RECEIVE_INFO",
+    "LMQ_ALI_SEND_INFO": "_LMQ_ALI_SEND_INFO",
+    "LMQ_ALI_HOST_API": "_LMQ_ALI_HOST_API",
+    "LMQ_ALI_ADAPTER_API": "_LMQ_ALI_ADAPTER_API",
+    "LMQ_ROUTE": "PVOID",
+    "LMQ_ROUTE_HOP": "_LMQ_ROUTE_HOP",
+    "PLMQ_ROUTE_HOP": "*mut _LMQ_ROUTE_HOP",
+    "LMQ_ROUTE_INFO": "_LMQ_ROUTE_INFO",
+    "PLMQ_ROUTE_INFO": "*mut _LMQ_ROUTE_INFO",
+    "LMQ_ROUTE_WIRE": "_LMQ_ROUTE_WIRE",
+    "PLMQ_ROUTE_WIRE": "*mut _LMQ_ROUTE_WIRE",
+    "LMQ_ROUTING_ENVELOPE": "_LMQ_ROUTING_ENVELOPE",
+    "PLMQ_ROUTING_ENVELOPE": "*mut _LMQ_ROUTING_ENVELOPE",
     "LMQ_LOCATOR": "PVOID",
     "LMQ_LOCATOR_QUERY": "PVOID",
     "LMQ_LOCATOR_SERVICE_INFO": "_LMQ_LOCATOR_SERVICE_INFO",
@@ -217,6 +277,7 @@
     "PLMQ_COMPRESSIONWORKSPACE": "*mut LMQ_COMPRESSIONWORKSPACE",
     "LMQ_COMPRESSEDDATA": "*mut _OPAQUE_LMQ_COMPRESSED_DATA",
     "PLMQ_COMPRESSEDDATA": "*mut LMQ_COMPRESSEDDATA",
+    "_LMQ_SWITCH_SCREENACTION": "::std::os::raw::c_int",
     "QUEUE_USER_APC_FLAGS": "_QUEUE_USER_APC_FLAGS",
     "LQM_MESSAGECALLBACKREASON": "_LQM_MESSAGECALLBACKREASON",
     "LMQ_CHANNELTYPE": "_LMQ_CHANNELTYPE",
@@ -225,8 +286,16 @@
     "LMQ_SENDQUEUEPRIORITY": "_LMQ_SENDQUEUEPRIORITY",
     "LMQ_RECEIVEQUEUETYPE": "_LMQ_RECEIVEQUEUETYPE",
     "LMQ_CHANNELCONTROLCODE": "_LMQ_CHANNELCONTROLCODE",
+    "LMQ_ROUNDROBINPOLICY": "_LMQ_ROUNDROBINPOLICY",
+    "LMQ_BROADCASTPOLICY": "_LMQ_BROADCASTPOLICY",
     "LMQ_MESSAGEBARRIERTYPE": "_LMQ_MESSAGEBARRIERTYPE",
-    "LMQ_SEGMENTEDCACHE_KEYTYPE": "_LMQ_SEGMENTEDCACHE_KEYTYPE"
+    "LMQ_TRANSPORTCONTROLCODE": "_LMQ_TRANSPORTCONTROLCODE",
+    "LMQ_PEERSTATE": "_LMQ_PEERSTATE",
+    "LMQ_TOPICMATCH": "_LMQ_TOPICMATCH",
+    "LMQ_PEEREVENT": "_LMQ_PEEREVENT",
+    "LMQ_PEERADMISSION": "_LMQ_PEERADMISSION",
+    "LMQ_SEGMENTEDCACHE_KEYTYPE": "_LMQ_SEGMENTEDCACHE_KEYTYPE",
+    "LMQ_SWITCH_SCREENACTION": "_LMQ_SWITCH_SCREENACTION"
   },
   "structures": {
     "_GUID": {
@@ -275,55 +344,6 @@
       "offsets": {
         "dwLowDateTime": 0,
         "dwHighDateTime": 4
-      }
-    },
-    "__m128i": {
-      "kind": "union",
-      "fields": [
-        [
-          "m128i_i8",
-          "[::std::os::raw::c_char; 16usize]"
-        ],
-        [
-          "m128i_i16",
-          "[::std::os::raw::c_short; 8usize]"
-        ],
-        [
-          "m128i_i32",
-          "[::std::os::raw::c_int; 4usize]"
-        ],
-        [
-          "m128i_i64",
-          "[::std::os::raw::c_longlong; 2usize]"
-        ],
-        [
-          "m128i_u8",
-          "[::std::os::raw::c_uchar; 16usize]"
-        ],
-        [
-          "m128i_u16",
-          "[::std::os::raw::c_ushort; 8usize]"
-        ],
-        [
-          "m128i_u32",
-          "[::std::os::raw::c_uint; 4usize]"
-        ],
-        [
-          "m128i_u64",
-          "[::std::os::raw::c_ulonglong; 2usize]"
-        ]
-      ],
-      "size": 16,
-      "alignment": 16,
-      "offsets": {
-        "m128i_i8": 0,
-        "m128i_i16": 0,
-        "m128i_i32": 0,
-        "m128i_i64": 0,
-        "m128i_u8": 0,
-        "m128i_u16": 0,
-        "m128i_u32": 0,
-        "m128i_u64": 0
       }
     },
     "_LMQ_KEY": {
@@ -1570,6 +1590,1005 @@
         "ElapsedTimeMs": 24
       }
     },
+    "_OPAQUE_LMQ_CHANNEL": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_SENDQUEUE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_TRANSPORT": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_MESSAGE": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_OPAQUE_LMQ_MESSAGEBARRIER": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_LMQ_MESSAGEFRAMEENUMHINT": {
+      "kind": "struct",
+      "fields": [
+        [
+          "__",
+          "[BYTE; 32usize]"
+        ]
+      ],
+      "size": 32,
+      "alignment": 1,
+      "offsets": {
+        "__": 0
+      }
+    },
+    "_LMQ_CHANNELFORWARDINGSTATISTICS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "ReceivedBuffers",
+          "UINT64"
+        ],
+        [
+          "ReceivedBytes",
+          "UINT64"
+        ],
+        [
+          "SubmittedBuffers",
+          "UINT64"
+        ],
+        [
+          "SubmittedBytes",
+          "UINT64"
+        ],
+        [
+          "IngressTransports",
+          "ULONG"
+        ],
+        [
+          "EgressTransports",
+          "ULONG"
+        ]
+      ],
+      "size": 40,
+      "alignment": 8,
+      "offsets": {
+        "ReceivedBuffers": 0,
+        "ReceivedBytes": 8,
+        "SubmittedBuffers": 16,
+        "SubmittedBytes": 24,
+        "IngressTransports": 32,
+        "EgressTransports": 36
+      }
+    },
+    "_LMQ_CHANNELSTATISTICS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "MessagesDroppedNotFittingBuffer",
+          "UINT64"
+        ],
+        [
+          "BuffersDiscardedMalformed",
+          "UINT64"
+        ],
+        [
+          "MessagesDiscardedTooLarge",
+          "UINT64"
+        ],
+        [
+          "MessagesDroppedNoBuffer",
+          "UINT64"
+        ],
+        [
+          "MessagesDroppedPeerGone",
+          "UINT64"
+        ],
+        [
+          "MessagesSkippedByFilter",
+          "UINT64"
+        ],
+        [
+          "MessagesSkippedNoTopic",
+          "UINT64"
+        ],
+        [
+          "PeersAdmitted",
+          "UINT64"
+        ],
+        [
+          "PeersDenied",
+          "UINT64"
+        ],
+        [
+          "PeersRefused",
+          "UINT64"
+        ],
+        [
+          "PeersLeft",
+          "UINT64"
+        ],
+        [
+          "Reserved",
+          "UINT64"
+        ]
+      ],
+      "size": 96,
+      "alignment": 8,
+      "offsets": {
+        "MessagesDroppedNotFittingBuffer": 0,
+        "BuffersDiscardedMalformed": 8,
+        "MessagesDiscardedTooLarge": 16,
+        "MessagesDroppedNoBuffer": 24,
+        "MessagesDroppedPeerGone": 32,
+        "MessagesSkippedByFilter": 40,
+        "MessagesSkippedNoTopic": 48,
+        "PeersAdmitted": 56,
+        "PeersDenied": 64,
+        "PeersRefused": 72,
+        "PeersLeft": 80,
+        "Reserved": 88
+      }
+    },
+    "_LMQ_CHANNELFAILURESTATUS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "SendFailure",
+          "HRESULT"
+        ],
+        [
+          "ReceiveFailure",
+          "HRESULT"
+        ],
+        [
+          "FailedSendingTransports",
+          "ULONG"
+        ],
+        [
+          "FailedReceivingTransports",
+          "ULONG"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "SendFailure": 0,
+        "ReceiveFailure": 4,
+        "FailedSendingTransports": 8,
+        "FailedReceivingTransports": 12
+      }
+    },
+    "_LMQ_TRANSPORTBUFFER": {
+      "kind": "struct",
+      "fields": [
+        [
+          "BufferSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "Buffer",
+          "PBYTE"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "BufferSizeBytes": 0,
+        "Buffer": 8
+      }
+    },
+    "_LMQ_TRANSPORTBUFFERLIMITS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "MaxBufferSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "MaxPendingSendBuffers",
+          "LONG"
+        ],
+        [
+          "MaxPendingReceiveBuffers",
+          "LONG"
+        ],
+        [
+          "MaxInlineDataSize",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 24,
+      "alignment": 8,
+      "offsets": {
+        "MaxBufferSizeBytes": 0,
+        "MaxPendingSendBuffers": 8,
+        "MaxPendingReceiveBuffers": 12,
+        "MaxInlineDataSize": 16,
+        "Reserved": 20
+      }
+    },
+    "_LMQ_ADDRESSINFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Format",
+          "LMQ_ADDRESSFORMAT"
+        ],
+        [
+          "AddrLen",
+          "USHORT"
+        ],
+        [
+          "SocketType",
+          "INT"
+        ],
+        [
+          "ProtocolNumber",
+          "INT"
+        ],
+        [
+          "Port",
+          "USHORT"
+        ],
+        [
+          "Reserved",
+          "USHORT"
+        ],
+        [
+          "__bindgen_anon_1",
+          "_LMQ_ADDRESSINFO__bindgen_ty_1"
+        ]
+      ],
+      "size": 256,
+      "alignment": 16,
+      "offsets": {
+        "Format": 0,
+        "AddrLen": 2,
+        "SocketType": 4,
+        "ProtocolNumber": 8,
+        "Port": 12,
+        "Reserved": 14,
+        "__bindgen_anon_1": 16
+      }
+    },
+    "_LMQ_ADDRESSINFO__bindgen_ty_1": {
+      "kind": "union",
+      "fields": [
+        [
+          "SockAddrBytes",
+          "[BYTE; 28usize]"
+        ],
+        [
+          "Addr",
+          "[BYTE; 128usize]"
+        ],
+        [
+          "Name",
+          "[BYTE; 240usize]"
+        ]
+      ],
+      "size": 240,
+      "alignment": 16,
+      "offsets": {
+        "SockAddrBytes": 0,
+        "Addr": 0,
+        "Name": 0
+      }
+    },
+    "_LMQ_CERTIFICATEHASH": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Flags",
+          "UINT32"
+        ],
+        [
+          "ShaHash",
+          "[BYTE; 20usize]"
+        ],
+        [
+          "StoreName",
+          "[CHAR; 128usize]"
+        ]
+      ],
+      "size": 152,
+      "alignment": 4,
+      "offsets": {
+        "Flags": 0,
+        "ShaHash": 4,
+        "StoreName": 24
+      }
+    },
+    "_LMQ_CERTIFICATEPKCS12": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Blob",
+          "*const BYTE"
+        ],
+        [
+          "BlobLengthBytes",
+          "UINT32"
+        ],
+        [
+          "Password",
+          "PCSTR"
+        ]
+      ],
+      "size": 24,
+      "alignment": 8,
+      "offsets": {
+        "Blob": 0,
+        "BlobLengthBytes": 8,
+        "Password": 16
+      }
+    },
+    "_LMQ_CERTIFICATEVALIDATION": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Flags",
+          "UINT32"
+        ],
+        [
+          "ServerName",
+          "[WCHAR; 128usize]"
+        ]
+      ],
+      "size": 260,
+      "alignment": 4,
+      "offsets": {
+        "Flags": 0,
+        "ServerName": 4
+      }
+    },
+    "_LMQ_PEERINFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "Flags",
+          "ULONG"
+        ],
+        [
+          "AddressSizeBytes",
+          "ULONG"
+        ],
+        [
+          "Address",
+          "[BYTE; 128usize]"
+        ],
+        [
+          "MessagesParked",
+          "UINT64"
+        ],
+        [
+          "Statistics",
+          "LMQ_CHANNELSTATISTICS"
+        ]
+      ],
+      "size": 248,
+      "alignment": 8,
+      "offsets": {
+        "Peer": 0,
+        "Flags": 8,
+        "AddressSizeBytes": 12,
+        "Address": 16,
+        "MessagesParked": 144,
+        "Statistics": 152
+      }
+    },
+    "_LMQ_PEERSTATEEVENT": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Sequence",
+          "UINT64"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "ConnectionGeneration",
+          "UINT64"
+        ],
+        [
+          "Reason",
+          "HRESULT"
+        ],
+        [
+          "State",
+          "ULONG"
+        ],
+        [
+          "Flags",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 40,
+      "alignment": 8,
+      "offsets": {
+        "Sequence": 0,
+        "Peer": 8,
+        "ConnectionGeneration": 16,
+        "Reason": 24,
+        "State": 28,
+        "Flags": 32,
+        "Reserved": 36
+      }
+    },
+    "_LMQ_PEERSTATEINFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "ConnectionGeneration",
+          "UINT64"
+        ],
+        [
+          "State",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 24,
+      "alignment": 8,
+      "offsets": {
+        "Peer": 0,
+        "ConnectionGeneration": 8,
+        "State": 16,
+        "Reserved": 20
+      }
+    },
+    "_LMQ_PEERSTATESNAPSHOT": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Sequence",
+          "UINT64"
+        ],
+        [
+          "Count",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "Sequence": 0,
+        "Count": 8,
+        "Reserved": 12
+      }
+    },
+    "_LMQ_PEERGATE": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "Open",
+          "BOOL"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "Peer": 0,
+        "Open": 8,
+        "Reserved": 12
+      }
+    },
+    "_LMQ_PEERTRANSPORTCONTROL": {
+      "kind": "struct",
+      "fields": [
+        [
+          "ControlCode",
+          "ULONG"
+        ],
+        [
+          "InputBufferLengthBytes",
+          "ULONG"
+        ],
+        [
+          "InputBuffer",
+          "PVOID"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "ControlCode": 0,
+        "InputBufferLengthBytes": 4,
+        "InputBuffer": 8
+      }
+    },
+    "_LMQ_ADDPEER": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Descriptor",
+          "PCWSTR"
+        ],
+        [
+          "BufferSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "SendBufferCount",
+          "LONG"
+        ],
+        [
+          "ReceiveBufferCount",
+          "LONG"
+        ],
+        [
+          "CreationFlags",
+          "UINT32"
+        ],
+        [
+          "Flags",
+          "UINT32"
+        ],
+        [
+          "Controls",
+          "*const LMQ_PEERTRANSPORTCONTROL"
+        ],
+        [
+          "ControlCount",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 48,
+      "alignment": 8,
+      "offsets": {
+        "Descriptor": 0,
+        "BufferSizeBytes": 8,
+        "SendBufferCount": 16,
+        "ReceiveBufferCount": 20,
+        "CreationFlags": 24,
+        "Flags": 28,
+        "Controls": 32,
+        "ControlCount": 40,
+        "Reserved": 44
+      }
+    },
+    "_LMQ_NPIPE_PEERADDRESS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "ProcessId",
+          "ULONG"
+        ],
+        [
+          "SessionId",
+          "ULONG"
+        ],
+        [
+          "SidSizeBytes",
+          "ULONG"
+        ],
+        [
+          "Sid",
+          "[BYTE; 68usize]"
+        ]
+      ],
+      "size": 80,
+      "alignment": 4,
+      "offsets": {
+        "ProcessId": 0,
+        "SessionId": 4,
+        "SidSizeBytes": 8,
+        "Sid": 12
+      }
+    },
+    "_LMQ_IPC_PEERADDRESS": {
+      "kind": "struct",
+      "fields": [
+        [
+          "ProcessId",
+          "ULONG"
+        ],
+        [
+          "SessionId",
+          "ULONG"
+        ],
+        [
+          "SidSizeBytes",
+          "ULONG"
+        ],
+        [
+          "Sid",
+          "[BYTE; 68usize]"
+        ]
+      ],
+      "size": 80,
+      "alignment": 4,
+      "offsets": {
+        "ProcessId": 0,
+        "SessionId": 4,
+        "SidSizeBytes": 8,
+        "Sid": 12
+      }
+    },
+    "_LMQ_PEERCALLBACKREGISTRATION": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Callback",
+          "PLMQ_PEERCALLBACK"
+        ],
+        [
+          "Context",
+          "PVOID"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "Callback": 0,
+        "Context": 8
+      }
+    },
+    "_LMQ_BROADCASTRESULT": {
+      "kind": "struct",
+      "fields": [
+        [
+          "PeersSent",
+          "ULONG"
+        ],
+        [
+          "PeersDroppedNoBuffer",
+          "ULONG"
+        ],
+        [
+          "PeersDroppedTooLarge",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
+        ]
+      ],
+      "size": 16,
+      "alignment": 4,
+      "offsets": {
+        "PeersSent": 0,
+        "PeersDroppedNoBuffer": 4,
+        "PeersDroppedTooLarge": 8,
+        "Reserved": 12
+      }
+    },
+    "_LMQ_ALI_ADAPTER_CONTEXT": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_LMQ_ALI_HOST_CONTEXT": {
+      "kind": "struct",
+      "fields": [],
+      "size": 0,
+      "alignment": 1,
+      "offsets": {}
+    },
+    "_LMQ_ALI_BYTES": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Data",
+          "*const ::std::os::raw::c_void"
+        ],
+        [
+          "SizeBytes",
+          "UINT64"
+        ]
+      ],
+      "size": 16,
+      "alignment": 8,
+      "offsets": {
+        "Data": 0,
+        "SizeBytes": 8
+      }
+    },
+    "_LMQ_ALI_FRAME": {
+      "kind": "struct",
+      "fields": [
+        [
+          "Bytes",
+          "LMQ_ALI_BYTES"
+        ],
+        [
+          "Timestamp",
+          "UINT64"
+        ]
+      ],
+      "size": 24,
+      "alignment": 8,
+      "offsets": {
+        "Bytes": 0,
+        "Timestamp": 16
+      }
+    },
+    "_LMQ_ALI_FRAME_LIST": {
+      "kind": "struct",
+      "fields": [
+        [
+          "FrameCount",
+          "UINT32"
+        ],
+        [
+          "Reserved",
+          "UINT32"
+        ],
+        [
+          "Frames",
+          "*const LMQ_ALI_FRAME"
+        ],
+        [
+          "StorageContext",
+          "PVOID"
+        ],
+        [
+          "Retain",
+          "LMQ_ALI_RETAIN_FRAMES"
+        ],
+        [
+          "Release",
+          "LMQ_ALI_RELEASE_FRAMES"
+        ]
+      ],
+      "size": 40,
+      "alignment": 8,
+      "offsets": {
+        "FrameCount": 0,
+        "Reserved": 4,
+        "Frames": 8,
+        "StorageContext": 16,
+        "Retain": 24,
+        "Release": 32
+      }
+    },
+    "_LMQ_ALI_ROUTE_CONFIG": {
+      "kind": "struct",
+      "fields": [
+        [
+          "SizeBytes",
+          "UINT32"
+        ],
+        [
+          "Directions",
+          "UINT32"
+        ],
+        [
+          "RouteId",
+          "UINT64"
+        ],
+        [
+          "MaxPayloadBytes",
+          "UINT64"
+        ],
+        [
+          "MaxFrameCount",
+          "UINT32"
+        ],
+        [
+          "MaxPendingSends",
+          "UINT32"
+        ],
+        [
+          "ProfileConfig",
+          "LMQ_ALI_BYTES"
+        ]
+      ],
+      "size": 48,
+      "alignment": 8,
+      "offsets": {
+        "SizeBytes": 0,
+        "Directions": 4,
+        "RouteId": 8,
+        "MaxPayloadBytes": 16,
+        "MaxFrameCount": 24,
+        "MaxPendingSends": 28,
+        "ProfileConfig": 32
+      }
+    },
+    "_LMQ_ALI_RECEIVE_INFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "SizeBytes",
+          "UINT32"
+        ],
+        [
+          "Reserved",
+          "UINT32"
+        ],
+        [
+          "PeerIdentity",
+          "LMQ_ALI_BYTES"
+        ],
+        [
+          "Topic",
+          "LMQ_TOPIC"
+        ]
+      ],
+      "size": 48,
+      "alignment": 16,
+      "offsets": {
+        "SizeBytes": 0,
+        "Reserved": 4,
+        "PeerIdentity": 8,
+        "Topic": 32
+      }
+    },
+    "_LMQ_ALI_SEND_INFO": {
+      "kind": "struct",
+      "fields": [
+        [
+          "SizeBytes",
+          "UINT32"
+        ],
+        [
+          "Reserved",
+          "UINT32"
+        ],
+        [
+          "Topic",
+          "LMQ_TOPIC"
+        ]
+      ],
+      "size": 32,
+      "alignment": 16,
+      "offsets": {
+        "SizeBytes": 0,
+        "Reserved": 4,
+        "Topic": 16
+      }
+    },
+    "_LMQ_ALI_HOST_API": {
+      "kind": "struct",
+      "fields": [
+        [
+          "SizeBytes",
+          "UINT32"
+        ],
+        [
+          "Version",
+          "UINT32"
+        ],
+        [
+          "Receive",
+          "LMQ_ALI_RECEIVE"
+        ],
+        [
+          "CompleteSend",
+          "LMQ_ALI_COMPLETE_SEND"
+        ],
+        [
+          "NotifySendReady",
+          "LMQ_ALI_NOTIFY_SEND_READY"
+        ],
+        [
+          "ReportState",
+          "LMQ_ALI_REPORT_STATE"
+        ]
+      ],
+      "size": 40,
+      "alignment": 8,
+      "offsets": {
+        "SizeBytes": 0,
+        "Version": 4,
+        "Receive": 8,
+        "CompleteSend": 16,
+        "NotifySendReady": 24,
+        "ReportState": 32
+      }
+    },
+    "_LMQ_ALI_ADAPTER_API": {
+      "kind": "struct",
+      "fields": [
+        [
+          "SizeBytes",
+          "UINT32"
+        ],
+        [
+          "Version",
+          "UINT32"
+        ],
+        [
+          "Capabilities",
+          "UINT32"
+        ],
+        [
+          "Reserved",
+          "UINT32"
+        ],
+        [
+          "Create",
+          "LMQ_ALI_CREATE"
+        ],
+        [
+          "Start",
+          "LMQ_ALI_START"
+        ],
+        [
+          "Submit",
+          "LMQ_ALI_SUBMIT"
+        ],
+        [
+          "Stop",
+          "LMQ_ALI_STOP"
+        ],
+        [
+          "Destroy",
+          "LMQ_ALI_DESTROY"
+        ]
+      ],
+      "size": 56,
+      "alignment": 8,
+      "offsets": {
+        "SizeBytes": 0,
+        "Version": 4,
+        "Capabilities": 8,
+        "Reserved": 12,
+        "Create": 16,
+        "Start": 24,
+        "Submit": 32,
+        "Stop": 40,
+        "Destroy": 48
+      }
+    },
     "_LMQ_ROUTE_HOP": {
       "kind": "struct",
       "fields": [
@@ -1748,9 +2767,17 @@
         [
           "CorrelationId",
           "GUID"
+        ],
+        [
+          "HopIndex",
+          "ULONG"
+        ],
+        [
+          "Reserved",
+          "ULONG"
         ]
       ],
-      "size": 48,
+      "size": 56,
       "alignment": 4,
       "offsets": {
         "Magic": 0,
@@ -1758,206 +2785,9 @@
         "Size": 8,
         "Flags": 12,
         "MessageId": 16,
-        "CorrelationId": 32
-      }
-    },
-    "_OPAQUE_LMQ_CHANNEL": {
-      "kind": "struct",
-      "fields": [],
-      "size": 0,
-      "alignment": 1,
-      "offsets": {}
-    },
-    "_OPAQUE_LMQ_SENDQUEUE": {
-      "kind": "struct",
-      "fields": [],
-      "size": 0,
-      "alignment": 1,
-      "offsets": {}
-    },
-    "_OPAQUE_LMQ_TRANSPORT": {
-      "kind": "struct",
-      "fields": [],
-      "size": 0,
-      "alignment": 1,
-      "offsets": {}
-    },
-    "_OPAQUE_LMQ_MESSAGE": {
-      "kind": "struct",
-      "fields": [],
-      "size": 0,
-      "alignment": 1,
-      "offsets": {}
-    },
-    "_OPAQUE_LMQ_MESSAGEBARRIER": {
-      "kind": "struct",
-      "fields": [],
-      "size": 0,
-      "alignment": 1,
-      "offsets": {}
-    },
-    "_LMQ_MESSAGEFRAMEENUMHINT": {
-      "kind": "struct",
-      "fields": [
-        [
-          "__",
-          "[BYTE; 32usize]"
-        ]
-      ],
-      "size": 32,
-      "alignment": 1,
-      "offsets": {
-        "__": 0
-      }
-    },
-    "_LMQ_CHANNELFORWARDINGSTATISTICS": {
-      "kind": "struct",
-      "fields": [
-        [
-          "ReceivedBuffers",
-          "UINT64"
-        ],
-        [
-          "ReceivedBytes",
-          "UINT64"
-        ],
-        [
-          "SubmittedBuffers",
-          "UINT64"
-        ],
-        [
-          "SubmittedBytes",
-          "UINT64"
-        ],
-        [
-          "IngressTransports",
-          "ULONG"
-        ],
-        [
-          "EgressTransports",
-          "ULONG"
-        ]
-      ],
-      "size": 40,
-      "alignment": 8,
-      "offsets": {
-        "ReceivedBuffers": 0,
-        "ReceivedBytes": 8,
-        "SubmittedBuffers": 16,
-        "SubmittedBytes": 24,
-        "IngressTransports": 32,
-        "EgressTransports": 36
-      }
-    },
-    "_LMQ_CHANNELSTATISTICS": {
-      "kind": "struct",
-      "fields": [
-        [
-          "MessagesDroppedNotFittingBuffer",
-          "UINT64"
-        ],
-        [
-          "BuffersDiscardedMalformed",
-          "UINT64"
-        ],
-        [
-          "MessagesDiscardedTooLarge",
-          "UINT64"
-        ],
-        [
-          "Reserved",
-          "UINT64"
-        ]
-      ],
-      "size": 32,
-      "alignment": 8,
-      "offsets": {
-        "MessagesDroppedNotFittingBuffer": 0,
-        "BuffersDiscardedMalformed": 8,
-        "MessagesDiscardedTooLarge": 16,
-        "Reserved": 24
-      }
-    },
-    "_LMQ_CHANNELFAILURESTATUS": {
-      "kind": "struct",
-      "fields": [
-        [
-          "SendFailure",
-          "HRESULT"
-        ],
-        [
-          "ReceiveFailure",
-          "HRESULT"
-        ],
-        [
-          "FailedSendingTransports",
-          "ULONG"
-        ],
-        [
-          "FailedReceivingTransports",
-          "ULONG"
-        ]
-      ],
-      "size": 16,
-      "alignment": 4,
-      "offsets": {
-        "SendFailure": 0,
-        "ReceiveFailure": 4,
-        "FailedSendingTransports": 8,
-        "FailedReceivingTransports": 12
-      }
-    },
-    "_LMQ_TRANSPORTBUFFER": {
-      "kind": "struct",
-      "fields": [
-        [
-          "BufferSizeBytes",
-          "SIZE_T"
-        ],
-        [
-          "Buffer",
-          "PBYTE"
-        ]
-      ],
-      "size": 16,
-      "alignment": 8,
-      "offsets": {
-        "BufferSizeBytes": 0,
-        "Buffer": 8
-      }
-    },
-    "_LMQ_TRANSPORTBUFFERLIMITS": {
-      "kind": "struct",
-      "fields": [
-        [
-          "MaxBufferSizeBytes",
-          "SIZE_T"
-        ],
-        [
-          "MaxPendingSendBuffers",
-          "LONG"
-        ],
-        [
-          "MaxPendingReceiveBuffers",
-          "LONG"
-        ],
-        [
-          "MaxInlineDataSize",
-          "ULONG"
-        ],
-        [
-          "Reserved",
-          "ULONG"
-        ]
-      ],
-      "size": 24,
-      "alignment": 8,
-      "offsets": {
-        "MaxBufferSizeBytes": 0,
-        "MaxPendingSendBuffers": 8,
-        "MaxPendingReceiveBuffers": 12,
-        "MaxInlineDataSize": 16,
-        "Reserved": 20
+        "CorrelationId": 32,
+        "HopIndex": 48,
+        "Reserved": 52
       }
     },
     "_LMQ_LOCATOR_SERVICE_INFO": {
@@ -2033,6 +2863,14 @@
       "kind": "struct",
       "fields": [
         [
+          "Size",
+          "ULONG"
+        ],
+        [
+          "Load",
+          "ULONG"
+        ],
+        [
           "NodeId",
           "GUID"
         ],
@@ -2061,16 +2899,18 @@
           "ULONG"
         ]
       ],
-      "size": 64,
+      "size": 72,
       "alignment": 8,
       "offsets": {
-        "NodeId": 0,
-        "IncarnationId": 16,
-        "Epoch": 32,
-        "Revision": 40,
-        "LastHeardAgeMs": 48,
-        "ServiceCount": 56,
-        "LinkCount": 60
+        "Size": 0,
+        "Load": 4,
+        "NodeId": 8,
+        "IncarnationId": 24,
+        "Epoch": 40,
+        "Revision": 48,
+        "LastHeardAgeMs": 56,
+        "ServiceCount": 64,
+        "LinkCount": 68
       }
     },
     "_LMQ_LOCATOR_LINK_INFO": {
@@ -2199,10 +3039,6 @@
       "kind": "struct",
       "fields": [
         [
-          "_bitfield_align_1",
-          "[u8; 0]"
-        ],
-        [
           "_bitfield_1",
           "__BindgenBitfieldUnit<[u8; 1usize]>"
         ]
@@ -2210,7 +3046,6 @@
       "size": 1,
       "alignment": 1,
       "offsets": {
-        "_bitfield_align_1": 0,
         "_bitfield_1": 0
       }
     },
@@ -2218,10 +3053,6 @@
       "kind": "struct",
       "fields": [
         [
-          "_bitfield_align_1",
-          "[u8; 0]"
-        ],
-        [
           "_bitfield_1",
           "__BindgenBitfieldUnit<[u8; 1usize]>"
         ]
@@ -2229,7 +3060,6 @@
       "size": 1,
       "alignment": 1,
       "offsets": {
-        "_bitfield_align_1": 0,
         "_bitfield_1": 0
       }
     },
@@ -2237,10 +3067,6 @@
       "kind": "struct",
       "fields": [
         [
-          "_bitfield_align_1",
-          "[u8; 0]"
-        ],
-        [
           "_bitfield_1",
           "__BindgenBitfieldUnit<[u8; 1usize]>"
         ]
@@ -2248,7 +3074,6 @@
       "size": 1,
       "alignment": 1,
       "offsets": {
-        "_bitfield_align_1": 0,
         "_bitfield_1": 0
       }
     },
@@ -2256,10 +3081,6 @@
       "kind": "struct",
       "fields": [
         [
-          "_bitfield_align_1",
-          "[u8; 0]"
-        ],
-        [
           "_bitfield_1",
           "__BindgenBitfieldUnit<[u8; 1usize]>"
         ]
@@ -2267,7 +3088,6 @@
       "size": 1,
       "alignment": 1,
       "offsets": {
-        "_bitfield_align_1": 0,
         "_bitfield_1": 0
       }
     },
@@ -2451,6 +3271,43 @@
       ],
       "result": "HRESULT"
     },
+    "PLMQ_PEERCALLBACK": {
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Event",
+          "LMQ_PEEREVENT"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "Listener",
+          "LMQ_TRANSPORT"
+        ],
+        [
+          "Reason",
+          "HRESULT"
+        ],
+        [
+          "PeerAddress",
+          "PCVOID"
+        ],
+        [
+          "PeerAddressSizeBytes",
+          "ULONG"
+        ],
+        [
+          "Context",
+          "PVOID"
+        ]
+      ],
+      "result": "LMQ_PEERADMISSION"
+    },
     "PLMQ_MESSAGEBARRIERCALLBACK": {
       "arguments": [
         [
@@ -2480,6 +3337,279 @@
         ]
       ],
       "result": "void"
+    },
+    "LMQ_ALI_RETAIN_FRAMES": {
+      "arguments": [
+        [
+          "StorageContext",
+          "PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "LMQ_ALI_RELEASE_FRAMES": {
+      "arguments": [
+        [
+          "StorageContext",
+          "PVOID"
+        ]
+      ],
+      "result": "void"
+    },
+    "LMQ_ALI_RECEIVE": {
+      "arguments": [
+        [
+          "Host",
+          "LMQ_ALI_HOST_CONTEXT"
+        ],
+        [
+          "Message",
+          "*const LMQ_ALI_FRAME_LIST"
+        ],
+        [
+          "Info",
+          "*const LMQ_ALI_RECEIVE_INFO"
+        ],
+        [
+          "Admission",
+          "PUINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "LMQ_ALI_COMPLETE_SEND": {
+      "arguments": [
+        [
+          "Host",
+          "LMQ_ALI_HOST_CONTEXT"
+        ],
+        [
+          "OperationId",
+          "UINT64"
+        ],
+        [
+          "Outcome",
+          "UINT32"
+        ],
+        [
+          "Status",
+          "HRESULT"
+        ]
+      ],
+      "result": "void"
+    },
+    "LMQ_ALI_NOTIFY_SEND_READY": {
+      "arguments": [
+        [
+          "Host",
+          "LMQ_ALI_HOST_CONTEXT"
+        ]
+      ],
+      "result": "void"
+    },
+    "LMQ_ALI_REPORT_STATE": {
+      "arguments": [
+        [
+          "Host",
+          "LMQ_ALI_HOST_CONTEXT"
+        ],
+        [
+          "State",
+          "UINT32"
+        ],
+        [
+          "Status",
+          "HRESULT"
+        ]
+      ],
+      "result": "void"
+    },
+    "LMQ_ALI_CREATE": {
+      "arguments": [
+        [
+          "HostApi",
+          "*const LMQ_ALI_HOST_API"
+        ],
+        [
+          "Host",
+          "LMQ_ALI_HOST_CONTEXT"
+        ],
+        [
+          "Config",
+          "*const LMQ_ALI_ROUTE_CONFIG"
+        ],
+        [
+          "Adapter",
+          "*mut LMQ_ALI_ADAPTER_CONTEXT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "LMQ_ALI_START": {
+      "arguments": [
+        [
+          "Adapter",
+          "LMQ_ALI_ADAPTER_CONTEXT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "LMQ_ALI_SUBMIT": {
+      "arguments": [
+        [
+          "Adapter",
+          "LMQ_ALI_ADAPTER_CONTEXT"
+        ],
+        [
+          "OperationId",
+          "UINT64"
+        ],
+        [
+          "Message",
+          "*const LMQ_ALI_FRAME_LIST"
+        ],
+        [
+          "Info",
+          "*const LMQ_ALI_SEND_INFO"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "LMQ_ALI_STOP": {
+      "arguments": [
+        [
+          "Adapter",
+          "LMQ_ALI_ADAPTER_CONTEXT"
+        ]
+      ],
+      "result": "void"
+    },
+    "LMQ_ALI_DESTROY": {
+      "arguments": [
+        [
+          "Adapter",
+          "LMQ_ALI_ADAPTER_CONTEXT"
+        ]
+      ],
+      "result": "void"
+    },
+    "LMQ_ALI_GET_ADAPTER_API": {
+      "arguments": [
+        [
+          "RequestedVersion",
+          "UINT32"
+        ],
+        [
+          "ApiSizeBytes",
+          "UINT32"
+        ],
+        [
+          "Api",
+          "*mut LMQ_ALI_ADAPTER_API"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "PLMQ_SWITCH_PLUGIN_INITIALIZE": {
+      "arguments": [
+        [
+          "Version",
+          "ULONG"
+        ],
+        [
+          "Context",
+          "*mut PVOID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    "PLMQ_SWITCH_PLUGIN_UNINITIALIZE": {
+      "arguments": [
+        [
+          "Context",
+          "PVOID"
+        ]
+      ],
+      "result": "void"
+    },
+    "PLMQ_SWITCH_PLUGIN_PEEREVENT": {
+      "arguments": [
+        [
+          "Context",
+          "PVOID"
+        ],
+        [
+          "Event",
+          "LMQ_PEEREVENT"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "Reason",
+          "HRESULT"
+        ],
+        [
+          "PeerAddress",
+          "PCVOID"
+        ],
+        [
+          "AddressSizeBytes",
+          "ULONG"
+        ]
+      ],
+      "result": "void"
+    },
+    "PLMQ_SWITCH_PLUGIN_TAPBUFFER": {
+      "arguments": [
+        [
+          "Context",
+          "PVOID"
+        ],
+        [
+          "From",
+          "LMQ_PEER"
+        ],
+        [
+          "Buffer",
+          "PCVOID"
+        ],
+        [
+          "BufferSizeBytes",
+          "SIZE_T"
+        ]
+      ],
+      "result": "void"
+    },
+    "PLMQ_SWITCH_PLUGIN_SCREENBUFFER": {
+      "arguments": [
+        [
+          "Context",
+          "PVOID"
+        ],
+        [
+          "From",
+          "LMQ_PEER"
+        ],
+        [
+          "Buffer",
+          "PCVOID"
+        ],
+        [
+          "BufferSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "RuleId",
+          "*mut UINT32"
+        ],
+        [
+          "PolicyVersion",
+          "*mut UINT32"
+        ]
+      ],
+      "result": "LMQ_SWITCH_SCREENACTION"
     }
   },
   "functions": [
@@ -2518,6 +3648,26 @@
         ],
         [
           "Crc32",
+          "PUINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqBytesToCrc32C",
+      "feature": "hash",
+      "dll": "api-lwmq-hash-1-0",
+      "arguments": [
+        [
+          "Bytes",
+          "PCVOID"
+        ],
+        [
+          "Count",
+          "SIZE_T"
+        ],
+        [
+          "Crc32c",
           "PUINT32"
         ]
       ],
@@ -4610,6 +5760,326 @@
       "result": "HRESULT"
     },
     {
+      "name": "LmqGetMessagePeer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Peer",
+          "PLMQ_PEER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqSetMessagePeer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqSetMessageExcludedPeer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelGetPeerBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "SelectedPeer",
+          "PLMQ_PEER"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelSendPeerBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ],
+        [
+          "EraseBufferAfterSending",
+          "BOOL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelReceivePeerBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "SourcePeer",
+          "PLMQ_PEER"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelDisposePeerBuffer",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ],
+        [
+          "Buffer",
+          "*mut PLMQ_TRANSPORTBUFFER"
+        ],
+        [
+          "EraseBufferBeforeDisposing",
+          "BOOL"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelNotifyWhenReady",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Peer",
+          "LMQ_PEER"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqRawChannelBroadcast",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Data",
+          "PCVOID"
+        ],
+        [
+          "DataSizeBytes",
+          "SIZE_T"
+        ],
+        [
+          "ExcludedPeer",
+          "LMQ_PEER"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ],
+        [
+          "Result",
+          "PLMQ_BROADCASTRESULT"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqSetMessageTopic",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Topic",
+          "PCLMQ_TOPIC"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqGetMessageTopic",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Message",
+          "LMQ_MESSAGE"
+        ],
+        [
+          "Topic",
+          "PLMQ_TOPIC"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqSubscribeTopic",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Topic",
+          "PCLMQ_TOPIC"
+        ],
+        [
+          "Match",
+          "LMQ_TOPICMATCH"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqSubscribeTopics",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Topics",
+          "PCLMQ_TOPIC"
+        ],
+        [
+          "TopicCount",
+          "ULONG"
+        ],
+        [
+          "Match",
+          "LMQ_TOPICMATCH"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqUnsubscribeTopic",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Topic",
+          "PCLMQ_TOPIC"
+        ],
+        [
+          "Match",
+          "LMQ_TOPICMATCH"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqUnsubscribeTopics",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Topics",
+          "PCLMQ_TOPIC"
+        ],
+        [
+          "TopicCount",
+          "ULONG"
+        ],
+        [
+          "Match",
+          "LMQ_TOPICMATCH"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
       "name": "LmqCreateMessageBarrier",
       "feature": "messaging",
       "dll": "api-lwmq-messaging-1-0",
@@ -4914,6 +6384,38 @@
       "result": "HRESULT"
     },
     {
+      "name": "LmqCopyOutIpcDirectMessage",
+      "feature": "messaging",
+      "dll": "api-lwmq-messaging-1-0",
+      "arguments": [
+        [
+          "Channel",
+          "LMQ_CHANNEL"
+        ],
+        [
+          "Buffer",
+          "PVOID"
+        ],
+        [
+          "BufferSize",
+          "UINT64"
+        ],
+        [
+          "DataSize",
+          "PUINT64"
+        ],
+        [
+          "Timestamp",
+          "PULONG64"
+        ],
+        [
+          "TimeoutMs",
+          "UINT32"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
       "name": "LmqLocatorConnect",
       "feature": "locator",
       "dll": "api-lwmq-locator-1-0",
@@ -5013,6 +6515,26 @@
         [
           "NamespaceId",
           "*mut GUID"
+        ]
+      ],
+      "result": "HRESULT"
+    },
+    {
+      "name": "LmqLocatorQueryNode",
+      "feature": "locator",
+      "dll": "api-lwmq-locator-1-0",
+      "arguments": [
+        [
+          "Locator",
+          "LMQ_LOCATOR"
+        ],
+        [
+          "NodeId",
+          "*const GUID"
+        ],
+        [
+          "NodeInfo",
+          "PLMQ_LOCATOR_NODE_INFO"
         ]
       ],
       "result": "HRESULT"
@@ -5635,6 +7157,226 @@
       "value": 779
     },
     {
+      "name": "LMQ_TIMESTAMP_NONE",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_QUEUECAPACITY_NA",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_QUEUECAPACITY_UNBOUNDED",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_MESSAGEFRAMECOUNT_DEFAULT",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_DEFAULT_MAX_PEERS",
+      "type": "u32",
+      "value": 64
+    },
+    {
+      "name": "LMQ_DEFAULT_MAX_PARKED_MESSAGES",
+      "type": "u32",
+      "value": 4096
+    },
+    {
+      "name": "LMQ_MAX_PEERS",
+      "type": "u32",
+      "value": 65536
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_SEND",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_RECEIVE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE",
+      "type": "u32",
+      "value": 3
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_LOW_LATENCY",
+      "type": "u32",
+      "value": 8
+    },
+    {
+      "name": "LMQ_TRANSPORTCREATIONFLAGS_LISTENER",
+      "type": "u32",
+      "value": 16
+    },
+    {
+      "name": "LMQ_XDPMODE_AUTO",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "name": "LMQ_XDPMODE_GENERIC",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_XDPMODE_NATIVE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CERTIFICATEVALIDATION_FLAG_NO_VALIDATION",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_END_CERT",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_CHAIN",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_MAX_PEER_ADDRESS_BYTES",
+      "type": "u32",
+      "value": 128
+    },
+    {
+      "name": "LMQ_PEERINFO_FLAG_SENDS",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_PEERINFO_FLAG_RECEIVES",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_PEERINFO_FLAG_ADMITTED",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_PEERINFO_FLAG_GATED",
+      "type": "u32",
+      "value": 8
+    },
+    {
+      "name": "LMQ_PEERINFO_FLAG_DIALED",
+      "type": "u32",
+      "value": 16
+    },
+    {
+      "name": "LMQ_MAX_PEER_STATE_EVENTS",
+      "type": "u32",
+      "value": 65536
+    },
+    {
+      "name": "LMQ_PEERSTATEEVENT_FLAG_OVERFLOW",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_MAX_TOPICS_PER_CALL",
+      "type": "u32",
+      "value": 65536
+    },
+    {
+      "name": "LMQ_ADDPEER_FLAG_GATED",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ALI_VERSION_1",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ALI_CAP_SEND",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ALI_CAP_RECEIVE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_ALI_ADMISSION_QUEUED",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ALI_ADMISSION_DURABLE",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_ALI_SEND_LOCAL",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ALI_SEND_PROTOCOL_ACK",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_ALI_SEND_APPLICATION_ACK",
+      "type": "u32",
+      "value": 3
+    },
+    {
+      "name": "LMQ_ALI_SEND_RETRYABLE",
+      "type": "u32",
+      "value": 4
+    },
+    {
+      "name": "LMQ_ALI_SEND_REJECTED",
+      "type": "u32",
+      "value": 5
+    },
+    {
+      "name": "LMQ_ALI_SEND_UNKNOWN",
+      "type": "u32",
+      "value": 6
+    },
+    {
+      "name": "LMQ_ALI_STATE_READY",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ALI_STATE_RECOVERING",
+      "type": "u32",
+      "value": 2
+    },
+    {
+      "name": "LMQ_ALI_STATE_FAILED",
+      "type": "u32",
+      "value": 3
+    },
+    {
       "name": "LMQ_ROUTE_WIRE_MAGIC",
       "type": "u32",
       "value": 1383165260
@@ -5660,44 +7402,9 @@
       "value": 1
     },
     {
-      "name": "LMQ_TIMESTAMP_NONE",
-      "type": "u32",
-      "value": 0
-    },
-    {
-      "name": "LMQ_QUEUECAPACITY_NA",
-      "type": "u32",
-      "value": 0
-    },
-    {
-      "name": "LMQ_QUEUECAPACITY_UNBOUNDED",
-      "type": "u32",
-      "value": 0
-    },
-    {
-      "name": "LMQ_MESSAGEFRAMECOUNT_DEFAULT",
+      "name": "LMQ_ROUTING_ENVELOPE_FIRST_HOP",
       "type": "u32",
       "value": 1
-    },
-    {
-      "name": "LMQ_TRANSPORTCREATIONFLAGS_SEND",
-      "type": "u32",
-      "value": 1
-    },
-    {
-      "name": "LMQ_TRANSPORTCREATIONFLAGS_RECEIVE",
-      "type": "u32",
-      "value": 2
-    },
-    {
-      "name": "LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE",
-      "type": "u32",
-      "value": 3
-    },
-    {
-      "name": "LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER",
-      "type": "u32",
-      "value": 4
     },
     {
       "name": "LMQ_LOCATOR_ENDPOINT_MAX_CCH",
@@ -5768,6 +7475,11 @@
       "name": "LMQ_LOCATOR_PUBLISHER_TRUSTED",
       "type": "u32",
       "value": 1
+    },
+    {
+      "name": "LMQ_LOCATOR_MAX_LOAD",
+      "type": "u32",
+      "value": 10000
     },
     {
       "name": "LMQ_SEGMENTEDCACHE_MAX_SEGMENTS",
@@ -5880,6 +7592,11 @@
       "value": 2130706432
     },
     {
+      "name": "LMQ_SWITCH_PLUGIN_VERSION",
+      "type": "u32",
+      "value": 1
+    },
+    {
       "name": "QUEUE_USER_APC_FLAGS_NONE",
       "type": "_QUEUE_USER_APC_FLAGS",
       "value": 0
@@ -5940,6 +7657,16 @@
       "value": 4
     },
     {
+      "name": "LMQ_CHANNELTYPE_ROUND_ROBIN",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 5
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_BROADCAST",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 6
+    },
+    {
       "name": "LMQ_CHANNELTYPE_RAW_ONE_TO_ONE",
       "type": "_LMQ_CHANNELTYPE",
       "value": 32769
@@ -5958,6 +7685,16 @@
       "name": "LMQ_CHANNELTYPE_RAW_MANY_TO_MANY",
       "type": "_LMQ_CHANNELTYPE",
       "value": 32772
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_RAW_ROUND_ROBIN",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 32773
+    },
+    {
+      "name": "LMQ_CHANNELTYPE_RAW_BROADCAST",
+      "type": "_LMQ_CHANNELTYPE",
+      "value": 32774
     },
     {
       "name": "LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE",
@@ -6115,6 +7852,111 @@
       "value": 6
     },
     {
+      "name": "LMQ_CHANNELCONTROLCODE_ROUNDROBINPOLICY",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 7
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_BROADCASTPOLICY",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 8
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_MAXPEERS",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 9
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_PEERCALLBACK",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 10
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_ENUMERATEPEERS",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 11
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETPEERINFO",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 12
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_FINDPEER",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 13
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_DISCONNECTPEER",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 14
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_SETPEERGATE",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 15
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETTRANSPORTPEER",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 16
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETRECEIVEEVENT",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 17
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_ADDPEER",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 18
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_MAXPARKEDMESSAGES",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 19
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_PEERSTATEEVENTCAPACITY",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 20
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETPEERSTATEEVENT",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 21
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_READPEERSTATEEVENTS",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 22
+    },
+    {
+      "name": "LMQ_CHANNELCONTROLCODE_GETPEERSTATES",
+      "type": "_LMQ_CHANNELCONTROLCODE",
+      "value": 23
+    },
+    {
+      "name": "LMQ_ROUNDROBINPOLICY_MESSAGE",
+      "type": "_LMQ_ROUNDROBINPOLICY",
+      "value": 0
+    },
+    {
+      "name": "LMQ_ROUNDROBINPOLICY_BUFFER",
+      "type": "_LMQ_ROUNDROBINPOLICY",
+      "value": 1
+    },
+    {
+      "name": "LMQ_BROADCASTPOLICY_DROP",
+      "type": "_LMQ_BROADCASTPOLICY",
+      "value": 0
+    },
+    {
+      "name": "LMQ_BROADCASTPOLICY_BLOCK",
+      "type": "_LMQ_BROADCASTPOLICY",
+      "value": 1
+    },
+    {
       "name": "LMQ_MESSAGEBARRIER_SIGNALBARRIER",
       "type": "_LMQ_MESSAGEBARRIERTYPE",
       "value": 0
@@ -6127,6 +7969,136 @@
     {
       "name": "LMQ_MESSAGEBARRIER_SIGNALANDWAITBARRIER",
       "type": "_LMQ_MESSAGEBARRIERTYPE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_GETSERVICETHREAD",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2187267
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_GETLOCALADDRESS",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2187283
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_GETSTATISTICS",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2187287
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETINTERFACE",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203675
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETSENDRATE",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203679
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETTTL",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203683
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETLINGERMS",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203687
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETHEARTBEATINTERVALMS",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203699
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETPEERTIMEOUTMS",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203703
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEHASH",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203707
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEPKCS12",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203711
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203715
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETMINIMUMTLSVERSION",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203719
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETMULTICASTLOOPBACK",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203723
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETXDPMODE",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203727
+    },
+    {
+      "name": "LMQ_TRANSPORTCONTROL_SETALLOWEDORIGINS",
+      "type": "_LMQ_TRANSPORTCONTROLCODE",
+      "value": 2203739
+    },
+    {
+      "name": "LMQ_PEERSTATE_DISCONNECTED",
+      "type": "_LMQ_PEERSTATE",
+      "value": 0
+    },
+    {
+      "name": "LMQ_PEERSTATE_CONNECTED",
+      "type": "_LMQ_PEERSTATE",
+      "value": 1
+    },
+    {
+      "name": "LMQ_PEERSTATE_REMOVED",
+      "type": "_LMQ_PEERSTATE",
+      "value": 2
+    },
+    {
+      "name": "LMQ_TOPICMATCH_EXACT",
+      "type": "_LMQ_TOPICMATCH",
+      "value": 0
+    },
+    {
+      "name": "LMQ_TOPICMATCH_CLASS",
+      "type": "_LMQ_TOPICMATCH",
+      "value": 1
+    },
+    {
+      "name": "LMQ_PEEREVENT_ARRIVE",
+      "type": "_LMQ_PEEREVENT",
+      "value": 0
+    },
+    {
+      "name": "LMQ_PEEREVENT_LEAVE",
+      "type": "_LMQ_PEEREVENT",
+      "value": 1
+    },
+    {
+      "name": "LMQ_PEERADMISSION_DENY",
+      "type": "_LMQ_PEERADMISSION",
+      "value": 0
+    },
+    {
+      "name": "LMQ_PEERADMISSION_ALLOW",
+      "type": "_LMQ_PEERADMISSION",
+      "value": 1
+    },
+    {
+      "name": "LMQ_PEERADMISSION_ALLOW_GATED",
+      "type": "_LMQ_PEERADMISSION",
       "value": 2
     },
     {
@@ -6175,9 +8147,104 @@
       "value": 2
     },
     {
+      "name": "LMQ_SWITCH_SCREENACTION_ALLOW",
+      "type": "_LMQ_SWITCH_SCREENACTION",
+      "value": 0
+    },
+    {
+      "name": "LMQ_SWITCH_SCREENACTION_DROP",
+      "type": "_LMQ_SWITCH_SCREENACTION",
+      "value": 1
+    },
+    {
       "name": "LMQ_CURRENT_API_VERSION",
       "type": "WORD",
       "value": 1
+    },
+    {
+      "name": "LMQ_PEER_NONE",
+      "type": "LMQ_PEER",
+      "value": 0
+    },
+    {
+      "name": "LMQ_PEER_ANY",
+      "type": "LMQ_PEER",
+      "value": 18446744073709551615
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_UNSPECIFIED",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 0
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_IPV4",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_IPV6",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 2
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_IPC",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 3
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_INPROC",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 4
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_HYPERV",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 5
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_NPIPE",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 6
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_UNIX",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 7
+    },
+    {
+      "name": "LMQ_ADDRESS_FORMAT_WEBSOCKET",
+      "type": "LMQ_ADDRESSFORMAT",
+      "value": 8
+    },
+    {
+      "name": "LMQ_ADDRESSINFO_FLAG_HOST_NAME",
+      "type": "USHORT",
+      "value": 1
+    },
+    {
+      "name": "LMQ_ADDRESSINFO_FLAG_UNRESOLVED",
+      "type": "USHORT",
+      "value": 2
+    },
+    {
+      "name": "LMQ_ADDRESSINFO_FLAG_NAME_NOT_KEPT",
+      "type": "USHORT",
+      "value": 4
+    },
+    {
+      "name": "LMQ_ADDRESSINFO_HOST_NAME_OFFSET",
+      "type": "SIZE_T",
+      "value": 32
+    },
+    {
+      "name": "LMQ_ADDRESSINFO_HOST_NAME_CCH",
+      "type": "SIZE_T",
+      "value": 104
+    },
+    {
+      "name": "LMQ_LOCATOR_NODE_INFO_V1_SIZE",
+      "type": "SIZE_T",
+      "value": 72
     },
     {
       "name": "LMQ_TIMESTAMP_USE_SYSTEMTIME",
@@ -6204,32 +8271,40 @@
       "sha256": "f003a0ec9454f2040839148e63f9f1039807faa203a6e80e7e6a03028ff8c9c2"
     },
     {
+      "name": "api-lwmq-gateway-plugin.h",
+      "sha256": "3ff93afaf64289fb04d7fbc15529f1010c972a810e7a601457f7e4890b4b45a4"
+    },
+    {
       "name": "api-lwmq-hash.h",
-      "sha256": "5c58388711fcae12bf0d3a1c78e069ed35828c14cd168b060872ac0b42352e80"
+      "sha256": "7670978111593f3779355c508ea337f23571abef14d4a56b27f54324b5050e99"
     },
     {
       "name": "api-lwmq-locator.h",
-      "sha256": "8dcf598091b32834c3018a22bcc220532c199784536ef12ede62a746d6507391"
+      "sha256": "89b4fa8defbb928362e80f5772a5a06e12f90f69bbf3272494631acbcb2d49ac"
     },
     {
       "name": "api-lwmq-messaging-wireformat.h",
-      "sha256": "23b801231ab52a047ee02340dab26f585b9f638e6de6dda36fffb334ce83c678"
+      "sha256": "d30856fbca3ad8ec600bc2f759c488b4d02a674380de01c28cffe768dc06ffd6"
     },
     {
       "name": "api-lwmq-messaging.h",
-      "sha256": "8f69e4ee2dde2d845ef74fef867bcb4aa8a5be5975de2d06d592990e5f2324ff"
+      "sha256": "0588c5bb4734632820727154372c275d395c33a0ad30e76babfa6dbd3c9e09df"
     },
     {
       "name": "api-lwmq-routing.h",
-      "sha256": "481573b23428a7d125469ab0bfada9a0a1e607776282a129f186544260acdac9"
+      "sha256": "f474c7769eaa7d52946f0bd1229c74054b34d7e7be9c413f8959f3e28d8d1432"
     },
     {
       "name": "api-lwmq-segmented-cache.h",
-      "sha256": "8674825e47349ea612253fe3661b601ca8e78c05d108655972b77057b940749b"
+      "sha256": "a5534cef7fb46e192714bfd0f180e3f3253137ebc7409b23a041388ee2056b30"
     },
     {
       "name": "api-lwmq-storage.h",
-      "sha256": "da58a70279eccbc657287f09735d6e0053bd9d794c681e4ffefe3169dbad35d3"
+      "sha256": "6df11468c9471776dbc9ac42535582dee96089ddb004cbeb75271b9a5232fedd"
+    },
+    {
+      "name": "api-lwmq-switch-plugin.h",
+      "sha256": "c3c6ce8e57f0a5f1fa869d7db4de5fb26c5139d717796f77af0f332e4bee3cc1"
     },
     {
       "name": "api-lwmq-time.h",

@@ -21,7 +21,7 @@ compression = ["lwmq-sys/compression"]
 files = ["hash", "lwmq-sys/files"]
 time = ["lwmq-sys/time"]
 messaging = ["lwmq-sys/messaging"]
-locator = ["lwmq-sys/locator"]
+locator = ["messaging", "lwmq-sys/locator"]
 runtime-tests = []
 
 [lints]

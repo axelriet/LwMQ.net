@@ -62,7 +62,7 @@ internal static unsafe partial class Program
         Assembly assembly = typeof(NativeMethods).Assembly;
         foreach (JsonProperty item in root.GetProperty("structures").EnumerateObject())
         {
-            if (item.Name.StartsWith("_OPAQUE_", StringComparison.Ordinal))
+            if (item.Name.StartsWith("_OPAQUE_", StringComparison.Ordinal) || (item.Value.GetProperty("size").GetInt32() == 0 && item.Value.GetProperty("fields").GetArrayLength() == 0))
                 continue;
             string name = item.Name.TrimStart('_');
             foreach (JsonProperty alias in root.GetProperty("aliases").EnumerateObject())
@@ -97,7 +97,7 @@ internal static unsafe partial class Program
             Assert(NativeLibrary.GetExport(module, name) != 0, "Export: " + name);
             count++;
         }
-        Assert(count == 145);
+        Assert(count == 163);
         foreach (JsonElement constant in root.GetProperty("constants").EnumerateArray())
         {
             FieldInfo field = typeof(NativeConstants).GetField(constant.GetProperty("name").GetString()!)!;
@@ -476,7 +476,7 @@ internal static unsafe partial class Program
             Console.Error.WriteLine("Set LWMQ_DLL_DIR to the separately licensed native runtime DLL directory.");
             return 2;
         }
-        (string Name, Action Run)[] tests = [("values", Values), ("all layouts/constants/exports", Surface), ("hashes/encodings", Hashes), ("authentication", Authentication), ("caches", Caches), ("concurrent cache", ConcurrentCache), ("compression", CompressionTests), ("persistent store", StoreTests), ("files/provider/cleanup", FileTests), ("timing", TimingTests), ("inproc messages", () => RoundTrip("inproc://csharp-" + Guid.NewGuid().ToString("N"), TransportOptions.InProcess())), ("TCP messages", () => RoundTrip(Tcp(), new())), ("runtime lifetime", RuntimeLifetime), ("raw buffers", RawBuffers), ("multiproducer", Multiproducer), ("IPC Direct", IpcDirect), ("by-value callback ABI", CallbackAbi), ("mixed-protocol n:m", MixedProtocolRelay)];
+        (string Name, Action Run)[] tests = [("values", Values), ("all layouts/constants/exports", Surface), ("hashes/encodings", Hashes), ("authentication", Authentication), ("caches", Caches), ("concurrent cache", ConcurrentCache), ("compression", CompressionTests), ("persistent store", StoreTests), ("files/provider/cleanup", FileTests), ("timing", TimingTests), ("inproc messages", () => RoundTrip("inproc://csharp-" + Guid.NewGuid().ToString("N"), TransportOptions.InProcess())), ("TCP messages", () => RoundTrip(Tcp(), new())), ("runtime lifetime", RuntimeLifetime), ("raw buffers", RawBuffers), ("multiproducer", Multiproducer), ("IPC Direct", IpcDirect), ("by-value callback ABI", CallbackAbi), ("mixed-protocol n:m", MixedProtocolRelay), ("locator routes", LocatorRoutes)];
         int failed = 0;
         foreach (var test in tests)
         {

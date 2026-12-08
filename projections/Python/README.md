@@ -36,6 +36,7 @@ library to a wrapper with `library=`.
 | `hashing` | CRCs, hashes, encodings, keys, `ProtectedKey`, `HmacContext` |
 | `files` | file size, cleanup, file hashes, `CryptoProvider` |
 | `time` | native ticks and elapsed intervals |
+| `locator` | `Locator`, `ServiceQuery`, `Route`, `ServiceInfo`, `Guid`: connections, registrations, queries, routes, routing envelopes, and routed messages |
 | `raw` | all published native exports, constants, layouts, callbacks, and checked sizing helpers |
 
 Channel types represent 1:1, 1:n, n:1, and n:m for messages and raw buffers.

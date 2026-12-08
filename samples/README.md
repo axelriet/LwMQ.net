@@ -45,6 +45,7 @@ function declarations, ownership, return values, and limits.
 | Exchange raw buffers with explicit ownership | [RawPingPong](Native/Messaging/Advanced/RawPingPong/RawPingPong.cpp) |
 | Forward buffers across transports | [TransportSwitch](Native/Messaging/Advanced/TransportSwitch/TransportSwitch.cpp) |
 | Screen buffers and decode tapped messages | [SwitchPlugin](Native/Messaging/Advanced/SwitchPlugin/SwitchPlugin.cpp) and [switch_tap.py](Python/switch_tap.py) |
+| Trace the calls of LmqGateway to an adapter | [GatewayPlugin](Native/Messaging/Advanced/GatewayPlugin/GatewayPlugin.cpp) |
 | Send multipart requests through a switch | [SwitchMessages](Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp) |
 | Exchange messages with a Linux or POSIX peer (sample) | [lwmq-posix-peer](Native/Messaging/Interop/Posix/lwmq-posix-peer.c) |
 | Merge several message producers | [FanInMessages](Native/Messaging/Advanced/FanInMessages/FanInMessages.cpp) |
@@ -64,6 +65,8 @@ function declarations, ownership, return values, and limits.
 | Run a local callback at a queue barrier | [CallbackBarriers](Native/Messaging/Advanced/CallbackBarriers/CallbackBarriers.cpp) |
 | Read channel counters and failure status | [ChannelStatistics](Native/Messaging/Advanced/ChannelStatistics/ChannelStatistics.cpp) |
 | Register a service and resolve a route | [ServiceDiscovery](Native/Messaging/Advanced/ServiceDiscovery/ServiceDiscovery.cpp) |
+| Update, withdraw, and watch a service record | [ServiceLifecycle](Native/Messaging/Advanced/ServiceLifecycle/ServiceLifecycle.cpp) |
+| Read the services, nodes, and node load of a locator namespace | [DirectoryInspector](Native/Messaging/Advanced/DirectoryInspector/DirectoryInspector.cpp) |
 | Balance work across the instances of a service with LmqSwitch -balance | [BalancedWorkers](Native/Messaging/Advanced/BalancedWorkers/BalancedWorkers.cpp) |
 | Take part in several locator namespaces | [NamespaceDiscovery](Native/Messaging/Advanced/NamespaceDiscovery/NamespaceDiscovery.cpp) |
 | Forward work between two locator namespaces | [NamespaceGateway](Native/Messaging/Advanced/NamespaceGateway/NamespaceGateway.cpp) |

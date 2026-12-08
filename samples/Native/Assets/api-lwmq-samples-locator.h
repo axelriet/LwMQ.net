@@ -120,3 +120,33 @@ SampleFormatGuid (
 
     return S_OK;
 }
+
+//
+// The name of a service state, for output.
+//
+
+inline
+PCWSTR
+SampleStateName (
+    _In_ ULONG State
+    ) noexcept
+{
+    switch (State)
+    {
+        case LMQ_LOCATOR_STATE_READY:
+
+            return L"READY";
+
+        case LMQ_LOCATOR_STATE_DRAINING:
+
+            return L"DRAINING";
+
+        case LMQ_LOCATOR_STATE_STOPPED:
+
+            return L"STOPPED";
+
+        default:
+
+            return L"UNKNOWN";
+    }
+}

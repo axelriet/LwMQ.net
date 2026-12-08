@@ -46,6 +46,7 @@ User Guide Sections
       switch
       switch-graphs
       lmqswitch
+      lmqgateway
       locator
       locator-switch-scenarios
       caching

@@ -38,6 +38,7 @@ def inventory(directory):
                 types.update(re.findall(r"\*\s*((?:P?C?LMQ|LQM|PLQM)_\w+)\s*\)", tail))
             else:
                 types.update(re.findall(r"\b((?:P?C?LMQ|LQM|PLQM)_\w+)\b(?=\s*[,;])", tail))
+        types.discard("LMQ_NOEXCEPT")
         headers.append({"name": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     if not headers or not functions:
         raise ValueError("No published LwMQ API headers found")

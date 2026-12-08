@@ -530,6 +530,21 @@ class Message:
         )
         self._finalizer = weakref.finalize(self, self._state.close, False)
 
+    @classmethod
+    def _adopt(cls, state, handle):
+        """Takes over a native message and the pinned runtime state."""
+        from ._core import _OwnedState
+
+        self = cls.__new__(cls)
+        self._state = _OwnedState(
+            state.library,
+            handle,
+            state.library.LmqDestroyUnpostedMessage,
+            state.release,
+        )
+        self._finalizer = weakref.finalize(self, self._state.close, False)
+        return self
+
     def append(self, data, timestamp: int = Timestamp.NONE):
         bounded(timestamp, 0xFFFFFFFFFFFFFFFF, "timestamp")
         data, buffer = input_bytes(data)

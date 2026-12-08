@@ -480,6 +480,10 @@ public sealed unsafe class Message : IDisposable
         catch { pin.Dispose(); throw; }
         Handle = new Resource(value, static (ref nint v) => { fixed (nint* p = &v) return NativeMethods.LmqDestroyUnpostedMessage(p); }, pin);
     }
+    internal Message(nint value, Lease pin)
+    {
+        Handle = new Resource(value, static (ref nint v) => { fixed (nint* p = &v) return NativeMethods.LmqDestroyUnpostedMessage(p); }, pin);
+    }
     /// <summary>Append copied frame bytes.</summary>
     public Status Append(ReadOnlySpan<byte> data, ulong timestamp = 0)
     {

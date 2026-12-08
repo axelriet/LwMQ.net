@@ -17,7 +17,13 @@ def build_model(root: Path):
         kind, name, body = m.groups()
         if name == "__BindgenBitfieldUnit":
             continue
-        fields = re.findall(r"pub (\w+): ([^\n]+),", body)
+        # Explicit padding that bindgen adds for over-aligned members: the
+        # following offsets and the alignment carry it.
+        fields = [
+            field
+            for field in re.findall(r"pub (\w+): ([^\n]+),", body)
+            if not field[0].startswith("__bindgen_padding_")
+        ]
         size = re.search(
             r"size_of::<\s*" + re.escape(name) + r"\s*,?\s*>\(\)\s*- (\d+)usize", s
         )
@@ -35,7 +41,9 @@ def build_model(root: Path):
                 s,
             )
         }
-        opaque = name.startswith("_OPAQUE_")
+        opaque = name.startswith("_OPAQUE_") or (
+            not fields and re.search(r"_unused:\s*\[u8;\s*0\]", body) is not None
+        )
         assert opaque or (size and align), name
         if len(fields) == 1:
             offsets = {fields[0][0]: 0}
@@ -50,6 +58,14 @@ def build_model(root: Path):
             "alignment": int(align[1]) if align else 1,
             "offsets": offsets,
         }
+    # bindgen asserts no offset for a trailing anonymous member: it ends the
+    # structure, so it starts at the size minus its own size (ctypes and the C#
+    # layout tests check the result).
+    for name, layout in structs.items():
+        if layout["fields"] and layout["fields"][-1][0].startswith("__bindgen_anon_"):
+            field, type_ = layout["fields"][-1]
+            if field not in layout["offsets"] and type_ in structs:
+                layout["offsets"][field] = layout["size"] - structs[type_]["size"]
     callbacks = {}
     for name, signature in list(aliases.items()):
         if 'extern "system" fn' not in signature:
@@ -104,7 +120,7 @@ def build_model(root: Path):
             r"pub fn (\w+)\(&self\) -> BYTE \{(.*?)\n    \}", impl[2], re.DOTALL
         ):
             bits = re.search(
-                r"self\._bitfield_1\.get\((\d+)usize, (\d+)u8\)", getter[2]
+                r"self\._bitfield_1\.get(?:_const::<|\()(\d+)usize, (\d+)u8", getter[2]
             )
             if bits:
                 fields[getter[1]] = {"offset": int(bits[1]), "width": int(bits[2])}

@@ -22,19 +22,6 @@ public unsafe partial struct FILETIME
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe partial struct m128i
-{
-    [FieldOffset(0)] public fixed sbyte m128i_i8[16];
-    [FieldOffset(0)] public fixed short m128i_i16[8];
-    [FieldOffset(0)] public fixed int m128i_i32[4];
-    [FieldOffset(0)] public fixed long m128i_i64[2];
-    [FieldOffset(0)] public fixed byte m128i_u8[16];
-    [FieldOffset(0)] public fixed ushort m128i_u16[8];
-    [FieldOffset(0)] public fixed uint m128i_u32[4];
-    [FieldOffset(0)] public fixed ulong m128i_u64[2];
-}
-
-[StructLayout(LayoutKind.Explicit, Size = 16)]
 public unsafe partial struct LMQ_KEY
 {
     [FieldOffset(0)] public LMQ_KEY__bindgen_ty_1 __bindgen_anon_1;
@@ -45,7 +32,7 @@ public unsafe partial struct LMQ_KEY__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public m128i As128i;
+    [FieldOffset(0)] public NativeArray0 As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -117,7 +104,7 @@ public unsafe partial struct LMQ_HASH__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public m128i As128i;
+    [FieldOffset(0)] public NativeArray0 As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -189,7 +176,7 @@ public unsafe partial struct LMQ_ENTROPY__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public m128i As128i;
+    [FieldOffset(0)] public NativeArray0 As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -261,7 +248,7 @@ public unsafe partial struct LMQ_HMAC__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public m128i As128i;
+    [FieldOffset(0)] public NativeArray0 As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -371,6 +358,292 @@ public unsafe partial struct LMQ_CLEANUPFILES_STATS
     [FieldOffset(24)] public uint ElapsedTimeMs;
 }
 
+[StructLayout(LayoutKind.Explicit, Size = 32)]
+public unsafe partial struct LMQ_MESSAGEFRAMEENUMHINT
+{
+    [FieldOffset(0)] public fixed byte __[32];
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 40)]
+public unsafe partial struct LMQ_CHANNELFORWARDINGSTATISTICS
+{
+    [FieldOffset(0)] public ulong ReceivedBuffers;
+    [FieldOffset(8)] public ulong ReceivedBytes;
+    [FieldOffset(16)] public ulong SubmittedBuffers;
+    [FieldOffset(24)] public ulong SubmittedBytes;
+    [FieldOffset(32)] public uint IngressTransports;
+    [FieldOffset(36)] public uint EgressTransports;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 96)]
+public unsafe partial struct LMQ_CHANNELSTATISTICS
+{
+    [FieldOffset(0)] public ulong MessagesDroppedNotFittingBuffer;
+    [FieldOffset(8)] public ulong BuffersDiscardedMalformed;
+    [FieldOffset(16)] public ulong MessagesDiscardedTooLarge;
+    [FieldOffset(24)] public ulong MessagesDroppedNoBuffer;
+    [FieldOffset(32)] public ulong MessagesDroppedPeerGone;
+    [FieldOffset(40)] public ulong MessagesSkippedByFilter;
+    [FieldOffset(48)] public ulong MessagesSkippedNoTopic;
+    [FieldOffset(56)] public ulong PeersAdmitted;
+    [FieldOffset(64)] public ulong PeersDenied;
+    [FieldOffset(72)] public ulong PeersRefused;
+    [FieldOffset(80)] public ulong PeersLeft;
+    [FieldOffset(88)] public ulong Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_CHANNELFAILURESTATUS
+{
+    [FieldOffset(0)] public int SendFailure;
+    [FieldOffset(4)] public int ReceiveFailure;
+    [FieldOffset(8)] public uint FailedSendingTransports;
+    [FieldOffset(12)] public uint FailedReceivingTransports;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_TRANSPORTBUFFER
+{
+    [FieldOffset(0)] public nuint BufferSizeBytes;
+    [FieldOffset(8)] public byte* Buffer;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 24)]
+public unsafe partial struct LMQ_TRANSPORTBUFFERLIMITS
+{
+    [FieldOffset(0)] public nuint MaxBufferSizeBytes;
+    [FieldOffset(8)] public int MaxPendingSendBuffers;
+    [FieldOffset(12)] public int MaxPendingReceiveBuffers;
+    [FieldOffset(16)] public uint MaxInlineDataSize;
+    [FieldOffset(20)] public uint Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 256)]
+public unsafe partial struct LMQ_ADDRESSINFO
+{
+    [FieldOffset(0)] public ushort Format;
+    [FieldOffset(2)] public ushort AddrLen;
+    [FieldOffset(4)] public int SocketType;
+    [FieldOffset(8)] public int ProtocolNumber;
+    [FieldOffset(12)] public ushort Port;
+    [FieldOffset(14)] public ushort Reserved;
+    [FieldOffset(16)] public LMQ_ADDRESSINFO__bindgen_ty_1 __bindgen_anon_1;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 240)]
+public unsafe partial struct LMQ_ADDRESSINFO__bindgen_ty_1
+{
+    [FieldOffset(0)] public fixed byte SockAddrBytes[28];
+    [FieldOffset(0)] public fixed byte Addr[128];
+    [FieldOffset(0)] public fixed byte Name[240];
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 152)]
+public unsafe partial struct LMQ_CERTIFICATEHASH
+{
+    [FieldOffset(0)] public uint Flags;
+    [FieldOffset(4)] public fixed byte ShaHash[20];
+    [FieldOffset(24)] public fixed sbyte StoreName[128];
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 24)]
+public unsafe partial struct LMQ_CERTIFICATEPKCS12
+{
+    [FieldOffset(0)] public byte* Blob;
+    [FieldOffset(8)] public uint BlobLengthBytes;
+    [FieldOffset(16)] public sbyte* Password;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 260)]
+public unsafe partial struct LMQ_CERTIFICATEVALIDATION
+{
+    [FieldOffset(0)] public uint Flags;
+    [FieldOffset(4)] public fixed ushort ServerName[128];
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 248)]
+public unsafe partial struct LMQ_PEERINFO
+{
+    [FieldOffset(0)] public ulong Peer;
+    [FieldOffset(8)] public uint Flags;
+    [FieldOffset(12)] public uint AddressSizeBytes;
+    [FieldOffset(16)] public fixed byte Address[128];
+    [FieldOffset(144)] public ulong MessagesParked;
+    [FieldOffset(152)] public LMQ_CHANNELSTATISTICS Statistics;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 40)]
+public unsafe partial struct LMQ_PEERSTATEEVENT
+{
+    [FieldOffset(0)] public ulong Sequence;
+    [FieldOffset(8)] public ulong Peer;
+    [FieldOffset(16)] public ulong ConnectionGeneration;
+    [FieldOffset(24)] public int Reason;
+    [FieldOffset(28)] public uint State;
+    [FieldOffset(32)] public uint Flags;
+    [FieldOffset(36)] public uint Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 24)]
+public unsafe partial struct LMQ_PEERSTATEINFO
+{
+    [FieldOffset(0)] public ulong Peer;
+    [FieldOffset(8)] public ulong ConnectionGeneration;
+    [FieldOffset(16)] public uint State;
+    [FieldOffset(20)] public uint Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_PEERSTATESNAPSHOT
+{
+    [FieldOffset(0)] public ulong Sequence;
+    [FieldOffset(8)] public uint Count;
+    [FieldOffset(12)] public uint Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_PEERGATE
+{
+    [FieldOffset(0)] public ulong Peer;
+    [FieldOffset(8)] public int Open;
+    [FieldOffset(12)] public uint Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_PEERTRANSPORTCONTROL
+{
+    [FieldOffset(0)] public uint ControlCode;
+    [FieldOffset(4)] public uint InputBufferLengthBytes;
+    [FieldOffset(8)] public nint InputBuffer;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 48)]
+public unsafe partial struct LMQ_ADDPEER
+{
+    [FieldOffset(0)] public ushort* Descriptor;
+    [FieldOffset(8)] public nuint BufferSizeBytes;
+    [FieldOffset(16)] public int SendBufferCount;
+    [FieldOffset(20)] public int ReceiveBufferCount;
+    [FieldOffset(24)] public uint CreationFlags;
+    [FieldOffset(28)] public uint Flags;
+    [FieldOffset(32)] public LMQ_PEERTRANSPORTCONTROL* Controls;
+    [FieldOffset(40)] public uint ControlCount;
+    [FieldOffset(44)] public uint Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 80)]
+public unsafe partial struct LMQ_NPIPE_PEERADDRESS
+{
+    [FieldOffset(0)] public uint ProcessId;
+    [FieldOffset(4)] public uint SessionId;
+    [FieldOffset(8)] public uint SidSizeBytes;
+    [FieldOffset(12)] public fixed byte Sid[68];
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 80)]
+public unsafe partial struct LMQ_IPC_PEERADDRESS
+{
+    [FieldOffset(0)] public uint ProcessId;
+    [FieldOffset(4)] public uint SessionId;
+    [FieldOffset(8)] public uint SidSizeBytes;
+    [FieldOffset(12)] public fixed byte Sid[68];
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_PEERCALLBACKREGISTRATION
+{
+    [FieldOffset(0)] public delegate* unmanaged[Stdcall]<nint, int, ulong, nint, int, nint, uint, nint, int> Callback;
+    [FieldOffset(8)] public nint Context;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_BROADCASTRESULT
+{
+    [FieldOffset(0)] public uint PeersSent;
+    [FieldOffset(4)] public uint PeersDroppedNoBuffer;
+    [FieldOffset(8)] public uint PeersDroppedTooLarge;
+    [FieldOffset(12)] public uint Reserved;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct LMQ_ALI_BYTES
+{
+    [FieldOffset(0)] public nint Data;
+    [FieldOffset(8)] public ulong SizeBytes;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 24)]
+public unsafe partial struct LMQ_ALI_FRAME
+{
+    [FieldOffset(0)] public LMQ_ALI_BYTES Bytes;
+    [FieldOffset(16)] public ulong Timestamp;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 40)]
+public unsafe partial struct LMQ_ALI_FRAME_LIST
+{
+    [FieldOffset(0)] public uint FrameCount;
+    [FieldOffset(4)] public uint Reserved;
+    [FieldOffset(8)] public LMQ_ALI_FRAME* Frames;
+    [FieldOffset(16)] public nint StorageContext;
+    [FieldOffset(24)] public delegate* unmanaged[Stdcall]<nint, int> Retain;
+    [FieldOffset(32)] public delegate* unmanaged[Stdcall]<nint, void> Release;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 48)]
+public unsafe partial struct LMQ_ALI_ROUTE_CONFIG
+{
+    [FieldOffset(0)] public uint SizeBytes;
+    [FieldOffset(4)] public uint Directions;
+    [FieldOffset(8)] public ulong RouteId;
+    [FieldOffset(16)] public ulong MaxPayloadBytes;
+    [FieldOffset(24)] public uint MaxFrameCount;
+    [FieldOffset(28)] public uint MaxPendingSends;
+    [FieldOffset(32)] public LMQ_ALI_BYTES ProfileConfig;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 48)]
+public unsafe partial struct LMQ_ALI_RECEIVE_INFO
+{
+    [FieldOffset(0)] public uint SizeBytes;
+    [FieldOffset(4)] public uint Reserved;
+    [FieldOffset(8)] public LMQ_ALI_BYTES PeerIdentity;
+    [FieldOffset(32)] public LMQ_KEY Topic;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 32)]
+public unsafe partial struct LMQ_ALI_SEND_INFO
+{
+    [FieldOffset(0)] public uint SizeBytes;
+    [FieldOffset(4)] public uint Reserved;
+    [FieldOffset(16)] public LMQ_KEY Topic;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 40)]
+public unsafe partial struct LMQ_ALI_HOST_API
+{
+    [FieldOffset(0)] public uint SizeBytes;
+    [FieldOffset(4)] public uint Version;
+    [FieldOffset(8)] public delegate* unmanaged[Stdcall]<nint, LMQ_ALI_FRAME_LIST*, LMQ_ALI_RECEIVE_INFO*, uint*, int> Receive;
+    [FieldOffset(16)] public delegate* unmanaged[Stdcall]<nint, ulong, uint, int, void> CompleteSend;
+    [FieldOffset(24)] public delegate* unmanaged[Stdcall]<nint, void> NotifySendReady;
+    [FieldOffset(32)] public delegate* unmanaged[Stdcall]<nint, uint, int, void> ReportState;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 56)]
+public unsafe partial struct LMQ_ALI_ADAPTER_API
+{
+    [FieldOffset(0)] public uint SizeBytes;
+    [FieldOffset(4)] public uint Version;
+    [FieldOffset(8)] public uint Capabilities;
+    [FieldOffset(12)] public uint Reserved;
+    [FieldOffset(16)] public delegate* unmanaged[Stdcall]<LMQ_ALI_HOST_API*, nint, LMQ_ALI_ROUTE_CONFIG*, nint*, int> Create;
+    [FieldOffset(24)] public delegate* unmanaged[Stdcall]<nint, int> Start;
+    [FieldOffset(32)] public delegate* unmanaged[Stdcall]<nint, ulong, LMQ_ALI_FRAME_LIST*, LMQ_ALI_SEND_INFO*, int> Submit;
+    [FieldOffset(40)] public delegate* unmanaged[Stdcall]<nint, void> Stop;
+    [FieldOffset(48)] public delegate* unmanaged[Stdcall]<nint, void> Destroy;
+}
+
 [StructLayout(LayoutKind.Explicit, Size = 72)]
 public unsafe partial struct LMQ_ROUTE_HOP
 {
@@ -411,7 +684,7 @@ public unsafe partial struct LMQ_ROUTE_WIRE
     [FieldOffset(16)] public LMQ_ROUTE_INFO Info;
 }
 
-[StructLayout(LayoutKind.Explicit, Size = 48)]
+[StructLayout(LayoutKind.Explicit, Size = 56)]
 public unsafe partial struct LMQ_ROUTING_ENVELOPE
 {
     [FieldOffset(0)] public uint Magic;
@@ -420,58 +693,8 @@ public unsafe partial struct LMQ_ROUTING_ENVELOPE
     [FieldOffset(12)] public uint Flags;
     [FieldOffset(16)] public GUID MessageId;
     [FieldOffset(32)] public GUID CorrelationId;
-}
-
-[StructLayout(LayoutKind.Explicit, Size = 32)]
-public unsafe partial struct LMQ_MESSAGEFRAMEENUMHINT
-{
-    [FieldOffset(0)] public fixed byte __[32];
-}
-
-[StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct LMQ_CHANNELFORWARDINGSTATISTICS
-{
-    [FieldOffset(0)] public ulong ReceivedBuffers;
-    [FieldOffset(8)] public ulong ReceivedBytes;
-    [FieldOffset(16)] public ulong SubmittedBuffers;
-    [FieldOffset(24)] public ulong SubmittedBytes;
-    [FieldOffset(32)] public uint IngressTransports;
-    [FieldOffset(36)] public uint EgressTransports;
-}
-
-[StructLayout(LayoutKind.Explicit, Size = 32)]
-public unsafe partial struct LMQ_CHANNELSTATISTICS
-{
-    [FieldOffset(0)] public ulong MessagesDroppedNotFittingBuffer;
-    [FieldOffset(8)] public ulong BuffersDiscardedMalformed;
-    [FieldOffset(16)] public ulong MessagesDiscardedTooLarge;
-    [FieldOffset(24)] public ulong Reserved;
-}
-
-[StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe partial struct LMQ_CHANNELFAILURESTATUS
-{
-    [FieldOffset(0)] public int SendFailure;
-    [FieldOffset(4)] public int ReceiveFailure;
-    [FieldOffset(8)] public uint FailedSendingTransports;
-    [FieldOffset(12)] public uint FailedReceivingTransports;
-}
-
-[StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe partial struct LMQ_TRANSPORTBUFFER
-{
-    [FieldOffset(0)] public nuint BufferSizeBytes;
-    [FieldOffset(8)] public byte* Buffer;
-}
-
-[StructLayout(LayoutKind.Explicit, Size = 24)]
-public unsafe partial struct LMQ_TRANSPORTBUFFERLIMITS
-{
-    [FieldOffset(0)] public nuint MaxBufferSizeBytes;
-    [FieldOffset(8)] public int MaxPendingSendBuffers;
-    [FieldOffset(12)] public int MaxPendingReceiveBuffers;
-    [FieldOffset(16)] public uint MaxInlineDataSize;
-    [FieldOffset(20)] public uint Reserved;
+    [FieldOffset(48)] public uint HopIndex;
+    [FieldOffset(52)] public uint Reserved;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 1136)]
@@ -491,16 +714,18 @@ public unsafe partial struct LMQ_LOCATOR_SERVICE_INFO
     [FieldOffset(112)] public fixed ushort Endpoint[512];
 }
 
-[StructLayout(LayoutKind.Explicit, Size = 64)]
+[StructLayout(LayoutKind.Explicit, Size = 72)]
 public unsafe partial struct LMQ_LOCATOR_NODE_INFO
 {
-    [FieldOffset(0)] public GUID NodeId;
-    [FieldOffset(16)] public GUID IncarnationId;
-    [FieldOffset(32)] public ulong Epoch;
-    [FieldOffset(40)] public ulong Revision;
-    [FieldOffset(48)] public ulong LastHeardAgeMs;
-    [FieldOffset(56)] public uint ServiceCount;
-    [FieldOffset(60)] public uint LinkCount;
+    [FieldOffset(0)] public uint Size;
+    [FieldOffset(4)] public uint Load;
+    [FieldOffset(8)] public GUID NodeId;
+    [FieldOffset(24)] public GUID IncarnationId;
+    [FieldOffset(40)] public ulong Epoch;
+    [FieldOffset(48)] public ulong Revision;
+    [FieldOffset(56)] public ulong LastHeardAgeMs;
+    [FieldOffset(64)] public uint ServiceCount;
+    [FieldOffset(68)] public uint LinkCount;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 72)]
@@ -554,7 +779,8 @@ public unsafe partial struct LMQ_WIREHEADER__LMQ_WIREHEADER_MESSAGEHEADER
     public byte Type { readonly get => (byte)((_bitfield_1 >> 0) & 3); set => _bitfield_1 = (byte)((_bitfield_1 & ~(3 << 0)) | ((value & 3) << 0)); }
     public byte HasTimeStamp { readonly get => (byte)((_bitfield_1 >> 2) & 1); set => _bitfield_1 = (byte)((_bitfield_1 & ~(1 << 2)) | ((value & 1) << 2)); }
     public byte FrameCountByteCount { readonly get => (byte)((_bitfield_1 >> 3) & 3); set => _bitfield_1 = (byte)((_bitfield_1 & ~(3 << 3)) | ((value & 3) << 3)); }
-    public byte Reserved { readonly get => (byte)((_bitfield_1 >> 5) & 7); set => _bitfield_1 = (byte)((_bitfield_1 & ~(7 << 5)) | ((value & 7) << 5)); }
+    public byte HasTopic { readonly get => (byte)((_bitfield_1 >> 5) & 1); set => _bitfield_1 = (byte)((_bitfield_1 & ~(1 << 5)) | ((value & 1) << 5)); }
+    public byte Reserved { readonly get => (byte)((_bitfield_1 >> 6) & 3); set => _bitfield_1 = (byte)((_bitfield_1 & ~(3 << 6)) | ((value & 3) << 6)); }
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 1)]
@@ -596,6 +822,12 @@ public unsafe partial struct LMQ_SEGMENTEDCACHEMETRICS
     [FieldOffset(80)] public fixed long PerSegmentEntryCount[1024];
 }
 
+[InlineArray(2)]
+public struct NativeArray0
+{
+    private long _element0;
+}
+
 public static class NativeConstants
 {
     public const nint LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY = 0;
@@ -626,19 +858,56 @@ public static class NativeConstants
     public const uint LMQ_CLEANUPFILES_IGNORE_FOLDER_ACCESS_ERRORS = 512U;
     public const uint LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING = 791U;
     public const uint LMQ_CLEANUPFILES_DEFAULT = 779U;
+    public const uint LMQ_TIMESTAMP_NONE = 0U;
+    public const uint LMQ_QUEUECAPACITY_NA = 0U;
+    public const uint LMQ_QUEUECAPACITY_UNBOUNDED = 0U;
+    public const uint LMQ_MESSAGEFRAMECOUNT_DEFAULT = 1U;
+    public const uint LMQ_DEFAULT_MAX_PEERS = 64U;
+    public const uint LMQ_DEFAULT_MAX_PARKED_MESSAGES = 4096U;
+    public const uint LMQ_MAX_PEERS = 65536U;
+    public const uint LMQ_TRANSPORTCREATIONFLAGS_SEND = 1U;
+    public const uint LMQ_TRANSPORTCREATIONFLAGS_RECEIVE = 2U;
+    public const uint LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE = 3U;
+    public const uint LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER = 4U;
+    public const uint LMQ_TRANSPORTCREATIONFLAGS_LOW_LATENCY = 8U;
+    public const uint LMQ_TRANSPORTCREATIONFLAGS_LISTENER = 16U;
+    public const uint LMQ_XDPMODE_AUTO = 0U;
+    public const uint LMQ_XDPMODE_GENERIC = 1U;
+    public const uint LMQ_XDPMODE_NATIVE = 2U;
+    public const uint LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE = 1U;
+    public const uint LMQ_CERTIFICATEVALIDATION_FLAG_NO_VALIDATION = 1U;
+    public const uint LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_END_CERT = 2U;
+    public const uint LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_CHAIN = 4U;
+    public const uint LMQ_MAX_PEER_ADDRESS_BYTES = 128U;
+    public const uint LMQ_PEERINFO_FLAG_SENDS = 1U;
+    public const uint LMQ_PEERINFO_FLAG_RECEIVES = 2U;
+    public const uint LMQ_PEERINFO_FLAG_ADMITTED = 4U;
+    public const uint LMQ_PEERINFO_FLAG_GATED = 8U;
+    public const uint LMQ_PEERINFO_FLAG_DIALED = 16U;
+    public const uint LMQ_MAX_PEER_STATE_EVENTS = 65536U;
+    public const uint LMQ_PEERSTATEEVENT_FLAG_OVERFLOW = 1U;
+    public const uint LMQ_MAX_TOPICS_PER_CALL = 65536U;
+    public const uint LMQ_ADDPEER_FLAG_GATED = 1U;
+    public const uint LMQ_ALI_VERSION_1 = 1U;
+    public const uint LMQ_ALI_CAP_SEND = 1U;
+    public const uint LMQ_ALI_CAP_RECEIVE = 2U;
+    public const uint LMQ_ALI_ADMISSION_QUEUED = 1U;
+    public const uint LMQ_ALI_ADMISSION_DURABLE = 2U;
+    public const uint LMQ_ALI_SEND_LOCAL = 1U;
+    public const uint LMQ_ALI_SEND_PROTOCOL_ACK = 2U;
+    public const uint LMQ_ALI_SEND_APPLICATION_ACK = 3U;
+    public const uint LMQ_ALI_SEND_RETRYABLE = 4U;
+    public const uint LMQ_ALI_SEND_REJECTED = 5U;
+    public const uint LMQ_ALI_SEND_UNKNOWN = 6U;
+    public const uint LMQ_ALI_STATE_READY = 1U;
+    public const uint LMQ_ALI_STATE_RECOVERING = 2U;
+    public const uint LMQ_ALI_STATE_FAILED = 3U;
     public const uint LMQ_ROUTE_WIRE_MAGIC = 1383165260U;
     public const uint LMQ_ROUTE_WIRE_VERSION = 1U;
     public const uint LMQ_ROUTING_ENVELOPE_MAGIC = 1164734796U;
     public const uint LMQ_ROUTING_ENVELOPE_VERSION = 1U;
     public const uint LMQ_ROUTING_ENVELOPE_REPLY = 1U;
-    public const uint LMQ_TIMESTAMP_NONE = 0U;
-    public const uint LMQ_QUEUECAPACITY_NA = 0U;
-    public const uint LMQ_QUEUECAPACITY_UNBOUNDED = 0U;
-    public const uint LMQ_MESSAGEFRAMECOUNT_DEFAULT = 1U;
-    public const uint LMQ_TRANSPORTCREATIONFLAGS_SEND = 1U;
-    public const uint LMQ_TRANSPORTCREATIONFLAGS_RECEIVE = 2U;
-    public const uint LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE = 3U;
-    public const uint LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER = 4U;
+    public const uint LMQ_ROUTING_ENVELOPE_FIRST_HOP = 1U;
     public const uint LMQ_LOCATOR_ENDPOINT_MAX_CCH = 54U;
     public const uint LMQ_LOCATOR_SERVICE_ENDPOINT_MAX_CCH = 512U;
     public const uint LMQ_LOCATOR_MAX_ROUTE_HOPS = 32U;
@@ -653,6 +922,7 @@ public static class NativeConstants
     public const uint LMQ_LOCATOR_ROUTE_REQUIRE_REPLY = 1U;
     public const uint LMQ_LOCATOR_ROUTE_REQUIRE_RELIABLE = 2U;
     public const uint LMQ_LOCATOR_PUBLISHER_TRUSTED = 1U;
+    public const uint LMQ_LOCATOR_MAX_LOAD = 10000U;
     public const uint LMQ_SEGMENTEDCACHE_MAX_SEGMENTS = 1024U;
     public const uint LMQ_KVSTORE_NORMAL = 0U;
     public const uint LMQ_KVSTORE_USE_NTFS_STREAMS = 1U;
@@ -675,6 +945,7 @@ public static class NativeConstants
     public const ulong LMQ_KVSTORE_32GB_MAX_SIZE = 34359738368UL;
     public const ulong LMQ_KVSTORE_64GB_MAX_SIZE = 68719476736UL;
     public const uint LMQ_MAX_COMPRESSION_DATA_SIZE = 2130706432U;
+    public const uint LMQ_SWITCH_PLUGIN_VERSION = 1U;
     public const int QUEUE_USER_APC_FLAGS_NONE = 0;
     public const int QUEUE_USER_APC_FLAGS_SPECIAL_USER_APC = 1;
     public const int QUEUE_USER_APC_CALLBACK_DATA_CONTEXT = 65536;
@@ -687,10 +958,14 @@ public static class NativeConstants
     public const int LMQ_CHANNELTYPE_ONE_TO_MANY = 2;
     public const int LMQ_CHANNELTYPE_MANY_TO_ONE = 3;
     public const int LMQ_CHANNELTYPE_MANY_TO_MANY = 4;
+    public const int LMQ_CHANNELTYPE_ROUND_ROBIN = 5;
+    public const int LMQ_CHANNELTYPE_BROADCAST = 6;
     public const int LMQ_CHANNELTYPE_RAW_ONE_TO_ONE = 32769;
     public const int LMQ_CHANNELTYPE_RAW_ONE_TO_MANY = 32770;
     public const int LMQ_CHANNELTYPE_RAW_MANY_TO_ONE = 32771;
     public const int LMQ_CHANNELTYPE_RAW_MANY_TO_MANY = 32772;
+    public const int LMQ_CHANNELTYPE_RAW_ROUND_ROBIN = 32773;
+    public const int LMQ_CHANNELTYPE_RAW_BROADCAST = 32774;
     public const int LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE = 524289;
     public const int LMQ_CHANNELROLE_CLIENT = 1;
     public const int LMQ_CHANNELROLE_SERVER = 2;
@@ -722,9 +997,56 @@ public static class NativeConstants
     public const int LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS = 4;
     public const int LMQ_CHANNELCONTROLCODE_GETFORWARDINGSTATISTICS = 5;
     public const int LMQ_CHANNELCONTROLCODE_MAXRECEIVEFRAMECOUNT = 6;
+    public const int LMQ_CHANNELCONTROLCODE_ROUNDROBINPOLICY = 7;
+    public const int LMQ_CHANNELCONTROLCODE_BROADCASTPOLICY = 8;
+    public const int LMQ_CHANNELCONTROLCODE_MAXPEERS = 9;
+    public const int LMQ_CHANNELCONTROLCODE_PEERCALLBACK = 10;
+    public const int LMQ_CHANNELCONTROLCODE_ENUMERATEPEERS = 11;
+    public const int LMQ_CHANNELCONTROLCODE_GETPEERINFO = 12;
+    public const int LMQ_CHANNELCONTROLCODE_FINDPEER = 13;
+    public const int LMQ_CHANNELCONTROLCODE_DISCONNECTPEER = 14;
+    public const int LMQ_CHANNELCONTROLCODE_SETPEERGATE = 15;
+    public const int LMQ_CHANNELCONTROLCODE_GETTRANSPORTPEER = 16;
+    public const int LMQ_CHANNELCONTROLCODE_GETRECEIVEEVENT = 17;
+    public const int LMQ_CHANNELCONTROLCODE_ADDPEER = 18;
+    public const int LMQ_CHANNELCONTROLCODE_MAXPARKEDMESSAGES = 19;
+    public const int LMQ_CHANNELCONTROLCODE_PEERSTATEEVENTCAPACITY = 20;
+    public const int LMQ_CHANNELCONTROLCODE_GETPEERSTATEEVENT = 21;
+    public const int LMQ_CHANNELCONTROLCODE_READPEERSTATEEVENTS = 22;
+    public const int LMQ_CHANNELCONTROLCODE_GETPEERSTATES = 23;
+    public const int LMQ_ROUNDROBINPOLICY_MESSAGE = 0;
+    public const int LMQ_ROUNDROBINPOLICY_BUFFER = 1;
+    public const int LMQ_BROADCASTPOLICY_DROP = 0;
+    public const int LMQ_BROADCASTPOLICY_BLOCK = 1;
     public const int LMQ_MESSAGEBARRIER_SIGNALBARRIER = 0;
     public const int LMQ_MESSAGEBARRIER_WAITBARRIER = 1;
     public const int LMQ_MESSAGEBARRIER_SIGNALANDWAITBARRIER = 2;
+    public const int LMQ_TRANSPORTCONTROL_GETSERVICETHREAD = 2187267;
+    public const int LMQ_TRANSPORTCONTROL_GETLOCALADDRESS = 2187283;
+    public const int LMQ_TRANSPORTCONTROL_GETSTATISTICS = 2187287;
+    public const int LMQ_TRANSPORTCONTROL_SETINTERFACE = 2203675;
+    public const int LMQ_TRANSPORTCONTROL_SETSENDRATE = 2203679;
+    public const int LMQ_TRANSPORTCONTROL_SETTTL = 2203683;
+    public const int LMQ_TRANSPORTCONTROL_SETLINGERMS = 2203687;
+    public const int LMQ_TRANSPORTCONTROL_SETHEARTBEATINTERVALMS = 2203699;
+    public const int LMQ_TRANSPORTCONTROL_SETPEERTIMEOUTMS = 2203703;
+    public const int LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEHASH = 2203707;
+    public const int LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEPKCS12 = 2203711;
+    public const int LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION = 2203715;
+    public const int LMQ_TRANSPORTCONTROL_SETMINIMUMTLSVERSION = 2203719;
+    public const int LMQ_TRANSPORTCONTROL_SETMULTICASTLOOPBACK = 2203723;
+    public const int LMQ_TRANSPORTCONTROL_SETXDPMODE = 2203727;
+    public const int LMQ_TRANSPORTCONTROL_SETALLOWEDORIGINS = 2203739;
+    public const int LMQ_PEERSTATE_DISCONNECTED = 0;
+    public const int LMQ_PEERSTATE_CONNECTED = 1;
+    public const int LMQ_PEERSTATE_REMOVED = 2;
+    public const int LMQ_TOPICMATCH_EXACT = 0;
+    public const int LMQ_TOPICMATCH_CLASS = 1;
+    public const int LMQ_PEEREVENT_ARRIVE = 0;
+    public const int LMQ_PEEREVENT_LEAVE = 1;
+    public const int LMQ_PEERADMISSION_DENY = 0;
+    public const int LMQ_PEERADMISSION_ALLOW = 1;
+    public const int LMQ_PEERADMISSION_ALLOW_GATED = 2;
     public const int LMQ_SEGMENTTYPE_SINGLEFRAMEMESSAGE = 0;
     public const int LMQ_SEGMENTTYPE_MESSAGEHEADER = 1;
     public const int LMQ_SEGMENTTYPE_DATAFRAME = 2;
@@ -734,7 +1056,26 @@ public static class NativeConstants
     public const int LMQ_COMPRESSION_NONE = 0;
     public const int LMQ_COMPRESSION_LZ4 = 1;
     public const int LMQ_COMPRESSION_DEFLATE = 2;
+    public const int LMQ_SWITCH_SCREENACTION_ALLOW = 0;
+    public const int LMQ_SWITCH_SCREENACTION_DROP = 1;
     public const ushort LMQ_CURRENT_API_VERSION = 1;
+    public const ulong LMQ_PEER_NONE = 0UL;
+    public const ulong LMQ_PEER_ANY = 18446744073709551615UL;
+    public const ushort LMQ_ADDRESS_FORMAT_UNSPECIFIED = 0;
+    public const ushort LMQ_ADDRESS_FORMAT_IPV4 = 1;
+    public const ushort LMQ_ADDRESS_FORMAT_IPV6 = 2;
+    public const ushort LMQ_ADDRESS_FORMAT_IPC = 3;
+    public const ushort LMQ_ADDRESS_FORMAT_INPROC = 4;
+    public const ushort LMQ_ADDRESS_FORMAT_HYPERV = 5;
+    public const ushort LMQ_ADDRESS_FORMAT_NPIPE = 6;
+    public const ushort LMQ_ADDRESS_FORMAT_UNIX = 7;
+    public const ushort LMQ_ADDRESS_FORMAT_WEBSOCKET = 8;
+    public const ushort LMQ_ADDRESSINFO_FLAG_HOST_NAME = 1;
+    public const ushort LMQ_ADDRESSINFO_FLAG_UNRESOLVED = 2;
+    public const ushort LMQ_ADDRESSINFO_FLAG_NAME_NOT_KEPT = 4;
+    public const ulong LMQ_ADDRESSINFO_HOST_NAME_OFFSET = 32UL;
+    public const ulong LMQ_ADDRESSINFO_HOST_NAME_CCH = 104UL;
+    public const ulong LMQ_LOCATOR_NODE_INFO_V1_SIZE = 72UL;
     public const ulong LMQ_TIMESTAMP_USE_SYSTEMTIME = 18446744073709551615UL;
     public const ulong LMQ_TIMESTAMP_USE_SYSTEMTIME_PRECISE = 18446744073709551614UL;
 }

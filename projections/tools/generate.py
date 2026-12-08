@@ -77,6 +77,9 @@ names = {
 def opaque(name):
     if name.startswith("_OPAQUE_"):
         return True
+    if name in model["structures"]:
+        layout = model["structures"][name]
+        return layout["size"] == 0 and not layout["fields"]
     return name in model["aliases"] and opaque(model["aliases"][name])
 
 
@@ -136,7 +139,7 @@ code = [
     "",
 ]
 for name, layout in model["structures"].items():
-    if name.startswith("_OPAQUE_"):
+    if opaque(name):
         continue
     code += [
         f"[StructLayout(LayoutKind.Explicit, Size = {layout['size']})]",

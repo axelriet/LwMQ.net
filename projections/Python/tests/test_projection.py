@@ -104,7 +104,7 @@ class ValueTests(unittest.TestCase):
             raw.LmqInputSizeToBase64BufferSize(1 << 64)
 
     def test_generated_surface(self):
-        self.assertEqual(len(raw._MODEL["functions"]), 145)
+        self.assertEqual(len(raw._MODEL["functions"]), 163)
         for item in raw._MODEL["constants"]:
             self.assertEqual(getattr(raw, item["name"]), item["value"])
 
@@ -119,7 +119,7 @@ class NativeTests(unittest.TestCase):
         cls.api = raw.NativeLibrary()
 
     def test_all_published_exports_resolve(self):
-        self.assertEqual(len(self.api.exports), 145)
+        self.assertEqual(len(self.api.exports), 163)
         for name in self.api.exports:
             self.assertTrue(callable(getattr(self.api, name)), name)
 

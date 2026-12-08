@@ -110,6 +110,12 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Register a service and resolve a route
      - :doc:`locator`
      - `ServiceDiscovery <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ServiceDiscovery/ServiceDiscovery.cpp>`_
+   * - Update, withdraw, and watch a service record
+     - :doc:`locator`
+     - `ServiceLifecycle <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ServiceLifecycle/ServiceLifecycle.cpp>`_
+   * - Read the services, nodes, and node load of a namespace
+     - :doc:`locator`
+     - `DirectoryInspector <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/DirectoryInspector/DirectoryInspector.cpp>`_
    * - Balance work across the instances of a service with a switch
      - :doc:`lmqswitch`
      - `BalancedWorkers <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BalancedWorkers/BalancedWorkers.cpp>`_

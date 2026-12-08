@@ -561,6 +561,14 @@ impl Message {
     pub fn as_raw(&self) -> sys::LMQ_MESSAGE {
         self.handle
     }
+    /// Takes ownership of a native message that was created by a runtime helper.
+    #[cfg(feature = "locator")]
+    pub(crate) fn from_raw(handle: sys::LMQ_MESSAGE, runtime: &Runtime) -> Self {
+        Self {
+            handle,
+            runtime: runtime.clone(),
+        }
+    }
 }
 impl Drop for Message {
     fn drop(&mut self) {

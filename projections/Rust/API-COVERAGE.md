@@ -1,6 +1,6 @@
 # API coverage
 
-`lwmq-sys` declares the exported functions for the six native modules listed
+`lwmq-sys` declares the exported functions for the native modules listed
 below. Its manifest records the header hashes and the component of each
 function. The ownership wrappers provide the application interfaces described
 in the workspace README.
@@ -16,12 +16,13 @@ in the workspace README.
 | `api-lwmq-time.h` | Tick/FILETIME wrappers and all raw functions |
 | `api-lwmq-messaging.h` | Channels, queues, messages, raw buffers, and all raw functions |
 | `api-lwmq-messaging-wireformat.h` | Wire headers, bit-field accessors, and constants |
+| `api-lwmq-locator.h` | `locator::Locator`, `Route`, `ServiceQuery`, and all raw locator functions |
+| `api-lwmq-routing.h` | Routes, routing envelopes, routed messages, and all raw routing functions |
 
-The native SDK also publishes `api-lwmq-locator.h` and `api-lwmq-routing.h`.
-They define the locator client, query, route, and envelope APIs in
-`api-lwmq-locator-1-0.dll`. Their C contracts and Windows metadata are documented
-in the [locator reference](https://www.lwmq.net/docs/api/locator.html).
-The table above defines this Rust projection's module coverage.
+The locator and routing headers define the locator client, query, route, and
+envelope APIs in `api-lwmq-locator-1-0.dll`. Their C contracts and Windows
+metadata are documented in the
+[locator reference](https://www.lwmq.net/docs/api/locator.html).
 
 The raw interface retains the A/W functions. Generic Unicode aliases select W
 functions. Base64 sizing macros become checked functions returning `Option`.

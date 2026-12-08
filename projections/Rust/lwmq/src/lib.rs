@@ -76,3 +76,6 @@ pub mod cache;
 
 #[cfg(feature = "messaging")]
 pub mod messaging;
+
+#[cfg(feature = "locator")]
+pub mod locator;

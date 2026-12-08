@@ -43,6 +43,7 @@ lifetime. Consumer builds do not need the native headers, Clang, or Rust.
 | `Hashing`, `Key`, `ProtectedKey`, `HmacContext` | Checksums, encodings, keys, and authentication |
 | `Files`, `CryptoProvider` | File size, cleanup, and hashes |
 | `Timing` | Native ticks and elapsed intervals |
+| `Locator`, `ServiceQuery`, `Route`, `ServiceInfo` | Locator connections, service registrations and queries, routes, routing envelopes, and routed messages |
 | `LwMQ.Interop` | All published native exports, constants, layouts, callbacks, and checked helpers |
 
 Eight channel types express 1:1, 1:n, n:1, and n:m for messages and raw buffers.

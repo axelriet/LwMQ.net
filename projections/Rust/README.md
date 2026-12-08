@@ -68,6 +68,7 @@ use the native modules' own compression settings.
 | `hash` | `hashing`, `Key`, `Hash`, `Entropy`, `HmacTag` | `api-lwmq-hash-1-0` |
 | `files` | `files` | `api-lwmq-files-1-0` |
 | `time` | `time` | `api-lwmq-time-1-0` |
+| `locator` | `locator::Locator`, `locator::Route`, `locator::ServiceQuery` | `api-lwmq-locator-1-0` |
 
 `cache`, `storage`, and `files` also enable `hash`. The `sys` re-export exposes
 all enabled native functions, including advanced cache allocation, COM caches,

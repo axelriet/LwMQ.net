@@ -983,7 +983,12 @@ complete programs.
         LMQ_CHANNELCONTROLCODE_SETPEERGATE,
         LMQ_CHANNELCONTROLCODE_GETTRANSPORTPEER,
         LMQ_CHANNELCONTROLCODE_GETRECEIVEEVENT,
-        LMQ_CHANNELCONTROLCODE_ADDPEER
+        LMQ_CHANNELCONTROLCODE_ADDPEER,
+        LMQ_CHANNELCONTROLCODE_MAXPARKEDMESSAGES,
+        LMQ_CHANNELCONTROLCODE_PEERSTATEEVENTCAPACITY,
+        LMQ_CHANNELCONTROLCODE_GETPEERSTATEEVENT,
+        LMQ_CHANNELCONTROLCODE_READPEERSTATEEVENTS,
+        LMQ_CHANNELCONTROLCODE_GETPEERSTATES
     }
     LMQ_CHANNELCONTROLCODE;
 
@@ -1058,6 +1063,17 @@ call ``DISCONNECTPEER`` or ``SETPEERGATE`` from the peer callback.
 - ``ADDPEER`` takes an ``LMQ_ADDPEER`` and returns the ``LMQ_PEER`` of a peer
   that the channel dials, on a round-robin or broadcast channel, raw or
   message, once open. See "Dialing Peers" below.
+- ``MAXPARKEDMESSAGES`` takes a ``ULONG`` input, 1 at least, before the channel
+  is opened: the largest number of messages that a round-robin message channel
+  parks for one peer. A message addressed to a peer that has no free buffer
+  waits for that peer, in order. When a peer has that many parked messages,
+  the channel drops each further message addressed to it and counts it in
+  ``MessagesDroppedNoBuffer``. The default is
+  ``LMQ_DEFAULT_MAX_PARKED_MESSAGES``. ``LMQ_PEERINFO`` reports
+  ``MessagesParked``.
+- ``PEERSTATEEVENTCAPACITY``, ``GETPEERSTATEEVENT``, ``READPEERSTATEEVENTS``
+  and ``GETPEERSTATES`` report the connection state of the peers. See
+  "Peer Connection State" below.
 
 .. code:: cpp
 
@@ -1102,6 +1118,100 @@ peers connect to the channel; a dialed peer is the other direction.
   only dial. A message channel needs a transport or a listener, and a dialed
   peer that sends needs a buffer of at least the largest message of the
   channel.
+
+Peer Connection State
+^^^^^^^^^^^^^^^^^^^^^
+
+A round-robin or broadcast channel reports the connection of each of its peers
+as a state and as a stream of events.
+
+- A peer that a listener admitted is ``LMQ_PEERSTATE_CONNECTED`` when it is
+  admitted, and ``LMQ_PEERSTATE_REMOVED`` when it leaves. A peer that the
+  application dialed (``ADDPEER``), or added as a client transport, is
+  ``LMQ_PEERSTATE_DISCONNECTED`` until it connects, becomes connected again
+  after a lost connection, and is ``LMQ_PEERSTATE_REMOVED`` when it leaves the
+  channel (``DISCONNECTPEER``, a failure of its transport for good, or the
+  close of the channel).
+- ``ConnectionGeneration`` counts the connections of a peer: zero before the
+  first one, then one more for each connection.
+- ``Reason`` is ``S_OK`` for a connection, the reason for a disconnection, and
+  the reason of ``LMQ_PEEREVENT_LEAVE`` for a removal.
+- The channel can report the connection of a dialed peer before ``ADDPEER``
+  returns its ``LMQ_PEER``. The events are separate from the peer callback,
+  which keeps reporting admissions and departures only.
+
+``PEERSTATEEVENTCAPACITY`` takes a ``ULONG`` input from 0 to
+``LMQ_MAX_PEER_STATE_EVENTS``, before the channel is opened: the capacity of
+the event queue, and optionally returns the previous value. Zero, the default,
+queues no events; ``GETPEERSTATES`` works without them.
+
+``GETPEERSTATEEVENT`` takes no input and returns a ``HANDLE`` (output length
+``sizeof(HANDLE)``), once the channel is open: a manual-reset event that the
+channel owns and closes with the channel. It is set while the queue holds
+events and clear after a read that emptied the queue. Wait on it together with
+other handles, then read the events.
+
+``READPEERSTATEEVENTS`` takes no input. The output is an array of
+``LMQ_PEERSTATEEVENT`` with room for one event at least. The call removes the
+oldest events from the queue, writes as many as fit, and sets
+``BytesReturned``, which is required, to the size it wrote. It returns
+``S_FALSE`` when events remain. Events have consecutive ``Sequence`` numbers,
+starting at 1. When the queue is full, the channel drops its oldest event for
+each new one: the next event read carries
+``LMQ_PEERSTATEEVENT_FLAG_OVERFLOW``. After an overflow, read the states of all
+peers with ``GETPEERSTATES`` and apply the events with a greater ``Sequence``
+than the snapshot.
+
+``GETPEERSTATES`` takes an optional ``LMQ_PEER`` input, the last peer of the
+previous call, as ``ENUMERATEPEERS`` does. The output is an
+``LMQ_PEERSTATESNAPSHOT`` followed by an array of ``LMQ_PEERSTATEINFO`` with
+room for one element at least. It gives the state of the peers of the channel
+in the order of their index, as one view: ``Sequence`` is the ``Sequence`` of
+the last event that the states include. ``BytesReturned``, which is required,
+receives the size written. The call returns ``S_FALSE`` when more peers follow.
+
+.. code:: cpp
+
+    #define LMQ_MAX_PEER_STATE_EVENTS               65536
+
+    typedef enum _LMQ_PEERSTATE
+    {
+        LMQ_PEERSTATE_DISCONNECTED = 0,
+        LMQ_PEERSTATE_CONNECTED = 1,
+        LMQ_PEERSTATE_REMOVED = 2
+    }
+    LMQ_PEERSTATE;
+
+    #define LMQ_PEERSTATEEVENT_FLAG_OVERFLOW        0x00000001
+
+    typedef struct _LMQ_PEERSTATEEVENT
+    {
+        UINT64 Sequence;
+        LMQ_PEER Peer;
+        UINT64 ConnectionGeneration;
+        HRESULT Reason;
+        ULONG State;                // LMQ_PEERSTATE
+        ULONG Flags;                // LMQ_PEERSTATEEVENT_FLAG_*
+        ULONG Reserved;
+    }
+    LMQ_PEERSTATEEVENT, *PLMQ_PEERSTATEEVENT;
+
+    typedef struct _LMQ_PEERSTATEINFO
+    {
+        LMQ_PEER Peer;
+        UINT64 ConnectionGeneration;
+        ULONG State;                // LMQ_PEERSTATE
+        ULONG Reserved;
+    }
+    LMQ_PEERSTATEINFO, *PLMQ_PEERSTATEINFO;
+
+    typedef struct _LMQ_PEERSTATESNAPSHOT
+    {
+        UINT64 Sequence;
+        ULONG Count;                // The LMQ_PEERSTATEINFO elements that follow
+        ULONG Reserved;
+    }
+    LMQ_PEERSTATESNAPSHOT, *PLMQ_PEERSTATESNAPSHOT;
 
 .. code:: cpp
 

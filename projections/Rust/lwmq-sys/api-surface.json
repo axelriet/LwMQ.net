@@ -1,6 +1,6 @@
 {
   "target": "x86_64-pc-windows-msvc",
-  "bindgen_version": "0.72.1",
+  "bindgen_version": "0.72.0",
   "pointer_aliases": {
     "SIZE_T": "usize",
     "ULONG_PTR": "usize",
@@ -18,6 +18,11 @@
     },
     {
       "function": "LmqBytesToCrc32",
+      "header": "api-lwmq-hash.h",
+      "feature": "hash"
+    },
+    {
+      "function": "LmqBytesToCrc32C",
       "header": "api-lwmq-hash.h",
       "feature": "hash"
     },
@@ -377,6 +382,81 @@
       "feature": "messaging"
     },
     {
+      "function": "LmqGetMessagePeer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqSetMessagePeer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqSetMessageExcludedPeer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelGetPeerBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelSendPeerBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelReceivePeerBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelDisposePeerBuffer",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelNotifyWhenReady",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqRawChannelBroadcast",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqSetMessageTopic",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqGetMessageTopic",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqSubscribeTopic",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqSubscribeTopics",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqUnsubscribeTopic",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
+      "function": "LmqUnsubscribeTopics",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
       "function": "LmqCreateMessageBarrier",
       "header": "api-lwmq-messaging.h",
       "feature": "messaging"
@@ -447,6 +527,11 @@
       "feature": "messaging"
     },
     {
+      "function": "LmqCopyOutIpcDirectMessage",
+      "header": "api-lwmq-messaging.h",
+      "feature": "messaging"
+    },
+    {
       "function": "LmqLocatorConnect",
       "header": "api-lwmq-locator.h",
       "feature": "locator"
@@ -468,6 +553,11 @@
     },
     {
       "function": "LmqLocatorGetNodeInfo",
+      "header": "api-lwmq-locator.h",
+      "feature": "locator"
+    },
+    {
+      "function": "LmqLocatorQueryNode",
       "header": "api-lwmq-locator.h",
       "feature": "locator"
     },
@@ -751,32 +841,40 @@
       "sha256": "f003a0ec9454f2040839148e63f9f1039807faa203a6e80e7e6a03028ff8c9c2"
     },
     {
+      "name": "api-lwmq-gateway-plugin.h",
+      "sha256": "3ff93afaf64289fb04d7fbc15529f1010c972a810e7a601457f7e4890b4b45a4"
+    },
+    {
       "name": "api-lwmq-hash.h",
-      "sha256": "5c58388711fcae12bf0d3a1c78e069ed35828c14cd168b060872ac0b42352e80"
+      "sha256": "7670978111593f3779355c508ea337f23571abef14d4a56b27f54324b5050e99"
     },
     {
       "name": "api-lwmq-locator.h",
-      "sha256": "8dcf598091b32834c3018a22bcc220532c199784536ef12ede62a746d6507391"
+      "sha256": "89b4fa8defbb928362e80f5772a5a06e12f90f69bbf3272494631acbcb2d49ac"
     },
     {
       "name": "api-lwmq-messaging-wireformat.h",
-      "sha256": "23b801231ab52a047ee02340dab26f585b9f638e6de6dda36fffb334ce83c678"
+      "sha256": "d30856fbca3ad8ec600bc2f759c488b4d02a674380de01c28cffe768dc06ffd6"
     },
     {
       "name": "api-lwmq-messaging.h",
-      "sha256": "8f69e4ee2dde2d845ef74fef867bcb4aa8a5be5975de2d06d592990e5f2324ff"
+      "sha256": "0588c5bb4734632820727154372c275d395c33a0ad30e76babfa6dbd3c9e09df"
     },
     {
       "name": "api-lwmq-routing.h",
-      "sha256": "481573b23428a7d125469ab0bfada9a0a1e607776282a129f186544260acdac9"
+      "sha256": "f474c7769eaa7d52946f0bd1229c74054b34d7e7be9c413f8959f3e28d8d1432"
     },
     {
       "name": "api-lwmq-segmented-cache.h",
-      "sha256": "8674825e47349ea612253fe3661b601ca8e78c05d108655972b77057b940749b"
+      "sha256": "a5534cef7fb46e192714bfd0f180e3f3253137ebc7409b23a041388ee2056b30"
     },
     {
       "name": "api-lwmq-storage.h",
-      "sha256": "da58a70279eccbc657287f09735d6e0053bd9d794c681e4ffefe3169dbad35d3"
+      "sha256": "6df11468c9471776dbc9ac42535582dee96089ddb004cbeb75271b9a5232fedd"
+    },
+    {
+      "name": "api-lwmq-switch-plugin.h",
+      "sha256": "c3c6ce8e57f0a5f1fa869d7db4de5fb26c5139d717796f77af0f332e4bee3cc1"
     },
     {
       "name": "api-lwmq-time.h",

@@ -101,6 +101,24 @@ Messaging
      ``LmqLocator.exe`` first, or start your configured locator service. An
      optional positional argument selects its local RPC endpoint.
 
+   - ``ServiceLifecycle`` - Follow a service record through its life. A
+     publisher connection registers an instance, marks it ``DRAINING`` with
+     ``LmqLocatorUpdateService()``, withdraws it, registers it again, and closes
+     its connection, which withdraws the registration. A second connection
+     waits for each change with ``LmqLocatorWaitForChange()`` and reads the
+     service again. A ``DRAINING`` instance stays in the directory, and a
+     default route no longer selects it. Start ``LmqLocator.exe`` first.
+     Options: ``-locator ENDPOINT``; ``-watch`` runs only the watcher, which
+     prints the instances of the sample service after each directory change.
+     Run it in a second terminal next to a run of the sample.
+
+   - ``DirectoryInspector`` - Print the local node, every service instance of a
+     namespace in every state, and the nodes that host them. Each node shows
+     its load, in hundredths of a percent, and the age of its last heartbeat,
+     from ``LmqLocatorQueryNode()``. The sample reads only. Run it next to
+     publishers such as ``BalancedWorkers``. Options: ``-locator ENDPOINT``,
+     ``-namespace GUID``, ``-service GUID``.
+
    - ``BalancedWorkers`` - Workers and a producer for ``LmqSwitch -balance``.
      Each worker opens a raw TCP endpoint and registers it with the locator
      as a READY instance of one service; the switch gives each buffer of the
@@ -163,6 +181,11 @@ The ``Native/Messaging/Advanced`` group contains:
      The project builds ``SwitchPlugin.lmq`` with the required interface
      marker. Authenticode-sign it before loading. See :ref:`sample-switch-tap`
      for the sender and audit listener.
+   - ``GatewayPlugin`` - An in-process adapter DLL for ``LmqGateway`` that has no external protocol.
+     It writes one trace line for each call of the gateway to the adapter,
+     to a file or to the debug output, and can echo submitted messages back
+     to LwMQ. The project builds ``GatewayPlugin.lmq`` with the required
+     interface marker. Authenticode-sign it before loading.
    - ``FanInBuffers`` - Two named-pipe inputs feed one raw n:1 endpoint. The application drains each transport handle and validates every buffer.
    - ``BufferLimits`` - Query ``LmqQueryTransportBufferLimits()`` for ``inproc://``, ``npipe://``, ``tcp://``, and ``udp://`` descriptors. Size the buffers of a TCP loopback channel from the limits, and show ``LmqQueryMaxInlineFrameSize()``. The post rejects a message larger than a buffer, and the caller keeps the message. The sample builds a multipart message and enumerates its frames with an enumeration hint. It sends the message over TCP loopback, and verifies the frame count and contents on receipt. Options: ``-frames COUNT``, ``-bytes SIZE``, ``-port PORT``.
    - ``ExternalFrames`` - Zero-copy external frames with an acquire and release callback. The application lends one large buffer to each message with ``LmqAppendExternalFrame()``, and keeps it valid until ``RELEASE_DATA``. The sample shows a refused ``ACQUIRE_DATA`` and counts every callback. A server channel and a client channel run on two threads over TCP loopback. Options: ``-count``, ``-size``, ``-port``.

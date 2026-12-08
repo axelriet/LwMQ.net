@@ -14,6 +14,10 @@ public static unsafe partial class NativeMethods
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqBytesToCrc32(nint Bytes, nuint Count, uint* Crc32);
 
+    [LibraryImport("api-lwmq-hash-1-0", EntryPoint = "LmqBytesToCrc32C")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqBytesToCrc32C(nint Bytes, nuint Count, uint* Crc32c);
+
     [LibraryImport("api-lwmq-hash-1-0", EntryPoint = "LmqBytesToCrc64")]
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqBytesToCrc64(nint Bytes, nuint Count, ulong* Crc64);
@@ -422,6 +426,66 @@ public static unsafe partial class NativeMethods
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqQueryMaxInlineFrameSize(ushort* MaxInlineFrameSize);
 
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqGetMessagePeer")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqGetMessagePeer(nint Message, ulong* Peer);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqSetMessagePeer")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqSetMessagePeer(nint Message, ulong Peer);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqSetMessageExcludedPeer")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqSetMessageExcludedPeer(nint Message, ulong Peer);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqRawChannelGetPeerBuffer")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqRawChannelGetPeerBuffer(nint Channel, ulong Peer, uint TimeoutMs, ulong* SelectedPeer, LMQ_TRANSPORTBUFFER** Buffer);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqRawChannelSendPeerBuffer")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqRawChannelSendPeerBuffer(nint Channel, ulong Peer, LMQ_TRANSPORTBUFFER** Buffer, int EraseBufferAfterSending);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqRawChannelReceivePeerBuffer")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqRawChannelReceivePeerBuffer(nint Channel, ulong Peer, uint TimeoutMs, ulong* SourcePeer, LMQ_TRANSPORTBUFFER** Buffer);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqRawChannelDisposePeerBuffer")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqRawChannelDisposePeerBuffer(nint Channel, ulong Peer, LMQ_TRANSPORTBUFFER** Buffer, int EraseBufferBeforeDisposing);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqRawChannelNotifyWhenReady")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqRawChannelNotifyWhenReady(nint Channel, ulong Peer);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqRawChannelBroadcast")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqRawChannelBroadcast(nint Channel, nint Data, nuint DataSizeBytes, ulong ExcludedPeer, uint TimeoutMs, LMQ_BROADCASTRESULT* Result);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqSetMessageTopic")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqSetMessageTopic(nint Message, LMQ_KEY* Topic);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqGetMessageTopic")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqGetMessageTopic(nint Message, LMQ_KEY* Topic);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqSubscribeTopic")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqSubscribeTopic(nint Channel, LMQ_KEY* Topic, int Match);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqSubscribeTopics")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqSubscribeTopics(nint Channel, LMQ_KEY* Topics, uint TopicCount, int Match);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqUnsubscribeTopic")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqUnsubscribeTopic(nint Channel, LMQ_KEY* Topic, int Match);
+
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqUnsubscribeTopics")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqUnsubscribeTopics(nint Channel, LMQ_KEY* Topics, uint TopicCount, int Match);
+
     [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqCreateMessageBarrier")]
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqCreateMessageBarrier(int MessageBarrierType, nint SignalHandle, nint WaitHandle, uint WaitTimeoutMs, nint* MessageBarrier);
@@ -478,6 +542,10 @@ public static unsafe partial class NativeMethods
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqReadIpcDirectMessage(nint Channel, delegate* unmanaged[Stdcall]<nint, ulong, ulong, nint, void> Callback, nint Context, uint TimeoutMs);
 
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqCopyOutIpcDirectMessage")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqCopyOutIpcDirectMessage(nint Channel, nint Buffer, ulong BufferSize, ulong* DataSize, ulong* Timestamp, uint TimeoutMs);
+
     [LibraryImport("api-lwmq-locator-1-0", EntryPoint = "LmqLocatorConnect")]
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqLocatorConnect(ushort* Endpoint, uint TimeoutMs, nint* Locator);
@@ -497,6 +565,10 @@ public static unsafe partial class NativeMethods
     [LibraryImport("api-lwmq-locator-1-0", EntryPoint = "LmqLocatorGetNodeInfo")]
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqLocatorGetNodeInfo(nint Locator, LMQ_LOCATOR_NODE_INFO* NodeInfo, GUID* NamespaceId);
+
+    [LibraryImport("api-lwmq-locator-1-0", EntryPoint = "LmqLocatorQueryNode")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqLocatorQueryNode(nint Locator, GUID* NodeId, LMQ_LOCATOR_NODE_INFO* NodeInfo);
 
     [LibraryImport("api-lwmq-locator-1-0", EntryPoint = "LmqLocatorRegisterService")]
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]

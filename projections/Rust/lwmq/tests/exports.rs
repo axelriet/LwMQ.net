@@ -312,4 +312,44 @@ fn every_enabled_export_links_to_the_native_runtime() {
     assert!(!std::hint::black_box(lwmq::sys::LmqLocatorWaitForChange as *const ()).is_null());
     #[cfg(feature = "locator")]
     assert!(!std::hint::black_box(lwmq::sys::LmqLocatorGetGeneration as *const ()).is_null());
+    #[cfg(feature = "hash")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqBytesToCrc32C as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqGetMessagePeer as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqSetMessagePeer as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqSetMessageExcludedPeer as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqRawChannelGetPeerBuffer as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqRawChannelSendPeerBuffer as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(
+        !std::hint::black_box(lwmq::sys::LmqRawChannelReceivePeerBuffer as *const ()).is_null()
+    );
+    #[cfg(feature = "messaging")]
+    assert!(
+        !std::hint::black_box(lwmq::sys::LmqRawChannelDisposePeerBuffer as *const ()).is_null()
+    );
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqRawChannelNotifyWhenReady as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqRawChannelBroadcast as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqSetMessageTopic as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqGetMessageTopic as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqSubscribeTopic as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqSubscribeTopics as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqUnsubscribeTopic as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqUnsubscribeTopics as *const ()).is_null());
+    #[cfg(feature = "messaging")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqCopyOutIpcDirectMessage as *const ()).is_null());
+    #[cfg(feature = "locator")]
+    assert!(!std::hint::black_box(lwmq::sys::LmqLocatorQueryNode as *const ()).is_null());
 }
