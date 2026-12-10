@@ -2,6 +2,8 @@
 Why LwMQ?
 #########
 
+New to messaging? :doc:`concepts` explains the terms in plain language.
+
 LwMQ combines direct messaging with in-memory caching, persistent key-value
 storage, compression, hashing, and file utilities. Applications use these
 components through C APIs in Windows DLLs.
@@ -53,6 +55,15 @@ architectures and deployment choices, :doc:`locator` for discovery, and
 :doc:`switch` for forwarding behavior. :doc:`scenario-patterns` develops worker
 fleets, RDMA pipelines, current-state feeds, coordinated phases, rolling
 replacement, and fleet diagnostics.
+
+External Protocol Integration
+=============================
+
+Use LmqGateway when an application must exchange data with a system that
+uses an external protocol. Each route uses a signed adapter. For example, a
+Windows application can send measurements on a local TCP channel and publish
+them to a configured MQTT topic through the MQTT adapter. See :doc:`lmqgateway`
+for the command options and publication tutorial.
 
 Caching and Storage
 ===================

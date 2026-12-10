@@ -11,6 +11,45 @@ This adapter requires a LwMQ QUIC peer. It interoperates with LwMQ QUIC
 endpoints. Encryption does not supply
 an application's authorization policy.
 
+Why QUIC?
+=========
+
+QUIC (RFC 9000) is a transport protocol that runs over UDP and includes
+TLS 1.3 in its connection handshake. Windows applications use it through
+MsQuic. The adapter delivers LwMQ buffers reliably and in order, encrypted,
+as :doc:`tls` does, with UDP underneath.
+
+**Use it when**
+
+- The link needs encryption and the application runs on Windows 11, Windows
+  Server 2022, or later.
+- Connection setup time matters. QUIC combines the transport handshake and
+  the TLS 1.3 handshake, which takes fewer round trips than a TCP handshake
+  followed by a TLS handshake.
+- The network permits UDP on the chosen port.
+
+**Strengths**
+
+- TLS 1.3 on every connection. Clients validate the server certificate by
+  default.
+- The QUIC implementation runs in user mode in ``msquic.dll``.
+
+**Limits**
+
+- Windows 11 and Windows Server 2022 or later. The adapter is unavailable on
+  Windows 10.
+- Both ends use the LwMQ QUIC adapter, with ``msquic.dll`` installed.
+- The network and firewall must pass the UDP endpoint. Some networks limit
+  UDP.
+- No mutual TLS and no QUIC DATAGRAM delivery. One peer for each transport.
+
+**Compare**
+
+- :doc:`tls`: runs on Windows 10, uses TCP, and its adapter pairs with
+  :doc:`tls+rio`.
+- :doc:`tcp`: no encryption.
+- :doc:`udp`: no retransmission and no encryption.
+
 Requirements
 ============
 

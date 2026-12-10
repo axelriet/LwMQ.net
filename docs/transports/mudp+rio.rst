@@ -6,6 +6,37 @@ MUDP+RIO is UDP multicast with Windows Registered I/O (RIO). A sender of
 this kind can send to :doc:`mudp` receivers, and conversely. This group
 traffic is not compatible with the unicast UDP adapters.
 
+Why MUDP+RIO?
+=============
+
+MUDP+RIO sends and receives the same multicast traffic as :doc:`mudp`,
+through Registered I/O. A MUDP sender can send to MUDP+RIO receivers, and
+conversely. :doc:`tcp+rio` describes the I/O model.
+
+**Use it when**
+
+- A multicast feed has a high packet rate, or a receiver host receives many
+  feeds, and the cost of each receive operation limits the application.
+- The Winsock provider supports RIO.
+
+**Strengths**
+
+- Multicast semantics of :doc:`mudp`, with a lower cost for each operation.
+- Senders and receivers select their adapters independently.
+
+**Limits**
+
+- The Winsock provider must support RIO. There is no fallback to
+  ``mudp://``.
+- The loss, late-join, and security limits of :doc:`mudp` apply.
+- The traffic cannot be received by the unicast UDP adapters.
+- Holding received raw buffers reduces the receive capacity.
+
+**Compare**
+
+- :doc:`mudp`: no provider requirement.
+- :doc:`pgm`: repair of lost packets.
+
 URI and Requirements
 ====================
 

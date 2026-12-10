@@ -89,7 +89,7 @@ without an active record returns ``HRESULT_FROM_WIN32(ERROR_NOT_FOUND)``.
 load. The load of another node is that of its last heartbeat, about one
 second old (up to a quarter of the owner lease in a mesh of more than about
 1,200 nodes): an application that spreads work over nodes reads it about
-once a second rather than for each unit of work. See :doc:`../guide/locator` for
+once a second. See :doc:`../guide/locator` for
 how a locator measures it. Keep the node identity file across restarts. Use a distinct identity
 for each running locator.
 

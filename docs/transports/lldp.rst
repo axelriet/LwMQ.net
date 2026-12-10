@@ -21,6 +21,59 @@ lost data, encrypt it, or authenticate senders.
 Each host sends and receives Ethernet frames through the LwMQ LLDP driver. The
 path carries LwMQ buffers in Ethernet frames.
 
+Why LLDP?
+=========
+
+LLDP (Link Layer Discovery Protocol, IEEE 802.1AB) is the protocol that
+switches and devices use to announce themselves to the neighbor at the
+other end of a cable. It works at Layer 2: its frames are Ethernet frames
+with EtherType 0x88CC, sent to the nearest-bridge multicast address.
+Bridges consume these frames, so a frame reaches only the host at the other
+end of one link.
+
+The LwMQ transport sends its buffers in such frames. It needs no IP
+address, no DHCP, no routing, and no firewall rule. Two hosts that share a
+cable can exchange messages when the link is up.
+
+**Use it when**
+
+- A device has no IP address yet: provisioning and bring-up of devices, such
+  as an embedded board that a host configures over a cable.
+- Discovery, heartbeats, and control messages travel on one link: a host and
+  an embedded device, or two redundant nodes with a direct connection.
+- An isolated Layer 2 segment, in a lab or on a production line, has no IP
+  configuration to manage.
+- The deployment does not permit open IP ports.
+
+**Strengths**
+
+- No IP configuration. The transport works as soon as the link is up.
+- The traffic is not routed, so it stays on the link.
+- A signed driver with a device ACL for SYSTEM and Administrators, and
+  counters for received, sent, invalid, and dropped frames.
+
+**Limits**
+
+- It stops at the first compliant bridge. Use a direct link or a network
+  that forwards the nearest-bridge group.
+- One buffer is one Ethernet frame, within the adapter MTU. The transport
+  does not split a larger buffer.
+- No retransmission, no ordering guarantee, no encryption, and no
+  authentication. Every device on the link can send frames, so treat
+  every received frame as untrusted input.
+- Frames that do not carry LwMQ buffers are counted as invalid input.
+- A separate driver installation, Windows 10 version 2004 or later, an
+  Ethernet adapter, and an elevated token under the default ACL.
+
+**Compare**
+
+- :doc:`udp`: needs IP addresses, and crosses routers.
+- :doc:`xdp`: IP traffic at very high packet rates, with a driver and
+  elevation.
+- :doc:`hvsocket`: a link between a host and its virtual machines.
+- :doc:`mudp`: multicast on an IP network, with many receivers.
+- :doc:`tcp`: reliable and routable, and it needs IP configuration.
+
 Requirements
 ============
 

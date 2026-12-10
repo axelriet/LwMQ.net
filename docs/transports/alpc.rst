@@ -5,6 +5,44 @@ LwMQ ALPC Transport
 The ALPC transport connects processes on the same Windows machine. It
 supports message channels and raw buffer access.
 
+Why ALPC?
+=========
+
+ALPC (Advanced Local Procedure Call) is the messaging facility that the
+Windows kernel provides for communication on one machine. Windows
+components use it, and local RPC runs on it. The LwMQ adapter names an
+endpoint with a flat name. It needs no port, no file path, and no network.
+
+**Use it when**
+
+- Processes on one machine need an endpoint that only the creating user,
+  SYSTEM, and Administrators can open: for example, a service that runs as
+  SYSTEM and administrative tools.
+- The endpoint must stay off the network. ALPC is a local transport.
+- The deployment prefers an operating system object name to a socket file
+  or a TCP port.
+
+**Strengths**
+
+- The kernel enforces access to the endpoint.
+- No firewall rule, no certificate, and no file permission to manage.
+- Message channels and raw buffers.
+
+**Limits**
+
+- Same machine only, and Windows only.
+- One peer at a time.
+- The permitted accounts are fixed: the creating user, SYSTEM, and
+  Administrators. Other standard users cannot connect.
+
+**Compare**
+
+- :doc:`ipc`: shared memory with forwarding and every queue feature, for
+  processes under the same account.
+- :doc:`npipe`: the same account set, with optional remote access.
+- :doc:`unix`: access control through the permissions of a folder, which can
+  admit other standard users.
+
 URI and Roles
 =============
 

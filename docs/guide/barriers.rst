@@ -16,6 +16,28 @@ the barrier. Coordinate raw-buffer exchanges in the application.
    :local:
    :depth: 1
 
+Why Barriers?
+=============
+
+Some workflows have phases. The next phase must start only when the earlier
+messages have gone out, or when a partner confirms completion. A barrier is
+a marker in a send queue. When the channel reaches it, the channel signals
+your program, waits for a release or a timer, and then continues. The
+barrier keeps the order of the phases without extra threads in your code.
+
+**Use it when**
+
+- A step of a command sequence must complete before the next step starts.
+- A simulation or presentation advances in lock step.
+- The application waits for a reply from a peer before it sends the next
+  batch.
+
+**Limits**
+
+- A barrier controls local sending only. A peer confirms its completion with
+  an application message.
+- A barrier needs a message channel with a local send queue.
+
 Local Coordination and Remote Completion
 ========================================
 

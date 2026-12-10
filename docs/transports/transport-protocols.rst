@@ -90,8 +90,9 @@ for the peer's preamble, so that both endpoints can make progress.
      - Zero.
 
 Do not send a buffer larger than the peer's advertised capacity. Configure
-compatible directions. A receive-disabled endpoint can advertise its
-configured capacity but does not accept application data for delivery.
+compatible directions. Send application data only to a peer that
+advertises the receive flag. The peer can advertise capacity with that flag
+clear.
 
 Each buffer is preceded by an eight-byte header:
 
@@ -172,8 +173,8 @@ setup before the HTTP exchange; it does not use the TLS transport's
 
 After Upgrade, each nonempty binary WebSocket message is one transport
 buffer. There is no LwMQ transport preamble or frame header. WebSocket
-fragmentation can split a WebSocket message but cannot increase the accepted
-buffer capacity. Follow the WebSocket masking rules for clients and servers.
+fragmentation can split a WebSocket message. Apply the transport buffer
+limit to the complete reassembled message. Follow the WebSocket masking rules for clients and servers.
 Text and empty binary messages are rejected. Ping, pong, and close frames
 are handled as WebSocket protocol control traffic.
 
@@ -464,6 +465,18 @@ fragmentation across frames. Only zero padding to the minimum Ethernet frame
 length is accepted after End. Ordinary LLDP discovery frames and the probe's
 other private TLV subtypes are not LwMQ transport buffers. See :doc:`lldp`
 for driver access and interface limits.
+
+Microsoft Message Queuing
+=========================
+
+Each MSMQ message body contains one complete LwMQ transport buffer as a
+byte array (``PROPID_M_BODY``, ``VT_VECTOR | VT_UI1``). Use a
+nontransactional queue. A raw channel defines the byte layout of its own
+transport buffer. For a message channel, use :doc:`wire-format`.
+
+Match the body size to the receiver's configured buffer capacity. A
+receiver discards a body that exceeds that capacity. See :doc:`msmq` for
+queue names, access policy, and delivery options.
 
 In-Process and Shared-Memory Peers
 ==================================

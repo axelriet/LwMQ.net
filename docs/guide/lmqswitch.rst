@@ -282,8 +282,8 @@ previous example, then start the report switch:
 Register the separate report service GUID on the host too. Each guest
 application listens on that service and sends reports. The host controller
 listens on ``ipc://Example/Workloads/Reports`` to receive them. Connection
-role and data direction are independent: the report switch connects to
-each guest listener, but it receives data on those connections.
+role and data direction are independent. The report switch connects to
+each guest listener and receives data on that connection.
 
 Guest applications need distinct command and report endpoints in this
 design. All peers must use the same capacity on each relayed path. The
@@ -403,8 +403,8 @@ listeners. Run only one at a time: a guest listener accepts one connection.
        -buffer-size 256 -buffer-count 4
 
 The host application connects to the IPC listener with a send-only
-transport. Its buffers reach all VMs. VM-origin buffers continue to reach
-the other VMs, but no host receive path exists.
+transport. Its buffers reach all VMs. Buffers from a VM reach the other VMs.
+The host port is send-only.
 
 **VM bus with a host audit or logging receiver only:**
 
@@ -564,8 +564,8 @@ required SCM service. Stop configured services before replacing or removing
 the runtime files.
 
 The tool first tries the messaging DLL beside its executable. If that file
-is absent, it tries the Windows system directory. A sibling DLL that exists
-but cannot load does not trigger this fallback. Dependency lookup excludes
+is absent, it tries the Windows system directory. If the sibling DLL fails
+to load, the tool reports that error. Dependency lookup excludes
 the current directory and PATH. A custom deployment can keep matching
 runtime DLLs beside the executable in a protected application directory.
 

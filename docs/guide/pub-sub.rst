@@ -11,6 +11,31 @@ packet repair within its configured window.
 Build this application pattern from LwMQ message frames and multicast
 transports. The application defines topic names, matching rules, and payloads.
 
+Why Publish and Subscribe?
+==========================
+
+In publish and subscribe, a publisher sends information without knowing who
+receives it. Subscribers choose what they need. The publisher stays simple,
+and subscribers can join and leave at any time. This pattern fits data that
+many programs consume: prices, telemetry, simulation state.
+
+Multicast delivers one send to every subscriber in a group. A topic in each
+message lets every subscriber skip the messages it does not need.
+
+**Use it when**
+
+- Many receivers need the same data, and the publisher must not do work for
+  each receiver.
+- Receivers differ in what they need.
+
+**Choose the transport**
+
+- :doc:`../transports/mudp`: no repair. A lost packet stays lost.
+- :doc:`../transports/pgm`: repair within a window, on IPv4.
+- A broadcast channel over TCP connections: reliable for each receiver, and
+  the sender work grows with the number of receivers. See
+  :doc:`channel-types`.
+
 One Feed, Many Subscribers
 ==========================
 

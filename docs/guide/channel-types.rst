@@ -54,6 +54,119 @@ ingress means that a lone duplex forwarding port has no destination.
    flowchart LR
        P["Peer"] <-->|"one duplex transport"| C["1:1 endpoint<br/>receive count = 1<br/>send count = 1"]
 
+Choosing a Channel Type
+=======================
+
+Some terms first. A **channel** is the endpoint that your program owns. A
+**peer** is another program that connects to it. A **port** is one transport
+instance of the channel: one connection path to one peer or group of peers.
+**Fan-out** means that one message reaches several destinations. **Fan-in**
+means that several senders reach one receiver.
+
+The channel type states how many peers can connect and what the channel does
+with a message. Select the smallest type that fits the job. Each larger type
+adds routing decisions that your application must understand.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 40 42
+
+   * - Type
+     - What it does
+     - Use it for
+   * - 1:1
+     - Connects your program with one partner. Every message you receive
+       comes from that partner.
+     - Request and reply, a private command path, a pipeline between two
+       stages, a feed with one consumer.
+   * - n:1 (fan-in)
+     - Several senders deliver to your receive queue.
+     - A collector for logs, metrics, or results that many producers send.
+   * - 1:n (fan-out)
+     - A forwarder: a buffer that arrives on the input is copied to every
+       output.
+     - A feed that goes to a small, fixed set of destinations.
+   * - n:m
+     - A forwarder: a buffer that arrives on any port is copied to every
+       other send-capable port.
+     - A shared bus among cooperating participants.
+   * - Round-robin
+     - Sends each message to one peer out of several.
+     - A work queue. The workers are interchangeable and the work divides
+       into independent jobs.
+   * - Broadcast
+     - Sends each message to every peer.
+     - Publish and subscribe: prices, events, notifications.
+
+Why 1:1 Is the Default Choice
+-----------------------------
+
+With one partner, no routing decision exists. A reply has one possible
+destination, and the order of the messages is the order that the partner
+sent. Back pressure is simple: when the partner is slow, the sender waits or
+discards according to its queue policy. The channel needs the fewest buffers
+and the least state. Start with 1:1 when exactly two programs talk. Move to
+a larger type when the number of parties changes the design, not before.
+
+Why Use n:1
+-----------
+
+Use n:1 when many producers send to one program, and the program decides
+what to do with each message. Every input has its own transport, so each
+input has its own connection state, buffers, and loss behavior. Messages
+from one input keep the order of that transport. Messages from different
+inputs can interleave in the receive queue. Choose n:1 for aggregation; the
+sources do not need to know about each other.
+
+Why Use 1:n and n:m
+-------------------
+
+A 1:n or n:m channel forwards buffers and does not deliver them to your
+application. Use 1:n when one source feeds a fixed set of consumers, for
+example a host that copies one command stream to several virtual machines.
+Use n:m when several participants share one bus and each participant must
+see what the others send. Forwarding copies opaque bytes, and the endpoints
+decode them. See :doc:`switch` and :doc:`lmqswitch`.
+
+Why Use Round-Robin
+-------------------
+
+Round-robin distributes load. Each job goes to one worker, and the next job
+goes to the next worker that has a free buffer. Adding a worker raises the
+capacity of the service. A worker that is slow receives fewer jobs, because
+the channel skips peers that have no free buffer. Use it for work that any
+worker can do. Use ``LmqSetMessagePeer()`` to send a message to one chosen
+worker, for example to continue a job that a worker already started.
+Round-robin does not copy a message: each message reaches exactly one peer.
+
+Why Use Broadcast
+-----------------
+
+Broadcast distributes information. Every peer receives each message, so
+every subscriber sees the same data. Use topics to let each receiver process
+only the messages that it needs. The sender does not slow down for each
+extra subscriber. A peer that has no free buffer misses the message, and the
+``MessagesDroppedNoBuffer`` counter records it. Select
+``LMQ_BROADCASTPOLICY_BLOCK`` when no peer may miss a message and the
+slowest peer can set the pace.
+
+Round-Robin or Broadcast
+------------------------
+
+Ask what each receiver does with a message. When the message is a job, one
+receiver does it: use round-robin. When the message is information, every
+receiver needs it: use broadcast. A system can use both: a broadcast channel
+for state, and a round-robin channel for jobs.
+
+Channel Type and Transport
+--------------------------
+
+Channel types and transports are independent choices. A multicast transport
+such as :doc:`../transports/mudp` copies a packet in the network, and a
+broadcast channel copies a message in the application. Use the transport
+that matches the network and the channel type that matches the message flow.
+See :doc:`../transports/index` for the choice of transport.
+
 Application Endpoints: 1:1 and n:1
 ==================================
 
@@ -74,7 +187,7 @@ application endpoint represents a message or buffer sent by the application.
        A["Input peer"] -->|"TCP: receive-only port"| C["1:1 application endpoint"]
        C -->|"TCP: send-only port"| B["Output peer"]
 
-There are two transport instances, but only one port in each direction.
+The channel uses two transport instances, one port for each direction.
 This is a valid 1:1 channel. One duplex connection, as shown above, is
 another valid layout.
 
@@ -1110,10 +1223,9 @@ Gating and Disconnecting Peers
 ------------------------------
 
 A peer that the callback admits with ``LMQ_PEERADMISSION_ALLOW_GATED`` joins
-the channel with its gate closed: it receives what the channel addresses to
-it, and the channel receives what it sends, but it takes no part in the shared
-traffic (round-robin messages with ``LMQ_PEER_ANY``, broadcast messages and
-buffers). Run the application's own confirmation with the peer, then open its gate,
+the channel with its gate closed. The peer and channel can exchange
+addressed traffic. The closed gate excludes the peer from round-robin
+traffic with ``LMQ_PEER_ANY`` and from broadcasts. Run the application's own confirmation with the peer, then open its gate,
 or disconnect it:
 
 .. code:: cpp

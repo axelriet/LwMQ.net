@@ -307,7 +307,7 @@ Messages & Frames
     LMQAPI
     LmqAppendExternalFrame (
         LMQ_MESSAGE Message,
-        PVOID Data, // Callback *may* change data
+        PCVOID Data,
         UINT64 DataSize,
         ULONG64 Timestamp,
         PLMQ_MESSAGECALLBACK Callback,
@@ -665,13 +665,14 @@ Functions
                                       13,
                                       LMQ_TIMESTAMP_USE_SYSTEMTIME);
 
-.. c:function:: LMQAPI LmqAppendExternalFrame(LMQ_MESSAGE Message, PVOID Data, UINT64 DataSize, ULONG64 Timestamp, PLMQ_MESSAGECALLBACK Callback, PVOID Context)
+.. c:function:: LMQAPI LmqAppendExternalFrame(LMQ_MESSAGE Message, PCVOID Data, UINT64 DataSize, ULONG64 Timestamp, PLMQ_MESSAGECALLBACK Callback, PVOID Context)
 
     :param Message: The message to append the frame to.
 
-    :param Data: Pointer to borrowed frame data. Keep it valid until
-       RELEASE_DATA. If the callback is null, follow the static-frame lifetime
-       rules.
+    :param Data: Pointer to borrowed frame data. The data is read-only: LwMQ
+       reads it and the callback releases it without changing it. Keep it
+       valid until RELEASE_DATA. If the callback is null, follow the
+       static-frame lifetime rules.
 
     :param DataSize: Size of the borrowed frame data in bytes.
 
@@ -680,6 +681,15 @@ Functions
     :param Callback: Optional callback for the borrowed data. LmqAppendExternalFrame() calls it with ACQUIRE_DATA during append and returns a failure if acquisition fails. After successful acquisition, LwMQ calls RELEASE_DATA when it no longer needs the data, including rollback if append later fails. Keep the data valid until release. If the callback is null, follow the data-lifetime rules of LmqAppendStaticFrame().
 
     :param Context: An optional user-defined context pointer or value that LwMQ passes to the callback function.
+
+    .. note::
+
+       ``LmqDestroyChannel()`` releases the channel's references to posted
+       messages before it returns. Application-held references from
+       ``LmqCreateMessageRef()`` can keep the frames alive after channel
+       destruction. Keep the callback code, context, and data valid until
+       ``RELEASE_DATA`` has run. The callback can run on an API caller's
+       thread or on a channel thread.
 
 .. code:: cpp
 
@@ -696,7 +706,7 @@ Functions
 
     typedef HRESULT(REENTRANT_CALLBACK* PLMQ_MESSAGECALLBACK) (
                     LQM_MESSAGECALLBACKREASON Reason,
-                    PVOID Data,
+                    PCVOID Data,
                     UINT64 DataSize,
                     PVOID Context) LMQ_NOEXCEPT;
 
@@ -815,8 +825,8 @@ Functions
     if (SUCCEEDED(hr))
     {
         //
-        // The message has been successfully created but
-        // an error occurred afterward such as you could
+        // Message creation succeeded. A later step can
+        // fail. For example, you could
         // not acquire the data to send, or you changed
         // your mind about sending the message.
         //
@@ -1056,7 +1066,8 @@ call ``DISCONNECTPEER`` or ``SETPEERGATE`` from the peer callback.
 - ``GETTRANSPORTPEER`` takes the ``LMQ_TRANSPORT`` of a transport that the
   application added (not a listener) and returns its ``LMQ_PEER``.
 - ``GETRECEIVEEVENT`` takes no input and returns a ``HANDLE`` (output length
-  ``sizeof(HANDLE)``) on a raw round-robin or broadcast channel, once open:
+  ``sizeof(HANDLE)``) on a raw round-robin or broadcast channel, or on a
+  message channel with a receive queue (not an IPC direct channel), once open:
   an auto-reset event that the channel owns. Do not close it; it is valid
   until ``LmqDestroyChannel()``, across a close and an open. See "Waiting on
   Several Channels" below.
@@ -2075,7 +2086,7 @@ Functions
 
     .. note::
 
-        A channel can have multiple send queues, but only one receive queue.
+        A channel supports multiple send queues and at most one receive queue.
 
         Transports are added to the channel, and messages are sent through a specific send queue on the channel.
 
@@ -2681,6 +2692,24 @@ the receive event of each channel (``LMQ_CHANNELCONTROLCODE_GETRECEIVEEVENT``):
   ``WAIT_TIMEOUT`` and arms the event.
 - The thread that waits on the event of a channel is the receiving thread of
   that channel.
+
+A message channel with a receive queue has the same event, in the same way,
+with ``LmqReceiveMessage()`` in place of ``LmqRawChannelReceivePeerBuffer()``:
+
+- After ``LmqReceiveMessage()`` returned ``HRESULT_FROM_WIN32(WAIT_TIMEOUT)``,
+  the channel signals its receive event when a message is queued. The event
+  also signals when the control returns with messages queued already, so a
+  thread can wait before it received.
+- For each signaled channel, call ``LmqReceiveMessage()`` with a zero timeout
+  until it returns ``HRESULT_FROM_WIN32(WAIT_TIMEOUT)``: that call arms the
+  event again. A message that is queued while the call arms the event signals
+  it.
+- When the channel closes or receiving fails for the whole channel, the event
+  stays signaled each time ``LmqReceiveMessage()`` fails. The receive returns
+  the failure.
+- The event signals for every receive queue type. The receive order of one
+  channel is unchanged. The application chooses the order in which it serves
+  the signaled channels.
 
 .. code:: cpp
 

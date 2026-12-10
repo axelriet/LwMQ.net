@@ -7,6 +7,41 @@ WebSocket applications or gateways. Raw buffer compatibility and message
 channel requirements are the same as :doc:`ws`. WSS and the native
 :doc:`tls` transport cannot be peers.
 
+Why Secure WebSocket?
+=====================
+
+WSS is WebSocket over TLS. It combines the compatibility of :doc:`ws` with
+the encryption and server authentication of :doc:`tls`. Browsers normally
+require ``wss://`` for pages that they load over HTTPS.
+
+**Use it when**
+
+- A browser application, a gateway, or a reverse proxy needs a WebSocket
+  connection and the data needs protection.
+- Port 443 is the only port that the network permits.
+
+**Strengths**
+
+- Encryption and integrity with Windows Schannel.
+- Clients validate the server certificate by default.
+- The default port is 443.
+
+**Limits**
+
+- The server needs a certificate and private key, and clients need a
+  trusted chain with a matching name.
+- WSS and the native :doc:`tls` transport cannot be peers. The framing
+  differs.
+- The limits of :doc:`ws` apply, including the Upgrade deadlines. The
+  deadlines include the TLS handshake.
+- TLS does not authorize requests. The application defines its access
+  policy.
+
+**Compare**
+
+- :doc:`tls`: native framing between LwMQ endpoints.
+- :doc:`ws`: no encryption, for trusted networks.
+
 URI and Requirements
 ====================
 

@@ -15,6 +15,48 @@ channels and raw buffer access.
 The host and each guest communicate through VMBus. The guest connects over
 VMBus.
 
+Why Hyper-V Sockets?
+====================
+
+Hyper-V sockets move data between a Hyper-V host and its virtual machines
+over VMBus, the internal communication channel of Hyper-V. The path works
+without requiring a guest network. A guest keeps its own network
+configuration, including none.
+
+**Use it when**
+
+- A host process controls or monitors virtual machines: commands, telemetry,
+  crash-dump requests, lifecycle management.
+- A virtual machine has no network adapter or runs in an isolated network.
+- Workers in virtual machines need a message path to the host and the
+  deployment must not expose them on a network. See
+  :ref:`hvsocket-without-networking`.
+- A Linux guest with the ``hv_sock`` driver takes part. See
+  :doc:`../guide/linux-interop`.
+
+**Strengths**
+
+- No guest IP configuration, no guest firewall rule, no network exposure.
+- A host :doc:`LmqSwitch <../guide/lmqswitch>` can forward one ``ipc://``
+  connection to one ``hvsocket://`` port for each machine, and screen the
+  traffic.
+- The same message and raw channel API as the other transports.
+
+**Limits**
+
+- Hyper-V only: a host and its guests, or processes in one partition through
+  loopback.
+- The host registers the service ID for host-to-guest and guest-to-host use.
+- Looking up a machine by name needs administrator or Hyper-V Administrator
+  access. A VM GUID works without the lookup.
+- A container needs a runtime that exposes the Hyper-V socket endpoint.
+
+**Compare**
+
+- :doc:`tcp`: needs a configured virtual network.
+- :doc:`ipc`: the same operating system instance only.
+- :doc:`npipe`: needs network access between host and guest.
+
 Requirements
 ============
 

@@ -10,6 +10,48 @@ TLS and :doc:`tls+rio` share the LwMQ TLS transport framing and can be peers.
 Use :doc:`wss` framing for a WebSocket endpoint. Applications define their
 request authorization policy in addition to TLS peer validation.
 
+Why TLS?
+========
+
+TLS encrypts the TCP stream and lets the client verify the identity of the
+server from its certificate. The transport uses Windows Schannel, so it
+uses the certificates and trust settings of the system.
+
+**Use it when**
+
+- Data crosses links that you do not control: office networks, shared data
+  centers, or the Internet.
+- A policy requires encryption of data in transit.
+- A client must verify that it talks to the genuine server. Clients validate
+  the server certificate by default.
+
+**Strengths**
+
+- Confidentiality and integrity through authenticated encryption.
+- TLS 1.2 by default, and TLS 1.3 on Windows 11 and Windows Server 2022 or
+  later.
+- Certificates and trust come from the Windows certificate infrastructure.
+
+**Limits**
+
+- The server needs a certificate and private key. Clients need a trust
+  configuration, and the certificate name must match the name that the
+  client expects.
+- Each connection runs a TLS handshake. Encryption adds CPU and memory use.
+- The adapter does not support mutual TLS, session resumption, renegotiation,
+  or TLS versions before 1.2.
+- TLS does not decide who may send requests. The application authorizes
+  them.
+- The TCP limits apply: head-of-line blocking and one peer for each
+  transport.
+
+**Compare**
+
+- :doc:`tcp`: a network that is isolated and trusted.
+- :doc:`tls+rio`: the same protection through the RIO I/O path.
+- :doc:`quic`: TLS 1.3 over UDP, in one handshake.
+- :doc:`wss`: TLS with WebSocket framing for browsers and gateways.
+
 Requirements
 ============
 

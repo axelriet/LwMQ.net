@@ -35,6 +35,32 @@ forwarding of encoded LwMQ messages. Their ``RAW_MANY_TO_MANY`` and
 same opaque bytes. Endpoint applications interpret and validate the enclosed
 payload format.
 
+Why a Switch?
+=============
+
+Two programs that use different transports cannot talk to each other
+directly. A program on shared memory cannot reach a virtual machine that
+only offers Hyper-V sockets. A switch is a small program that sits between
+them. It receives a buffer on one port and copies it to the other ports. It
+does not read the message, so it needs no knowledge of your data.
+
+**Use it when**
+
+- One local program must reach several virtual machines or hosts.
+- A shared bus joins several cooperating programs.
+- A feed must leave one network and enter another that uses a different
+  transport.
+- A copy of the traffic must go to an audit listener.
+
+**Limits**
+
+- A switch copies bytes. The endpoints agree on the format of the payload,
+  and on any compression or encryption.
+- Transport encryption ends at each connection of the switch.
+- With several switches, the operator prevents forwarding cycles. See
+  :doc:`switch-graphs`.
+- Two programs that can use one transport directly need no switch.
+
 Per-Ingress Forwarding
 ======================
 
@@ -178,8 +204,8 @@ Configuration
 
 Opening seals the configuration. A switch must have at least one
 receive-enabled transport and at least one send-enabled transport. One
-bidirectional transport satisfies those checks, but cannot forward to
-itself. At least two ports are needed to forward traffic. The one-to-many
+duplex port meets both checks. Forwarding requires a second port because
+the switch excludes the ingress port. The one-to-many
 variants have the stricter port rules below.
 
 All four forwarding types manage their own transport buffers. The
@@ -194,8 +220,8 @@ queues before opening, then use ``LmqPostMessage()`` as on an ordinary
 message channel. A local message is sent toward every writable port.
 Transit buffers still bypass message decoding and encoding.
 
-``RAW_MANY_TO_MANY`` forwards buffers, but has no message concept or
-local send queues. Both one-to-many variants also reject local send queues:
+``RAW_MANY_TO_MANY`` forwards raw buffers. Local send queues apply to
+message channels. Both one-to-many variants also reject local send queues:
 their single designated ingress supplies all traffic.
 
 The ``TransportSwitch`` sample shows channel creation, transport setup, role
@@ -354,8 +380,8 @@ For raw buffers, replace both ``SwitchMessages`` commands with
 ``RawPingPong`` commands and add ``-raw`` before the relay's buffer size.
 Keep the same URIs, roles, and 256-byte buffers. To add a third destination,
 add another role, direction, and URI triple to ``TransportSwitch``. A ``tx``
-port receives forwarded buffers but does not supply an ingress; an ``rx``
-port only supplies an ingress in switch mode.
+port receives forwarded buffers. In switch mode, an ``rx`` port supplies
+ingress only.
 
 One-Way Fan-Out Sample
 ======================

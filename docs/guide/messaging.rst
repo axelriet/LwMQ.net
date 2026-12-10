@@ -24,6 +24,7 @@ Select a transport for the required scope:
   ``wss://``.
 - Over UDP: ``udp://``, ``udp+rio://``, or ``xdp://`` (XDP for Windows).
 - To multicast receivers: ``mudp://``, ``mudp+rio://``, or ``pgm://``.
+- To a queue that keeps the messages until the receiver reads them: ``msmq://``.
 - Within or between Hyper-V partitions: ``hvsocket://``.
 - Over an RDMA network: ``rdma://``.
 - Across an Ethernet link, without IP: ``lldp://``.

@@ -2,6 +2,8 @@
 LwMQ SDK Tools
 ##############
 
+See :doc:`lmqgateway` for protocol integration with a signed adapter.
+
 Use the command-line tools to check connectivity, measure messaging
 performance, and test the runtime. The SDK installs the messaging
 performance tools below. See ``Tools.txt`` and ``RunningTests.txt`` in the

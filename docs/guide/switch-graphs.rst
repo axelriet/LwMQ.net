@@ -86,7 +86,7 @@ connection a distinct name in the deployment description.
 Invalid Graph Examples
 ======================
 
-**A ring of three duplex switches is connected but unsafe.** A buffer can
+**A ring of three duplex switches can circulate buffers indefinitely.** A buffer can
 leave Switch 0 through Switch 1, go through Switch 2, and come back to a
 different port of Switch 0. That port is a new ingress, so forwarding
 continues.

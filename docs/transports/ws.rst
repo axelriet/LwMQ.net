@@ -10,6 +10,45 @@ WS does not encrypt traffic or authenticate the server. Use :doc:`wss`
 when those protections are needed. Application authorization remains a
 separate responsibility.
 
+Why WebSocket?
+==============
+
+WebSocket (RFC 6455) starts as an HTTP request and upgrades the connection
+to a two-way message channel. Browsers, HTTP proxies, and many gateways
+support it. The ``ws://`` transport exists for compatibility with these
+peers.
+
+**Use it when**
+
+- A peer or a gateway offers only WebSocket.
+- An independent client, for example a browser application or a program in
+  another language with a WebSocket library, exchanges LwMQ buffers.
+- The network permits HTTP traffic and restricts other protocols.
+
+**Strengths**
+
+- WebSocket libraries are available on most platforms.
+- The protocol keeps message boundaries.
+- The path and query of the descriptor select an endpoint on the server.
+
+**Limits**
+
+- No encryption and no server authentication. Use :doc:`wss` for these.
+- Each connection starts with an HTTP Upgrade. No WebSocket subprotocol or
+  extension is negotiated.
+- The server does not check the ``Origin`` header. Restrict browser access
+  with network and application controls.
+- Raw channels exchange nonempty binary messages. Both ends need compatible
+  buffer capacities, and a larger message closes the connection with status
+  1009.
+- One peer for each transport.
+
+**Compare**
+
+- :doc:`tcp`: the native adapter, with no HTTP layer and no compatibility
+  requirement.
+- :doc:`wss`: WebSocket with TLS.
+
 URI and Roles
 =============
 

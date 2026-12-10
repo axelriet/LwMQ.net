@@ -22,6 +22,29 @@ also prevents another account from starting a host on the occupied endpoint.
 See :doc:`../api/locator` for the API and :doc:`../api/locator-wire` for the
 interoperability contracts.
 
+Why a Locator?
+==============
+
+A client program must know the address of the service that it calls. A
+fixed address in each client breaks when the service moves to another
+computer, runs in several copies, or restarts on another port. A locator
+keeps a directory of the running instances. A service registers when it
+starts. A client asks for the service by its GUID and gets the addresses of
+the instances that run now.
+
+**Use it when**
+
+- Several instances of a service run, and clients must pick one.
+- Services move between computers or virtual machines.
+- Clients must not hold addresses in their configuration.
+
+**Limits**
+
+- The locator reports what services register. The application still
+  connects, authenticates, and handles failure.
+- A fixed address is simpler when one instance runs at a known place. Use
+  the transport descriptor directly in that case.
+
 Communication Paths
 ===================
 

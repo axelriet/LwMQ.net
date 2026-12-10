@@ -17,8 +17,8 @@ processes on one machine, virtual machines, or hosts on a network. See
 
 The C-style API uses opaque handles and returns status codes. Components are
 available as separate DLLs, so an application can use the features it needs.
-See :doc:`getting-started` for setup and :doc:`requirements` for runtime
-requirements.
+New to messaging? Read :doc:`concepts` first. See :doc:`getting-started` for
+setup and :doc:`requirements` for runtime requirements.
 
 - Samples: `LwMQ Samples (GitHub)`_
 - SDK: https://www.lwmq.net
@@ -31,6 +31,7 @@ User Guide Sections
    .. toctree::
       :maxdepth: 1
 
+      concepts
       why-lwmq
       scenarios
       scenario-patterns
@@ -46,7 +47,6 @@ User Guide Sections
       switch
       switch-graphs
       lmqswitch
-      lmqgateway
       locator
       locator-switch-scenarios
       caching
@@ -73,11 +73,14 @@ Tutorials
       :maxdepth: 1
 
       tutorial-buffers-and-frames
+      lmqgateway
       tutorial-cache-callbacks
       tutorial-secure-cache
       tutorial-compressed-storage
       tutorial-keys-and-authentication
       tutorial-files
+
+See also :ref:`msmq-queue-tutorial` for a queued transport exercise.
 
 Software Development Kit
 ========================

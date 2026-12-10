@@ -7,13 +7,22 @@ adapter DLL carries the protocol. The program runs in a console or as an
 own-process Windows service. One process serves one route with one adapter
 instance. Run several processes for several routes.
 
-A route has one or two LwMQ ports:
+A route has one or two LwMQ ports. Each port uses a one-to-one channel.
 
 * ``-in`` receives LwMQ messages and passes them to the adapter, which sends
   them to the external side.
 * ``-out`` sends the messages that the adapter receives from the external
   side to LwMQ peers.
 * ``-inout`` serves both directions on one port.
+
+Why a Gateway?
+==============
+
+Use a gateway when an LwMQ application must exchange data with a system
+that uses an external protocol. For example, a Windows test application can
+publish measurements to an MQTT broker. The application uses its LwMQ
+channel. The adapter handles the broker connection and maps the message to a
+publication. A route adds one process to the message path.
 
 Command-Line Options
 ====================
@@ -45,8 +54,8 @@ spaces. Use braced GUIDs.
    * - ``-keep LIST``
      - Frames of a message that the adapter gets: frame indexes from zero,
        separated by commas, in the order that the adapter gets them. The
-       default is every frame. A message that has none of the listed frames
-       is dropped and counted.
+       default is every frame. The gateway drops and counts the message if
+       any listed index is outside its frame range.
    * - ``-insert INDEX VALUE``
      - Frame that the route puts in a message from the adapter, in front of
        frame INDEX. An index equal to the frame count puts the frame last.
@@ -102,9 +111,9 @@ spaces. Use braced GUIDs.
    * - ``-help``
      - Show the option list.
 
-The text of ``-profile`` is stored with the service configuration in the
-registry, where every local account can read it, and appears on the command
-line of a console run. Do not put a secret in it.
+Use non-secret values in ``-profile``. Console runs expose the profile on
+the command line. Service configuration stores the profile in the registry,
+where accounts with read access to the key can see it.
 
 A route needs ``-plugin`` and at least one of ``-in``, ``-out``, and
 ``-inout``. ``-keep`` applies to a route with ``-in`` or ``-inout``.
@@ -117,9 +126,15 @@ Service Configuration
 
 ``LmqGateway -service "Name" -plugin PATH -in URI`` saves the route options in
 ``HKLM\Software\ARSD\LwMQ\LmqGateway\Name``. Writing the key needs an
-elevated console (Run as administrator) or an account that has write access to
-the key. ``LmqGateway -service "Name"`` reads the key and runs the route. The
-service account needs read access to the key.
+elevated console (Run as administrator) or an account with write access to
+the key. This step saves only the route configuration.
+
+Register an own-process service with the Windows Service Control Manager.
+Set its command line to the full path of ``LmqGateway.exe`` followed by
+``-service "Name"``. Creating the service needs permission to create
+services in the Service Control Manager. Use Run as administrator if
+your account lacks delegated permission. The service account needs read
+access to the registry key and access to the executable and adapter files.
 
 Adapter DLL
 ===========
@@ -128,9 +143,11 @@ The adapter DLL has these properties:
 
 * The file name extension is ``.lmq``.
 * The file has an Authenticode signature with a trusted certificate chain.
-  The revocation status of the chain must be available.
-* The signing certificate is listed with ``-allow-signer`` or is the signing
-  certificate of ``LmqGateway.exe``.
+  The gateway requires a revocation result by default. The option
+  ``-allow-offline-revocation`` permits an unavailable revocation result.
+* The gateway trusts the certificate of its own signed executable and the
+  certificates listed with ``-allow-signer``. The option ``-allow-any-signer``
+  accepts any signer that passes Authenticode trust checks.
 * The DLL imports only system DLLs. The gateway loads imports from the
   System32 folder only and checks the signature of the image again when it
   maps it.
@@ -140,7 +157,7 @@ The adapter DLL has these properties:
 
 The gateway refuses a DLL that does not meet one of these conditions and
 reports the reason in the console. The header
-``api-lwmq-gateway-plugin.h`` of the SDK defines the adapter interface. It
+``api-lwmq-gateway-plugin.h`` defines the adapter interface. It
 compiles as C and as C++. The sample ``GatewayPlugin`` in the samples
 repository writes a trace line for each call that the gateway makes and
 serves as a test adapter. The ``-profile`` text of the sample selects the
@@ -194,17 +211,75 @@ GUID of that route, connects to the endpoint that the locator returns, and
 posts messages. Gateways that share a service GUID form a pool. Registration
 needs the publisher rights that the locator requires. See :doc:`locator`.
 
-Adapters in the SDK
-===================
+MQTT Publisher
+==============
+
+``LmqGatewayMqtt.lmq`` publishes to an MQTT 3.1.1 broker over unencrypted
+TCP. It sends no credentials. Use a trusted network with a broker endpoint
+that accepts connections without credentials. Configure an ``-in`` port for
+this adapter.
+
+The adapter joins the bytes of the selected frames in order to form the
+MQTT payload. Use ``-keep`` to select or reorder the frames. Define the
+payload format with the subscriber.
+
+Set the profile with semicolon-separated options:
 
 .. list-table::
    :header-rows: 1
-   :widths: 20 80
 
-   * - Adapter
-     - Function
-   * - ``LmqGatewayMqtt.lmq``
-     - Publishes messages to an MQTT 3.1.1 broker over TCP with QoS 0 or 1.
-       Profile: ``broker=HOST:PORT;topic=NAME;qos=0|1;retain;client=ID;keepalive=SEC``.
-       The default client identifier is random for each route start.
-       The adapter has no TLS support and sends no credentials.
+   * - Option
+     - Meaning
+   * - ``broker=HOST:PORT``
+     - Required. Put brackets around a literal IPv6 address.
+   * - ``topic=NAME``
+     - Required. Use one topic name without wildcard characters.
+   * - ``qos=0|1``
+     - The default is 0. QoS 0 completes after the TCP write. QoS 1
+       completes after the broker sends PUBACK. Use a separate application
+       acknowledgement to confirm subscriber processing.
+   * - ``retain``
+     - Set the MQTT retain flag.
+   * - ``client=ID``
+     - Set a client identifier of 1 to 64 ASCII characters. By default the
+       adapter generates an identifier for the route.
+   * - ``keepalive=SEC``
+     - Set the interval from 1 to 3600 seconds. The default is 60 seconds.
+
+The adapter reconnects after a connection loss. A QoS 1 publication
+awaiting PUBACK can complete with an unknown outcome if the connection ends.
+A process restart clears pending publications.
+
+Publish to an MQTT Broker
+=========================
+
+Send one test reading from an LwMQ application to a local MQTT subscriber.
+Obtain ``LmqGateway.exe`` and a signed ``LmqGatewayMqtt.lmq`` from a build
+or distribution that supplies both files. Check the signer against
+`Adapter DLL`_.
+
+1. Start an MQTT 3.1.1 test broker on ``127.0.0.1:1883``. Allow connections
+   without credentials on this loopback listener. Subscribe to
+   ``lab/readings``. For example, use `mosquitto_sub <https://mosquitto.org/man/mosquitto_sub-1.html>`_:
+
+   .. code-block:: console
+
+      mosquitto_sub -h 127.0.0.1 -p 1883 -V mqttv311 -t lab/readings -q 1
+
+2. From the directory with the gateway files, run this command in PowerShell.
+   The example uses an available TCP port, ``5555``, for the LwMQ connection.
+
+   .. code-block:: powershell
+
+      .\LmqGateway.exe -plugin .\LmqGatewayMqtt.lmq -in tcp://127.0.0.1:5555 -profile 'broker=127.0.0.1:1883;topic=lab/readings;qos=1'
+
+   If the adapter uses a different trusted signing certificate from the
+   gateway, add ``-allow-signer hex:SHA256`` with the adapter signer's
+   certificate thumbprint.
+
+3. Use a send-only, one-to-one LwMQ client channel. Connect to
+   ``tcp://127.0.0.1:5555`` with a 65536-byte transport buffer. Follow
+   :doc:`tutorial-buffers-and-frames` for the send sequence. Post a
+   single frame that contains the UTF-8 bytes for ``temperature=23.5``.
+4. Check that the subscriber prints ``temperature=23.5``. Press Ctrl+C
+   in the gateway and subscriber consoles when the test is complete.

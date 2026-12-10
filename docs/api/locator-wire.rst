@@ -274,8 +274,8 @@ The owner computes the value over its records. A relay sends the value that
 it received with the records. A receiver computes the value over the records
 that a snapshot carries, and discards the snapshot when the value differs
 from ``RecordsCrc``. A receiver computes the value of its records of the owner
-after a change, and requests the owner snapshot instead of applying the
-change when that value differs from ``RecordsCrc``. Emit records in their
+for the proposed change. If the checksum differs from ``RecordsCrc``, the
+receiver discards the change and requests the owner snapshot. Emit records in their
 normalized form (zero bytes after the endpoint terminator and in reserved
 fields), because receivers compute the value over the records that they
 store.

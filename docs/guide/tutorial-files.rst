@@ -241,7 +241,7 @@ The arguments:
 - ``Stats`` optionally receives the counters of the call.
 
 After this run, ``old.tmp`` and ``sub\old.log`` are gone. ``recent.log``
-and ``locked.tmp`` match a specification but are too young. ``check.txt``
+and ``locked.tmp`` match a specification. Their age is below the threshold. ``check.txt``
 and ``notes.txt`` match no specification. ``outside.tmp`` is behind the
 junction, which the function does not enter.
 

@@ -15,6 +15,46 @@ It supports message channels and raw buffer access.
 Each peer registers its transport buffers with its adapter. The adapters move
 the data between the registered buffers.
 
+Why RDMA?
+=========
+
+RDMA (remote direct memory access) lets a network adapter move data directly
+between registered memory on two machines. The adapter performs the transfer,
+and the CPU and the operating system network stack take little part in it.
+The LwMQ transport uses NetworkDirect v2, the RDMA interface of Windows.
+
+**Use it when**
+
+- Servers in a data center exchange large volumes of data or need low
+  latency: acquisition pipelines, data distribution between hosts, and
+  other server-to-server flows.
+- The CPU time that the network stack would use is needed by the
+  application.
+- Both hosts have RDMA-capable adapters on a fabric that supports RDMA.
+
+**Strengths**
+
+- Reliable delivery between registered buffers.
+- InfiniBand, RoCEv2, and iWARP fabrics, through NetworkDirect v2.
+- Ethernet RDMA can use existing Ethernet infrastructure that meets the
+  adapter requirements.
+
+**Limits**
+
+- RDMA adapters, drivers, and a NetworkDirect v2 provider at both ends.
+- The fabric needs configuration. RoCEv2 can need flow-control and
+  congestion settings on the adapters and the switches.
+- Registered buffers use adapter and memory resources. The hardware limits
+  the buffer sizes and counts.
+- One peer for each transport. The transport has no encryption and no
+  authentication, so protect the fabric and authorize at the application.
+
+**Compare**
+
+- :doc:`tcp+rio`: software only, on any adapter that supports RIO.
+- :doc:`tcp`: any network, with the network stack on the data path.
+- :doc:`xdp`: UDP at packet level, without reliability.
+
 Requirements
 ============
 

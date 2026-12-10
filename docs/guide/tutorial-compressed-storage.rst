@@ -592,7 +592,7 @@ Reopen in Read-Only Mode
 ``ReadOnly`` set to ``TRUE`` opens an existing store for reading. The
 backing file must exist. A read-only open of a missing file returns
 ``HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)`` and does not create the file.
-``MaximumSizeBytes`` is ignored, but it must be greater than zero. The
+Set ``MaximumSizeBytes`` to a positive value. A read-only open ignores it. The
 sparse-file flag has no effect. ``LmqAddKvStoreEntry()`` and
 ``LmqDeleteKvStoreEntry()`` return ``E_ACCESSDENIED`` on a read-only store.
 The ``KeyValueStore`` sample stores one value with LZ4 selected, and closes

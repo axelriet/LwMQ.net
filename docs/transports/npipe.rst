@@ -6,6 +6,45 @@ The named pipe transport connects Windows processes locally or through
 Windows remote named pipe access. It supports message channels and raw
 buffer access.
 
+Why Named Pipes?
+================
+
+A named pipe is the Windows facility for stream communication between
+processes. It works on one machine and, through Windows file sharing (SMB),
+between machines. It uses Windows accounts and Windows authentication.
+
+**Use it when**
+
+- Both ends are Windows systems in a domain or workgroup that an
+  administrator manages, and the deployment already permits the Windows
+  remote access that named pipes use.
+- One transport must serve local and remote clients. A server accepts only
+  local clients by default; ``npipe://*/name`` opens it to remote clients.
+- A service and a management tool run under different accounts. The endpoint
+  permits the creating user, LocalSystem, and Administrators.
+
+**Strengths**
+
+- One address form for local and remote use.
+- Remote access follows Windows authentication and endpoint permissions.
+- The server does not impersonate clients. It can identify a client and
+  cannot act as that client.
+
+**Limits**
+
+- Windows peers only.
+- Remote use depends on SMB reachability, the firewall, authentication, and
+  the load of the server.
+- Low-integrity processes cannot write to the endpoint.
+- One peer at a time.
+
+**Compare**
+
+- :doc:`alpc`: local only, with no remote path to configure.
+- :doc:`tcp` and :doc:`tls`: peers on other platforms, and links that do not
+  use SMB. Use TLS where the data needs encryption.
+- :doc:`ipc`: shared memory for processes under the same account.
+
 URI and Roles
 =============
 

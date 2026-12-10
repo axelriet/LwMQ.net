@@ -7,6 +7,42 @@ peer of :doc:`tls`; either endpoint can use either adapter. Both adapters
 use the LwMQ TLS transport framing. Use :doc:`wss` for WebSocket framing
 over TLS.
 
+Why TLS+RIO?
+============
+
+TLS+RIO combines the protection of :doc:`tls` with the Registered I/O path
+that :doc:`tcp+rio` describes. The wire protocol is the LwMQ TLS framing, so
+a ``tls+rio://`` endpoint and a ``tls://`` endpoint are peers.
+
+**Use it when**
+
+- Data needs encryption and server authentication, and the link carries
+  many messages each second.
+- The CPU budget matters. Encryption and I/O both use CPU, and RIO reduces
+  the cost of the I/O part.
+- The Winsock provider supports RIO.
+
+**Strengths**
+
+- Everything that TLS provides: confidentiality, integrity, server
+  certificate validation.
+- Each side selects its adapter independently.
+
+**Limits**
+
+- The OS and certificate requirements of TLS, and the RIO provider
+  requirement. There is no fallback to ``tls://``.
+- Registration resources add to the memory budget, together with the memory
+  that TLS needs.
+- Measure both adapters with the same certificate policy, payloads, and CPU
+  budget before you choose.
+
+**Compare**
+
+- :doc:`tls`: the same protection with no provider requirement.
+- :doc:`tcp+rio`: the same I/O path with no encryption, for trusted
+  networks.
+
 URI and Requirements
 ====================
 

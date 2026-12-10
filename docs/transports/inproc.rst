@@ -5,6 +5,44 @@ LwMQ In-Process Transport
 The in-process transport connects message channels within one process.
 Use it on message channels.
 
+Why In-Process?
+===============
+
+An in-process channel pair moves messages between two parts of one program,
+for example two components, plug-ins, or pipeline stages that run on
+different threads. Both ends share the address space of the process, so the
+transport has no buffers, no operating system endpoint, and no network.
+
+**Use it when**
+
+- Both endpoints are in the same process and need LwMQ queue behavior:
+  priorities, tagged replacement of current state, and bounded or discarding
+  backlog.
+- A component can later move to another process. The channel and queue code
+  stays; the descriptor and the buffer settings change.
+- A test runs both endpoints in one process. The test needs no network
+  access, no ports, and no machine configuration.
+
+**Strengths**
+
+- No ports, certificates, firewall rules, drivers, or elevation.
+- No transport buffers. A message moves according to the ownership rules of
+  the message API.
+
+**Limits**
+
+- Both endpoints stop when the process stops, and the process does not
+  isolate them from each other.
+- Message channels only. There is no raw buffer access.
+- Messages pending at peer loss can be lost. The memory use depends on the
+  queue capacity and on how fast the receiver disposes of messages.
+
+**Compare**
+
+- :doc:`ipc`: the same channel model across a process boundary.
+- A plain in-process queue is enough when one producer and one consumer need
+  none of the LwMQ queue policies.
+
 URI and Roles
 =============
 

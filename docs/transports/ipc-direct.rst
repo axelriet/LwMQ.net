@@ -52,6 +52,44 @@ set. Use this chart to select one of the two transports:
      - Transport buffer size
      - 524,288 bytes
 
+Why IPC Direct?
+===============
+
+IPC Direct serves two trusted processes in one Windows session that
+exchange single-frame messages at a high rate or with low latency. Each
+sending thread publishes directly into shared memory, and the receiver can
+read the payload in place. The feature set is smaller than that of regular
+IPC; the table above lists the differences.
+
+**Use it when**
+
+- Both processes run under the same account in the same Windows session, and
+  every process that can open the endpoint is trusted.
+- Each message is one frame of at most 524,288 bytes.
+- The application needs none of barriers, priorities, tags, discard policies,
+  or forwarding.
+- Latency or per-message overhead matters: for example image tiles, input
+  events, or sensor samples handed from one process to another.
+
+**Strengths**
+
+- Short path between the sender and the receiver.
+- The receiver reads the payload in place in a callback, or retains the
+  message.
+- Up to eight producer threads, each with its own queue.
+
+**Limits**
+
+- One channel type: ``LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE``.
+- No raw buffers, no forwarding, and no ``LmqSwitch``.
+- A peer that does not follow the protocol can disturb the shared memory, so
+  use it only between trusted processes.
+
+**Compare**
+
+- :doc:`ipc`: the full feature set, several sessions, larger messages, and
+  forwarding.
+
 Endpoint Configuration
 ======================
 

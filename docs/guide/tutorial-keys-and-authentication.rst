@@ -102,7 +102,7 @@ A derived key is deterministic: the same input always gives the same key,
 and different inputs can give the same key. Derived keys suit lookups in a
 cache or a store when the application accepts this collision risk; see
 :doc:`caching` and :doc:`storage`. When keys must be unique, generate them
-with ``LmqMakeRfc4122Key()`` instead of deriving them from data. Peers that
+with ``LmqMakeRfc4122Key()``. Peers that
 derive a shared key from the same text must call the same function:
 ``LmqStringToKeyA()`` hashes the bytes of the narrow string and
 ``LmqStringToKeyW()`` hashes the bytes of the UTF-16 string, so the two
@@ -300,7 +300,7 @@ Reusing a Prepared Context
 ==========================
 
 An application that authenticates many buffers with one key prepares a
-context once instead of supplying the key to every call:
+context once and reuses it:
 
 1. Call ``LmqInitHMACEx()`` with the key. With ``IsProtectedKey`` set to
    ``TRUE``, the function also protects the context in memory, and only

@@ -17,6 +17,48 @@ Windows session, see :doc:`ipc-direct`.
 Each peer maps the same shared memory. Message channels encode messages
 into the transport buffers. Raw channels use the buffers directly.
 
+Why Shared-Memory IPC?
+======================
+
+Two processes on one machine exchange messages through a memory region that
+both processes map. The data does not pass through a network stack. This
+adapter supports every channel feature, so it is the general-purpose choice
+for processes that run on the same machine.
+
+**Use it when**
+
+- Producer and consumer processes run on the same machine under the same
+  Windows account: worker processes, plug-in hosts, a service and its helper
+  processes.
+- The application needs the full channel feature set: priorities, tags,
+  discard policies, barriers, multi-frame messages, raw buffers, and
+  forwarding with :doc:`../guide/lmqswitch`.
+- Messages are larger than the 524,288-byte limit of :doc:`ipc-direct`. The
+  limit of this adapter is the transport buffer size.
+
+**Strengths**
+
+- No port, certificate, firewall rule, or file path.
+- Works between Windows sessions.
+- Messages and raw buffers use the same API as every other transport.
+
+**Limits**
+
+- Same machine only. Both processes use the same Windows account, at medium
+  integrity or higher.
+- One client per endpoint at a time.
+- Both peers can read the payload bytes. Every process that can open the
+  endpoint is in the data trust boundary: validate lengths and fields.
+
+**Compare**
+
+- :doc:`ipc-direct`: shorter path for single-frame messages between trusted
+  processes in one session.
+- :doc:`alpc` and :doc:`npipe`: processes under different accounts.
+- :doc:`unix`: access control through the permissions of a folder.
+- :doc:`tcp`: peers on other machines or on the same machine through the
+  Windows network stack and a loopback address.
+
 Requirements
 ============
 

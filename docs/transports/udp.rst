@@ -9,6 +9,48 @@ peers; :doc:`xdp` can also be a peer within its packet limits.
 Use :doc:`mudp` for multicast. Use :doc:`mudp`
 for IP multicast. UDP does not encrypt traffic or authenticate senders.
 
+Why UDP?
+========
+
+UDP sends independent datagrams. It has no connection, no retransmission,
+and no ordering guarantee. Each LwMQ transport buffer is one datagram. The
+network can lose, duplicate, or reorder datagrams, and the transport does
+not repair this.
+
+**Use it when**
+
+- Fresh data matters more than complete data. A newer reading replaces an
+  older one: telemetry, status samples, position updates, live media.
+- A late message has no value, so waiting for a retransmission only adds
+  delay.
+- Messages are small and the application numbers them. A gap in the numbers
+  shows a loss.
+
+**Strengths**
+
+- A lost datagram does not delay the datagrams that follow it. There is no
+  head-of-line blocking.
+- No handshake before the first message.
+- Low overhead for each message.
+
+**Limits**
+
+- Loss, duplicates, and reordering are not repaired. Loss counters are
+  estimates.
+- No flow control. A receiver that is too slow loses data.
+- A datagram larger than the path MTU is fragmented, and the loss of one
+  fragment loses the whole datagram. Keep buffers within the MTU.
+- No encryption and no authentication. The handshake is not authenticated:
+  restrict the server port to trusted senders with firewall policy.
+
+**Compare**
+
+- :doc:`tcp`: reliable and ordered, with possible delay after loss.
+- :doc:`mudp`: one sender, many receivers.
+- :doc:`pgm`: multicast with repair of lost packets.
+- :doc:`udp+rio` and :doc:`xdp`: the same datagrams through faster paths.
+- :doc:`quic`: reliable and encrypted, over UDP.
+
 URI and Roles
 =============
 

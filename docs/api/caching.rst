@@ -297,7 +297,7 @@ The cache supplies these values to the callback:
 On a cache miss, the cache calls the callback once for a key, also when
 several threads retrieve the same key at the same time. The other threads
 wait for the result. A failure that the callback returns goes to all of
-them. If the callback returns success but does not fill the entry, the
+them. If the callback returns success and leaves the entry empty, the
 retrieval fails with ``HRESULT_FROM_WIN32(ERROR_CALLBACK_INVOKE_INLINE)``.
 On an eviction, the cache ignores the return value and always evicts the
 entry. When a callback fills an entry, other operations on the same key

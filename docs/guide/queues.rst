@@ -18,6 +18,32 @@ policy. Select a transport to reach the intended processes or machines.
    :local:
    :depth: 1
 
+Why Queues and Priorities?
+==========================
+
+Different messages have different needs. A command must arrive in order. A
+status value is useful only while it is current, and a newer value replaces
+an older one. A diagnostic message can wait. If all of them share one line,
+a burst of diagnostics delays the commands.
+
+Send queues keep the traffic classes apart. Each queue has its own capacity,
+priority, and policy for a full queue: wait, discard, or replace a pending
+message about the same subject (a tag). The channel takes messages from the
+queues in priority order.
+
+**Use it when**
+
+- Urgent and background traffic share one channel.
+- A receiver is slower than the sender and only the latest state matters.
+- The sender must not block when the receiver falls behind.
+
+**Choose a policy**
+
+- Commands: a bounded queue that makes the sender wait, so that no command
+  is lost.
+- Current state: a tagged queue that replaces the pending update.
+- Diagnostics: a queue that discards the oldest message when it is full.
+
 IPC Direct Queues
 =================
 

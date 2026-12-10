@@ -292,7 +292,7 @@ message owns the data: do not change or free it, and do not use the pointer
 after the message is posted, destroyed, or disposed of. To read the frames
 in order, initialize an enumeration hint once with
 ``LmqInitFrameEnumHint()`` and pass it to every call. Each call then
-continues from the previous frame instead of starting from the first one.
+continues from the previous frame.
 The hint stays valid for the same message until the message goes away or
 the hint is initialized again. Initialize it again before you use it with
 another message.
@@ -439,7 +439,7 @@ callback records the release in an event:
    REENTRANT_CALLBACK
    FrameCallback (
        LQM_MESSAGECALLBACKREASON Reason,
-       PVOID Data,
+       PCVOID Data,
        UINT64 DataSize,
        PVOID Context
        ) LMQ_NOEXCEPT
@@ -719,10 +719,10 @@ The structure has these counters:
 
 Only the counters of the channel count the messages that
 ``LmqReceiveMessage()`` discards, those queued before a maximum was
-lowered. The ``ChannelStatistics`` sample posts one message that fits the
-client buffers but not the server buffers, two messages above the receive
-limit, and three small messages, then checks the counters of both channels
-and the share of the server transport.
+lowered. The ``ChannelStatistics`` sample posts one message larger than the server transport buffer and within the
+client buffer capacity. It also posts two messages above the receive limit
+and three small messages. It checks both channels' counters and the server
+transport's share.
 
 Read the Failure Status
 -----------------------
