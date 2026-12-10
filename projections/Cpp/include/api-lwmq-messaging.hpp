@@ -11,6 +11,10 @@ Abstract:
 
     Messaging runtime, channel and message ownership, and transport operations.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

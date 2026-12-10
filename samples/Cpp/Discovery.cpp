@@ -11,6 +11,10 @@ Abstract:
 
     Demonstrates locator query snapshots, wire types and routing envelopes.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

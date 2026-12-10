@@ -11,6 +11,10 @@ Abstract:
 
     Published message wire types.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

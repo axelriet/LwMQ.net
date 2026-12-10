@@ -12,6 +12,10 @@ Abstract:
     run uses a borrowed receive. The eight-producer run assigns a separate
     queue to each sending thread and uses retained receives.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.
@@ -280,7 +284,7 @@ CALLBACK
 LmqiCheckBorrowedMessage (
     _In_reads_bytes_(Size) PCVOID Data,
     _In_ UINT64 Size,
-    _In_ ULONG64,
+    _In_ ULONG64 Timestamp,
     _In_opt_ PVOID Context
     ) noexcept
 
@@ -304,6 +308,8 @@ Arguments:
 --*/
 
 {
+    UNREFERENCED_PARAMETER(Timestamp);
+
     auto* const State{ static_cast<RECEIVE_STATE*>(Context) };
     if (State != nullptr)
     {
@@ -449,7 +455,7 @@ CALLBACK
 LmqiReadReply (
     _In_reads_bytes_(Size) PCVOID Data,
     _In_ UINT64 Size,
-    _In_ ULONG64,
+    _In_ ULONG64 Timestamp,
     _In_opt_ PVOID Context
     ) noexcept
 
@@ -472,6 +478,8 @@ Arguments:
 --*/
 
 {
+    UNREFERENCED_PARAMETER(Timestamp);
+
     if (Context != nullptr && Data != nullptr && Size == sizeof(ULONG))
     {
         RtlCopyMemory(Context,

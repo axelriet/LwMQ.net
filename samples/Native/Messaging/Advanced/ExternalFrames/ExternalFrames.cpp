@@ -78,7 +78,7 @@ HRESULT
 REENTRANT_CALLBACK
 FrameCallback (
     _In_ LQM_MESSAGECALLBACKREASON Reason,
-    _In_opt_ PVOID Data,
+    _In_opt_ PCVOID Data,
     _In_ UINT64 DataSize,
     _In_opt_ PVOID Context
     ) noexcept

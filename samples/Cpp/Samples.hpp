@@ -11,6 +11,10 @@ Abstract:
 
     Entry points for the C++ projection samples.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

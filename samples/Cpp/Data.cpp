@@ -11,6 +11,10 @@ Abstract:
 
     Demonstrates the cache, hashing, compression, storage, file and time APIs.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

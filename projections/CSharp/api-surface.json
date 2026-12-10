@@ -3258,7 +3258,7 @@
         ],
         [
           "Data",
-          "PVOID"
+          "PCVOID"
         ],
         [
           "DataSize",
@@ -5662,7 +5662,7 @@
         ],
         [
           "Data",
-          "PVOID"
+          "PCVOID"
         ],
         [
           "DataSize",

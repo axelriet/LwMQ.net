@@ -11,6 +11,10 @@ Abstract:
 
     HRESULT handling and C++ ownership utilities.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

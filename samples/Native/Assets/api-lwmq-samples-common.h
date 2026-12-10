@@ -58,7 +58,7 @@ Environment:
 #pragma warning(disable: 26461) // Argv can be marked as a pointer to const.
 #pragma warning(disable: 26429) // Argv can be marked as not_null.
 
-using SAMPLE_THREAD_START = NTSTATUS (NTAPI*)(PVOID);
+using SAMPLE_THREAD_START = NTSTATUS (NTAPI*)(PVOID Parameter);
 
 extern "C"
 {

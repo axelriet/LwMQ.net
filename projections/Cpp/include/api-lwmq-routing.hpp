@@ -11,6 +11,10 @@ Abstract:
 
     Published route records and routing envelope types.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

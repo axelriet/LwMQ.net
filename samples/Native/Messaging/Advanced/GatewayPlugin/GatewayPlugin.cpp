@@ -593,10 +593,10 @@ Return Value:
     HRESULT
     APIENTRY
     LmqiCreate (
-        _In_ const LMQ_ALI_HOST_API* HostApi,
+        _In_ PCLMQ_ALI_HOST_API HostApi,
         _In_ LMQ_ALI_HOST_CONTEXT Host,
-        _In_ const LMQ_ALI_ROUTE_CONFIG* Config,
-        _Out_ LMQ_ALI_ADAPTER_CONTEXT* Adapter
+        _In_ PCLMQ_ALI_ROUTE_CONFIG Config,
+        _Out_ PLMQ_ALI_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
 
 /*++
@@ -706,8 +706,8 @@ Return Value:
     VOID
     LmqiEcho (
         _In_ MockAdapter* Mock,
-        _In_ const LMQ_ALI_FRAME_LIST* Message,
-        _In_ const LMQ_ALI_SEND_INFO* Info
+        _In_ PCLMQ_ALI_FRAME_LIST Message,
+        _In_ PCLMQ_ALI_SEND_INFO Info
         ) noexcept
 
 /*++
@@ -764,8 +764,8 @@ Arguments:
     LmqiSubmit (
         _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter,
         _In_ UINT64 OperationId,
-        _In_ const LMQ_ALI_FRAME_LIST* Message,
-        _In_ const LMQ_ALI_SEND_INFO* Info
+        _In_ PCLMQ_ALI_FRAME_LIST Message,
+        _In_ PCLMQ_ALI_SEND_INFO Info
         ) LMQ_NOEXCEPT
 
 /*++
@@ -919,7 +919,7 @@ APIENTRY
 LmqGatewayGetAdapterApi (
     _In_ UINT32 RequestedVersion,
     _In_ UINT32 ApiSizeBytes,
-    _Out_writes_bytes_(ApiSizeBytes) LMQ_ALI_ADAPTER_API* Api
+    _Out_writes_bytes_(ApiSizeBytes) PLMQ_ALI_ADAPTER_API Api
     ) LMQ_NOEXCEPT
 
 /*++

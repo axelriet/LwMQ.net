@@ -11,6 +11,10 @@ Abstract:
 
     Native time and elapsed-interval operations.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.

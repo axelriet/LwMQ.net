@@ -11,6 +11,10 @@ Abstract:
 
     Demonstrates messages, raw buffers, and cross-process IPC Direct with one or eight producers.
 
+Author:
+
+    Axel Rietschin (02-Dec-2026)
+
 Environment:
 
     User Mode.
