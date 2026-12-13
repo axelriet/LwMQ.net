@@ -32,7 +32,7 @@ Abstract:
     and destroy. A submit line has the operation identifier, the frame
     count, the payload bytes, and the topic as 32 hexadecimal digits.
 
-    The project builds the DLL with the extension .lmq, which LmqGateway
+    The project builds the DLL with the extension .dll, which LmqGateway
     requires. GatewayPlugin.rc gives the DLL the Comments string that
     LmqGateway requires in the version resource of a plug-in. The DLL
     must be Authenticode-signed before LmqGateway will load it.
@@ -51,7 +51,7 @@ Environment:
 #include <api-lwmq-samples-common.h>
 
 // The header declares the export of this DLL with __declspec(dllexport).
-#define LMQ_ALI_ADAPTER_EXPORTS
+#define LMQ_GATEWAY_ADAPTER_EXPORTS
 
 #include <api-lwmq-gateway-plugin.h>
 
@@ -72,8 +72,8 @@ namespace
 
     struct MockAdapter
     {
-        LMQ_ALI_HOST_API HostApi;
-        LMQ_ALI_HOST_CONTEXT Host;
+        LMQ_GATEWAY_ADAPTER_HOST_API HostApi;
+        LMQ_GATEWAY_ADAPTER_HOST_CONTEXT Host;
         WCHAR TracePath[MAXIMUM_PATH_CHARACTERS + 1];
         CHAR Peer[MAXIMUM_PEER_CHARACTERS + 1];
         bool Echo;
@@ -375,11 +375,11 @@ Return Value:
 
         constexpr Name Names[]
         {
-            { L"local", LMQ_ALI_SEND_LOCAL },
-            { L"protocol", LMQ_ALI_SEND_PROTOCOL_ACK },
-            { L"application", LMQ_ALI_SEND_APPLICATION_ACK },
-            { L"reject", LMQ_ALI_SEND_REJECTED },
-            { L"unknown", LMQ_ALI_SEND_UNKNOWN }
+            { L"local", LMQ_GATEWAY_ADAPTER_SEND_LOCAL },
+            { L"protocol", LMQ_GATEWAY_ADAPTER_SEND_PROTOCOL_ACK },
+            { L"application", LMQ_GATEWAY_ADAPTER_SEND_APPLICATION_ACK },
+            { L"reject", LMQ_GATEWAY_ADAPTER_SEND_REJECTED },
+            { L"unknown", LMQ_GATEWAY_ADAPTER_SEND_UNKNOWN }
         };
 
         for (const Name& Candidate : Names)
@@ -542,7 +542,7 @@ Return Value:
     HRESULT
     LmqiParseProfile (
         _Inout_ MockAdapter* Adapter,
-        _In_ const LMQ_ALI_BYTES& Profile
+        _In_ const LMQ_GATEWAY_ADAPTER_BYTES& Profile
         ) noexcept
 
 /*++
@@ -593,10 +593,10 @@ Return Value:
     HRESULT
     APIENTRY
     LmqiCreate (
-        _In_ PCLMQ_ALI_HOST_API HostApi,
-        _In_ LMQ_ALI_HOST_CONTEXT Host,
-        _In_ PCLMQ_ALI_ROUTE_CONFIG Config,
-        _Out_ PLMQ_ALI_ADAPTER_CONTEXT Adapter
+        _In_ PCLMQ_GATEWAY_ADAPTER_HOST_API HostApi,
+        _In_ LMQ_GATEWAY_ADAPTER_HOST_CONTEXT Host,
+        _In_ PCLMQ_GATEWAY_ADAPTER_ROUTE_CONFIG Config,
+        _Out_ PLMQ_GATEWAY_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
 
 /*++
@@ -637,7 +637,7 @@ Return Value:
 
         Created->HostApi = *HostApi;
         Created->Host = Host;
-        Created->Outcome = LMQ_ALI_SEND_LOCAL;
+        Created->Outcome = LMQ_GATEWAY_ADAPTER_SEND_LOCAL;
 
         const HRESULT Result{ LmqiParseProfile(Created,
                                                Config->ProfileConfig) };
@@ -658,7 +658,7 @@ Return Value:
                         Config->MaxFrameCount,
                         Config->MaxPendingSends);
 
-        *Adapter = reinterpret_cast<LMQ_ALI_ADAPTER_CONTEXT>(Created);
+        *Adapter = reinterpret_cast<LMQ_GATEWAY_ADAPTER_CONTEXT>(Created);
 
         return S_OK;
     }
@@ -666,7 +666,7 @@ Return Value:
     HRESULT
     APIENTRY
     LmqiStart (
-        _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter
+        _In_ LMQ_GATEWAY_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
 
 /*++
@@ -694,7 +694,7 @@ Return Value:
                         "start\n");
 
         Mock->HostApi.ReportState(Mock->Host,
-                                  LMQ_ALI_STATE_READY,
+                                  LMQ_GATEWAY_ADAPTER_STATE_READY,
                                   S_OK);
 
         LmqiTraceFormat(Mock,
@@ -706,8 +706,8 @@ Return Value:
     VOID
     LmqiEcho (
         _In_ MockAdapter* Mock,
-        _In_ PCLMQ_ALI_FRAME_LIST Message,
-        _In_ PCLMQ_ALI_SEND_INFO Info
+        _In_ PCLMQ_GATEWAY_ADAPTER_FRAME_LIST Message,
+        _In_ PCLMQ_GATEWAY_ADAPTER_SEND_INFO Info
         ) noexcept
 
 /*++
@@ -728,8 +728,8 @@ Arguments:
 --*/
 
     {
-        LMQ_ALI_FRAME_LIST Copy{ *Message };
-        LMQ_ALI_RECEIVE_INFO Receive{};
+        LMQ_GATEWAY_ADAPTER_FRAME_LIST Copy{ *Message };
+        LMQ_GATEWAY_ADAPTER_RECEIVE_INFO Receive{};
         UINT32 Admission{};
         size_t PeerLength{};
 
@@ -762,10 +762,10 @@ Arguments:
     HRESULT
     APIENTRY
     LmqiSubmit (
-        _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter,
+        _In_ LMQ_GATEWAY_ADAPTER_CONTEXT Adapter,
         _In_ UINT64 OperationId,
-        _In_ PCLMQ_ALI_FRAME_LIST Message,
-        _In_ PCLMQ_ALI_SEND_INFO Info
+        _In_ PCLMQ_GATEWAY_ADAPTER_FRAME_LIST Message,
+        _In_ PCLMQ_GATEWAY_ADAPTER_SEND_INFO Info
         ) LMQ_NOEXCEPT
 
 /*++
@@ -844,7 +844,7 @@ Return Value:
         {
             InterlockedDecrement(&Mock->RetriesLeft);
 
-            Outcome = LMQ_ALI_SEND_RETRYABLE;
+            Outcome = LMQ_GATEWAY_ADAPTER_SEND_RETRYABLE;
         }
 
         LmqiTraceFormat(Mock,
@@ -855,7 +855,7 @@ Return Value:
         Mock->HostApi.CompleteSend(Mock->Host,
                                    OperationId,
                                    Outcome,
-                                   (Outcome == LMQ_ALI_SEND_REJECTED) ? E_FAIL : S_OK);
+                                   (Outcome == LMQ_GATEWAY_ADAPTER_SEND_REJECTED) ? E_FAIL : S_OK);
 
         return S_OK;
     }
@@ -863,7 +863,7 @@ Return Value:
     VOID
     APIENTRY
     LmqiStop (
-        _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter
+        _In_ LMQ_GATEWAY_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
 
 /*++
@@ -886,7 +886,7 @@ Arguments:
     VOID
     APIENTRY
     LmqiDestroy (
-        _In_ LMQ_ALI_ADAPTER_CONTEXT Adapter
+        _In_ LMQ_GATEWAY_ADAPTER_CONTEXT Adapter
         ) LMQ_NOEXCEPT
 
 /*++
@@ -916,10 +916,10 @@ Arguments:
 extern "C" __declspec(dllexport)
 HRESULT
 APIENTRY
-LmqGatewayGetAdapterApi (
+LmqGetGatewayAdapter (
     _In_ UINT32 RequestedVersion,
     _In_ UINT32 ApiSizeBytes,
-    _Out_writes_bytes_(ApiSizeBytes) PLMQ_ALI_ADAPTER_API Api
+    _Out_writes_bytes_(ApiSizeBytes) PLMQ_GATEWAY_ADAPTER_API Api
     ) LMQ_NOEXCEPT
 
 /*++
@@ -946,14 +946,14 @@ Return Value:
 
 {
     RETURN_HR_IF(E_NOINTERFACE,
-                 RequestedVersion != LMQ_ALI_VERSION_1);
+                 RequestedVersion != LMQ_GATEWAY_ADAPTER_VERSION_1);
 
     RETURN_HR_IF(HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER),
-                 ApiSizeBytes < sizeof(LMQ_ALI_ADAPTER_API));
+                 ApiSizeBytes < sizeof(LMQ_GATEWAY_ADAPTER_API));
 
-    Api->SizeBytes = sizeof(LMQ_ALI_ADAPTER_API);
+    Api->SizeBytes = sizeof(LMQ_GATEWAY_ADAPTER_API);
     Api->Version = RequestedVersion;
-    Api->Capabilities = LMQ_ALI_CAP_SEND | LMQ_ALI_CAP_RECEIVE;
+    Api->Capabilities = LMQ_GATEWAY_ADAPTER_CAP_SEND | LMQ_GATEWAY_ADAPTER_CAP_RECEIVE;
     Api->Reserved = 0;
     Api->Create = LmqiCreate;
     Api->Start = LmqiStart;

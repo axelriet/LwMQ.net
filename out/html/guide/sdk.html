@@ -1,124 +1,233 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-accent-color="violet" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LwMQ SDK &mdash; LwMQ 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
-
-  
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
-      <script src="../_static/sc.js?v=51d7b002"></script>
-      <script src="https://www.statcounter.com/counter/counter.js"></script>
-      <script src="../_static/ga.js?v=3f0458de"></script>
-      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="author" title="About these documents" href="../about.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Coding with LwMQ and an AI Assistant" href="coding-assistants.html" />
-    <link rel="prev" title="Cleaning Up and Hashing Files" href="tutorial-files.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            LwMQ
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LwMQ SDK - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Coding with LwMQ and an AI Assistant" href="coding-assistants.html" /><link rel="prev" title="Cleaning Up and Hashing Files" href="tutorial-files.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="LwMQ SDK"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
-<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ SDK</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#installation-folder">Installation Folder</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#environment-variables">Environment Variables</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#subfolders">Subfolders</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#windows-metadata">Windows Metadata</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#running-tests">Running Tests</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#language-projections">Language Projections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
-<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
-<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
-<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
-<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
-<li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transports/inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wireshark.html">LwMQ Dissector for Wireshark</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
 </ul>
 
         </div>
       </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">LwMQ</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
-      <li class="breadcrumb-item active">LwMQ SDK</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/guide/sdk.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="lwmq-sdk">
-<h1>LwMQ SDK<a class="headerlink" href="#lwmq-sdk" title="Link to this heading"></a></h1>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#installation-folder">Installation Folder</a></li>
+<li><a class="reference internal" href="#environment-variables">Environment Variables</a></li>
+<li><a class="reference internal" href="#subfolders">Subfolders</a></li>
+<li><a class="reference internal" href="#windows-metadata">Windows Metadata</a></li>
+<li><a class="reference internal" href="#running-tests">Running Tests</a><ul>
+<li><a class="reference internal" href="#get-the-runner">Get the runner</a></li>
+<li><a class="reference internal" href="#unattended-test-setup">Unattended test setup</a></li>
+<li><a class="reference internal" href="#discover-and-run">Discover and run</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#language-projections">Language Projections</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ User Guide</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">LwMQ SDK</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="lwmq-sdk">
+<h1>LwMQ SDK<a class="headerlink" href="#lwmq-sdk" title="Link to this heading">#</a></h1>
 <p>The LwMQ SDK contains the files necessary for development.</p>
 <section id="installation-folder">
-<h2>Installation Folder<a class="headerlink" href="#installation-folder" title="Link to this heading"></a></h2>
+<h2>Installation Folder<a class="headerlink" href="#installation-folder" title="Link to this heading">#</a></h2>
 <p>By default, the SDK is installed in <code class="docutils literal notranslate"><span class="pre">%ProgramFiles%\LwMQ.SDK</span></code>.</p>
 </section>
 <section id="environment-variables">
-<h2>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
+<h2>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading">#</a></h2>
 <p>The LwMQ SDK installer creates these environment variables:</p>
+<div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-left" style="width: 95%">
 <colgroup>
 <col style="width: 33.3%" />
@@ -147,6 +256,7 @@
 </tr>
 </tbody>
 </table>
+</div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>The SDK installer changes the environment variables.</p>
@@ -158,8 +268,9 @@ the <code class="docutils literal notranslate"><span class="pre">inc</span></cod
 </div>
 </section>
 <section id="subfolders">
-<h2>Subfolders<a class="headerlink" href="#subfolders" title="Link to this heading"></a></h2>
+<h2>Subfolders<a class="headerlink" href="#subfolders" title="Link to this heading">#</a></h2>
 <p>The LwMQ SDK installer creates these subfolders in the SDK root:</p>
+<div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-left" style="width: 95%">
 <colgroup>
 <col style="width: 33.3%" />
@@ -194,9 +305,10 @@ the <code class="docutils literal notranslate"><span class="pre">inc</span></cod
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="windows-metadata">
-<h2>Windows Metadata<a class="headerlink" href="#windows-metadata" title="Link to this heading"></a></h2>
+<h2>Windows Metadata<a class="headerlink" href="#windows-metadata" title="Link to this heading">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">winmd</span></code> directory is a sibling of <code class="docutils literal notranslate"><span class="pre">lib</span></code>. It contains one metadata
 file for each public API DLL, with <code class="docutils literal notranslate"><span class="pre">.winmd</span></code> in place of <code class="docutils literal notranslate"><span class="pre">.dll</span></code>, plus a
 consumer README. These files describe the native C-style APIs for binding
@@ -211,7 +323,7 @@ The metadata is part of the proprietary SDK. The open-source language
 projections have their own licenses.</p>
 </section>
 <section id="running-tests">
-<h2>Running Tests<a class="headerlink" href="#running-tests" title="Link to this heading"></a></h2>
+<h2>Running Tests<a class="headerlink" href="#running-tests" title="Link to this heading">#</a></h2>
 <p>The SDK’s <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory includes <code class="docutils literal notranslate"><span class="pre">LmqLocator.ScenarioHost.exe</span></code> for
 multi-node locator scenarios. It simulates isolated test realms on one
 Windows instance. The production locator serves one Windows realm; its
@@ -223,11 +335,11 @@ scenario suite tests the public APIs end to end. It covers message and
 raw-buffer exchange, mixed transports, switch chains and trees, idle
 receivers, bursts, buffer pressure, reconnection, and shutdown.</p>
 <section id="get-the-runner">
-<h3>Get the runner<a class="headerlink" href="#get-the-runner" title="Link to this heading"></a></h3>
+<h3>Get the runner<a class="headerlink" href="#get-the-runner" title="Link to this heading">#</a></h3>
 <p>Install the <a class="reference external" href="https://learn.microsoft.com/windows-hardware/drivers/download-the-wdk">Windows Driver Kit (WDK)</a>
 to obtain TAEF. The usual x64 runner location is:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">C</span><span class="p">:</span>\<span class="n">Program</span> <span class="n">Files</span> <span class="p">(</span><span class="n">x86</span><span class="p">)</span>\<span class="n">Windows</span> <span class="n">Kits</span>\<span class="mi">10</span>\<span class="n">Testing</span>\<span class="n">Runtimes</span>\<span class="n">TAEF</span>\<span class="n">x64</span>\<span class="n">TE</span><span class="o">.</span><span class="n">exe</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">C</span><span class="p">:</span>\<span class="n">Program</span> <span class="n">Files</span> <span class="p">(</span><span class="n">x86</span><span class="p">)</span>\<span class="n">Windows</span> <span class="n">Kits</span>\<span class="mi">10</span>\<span class="n">Testing</span>\<span class="n">Runtimes</span>\<span class="n">TAEF</span>\<span class="n">x64</span>\<span class="n">TE</span><span class="o">.</span><span class="n">exe</span>
+</span></pre></div>
 </div>
 <p>Keep the matching runtime files together, including <code class="docutils literal notranslate"><span class="pre">TE.ProcessHost.exe</span></code>
 and the framework DLLs. For a separate test machine, follow Microsoft’s
@@ -236,25 +348,25 @@ Run <code class="docutils literal notranslate"><span class="pre">TE.exe</span></
 Visual Studio Test Explorer requires a TAEF test adapter to run these DLLs.</p>
 </section>
 <section id="unattended-test-setup">
-<h3>Unattended test setup<a class="headerlink" href="#unattended-test-setup" title="Link to this heading"></a></h3>
+<h3>Unattended test setup<a class="headerlink" href="#unattended-test-setup" title="Link to this heading">#</a></h3>
 <p>From the SDK’s <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory, run this once in PowerShell with
 <strong>Run as administrator</strong>:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-InstallCertificate</span>
-</pre></div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-InstallCertificate</span>
+</span></pre></div>
 </div>
 <p>The script saves the Windows Firewall notification flags and disables
 listen notifications for all profiles. Windows protects these machine
 settings. Packet filtering and network-access rules remain in effect.
 A managed build agent can apply the equivalent notification policy.
 Keep the printed backup path. To restore those flags, run:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Restore</span> <span class="n">-BackupFile</span> <span class="p">&lt;</span><span class="n">saved-json-path</span><span class="p">&gt;</span>
-</pre></div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Restore</span> <span class="n">-BackupFile</span> <span class="p">&lt;</span><span class="n">saved-json-path</span><span class="p">&gt;</span>
+</span></pre></div>
 </div>
 <p>Both test modules check the active firewall notification policy before
 execution. If that policy can display a prompt, module setup reports the
 required configuration. To check all enabled profiles before a build job:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Check</span>
-</pre></div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">.\</span><span class="n">Configure-UnattendedTests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Check</span>
+</span></pre></div>
 </div>
 <p>CRT diagnostics go to standard error and the TAEF log. Assertions and aborts
 retain their failure results. Windows error reporting uses the process’s
@@ -264,8 +376,8 @@ external network peers separately.</p>
 ECDSA certificate with an exportable software key in <code class="docutils literal notranslate"><span class="pre">CurrentUser\My</span></code>.
 It sets <code class="docutils literal notranslate"><span class="pre">LWMQ_TESTS_CERTIFICATE_SHA1</span></code> for that terminal and prints the
 thumbprint. For subsequent jobs, set it in the account that runs the tests:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:LWMQ_TESTS_CERTIFICATE_SHA1</span> <span class="p">=</span> <span class="s1">&#39;&lt;40-hex-digit-test-thumbprint&gt;&#39;</span>
-</pre></div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nv">$env:LWMQ_TESTS_CERTIFICATE_SHA1</span> <span class="p">=</span> <span class="s1">&#39;&lt;40-hex-digit-test-thumbprint&gt;&#39;</span>
+</span></pre></div>
 </div>
 <p>TLS and QUIC fixtures read the selected certificate and export in-memory
 credentials. The installed certificate and its original key stay in place.
@@ -279,38 +391,38 @@ containers, and the tests also cover their cleanup. Fixture key acquisition
 uses silent mode.</p>
 </section>
 <section id="discover-and-run">
-<h3>Discover and run<a class="headerlink" href="#discover-and-run" title="Link to this heading"></a></h3>
+<h3>Discover and run<a class="headerlink" href="#discover-and-run" title="Link to this heading">#</a></h3>
 <p>Open 64-bit PowerShell in the <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory of the SDK. <strong>For full
 scenario coverage, use Run as administrator.</strong> <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a> lists the
 protected operations and the necessary rights.</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$Te</span> <span class="p">=</span> <span class="s2">&quot;${env:ProgramFiles(x86)}\Windows Kits\10\Testing\Runtimes\TAEF\x64\TE.exe&quot;</span>
-<span class="nb">Remove-Item</span> <span class="n">Env</span><span class="p">:</span><span class="n">TE_CMD</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
-<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">list</span>
-<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
-<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">list</span>
-<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
-</pre></div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nv">$Te</span> <span class="p">=</span> <span class="s2">&quot;${env:ProgramFiles(x86)}\Windows Kits\10\Testing\Runtimes\TAEF\x64\TE.exe&quot;</span>
+</span><span data-line="2"><span class="nb">Remove-Item</span> <span class="n">Env</span><span class="p">:</span><span class="n">TE_CMD</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+</span><span data-line="3"><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">list</span>
+</span><span data-line="4"><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+</span><span data-line="5"><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">list</span>
+</span><span data-line="6"><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+</span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">TE_CMD</span></code> can append runner options. Clearing it selects the commands as
 written. Discovery counts depend on the build: Debug builds include tests
 for Debug-only APIs. Compare the summary with discovery from the same DLL.</p>
 <p>To run selected scenarios, use a name filter:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">TE</span><span class="o">.</span><span class="n">exe</span> <span class="n">LwMQ</span><span class="o">.</span><span class="n">ScenarioTests</span><span class="o">.</span><span class="n">dll</span> <span class="o">/</span><span class="n">name</span><span class="p">:</span><span class="o">*</span><span class="n">Npipe</span><span class="o">*</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">TE</span><span class="o">.</span><span class="n">exe</span> <span class="n">LwMQ</span><span class="o">.</span><span class="n">ScenarioTests</span><span class="o">.</span><span class="n">dll</span> <span class="o">/</span><span class="n">name</span><span class="p">:</span><span class="o">*</span><span class="n">Npipe</span><span class="o">*</span>
+</span></pre></div>
 </div>
 <p>To save output in a writable directory:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$Results</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:TEMP</span> <span class="p">(</span><span class="s1">&#39;LwMQ-scenarios-&#39;</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">::</span><span class="n">NewGuid</span><span class="p">().</span><span class="n">ToString</span><span class="p">(</span><span class="s1">&#39;N&#39;</span><span class="p">))</span>
-<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$Results</span> <span class="p">|</span> <span class="nb">Out-Null</span>
-<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span> <span class="n">2</span><span class="p">&gt;&amp;</span><span class="n">1</span> <span class="p">|</span>
-    <span class="nb">Tee-Object</span> <span class="n">-FilePath</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$Results</span> <span class="s1">&#39;scenarios.log&#39;</span><span class="p">)</span>
-</pre></div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nv">$Results</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$env:TEMP</span> <span class="p">(</span><span class="s1">&#39;LwMQ-scenarios-&#39;</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">::</span><span class="n">NewGuid</span><span class="p">().</span><span class="n">ToString</span><span class="p">(</span><span class="s1">&#39;N&#39;</span><span class="p">))</span>
+</span><span data-line="2"><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$Results</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+</span><span data-line="3"><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span> <span class="n">2</span><span class="p">&gt;&amp;</span><span class="n">1</span> <span class="p">|</span>
+</span><span data-line="4">    <span class="nb">Tee-Object</span> <span class="n">-FilePath</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$Results</span> <span class="s1">&#39;scenarios.log&#39;</span><span class="p">)</span>
+</span></pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">/parallel</span></code> to run eligible cases concurrently. Messaging tests use
 per-test endpoints and method-level process isolation. Each peer pair shares
 its selected address, including plain and RIO transport interoperability cases.</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">parallel</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
-<span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">parallel</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
-</pre></div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">UnitTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">parallel</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+</span><span data-line="2"><span class="p">&amp;</span> <span class="nv">$Te</span> <span class="p">.\</span><span class="n">LwMQ</span><span class="p">.</span><span class="n">ScenarioTests</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">parallel</span> <span class="p">/</span><span class="n">logOutput</span><span class="p">:</span><span class="n">High</span>
+</span></pre></div>
 </div>
 <p>Read the <code class="docutils literal notranslate"><span class="pre">Total</span></code>, <code class="docutils literal notranslate"><span class="pre">Passed</span></code>, <code class="docutils literal notranslate"><span class="pre">Failed</span></code>, <code class="docutils literal notranslate"><span class="pre">Blocked</span></code>, <code class="docutils literal notranslate"><span class="pre">Not</span> <span class="pre">Run</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">Skipped</span></code> counts. Each prerequisite skip includes its reason. Install or
@@ -344,7 +456,7 @@ transport coverage. In particular:</p>
 </section>
 </section>
 <section id="language-projections">
-<h2>Language Projections<a class="headerlink" href="#language-projections" title="Link to this heading"></a></h2>
+<h2>Language Projections<a class="headerlink" href="#language-projections" title="Link to this heading">#</a></h2>
 <p>See <a class="reference internal" href="rust.html"><span class="doc">LwMQ from Rust</span></a>, <a class="reference internal" href="python.html"><span class="doc">LwMQ from Python</span></a>, and <a class="reference internal" href="csharp.html"><span class="doc">LwMQ from C#</span></a> for the language projections,
 examples, ownership rules, and tests. Their source and the first-party
 samples use the MIT license. The native runtime and SDK retain their
@@ -352,32 +464,55 @@ proprietary terms. See <a class="reference internal" href="licensing.html"><span
 </section>
 </section>
 
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tutorial-files.html" class="btn btn-neutral float-left" title="Cleaning Up and Hashing Files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="coding-assistants.html" class="btn btn-neutral float-right" title="Coding with LwMQ and an AI Assistant" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
-  </div>
-
-   
-
-</footer>
-        </div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="tutorial-files.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Cleaning Up and Hashing Files</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="coding-assistants.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Coding with LwMQ and an AI Assistant</div>
       </div>
-    </section>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
-</body>
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
 </html>

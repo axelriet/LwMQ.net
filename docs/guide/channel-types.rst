@@ -49,10 +49,10 @@ They must contain at least one transport. Forwarders, 1:n and n:m, need
 at least one receive-capable port and one send-capable port. Excluding the
 ingress means that a lone duplex forwarding port has no destination.
 
-.. mermaid::
-
-   flowchart LR
-       P["Peer"] <-->|"one duplex transport"| C["1:1 endpoint<br/>receive count = 1<br/>send count = 1"]
+.. figure:: /diagrams/guide-channel-types-01.svg
+   :alt: Channel Types and Topology. A duplex transport between a peer and a one-to-one endpoint counts as one send-capable and one receive-capable port.
+   :width: 491px
+   :figclass: lwmq-diagram
 
 Choosing a Channel Type
 =======================
@@ -181,11 +181,10 @@ application endpoint represents a message or buffer sent by the application.
 1:1 with the Same Protocol
 --------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Input peer"] -->|"TCP: receive-only port"| C["1:1 application endpoint"]
-       C -->|"TCP: send-only port"| B["Output peer"]
+.. figure:: /diagrams/guide-channel-types-02.svg
+   :alt: 1:1 with the Same Protocol. A one-to-one endpoint receives from an input peer over one TCP port and sends to an output peer over a separate TCP port.
+   :width: 919px
+   :figclass: lwmq-diagram
 
 The channel uses two transport instances, one port for each direction.
 This is a valid 1:1 channel. One duplex connection, as shown above, is
@@ -194,11 +193,10 @@ another valid layout.
 1:1 with Different Protocols
 ----------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Local producer"] -->|"IPC: receive-only port"| C["1:1 application endpoint"]
-       C -->|"TCP: send-only port"| B["Network consumer"]
+.. figure:: /diagrams/guide-channel-types-03.svg
+   :alt: 1:1 with Different Protocols. A one-to-one application endpoint receives from a local IPC producer and sends to a TCP consumer.
+   :width: 995px
+   :figclass: lwmq-diagram
 
 The counts are the same for every protocol. The application receives from
 IPC and can post its own output to TCP.
@@ -206,12 +204,10 @@ IPC and can post its own output to TCP.
 n:1 with the Same Protocol
 --------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Producer A"] -->|"named pipe: receive-only port"| C["n:1 application endpoint"]
-       B["Producer B"] -->|"named pipe: receive-only port"| C
-       C -.->|"optional named-pipe output"| D["Consumer"]
+.. figure:: /diagrams/guide-channel-types-04.svg
+   :alt: n:1 with the Same Protocol. Two named-pipe producers send to one application endpoint. A separate optional named pipe carries output.
+   :width: 944px
+   :figclass: lwmq-diagram
 
 Each input has its own receiving transport. Message inputs share the
 application receive queue. Raw inputs retain separate transport handles.
@@ -220,12 +216,10 @@ An optional output is limited to one send-capable transport.
 n:1 with Different Protocols
 ----------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Local producer"] -->|"named pipe"| C["n:1 application endpoint"]
-       B["Network producer"] -->|"TCP"| C
-       C -.->|"optional IPC output"| D["Local consumer"]
+.. figure:: /diagrams/guide-channel-types-05.svg
+   :alt: n:1 with Different Protocols. A named pipe and a TCP port feed one application endpoint. An optional IPC port carries output to a local consumer.
+   :width: 928px
+   :figclass: lwmq-diagram
 
 The input protocols can differ from each other and from the output.
 The message form decodes each input transport's message buffers. With raw
@@ -239,10 +233,10 @@ between trusted processes in the same Windows session. Attach one
 ``ipc+direct://`` port. Match the endpoints' directions. A duplex port
 carries messages in both directions. See :doc:`../transports/ipc-direct`.
 
-.. mermaid::
-
-   flowchart LR
-       A["Windows process A"] <-->|"One duplex IPC Direct connection"| B["Windows process B"]
+.. figure:: /diagrams/guide-channel-types-06.svg
+   :alt: IPC Direct Application Endpoints. Two Windows processes exchange messages through one duplex IPC Direct connection.
+   :width: 621px
+   :figclass: lwmq-diagram
 
 Round-Robin and Broadcast Endpoints
 ===================================
@@ -269,12 +263,10 @@ buffer access to several peers.
      - Goes to the receive queue when it matches the subscriptions of the
        channel, and records the peer that it came from.
 
-.. mermaid::
-
-   flowchart LR
-       S["Round-robin endpoint"] -->|"job 1, job 4"| A["Worker A"]
-       S -->|"job 2, job 5"| B["Worker B"]
-       S -->|"job 3, job 6"| C["Worker C"]
+.. figure:: /diagrams/guide-channel-types-07.svg
+   :alt: Round-Robin and Broadcast Endpoints. A round-robin endpoint sends jobs 1 and 4 to worker A, jobs 2 and 5 to worker B, and jobs 3 and 6 to worker C.
+   :width: 496px
+   :figclass: lwmq-diagram
 
 Peers
 -----
@@ -1118,7 +1110,7 @@ its descriptor and accepts any number of connections. Each connection that
 passes the transport handshake becomes a peer of the channel, with the buffer
 size, buffer counts and directions of the listener, when the peer callback of
 the channel admits it. ``tcp://``, ``tcp+rio://``, ``tls://``, ``tls+rio://``, ``quic://``,
-``npipe://``, ``ipc://``, ``rdma://`` and ``hvsocket://`` support listeners. A
+``npipe://``, ``ipc://``, ``rdma://``, ``hvsocket://`` and ``bth://`` support listeners. A
 ``hvsocket://`` listener on a Hyper-V host serves its VMs: the peer callback
 receives the VM id and the service id of each peer. An ``npipe://`` or
 ``ipc://`` listener reports the process id and the session id of each peer.
@@ -1282,7 +1274,10 @@ named by its ``LMQ_PEER``:
   without a wait on that peer.
 
 One thread at a time makes the sending calls of a channel, and one thread at
-a time its receiving calls. When a peer leaves, the buffers that the
+a time its receiving calls. The sending thread and the receiving thread can
+differ and run at the same time without waiting for each other: a
+bidirectional peer can receive on one thread and send on another. When a
+peer leaves, the buffers that the
 application holds stay valid until it gives them back. See
 :doc:`../api/messaging` for the details.
 
@@ -2205,12 +2200,10 @@ application payload format unchanged.
 1:n with the Same Protocol
 --------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Producer"] -->|"TCP: receive-only"| C["1:n buffer forwarder"]
-       C -->|"TCP: send-only"| B["Consumer A"]
-       C -->|"TCP: send-only"| D["Consumer B"]
+.. figure:: /diagrams/guide-channel-types-08.svg
+   :alt: 1:n with the Same Protocol. A receive-only TCP port feeds a forwarder. Each consumer has its own send-only TCP port.
+   :width: 811px
+   :figclass: lwmq-diagram
 
 Each input buffer is copied to both outputs. Use this topology when both
 consumers need the same input. A duplex ingress is also valid. It stays the
@@ -2220,12 +2213,10 @@ Every other port must be send-only.
 1:n with Different Protocols
 ----------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Host producer"] -->|"IPC: receive-only"| C["1:n buffer forwarder"]
-       C -->|"TCP: send-only"| B["Network worker"]
-       C -->|"Hyper-V socket: send-only"| D["Isolated VM<br/>no guest networking needed"]
+.. figure:: /diagrams/guide-channel-types-09.svg
+   :alt: 1:n with Different Protocols. The host producer sends over IPC. The forwarder copies buffers to a TCP worker and a VM reached over a Hyper-V socket.
+   :width: 986px
+   :figclass: lwmq-diagram
 
 The input and output protocols need not match. The buffer contents remain
 unchanged. See :ref:`switch-ipc-vm-control` for a command channel that sends
@@ -2249,12 +2240,10 @@ pages. Capacity depends on the network, protocol, and available resources.
 n:m with the Same Protocol
 --------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Peer A"] <-->|"TCP: duplex"| C["n:m buffer forwarder"]
-       B["Peer B"] <-->|"TCP: duplex"| C
-       C -->|"TCP: send-only"| D["Observer"]
+.. figure:: /diagrams/guide-channel-types-10.svg
+   :alt: n:m with the Same Protocol. Two TCP peers connect to duplex ports of the same forwarder. A separate send-only port feeds an observer.
+   :width: 736px
+   :figclass: lwmq-diagram
 
 A buffer from A is forwarded to B and the observer. A buffer from B is
 forwarded to A and the observer. Neither is reflected to its ingress. The observer
@@ -2263,12 +2252,10 @@ has no receive direction on the forwarder, so it cannot inject traffic.
 n:m with Different Protocols
 ----------------------------
 
-.. mermaid::
-
-   flowchart LR
-       A["Host application"] <-->|"IPC: duplex"| C["n:m buffer forwarder"]
-       B["VM: no guest networking"] <-->|"Hyper-V socket: duplex"| C
-       C -->|"TCP: send-only"| D["Audit collector"]
+.. figure:: /diagrams/guide-channel-types-11.svg
+   :alt: n:m with Different Protocols. A host application and VM exchange buffers through a forwarder. A send-only TCP port feeds an audit collector.
+   :width: 992px
+   :figclass: lwmq-diagram
 
 The same forwarding rule applies across protocols. A host buffer is
 forwarded to the VM and audit collector. A VM buffer is forwarded to the
@@ -2300,35 +2287,32 @@ Invalid Cardinalities
 These limits are based on capabilities, even if a port has not yet carried
 traffic. Open checks the complete configuration.
 
-.. mermaid::
+.. figure:: /diagrams/guide-channel-types-12.svg
+   :alt: Invalid 1:1 with two output ports. A channel configured as one-to-one rejects a layout with two send-capable ports.
+   :width: 417px
+   :figclass: lwmq-diagram
 
-   flowchart LR
-       C["Invalid 1:1<br/>two send-capable ports"] --> A["Output A"]
-       C --> B["Output B"]
-       style C fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
-
-.. mermaid::
-
-   flowchart LR
-       A["Input A"] --> C["Invalid 1:n<br/>two receive-capable ports"]
-       B["Input B"] <--> C
-       C --> D["Output"]
-       style C fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+.. figure:: /diagrams/guide-channel-types-13.svg
+   :alt: Invalid 1:n with two input ports. A channel configured as one-to-many rejects a layout with two receive-capable ports.
+   :width: 571px
+   :figclass: lwmq-diagram
 
 The duplex port above is a second receiver, even if its peer is expected
 to stay silent. Use n:m when more than one input must be forwarded.
 
-.. mermaid::
-
-   flowchart LR
-       A["Input A"] --> C["Invalid n:1<br/>two send-capable ports"]
-       B["Input B"] --> C
-       C --> D["Output A"]
-       C --> E["Output B"]
-       style C fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+.. figure:: /diagrams/guide-channel-types-14.svg
+   :alt: Invalid n:1 with two output ports. A channel configured as many-to-one rejects a layout with two send-capable ports.
+   :width: 570px
+   :figclass: lwmq-diagram
 
 Local cardinality checks cover one channel. The operator validates a graph of
 several forwarders.
 The operator must also ensure connectivity and prevent forwarding cycles;
 see :doc:`switch-graphs`. See :doc:`switch` for buffer ownership, ordering,
 and pressure, and :doc:`samples` for standard channel examples.
+
+.. seealso::
+
+   * :doc:`messaging-lifecycle`
+     for handling the messages and buffers that a selected channel type
+     returns.

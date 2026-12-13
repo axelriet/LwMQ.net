@@ -12,8 +12,50 @@ channels and raw buffer access.
        H["Host process<br/>hvsocket://"] <-->|"VMBus"| G1["Process in guest VM 1"]
        H <-->|"VMBus"| G2["Process in guest VM 2"]
 
-The host and each guest communicate through VMBus. The guest needs no IP
-network.
+The host and each guest communicate through VMBus. The guest connects over
+VMBus.
+
+Why Hyper-V Sockets?
+====================
+
+Hyper-V sockets move data between a Hyper-V host and its virtual machines
+over VMBus, the internal communication channel of Hyper-V. The path works
+without requiring a guest network. A guest keeps its own network
+configuration, including none.
+
+**Use it when**
+
+- A host process controls or monitors virtual machines: commands, telemetry,
+  crash-dump requests, lifecycle management.
+- A virtual machine has no network adapter or runs in an isolated network.
+- Workers in virtual machines need a message path to the host and the
+  deployment must not expose them on a network. See
+  :ref:`hvsocket-without-networking`.
+- A Linux guest with the ``hv_sock`` driver takes part. See
+  :doc:`../guide/linux-interop`.
+
+**Strengths**
+
+- No guest IP configuration, no guest firewall rule, no network exposure.
+- A host :doc:`LmqSwitch <../guide/lmqswitch>` can forward one ``ipc://``
+  connection to one ``hvsocket://`` port for each machine, and screen the
+  traffic.
+- The same message and raw channel API as the other transports.
+
+**Limits**
+
+- Hyper-V only: a host and its guests, or processes in one partition through
+  loopback.
+- The host registers the service ID for host-to-guest and guest-to-host use.
+- Looking up a machine by name needs administrator or Hyper-V Administrator
+  access. A VM GUID works without the lookup.
+- A container needs a runtime that exposes the Hyper-V socket endpoint.
+
+**Compare**
+
+- :doc:`tcp`: needs a configured virtual network.
+- :doc:`ipc`: the same operating system instance only.
+- :doc:`npipe`: needs network access between host and guest.
 
 Requirements
 ============
@@ -27,7 +69,7 @@ the LwMQ API or an independent client implementation.
 
 Resolving a VM name or index uses Host Compute Service (HCS), which
 requires administrator or Hyper-V Administrator access. Use the VM GUID
-when name lookup is unavailable. A GUID does not require HCS lookup.
+when name lookup is unavailable. A GUID is used directly.
 Endpoint access and host registration have separate permissions; not all
 applications need elevation. See :doc:`../guide/permissions`.
 
@@ -36,21 +78,23 @@ applications need elevation. See :doc:`../guide/permissions`.
 Communication Without Networking
 ================================
 
-A VM does not need a network adapter, IP address, DNS configuration, or
-Hyper-V virtual switch for a Hyper-V socket connection. It uses VMBus
+A Hyper-V socket connection runs over VMBus between the host and the VM. The
+VM keeps its own network configuration, including none. It uses VMBus
 independently of guest IP networking.
 
 A host :doc:`LmqSwitch instance <../guide/lmqswitch>` can receive a local
 ``ipc://`` connection and forward to one ``hvsocket://`` port per VM.
 See :doc:`../guide/switch` for send-only control distribution and duplex
-bus topologies. Protocols can differ across the forwarding channel.
+bus topologies. A host switch can also screen traffic in both directions
+and copy allowed buffers to an audit listener. See
+:ref:`lmqswitch-screened-vm`.
 
 Linux Guest Interoperability
 ============================
 
 A Linux guest with the Hyper-V ``hv_sock`` driver uses ``AF_VSOCK`` for
 the same host/guest socket path. Its numeric port maps to the service GUID
-described below. The POSIX proof-of-concept peer implements the HvSocket
+described below. The POSIX sample peer implements the HvSocket
 preamble and buffer framing for message exchange and replies. See
 :doc:`../guide/linux-interop` for the sample, setup, and platform scope.
 
@@ -74,18 +118,21 @@ URI Format
 Use ``hvsocket://vm:service``. The VM part can be:
 
 - A VM or container GUID.
-- A compute-system name, or its index, resolved through HCS.
 - ``*`` or ``any``: wildcard partition, for a listener.
 - ``children``: guests of this host, for a listener.
 - ``local``, ``localhost``, or ``loopback``: this partition.
 - ``parent``: the host from a guest or container.
 - ``silohost``: the host of a container.
+- A compute-system name, or its index, resolved through HCS.
 
 Aliases are lowercase. A client cannot connect to the wildcard or to
 ``children``. ``*`` is resolved first. The other forms are resolved in the
-order of the list: a GUID, then a compute-system name or index through HCS,
-then the aliases. A compute system that has the name of an alias other than
-``*`` takes precedence over the alias.
+order of the list: a GUID, then the aliases, then a compute-system name or
+index through HCS. Use the GUID of a compute system that has the name of an
+alias. A name that two compute systems have does not resolve: use the GUID.
+
+Use the hyphenated GUID format for both the VM and the service. Braces are
+optional in each part.
 
 The service part is a GUID, a locally registered service name, or a numeric
 VSOCK port from 0 to ``0x7fffffff``. For example, port 5000 identifies
@@ -94,6 +141,14 @@ not accepted.
 
 Examples: ``hvsocket://loopback:5000``, ``hvsocket://parent:5000``,
 ``hvsocket://children:5000``, and ``hvsocket://MyVm:5000``.
+
+The first example uses a VM GUID in braces. The second uses a service GUID
+in braces.
+
+.. code-block:: text
+
+   hvsocket://{af5f35e3-fd7a-4573-9449-e47223939979}:5000
+   hvsocket://parent:{00001388-facb-11e6-bd58-64006a7986d3}
 
 Service Registration and Roles
 ==============================

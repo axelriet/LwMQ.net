@@ -9,8 +9,19 @@ can be peers.
 TCP does not encrypt traffic or authenticate the peer. Use :doc:`tls` when
 those protections are required.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why TCP?
 ========
+
+.. figure:: /diagrams/transports-tcp-tcp-framing.svg
+   :alt: LwMQ buffers on a TCP stream. TCP carries an ordered byte stream. LwMQ framing lets the receiver identify each complete transport buffer.
+   :width: 278px
+   :figclass: lwmq-diagram
 
 TCP gives two endpoints a reliable, ordered stream of bytes. The network
 stack numbers the data, sends it again when a segment is lost, and slows
@@ -140,3 +151,8 @@ Performance Tips
   settings require a coordinated network configuration.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`../guide/linux-interop`
+     for a complete independent TCP peer and exchange test.

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="transports-ipc-01" width="1010" class="flowchart" height="99" viewBox="-10 -10 1009.5234375 98.5999984741211" role="img" aria-roledescription="flowchart-v2" aria-labelledby="transports-ipc-01-title" aria-describedby="transports-ipc-01-description">
+  <title id="transports-ipc-01-title">LwMQ IPC Transport</title>
+  <desc id="transports-ipc-01-description">Two processes exchange buffers through endpoint shared memory. The sending application posts to its queue and the receiving application reads from its queue.</desc>
+  <style>#transports-ipc-01{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#transports-ipc-01 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#transports-ipc-01 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#transports-ipc-01 .error-icon{fill:#f5f8fa;}
+#transports-ipc-01 .error-text{fill:#0a0705;stroke:#0a0705;}
+#transports-ipc-01 .edge-thickness-normal{stroke-width:1px;}
+#transports-ipc-01 .edge-thickness-thick{stroke-width:3.5px;}
+#transports-ipc-01 .edge-pattern-solid{stroke-dasharray:0;}
+#transports-ipc-01 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#transports-ipc-01 .edge-pattern-dashed{stroke-dasharray:3;}
+#transports-ipc-01 .edge-pattern-dotted{stroke-dasharray:2;}
+#transports-ipc-01 .marker{fill:#476681;stroke:#476681;}
+#transports-ipc-01 .marker.cross{stroke:#476681;}
+#transports-ipc-01 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#transports-ipc-01 p{margin:0;}
+#transports-ipc-01 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#transports-ipc-01 .cluster-label text{fill:#0a0705;}
+#transports-ipc-01 .cluster-label span{color:#0a0705;}
+#transports-ipc-01 .cluster-label span p{background-color:transparent;}
+#transports-ipc-01 .label text,#transports-ipc-01 span{fill:#152f44;color:#152f44;}
+#transports-ipc-01 .node rect,#transports-ipc-01 .node circle,#transports-ipc-01 .node ellipse,#transports-ipc-01 .node polygon,#transports-ipc-01 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#transports-ipc-01 .rough-node .label text,#transports-ipc-01 .node .label text,#transports-ipc-01 .image-shape .label,#transports-ipc-01 .icon-shape .label{text-anchor:middle;}
+#transports-ipc-01 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#transports-ipc-01 .rough-node .label,#transports-ipc-01 .node .label,#transports-ipc-01 .image-shape .label,#transports-ipc-01 .icon-shape .label{text-align:center;}
+#transports-ipc-01 .node.clickable{cursor:pointer;}
+#transports-ipc-01 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#transports-ipc-01 .arrowheadPath{fill:#0b0b0b;}
+#transports-ipc-01 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#transports-ipc-01 .flowchart-link{stroke:#476681;fill:none;}
+#transports-ipc-01 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#transports-ipc-01 .edgeLabel p{background-color:#f5f8fa;}
+#transports-ipc-01 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-ipc-01 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#transports-ipc-01 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#transports-ipc-01 .cluster text{fill:#0a0705;}
+#transports-ipc-01 .cluster span{color:#0a0705;}
+#transports-ipc-01 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#transports-ipc-01 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#transports-ipc-01 rect.text{fill:none;stroke-width:0;}
+#transports-ipc-01 .icon-shape,#transports-ipc-01 .image-shape{background-color:#f5f8fa;text-align:center;}
+#transports-ipc-01 .icon-shape p,#transports-ipc-01 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#transports-ipc-01 .icon-shape rect,#transports-ipc-01 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-ipc-01 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#transports-ipc-01 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#transports-ipc-01 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="transports-ipc-01_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-ipc-01_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-ipc-01_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-ipc-01_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-ipc-01_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-ipc-01_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M239.602,39.3L253.479,39.3C267.355,39.3,295.109,39.3,322.863,39.3C350.617,39.3,378.371,39.3,392.248,39.3L406.125,39.3" id="L_A_W_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_W_0" data-points="W3sieCI6MjM1LjYwMTU2MjUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjMyMi44NjMyODEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9LHsieCI6NDEwLjEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-start="url(#transports-ipc-01_flowchart-v2-pointStart)" marker-end="url(#transports-ipc-01_flowchart-v2-pointEnd)" />
+        <path d="M574.422,39.3L588.299,39.3C602.176,39.3,629.93,39.3,657.684,39.3C685.438,39.3,713.191,39.3,727.068,39.3L740.945,39.3" id="L_W_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_W_B_0" data-points="W3sieCI6NTcwLjQyMTg3NSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9LHsieCI6NjU3LjY4MzU5Mzc1LCJ5IjozOS4yOTk5OTkyMzcwNjA1NX0seyJ4Ijo3NDQuOTQ1MzEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-start="url(#transports-ipc-01_flowchart-v2-pointStart)" marker-end="url(#transports-ipc-01_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g class="edgeLabel" transform="translate(322.86328125, 39.29999923706055)">
+          <g class="label" data-id="L_A_W_0" transform="translate(-61.26171875, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="122.5234375" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">transport</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> buffers</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(657.68359375, 39.29999923706055)">
+          <g class="label" data-id="L_W_B_0" transform="translate(-61.26171875, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="122.5234375" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">transport</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> buffers</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-A-0" transform="translate(121.80078125, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-113.80078125" y="-31.299999237060547" width="227.6015625" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Process</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> A</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">channel</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> send</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> queues</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-W-1" transform="translate(490.2734375, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-80.1484375" y="-31.299999237060547" width="160.296875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Shared</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> memory</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">of</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> endpoint</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-B-3" transform="translate(863.234375, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-118.2890625" y="-31.299999237060547" width="236.578125" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Process</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> B</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">channel</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> receive</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> queue</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,18 +1,426 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-accent-color="violet" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LwMQ LLDP Transport - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Network Names and Connection Recovery" href="addressing.html" /><link rel="prev" title="LwMQ RDMA Transport" href="rdma.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="LwMQ LLDP Transport"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guide/concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wireshark.html">LwMQ Dissector for Wireshark</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LwMQ LLDP Transport &mdash; LwMQ 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#why-lldp">Why LLDP?</a></li>
+<li><a class="reference internal" href="#requirements">Requirements</a></li>
+<li><a class="reference internal" href="#driver-installation-and-probe">Driver Installation and Probe</a></li>
+<li><a class="reference internal" href="#uri-and-buffer-configuration">URI and Buffer Configuration</a></li>
+<li><a class="reference internal" href="#delivery-and-adapter-lifecycle">Delivery and Adapter Lifecycle</a></li>
+<li><a class="reference internal" href="#control-codes">Control Codes</a></li>
+<li><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ Transports</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">LwMQ LLDP Transport</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="lwmq-lldp-transport">
+<h1>LwMQ LLDP Transport<a class="headerlink" href="#lwmq-lldp-transport" title="Link to this heading">#</a></h1>
+<p>The LLDP transport connects hosts over a Layer 2 link through the LwMQ
+LLDP driver (<code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.sys</span></code>). It runs on Ethernet frames.
+Message channels and raw buffer access are supported.</p>
+<p>LLDP uses the nearest-bridge multicast group. Compliant bridges normally
+terminate this traffic. Use a direct link or a network
+that explicitly forwards the group. This transport does not retransmit
+lost data, encrypt it, or authenticate senders.</p>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;Process on host A&lt;br/&gt;lldp://&quot;] --&gt; DA[&quot;LwMQ LLDP driver&quot;]
+    DA &lt;--&gt;|&quot;Ethernet link&lt;br/&gt;nearest-bridge group&quot;| DB[&quot;LwMQ LLDP driver&quot;]
+    DB --&gt; B[&quot;Process on host B&lt;br/&gt;lldp://&quot;]
+    </pre><p>Each host sends and receives Ethernet frames through the LwMQ LLDP driver. The
+path carries LwMQ buffers in Ethernet frames.</p>
+<section id="why-lldp">
+<h2>Why LLDP?<a class="headerlink" href="#why-lldp" title="Link to this heading">#</a></h2>
+<p>LLDP (Link Layer Discovery Protocol, IEEE 802.1AB) is the protocol that
+switches and devices use to announce themselves to the neighbor at the
+other end of a cable. It works at Layer 2: its frames are Ethernet frames
+with EtherType 0x88CC, sent to the nearest-bridge multicast address.
+Bridges consume these frames, so a frame reaches only the host at the other
+end of one link.</p>
+<p>The LwMQ transport sends its buffers in such frames. It needs no IP
+address, no DHCP, no routing, and no firewall rule. Two hosts that share a
+cable can exchange messages when the link is up.</p>
+<p><strong>Use it when</strong></p>
+<ul class="simple">
+<li><p>A device has no IP address yet: provisioning and bring-up of devices, such
+as an embedded board that a host configures over a cable.</p></li>
+<li><p>Discovery, heartbeats, and control messages travel on one link: a host and
+an embedded device, or two redundant nodes with a direct connection.</p></li>
+<li><p>An isolated Layer 2 segment, in a lab or on a production line, has no IP
+configuration to manage.</p></li>
+<li><p>The deployment does not permit open IP ports.</p></li>
+</ul>
+<p><strong>Strengths</strong></p>
+<ul class="simple">
+<li><p>No IP configuration. The transport works as soon as the link is up.</p></li>
+<li><p>The traffic is not routed, so it stays on the link.</p></li>
+<li><p>A signed driver with a device ACL for SYSTEM and Administrators, and
+counters for received, sent, invalid, and dropped frames.</p></li>
+</ul>
+<p><strong>Limits</strong></p>
+<ul class="simple">
+<li><p>It stops at the first compliant bridge. Use a direct link or a network
+that forwards the nearest-bridge group.</p></li>
+<li><p>One buffer is one Ethernet frame, within the adapter MTU. The transport
+does not split a larger buffer.</p></li>
+<li><p>No retransmission, no ordering guarantee, no encryption, and no
+authentication. Every device on the link can send frames, so treat
+every received frame as untrusted input.</p></li>
+<li><p>Frames that do not carry LwMQ buffers are counted as invalid input.</p></li>
+<li><p>A separate driver installation, Windows 10 version 2004 or later, an
+Ethernet adapter, and an elevated token under the default ACL.</p></li>
+</ul>
+<p><strong>Compare</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="udp.html"><span class="doc">LwMQ UDP Transport</span></a>: needs IP addresses, and crosses routers.</p></li>
+<li><p><a class="reference internal" href="xdp.html"><span class="doc">LwMQ XDP Transport</span></a>: IP traffic at very high packet rates, with a driver and
+elevation.</p></li>
+<li><p><a class="reference internal" href="hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a>: a link between a host and its virtual machines.</p></li>
+<li><p><a class="reference internal" href="mudp.html"><span class="doc">LwMQ UDP Multicast Transport</span></a>: multicast on an IP network, with many receivers.</p></li>
+<li><p><a class="reference internal" href="tcp.html"><span class="doc">LwMQ TCP Transport</span></a>: reliable and routable, and it needs IP configuration.</p></li>
+</ul>
+</section>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
+<p>The driver requires Windows 10 version 2004 (build 19041) or later. It is
+a separate installation from Windows, the LwMQ runtime, and the SDK.
+Install it separately. Driver distribution requires the
+applicable Microsoft signing. SDK scenarios skip with a message if the
+driver is absent.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">LwMqLldp</span></code> service must be running and the protocol bound to the
+selected Ethernet adapter. Install the driver and set its bindings separately.
+The default device ACL permits SYSTEM and Administrators; use
+an elevated token with that ACL. A configured ACL can grant another
+account access. See <a class="reference internal" href="../guide/permissions.html"><span class="doc">Permissions and Elevation</span></a> for setup and device-access
+requirements.</p>
+</section>
+<section id="driver-installation-and-probe">
+<h2>Driver Installation and Probe<a class="headerlink" href="#driver-installation-and-probe" title="Link to this heading">#</a></h2>
+<p>Place the signed <code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.inf</span></code>, <code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.sys</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.cat</span></code> together. From an elevated terminal in that
+directory, install the network protocol:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">netcfg -l api-lwmq-lldp-1-0.inf -c p -i LwMQ_Lldp
+</span></pre></div>
+</div>
+<p>This binds it to Ethernet adapters. Inspect bindings with:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">Get-NetAdapterBinding</span> <span class="n">-ComponentID</span> <span class="n">LwMQ_Lldp</span>
+</span></pre></div>
+</div>
+<p>Querying service state does not normally require elevation:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">sc query LwMqLldp
+</span></pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">lldpprobe</span> <span class="pre">list</span></code> to list bound adapters, GUIDs, and MTUs. Device
+access requires elevation with the default ACL. The probe can also test
+the driver independently of the messaging runtime. To uninstall from an
+elevated terminal, use <code class="docutils literal notranslate"><span class="pre">netcfg</span> <span class="pre">-u</span> <span class="pre">LwMQ_Lldp</span></code>.</p>
+</section>
+<section id="uri-and-buffer-configuration">
+<h2>URI and Buffer Configuration<a class="headerlink" href="#uri-and-buffer-configuration" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">lldp://{adapter-guid}:port</span></code>. Each endpoint names its own local
+adapter GUID, in braces. The logical port ranges from
+1 to 65,535 and must match at both ends. Client and server roles have the
+same link behavior; creation flags select send, receive, or both.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                             </span><span class="sa">L</span><span class="s">&quot;lldp://{01234567-89ab-cdef-0123-456789abcdef}:5555&quot;</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">                             </span><span class="mi">1400</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                             </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                             </span><span class="k">nullptr</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>Query <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> for the selected adapter. A buffer
+must fit in one LLDP frame, including the transport’s overhead. The usable
+capacity depends on the adapter MTU and driver limits. A larger buffer is
+not split across several frames.</p>
+</section>
+<section id="delivery-and-adapter-lifecycle">
+<h2>Delivery and Adapter Lifecycle<a class="headerlink" href="#delivery-and-adapter-lifecycle" title="Link to this heading">#</a></h2>
+<p>A sender does not wait for listeners or confirm receipt. Frames are not
+looped back to the sending machine. Several local handles can receive on
+the same logical port. Frames can be lost when receive capacity is
+exhausted, the link is down, or the adapter changes power state.</p>
+<p>The transport retries transient adapter-unavailable results after pause
+or a power transition. Removal invalidates the open device endpoint; the
+transport retries the same adapter GUID. A replacement adapter with another
+GUID needs a new descriptor. The <code class="docutils literal notranslate"><span class="pre">lldpprobe</span> <span class="pre">recv</span></code> command instead exits
+on removal; run it again after the adapter returns.</p>
+<p>Do not assume that a sleep, hibernation, or removal transition preserves
+traffic in flight. Verify the intended adapter and driver configuration
+under the deployment’s power and device lifecycle.</p>
+</section>
+<section id="control-codes">
+<h2>Control Codes<a class="headerlink" href="#control-codes" title="Link to this heading">#</a></h2>
+<p>Set options before opening the channel. Query an open transport with
+<code class="docutils literal notranslate"><span class="pre">LmqTransportControl()</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> (<code class="docutils literal notranslate"><span class="pre">ULONG</span></code>):
+client retry interval, in milliseconds; at least 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSERVICETHREAD</span></code> (<code class="docutils literal notranslate"><span class="pre">HANDLE</span></code>): I/O service thread.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETLOCALADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">LMQ_ADDRESSINFO</span></code>): local
+endpoint. Available as soon as the transport is open, for both roles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSTATISTICS</span></code> (<code class="docutils literal notranslate"><span class="pre">UINT64[8]</span></code>): transport counters.</p></li>
+</ul>
+<p>For this transport, the retry control selects how often to reopen an
+unavailable adapter. The local-address query returns the adapter GUID in
+<code class="docutils literal notranslate"><span class="pre">Name</span></code> and logical port in <code class="docutils literal notranslate"><span class="pre">Port</span></code>. Statistics report received buffers,
+sent frames, invalid or oversized frames, receive-capacity drops, receive
+errors, send errors, received payload bytes, and adapter opens.</p>
+</section>
+<section id="performance-tips">
+<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Query limits for the selected NIC. Keep each buffer within the usable
+frame capacity, including the transport’s overhead.</p></li>
+<li><p>Try different receive-buffer counts and consumer speeds. Monitor
+receive-capacity drops and errors. Use a send rate that is correct for
+the link and the other traffic on it.</p></li>
+<li><p>Compare NIC power settings and recovery behavior under the deployment’s
+device lifecycle. Use vendor network tools for fabric and DCB configuration.</p></li>
+</ul>
+<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
+</section>
+</section>
 
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="rdma.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">LwMQ RDMA Transport</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="addressing.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Network Names and Connection Recovery</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
   
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=f2a433a1"></script>
@@ -20,12 +428,12 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
       <script src="../_static/sc.js?v=51d7b002"></script>
       <script src="https://www.statcounter.com/counter/counter.js"></script>
       <script src="../_static/ga.js?v=3f0458de"></script>
       <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
-      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
       <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -34,173 +442,11 @@
 
 const initStyles = () => {
     const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
-}
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
     document.head.appendChild(defaultStyle);
 
     const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
     document.head.appendChild(fullscreenStyle);
 }
 
@@ -245,6 +491,32 @@ let darkTheme = isDarkTheme();
 let modal = null;
 let modalContent = null;
 let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
 
 const runMermaid = async (rerun) => {
     console.log("Running mermaid diagrams, rerun =", rerun);
@@ -252,7 +524,15 @@ const runMermaid = async (rerun) => {
     let all_mermaids = document.querySelectorAll(".mermaid");
 
     if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
         all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
             if(!el.hasAttribute("data-original-code")) {
                 // store original code
                 // console.log(`Storing original code for first run: `, el.innerHTML);
@@ -269,42 +549,100 @@ const runMermaid = async (rerun) => {
                 el.setAttribute('data-original-code', el.innerHTML);
             }
         });
-        await mermaid.run();
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
     }
 
     all_mermaids = document.querySelectorAll(".mermaid");
-    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
-            if(all_mermaids.length !== mermaids_processed.length) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
                 setTimeout(() => runMermaid(false), 200);
                 return;
-            } else if(svgs.size() !== mermaids_to_add_zoom) {
-                setTimeout(() => runMermaid(false), 200);
-                return;
-            } else {
-                svgs.each(function() {
-                    var svg = d3.select(this);
-                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
-                    var inner = svg.select("g");
-                    var zoom = d3.zoom().on("zoom", function(event) {
-                        inner.attr("transform", event.transform);
-                    });
-                    svg.call(zoom);
-                });
             }
+            addZoomToSvgs(svgs);
         }
-    } else if(all_mermaids.length !== mermaids_processed.length) {
+    } else if(mermaids_active.length !== mermaids_processed.length) {
         // Wait for mermaid to process all diagrams
         setTimeout(() => runMermaid(false), 200);
         return;
     }
 
     // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
+    if (!true) return;
 
     if (modal !== null ) {
         // Destroy existing modal
@@ -327,7 +665,7 @@ const runMermaid = async (rerun) => {
     modalContent = modal.querySelector('.mermaid-container-fullscreen');
     const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
 
-    const closeModal = () => {
+    closeModal = () => {
         modal.classList.remove('active');
         modalContent.innerHTML = '';
         document.body.style.overflow = ''
@@ -338,12 +676,6 @@ const runMermaid = async (rerun) => {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
     document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
         if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
             mermaidDiv.closest('.mermaid-fullscreen-modal')) {
@@ -363,8 +695,8 @@ const runMermaid = async (rerun) => {
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
         fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
 
         // Calculate dynamic position based on diagram's margin and padding
         const diagramStyle = window.getComputedStyle(mermaidDiv);
@@ -376,7 +708,7 @@ const runMermaid = async (rerun) => {
         fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
 
         fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
+            previousScrollOffset = [window.scrollX, window.scrollY];
             const clone = mermaidDiv.cloneNode(true);
             modalContent.innerHTML = '';
             modalContent.appendChild(clone);
@@ -388,9 +720,9 @@ const runMermaid = async (rerun) => {
                 svg.style.width = '100%';
                 svg.style.height = 'auto';
                 svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
+                svg.style.display = 'block';
 
-                if ("False" === "True") {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -413,8 +745,11 @@ const runMermaid = async (rerun) => {
     });
 };
 
+
+
 const load = async () => {
     initStyles();
+
 
     await runMermaid(true);
 
@@ -424,10 +759,8 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
             await runMermaid(true);
@@ -452,262 +785,11 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
 
 window.addEventListener("load", load);
-window.runMermaid = runMermaid;</script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="author" title="About these documents" href="../about.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Network Names and Connection Recovery" href="addressing.html" />
-    <link rel="prev" title="LwMQ RDMA Transport" href="rdma.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            LwMQ
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
-</div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ Transports</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="index.html#available-transports">Available Transports</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#delivery-and-interoperability">Delivery and Interoperability</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#buffer-configuration">Buffer Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#performance-tuning">Performance Tuning</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#access-and-deployment">Access and Deployment</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">LwMQ LLDP Transport</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#requirements">Requirements</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#driver-installation-and-probe">Driver Installation and Probe</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#uri-and-buffer-configuration">URI and Buffer Configuration</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#delivery-and-adapter-lifecycle">Delivery and Adapter Lifecycle</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#control-codes">Control Codes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#performance-tips">Performance Tips</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
-<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
-</ul>
-
-        </div>
-      </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">LwMQ</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">LwMQ Transports</a></li>
-      <li class="breadcrumb-item active">LwMQ LLDP Transport</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/transports/lldp.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="lwmq-lldp-transport">
-<h1>LwMQ LLDP Transport<a class="headerlink" href="#lwmq-lldp-transport" title="Link to this heading"></a></h1>
-<p>The LLDP transport connects hosts over a Layer 2 link through the LwMQ
-LLDP driver (<code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.sys</span></code>). It needs no IP configuration.
-Message channels and raw buffer access are supported.</p>
-<p>LLDP uses the nearest-bridge multicast group. Compliant bridges normally
-terminate this traffic. Use a direct link or a network
-that explicitly forwards the group. This transport does not retransmit
-lost data, encrypt it, or authenticate senders.</p>
-<pre  class="mermaid">
-        flowchart LR
-    A[&quot;Process on host A&lt;br/&gt;lldp://&quot;] --&gt; DA[&quot;LwMQ LLDP driver&quot;]
-    DA &lt;--&gt;|&quot;Ethernet link&lt;br/&gt;nearest-bridge group&quot;| DB[&quot;LwMQ LLDP driver&quot;]
-    DB --&gt; B[&quot;Process on host B&lt;br/&gt;lldp://&quot;]
-    </pre><p>Each host sends and receives Ethernet frames through the LwMQ LLDP driver. The
-path uses no IP configuration.</p>
-<section id="requirements">
-<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
-<p>The driver requires Windows 10 version 2004 (build 19041) or later. It is
-a separate installation from Windows, the LwMQ runtime, and the SDK.
-Neither LwMQ installer installs it. Driver distribution requires the
-applicable Microsoft signing. SDK scenarios skip with a message if the
-driver is absent.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">LwMqLldp</span></code> service must be running and the protocol bound to the
-selected Ethernet adapter. LwMQ does not install the driver or change its
-bindings. The default device ACL permits SYSTEM and Administrators; use
-an elevated token with that ACL. A configured ACL can grant another
-account access. See <a class="reference internal" href="../guide/permissions.html"><span class="doc">Permissions and Elevation</span></a> for setup and device-access
-requirements.</p>
-</section>
-<section id="driver-installation-and-probe">
-<h2>Driver Installation and Probe<a class="headerlink" href="#driver-installation-and-probe" title="Link to this heading"></a></h2>
-<p>Place the signed <code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.inf</span></code>, <code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.sys</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">api-lwmq-lldp-1-0.cat</span></code> together. From an elevated terminal in that
-directory, install the network protocol:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>netcfg -l api-lwmq-lldp-1-0.inf -c p -i LwMQ_Lldp
-</pre></div>
-</div>
-<p>This binds it to Ethernet adapters. Inspect bindings with:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Get-NetAdapterBinding</span> <span class="n">-ComponentID</span> <span class="n">LwMQ_Lldp</span>
-</pre></div>
-</div>
-<p>Querying service state does not normally require elevation:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sc query LwMqLldp
-</pre></div>
-</div>
-<p>Use <code class="docutils literal notranslate"><span class="pre">lldpprobe</span> <span class="pre">list</span></code> to list bound adapters, GUIDs, and MTUs. Device
-access requires elevation with the default ACL. The probe can also test
-the driver independently of the messaging runtime. To uninstall from an
-elevated terminal, use <code class="docutils literal notranslate"><span class="pre">netcfg</span> <span class="pre">-u</span> <span class="pre">LwMQ_Lldp</span></code>.</p>
-</section>
-<section id="uri-and-buffer-configuration">
-<h2>URI and Buffer Configuration<a class="headerlink" href="#uri-and-buffer-configuration" title="Link to this heading"></a></h2>
-<p>Use <code class="docutils literal notranslate"><span class="pre">lldp://{adapter-guid}:port</span></code>. Each endpoint names its own local
-adapter GUID, in braces. The logical port ranges from
-1 to 65,535 and must match at both ends. Client and server roles have the
-same link behavior; creation flags select send, receive, or both.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
-<span class="w">                             </span><span class="sa">L</span><span class="s">&quot;lldp://{01234567-89ab-cdef-0123-456789abcdef}:5555&quot;</span><span class="p">,</span>
-<span class="w">                             </span><span class="mi">1400</span><span class="p">,</span>
-<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
-<span class="w">                             </span><span class="mi">8</span><span class="p">,</span>
-<span class="w">                             </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE</span><span class="p">,</span>
-<span class="w">                             </span><span class="k">nullptr</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>Query <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> for the selected adapter. A buffer
-must fit in one LLDP frame, including the transport’s overhead. The usable
-capacity depends on the adapter MTU and driver limits. A larger buffer is
-not split across several frames.</p>
-</section>
-<section id="delivery-and-adapter-lifecycle">
-<h2>Delivery and Adapter Lifecycle<a class="headerlink" href="#delivery-and-adapter-lifecycle" title="Link to this heading"></a></h2>
-<p>A sender does not wait for listeners or confirm receipt. Frames are not
-looped back to the sending machine. Several local handles can receive on
-the same logical port. Frames can be lost when receive capacity is
-exhausted, the link is down, or the adapter changes power state.</p>
-<p>The transport retries transient adapter-unavailable results after pause
-or a power transition. Removal invalidates the open device endpoint; the
-transport retries the same adapter GUID. A replacement adapter with another
-GUID needs a new descriptor. The <code class="docutils literal notranslate"><span class="pre">lldpprobe</span> <span class="pre">recv</span></code> command instead exits
-on removal; run it again after the adapter returns.</p>
-<p>Do not assume that a sleep, hibernation, or removal transition preserves
-traffic in flight. Verify the intended adapter and driver configuration
-under the deployment’s power and device lifecycle.</p>
-</section>
-<section id="control-codes">
-<h2>Control Codes<a class="headerlink" href="#control-codes" title="Link to this heading"></a></h2>
-<p>Set options before opening the channel. Query an open transport with
-<code class="docutils literal notranslate"><span class="pre">LmqTransportControl()</span></code>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS</span></code> (<code class="docutils literal notranslate"><span class="pre">ULONG</span></code>):
-client retry interval, in milliseconds; at least 1.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSERVICETHREAD</span></code> (<code class="docutils literal notranslate"><span class="pre">HANDLE</span></code>): I/O service thread.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETLOCALADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">LMQ_ADDRESSINFO</span></code>): local
-endpoint. Available as soon as the transport is open, for both roles.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">LMQ_TRANSPORTCONTROL_GETSTATISTICS</span></code> (<code class="docutils literal notranslate"><span class="pre">UINT64[8]</span></code>): transport counters.</p></li>
-</ul>
-<p>For this transport, the retry control selects how often to reopen an
-unavailable adapter. The local-address query returns the adapter GUID in
-<code class="docutils literal notranslate"><span class="pre">Name</span></code> and logical port in <code class="docutils literal notranslate"><span class="pre">Port</span></code>. Statistics report received buffers,
-sent frames, invalid or oversized frames, receive-capacity drops, receive
-errors, send errors, received payload bytes, and adapter opens.</p>
-</section>
-<section id="performance-tips">
-<h2>Performance Tips<a class="headerlink" href="#performance-tips" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Query limits for the selected NIC. Keep each buffer within the usable
-frame capacity, including the transport’s overhead.</p></li>
-<li><p>Try different receive-buffer counts and consumer speeds. Monitor
-receive-capacity drops and errors. Use a send rate that is correct for
-the link and the other traffic on it.</p></li>
-<li><p>Compare NIC power settings and recovery behavior under the deployment’s
-device lifecycle. Use vendor network tools for fabric and DCB configuration.</p></li>
-</ul>
-<p>See <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods and shared tuning guidance.</p>
-</section>
-</section>
-
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="rdma.html" class="btn btn-neutral float-left" title="LwMQ RDMA Transport" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="addressing.html" class="btn btn-neutral float-right" title="Network Names and Connection Recovery" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
-  </div>
-
-   
-
-</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
-</body>
+window.runMermaid = runMermaid;</script></body>
 </html>

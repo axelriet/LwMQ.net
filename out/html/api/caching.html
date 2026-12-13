@@ -1,139 +1,251 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-accent-color="violet" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LwMQ Caching API &mdash; LwMQ 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
-
-  
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
-      <script src="../_static/sc.js?v=51d7b002"></script>
-      <script src="https://www.statcounter.com/counter/counter.js"></script>
-      <script src="../_static/ga.js?v=3f0458de"></script>
-      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="author" title="About these documents" href="../about.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="LwMQ Segmented Cache API" href="segmented-cache.html" />
-    <link rel="prev" title="Locator Wire Contracts" href="locator-wire.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            LwMQ
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LwMQ Caching API - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="LwMQ Segmented Cache API" href="segmented-cache.html" /><link rel="prev" title="Locator Wire Contracts" href="locator-wire.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="LwMQ Caching API"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guide/concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ API Reference</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="common-types.html">Common Types and Pointer Aliases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="messaging.html">LwMQ Messaging API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="locator.html">Locator and Routing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="locator-wire.html">Locator Wire Contracts</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ Caching API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#header-file">Header File</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#binaries">Binaries</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dependencies">Dependencies</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#in-memory-cache-functions">In-Memory Cache Functions</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#constants">Constants</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id1">Types</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_CACHE"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_CACHECOOKIE"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHECOOKIE</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.PLMQ_CACHECALLBACK"><code class="docutils literal notranslate"><span class="pre">PLMQ_CACHECALLBACK</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_CACHEPARAMETERS"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEPARAMETERS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LMQ_CACHEMETRICS"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEMETRICS</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqCreateCache"><code class="docutils literal notranslate"><span class="pre">LmqCreateCache()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqClearCache"><code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqDestroyCache"><code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqGetCacheMetrics"><code class="docutils literal notranslate"><span class="pre">LmqGetCacheMetrics()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqAddCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntry()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqAddCacheEntryFromCallback"><code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntryFromCallback()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqRemoveCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqRemoveCacheEntry()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqLookupCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqRetrieveCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntry()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqRetrieveCacheEntryFromCallback"><code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqAdvCacheMemAlloc"><code class="docutils literal notranslate"><span class="pre">LmqAdvCacheMemAlloc()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqAdvCacheMemFree"><code class="docutils literal notranslate"><span class="pre">LmqAdvCacheMemFree()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#c.LmqAdvAddCacheExtent"><code class="docutils literal notranslate"><span class="pre">LmqAdvAddCacheExtent()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ Caching API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segmented-cache.html">LwMQ Segmented Cache API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashing.html">LwMQ Hashing and Auxiliary API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="storage.html">LwMQ Storage API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compression.html">LwMQ Compression API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#api-conventions">API Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="utilities/files.html">LwMQ File Functions</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transports/inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wireshark.html">LwMQ Dissector for Wireshark</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
 </ul>
 
         </div>
       </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">LwMQ</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">LwMQ API Reference</a></li>
-      <li class="breadcrumb-item active">LwMQ Caching API</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/api/caching.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="lwmq-caching-api">
-<h1>LwMQ Caching API<a class="headerlink" href="#lwmq-caching-api" title="Link to this heading"></a></h1>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#header-file">Header File</a></li>
+<li><a class="reference internal" href="#binaries">Binaries</a></li>
+<li><a class="reference internal" href="#dependencies">Dependencies</a></li>
+<li><a class="reference internal" href="#overview">Overview</a><ul>
+<li><a class="reference internal" href="#types">Types</a></li>
+<li><a class="reference internal" href="#in-memory-cache-functions">In-Memory Cache Functions</a><ul>
+<li><a class="reference internal" href="#core-cache-functions">Core Cache Functions</a></li>
+<li><a class="reference internal" href="#cache-memory-allocation-advanced">Cache Memory Allocation (Advanced)</a></li>
+<li><a class="reference internal" href="#cache-extents-functions-advanced">Cache Extents Functions (Advanced)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#constants">Constants</a></li>
+<li><a class="reference internal" href="#id1">Types</a><ul>
+<li><a class="reference internal" href="#c.LMQ_CACHE"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHE</span></code></a></li>
+<li><a class="reference internal" href="#c.LMQ_CACHECOOKIE"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHECOOKIE</span></code></a></li>
+<li><a class="reference internal" href="#c.PLMQ_CACHECALLBACK"><code class="docutils literal notranslate"><span class="pre">PLMQ_CACHECALLBACK</span></code></a></li>
+<li><a class="reference internal" href="#c.LMQ_CACHEPARAMETERS"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEPARAMETERS</span></code></a></li>
+<li><a class="reference internal" href="#c.LMQ_CACHEMETRICS"><code class="docutils literal notranslate"><span class="pre">LMQ_CACHEMETRICS</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#c.LmqCreateCache"><code class="docutils literal notranslate"><span class="pre">LmqCreateCache()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqClearCache"><code class="docutils literal notranslate"><span class="pre">LmqClearCache()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqDestroyCache"><code class="docutils literal notranslate"><span class="pre">LmqDestroyCache()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqGetCacheMetrics"><code class="docutils literal notranslate"><span class="pre">LmqGetCacheMetrics()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqAddCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntry()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqAddCacheEntryFromCallback"><code class="docutils literal notranslate"><span class="pre">LmqAddCacheEntryFromCallback()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqRemoveCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqRemoveCacheEntry()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqLookupCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqLookupCacheEntry()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqRetrieveCacheEntry"><code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntry()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqRetrieveCacheEntryFromCallback"><code class="docutils literal notranslate"><span class="pre">LmqRetrieveCacheEntryFromCallback()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqAdvCacheMemAlloc"><code class="docutils literal notranslate"><span class="pre">LmqAdvCacheMemAlloc()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqAdvCacheMemFree"><code class="docutils literal notranslate"><span class="pre">LmqAdvCacheMemFree()</span></code></a></li>
+<li><a class="reference internal" href="#c.LmqAdvAddCacheExtent"><code class="docutils literal notranslate"><span class="pre">LmqAdvAddCacheExtent()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ API Reference</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">LwMQ Caching API</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="lwmq-caching-api">
+<h1>LwMQ Caching API<a class="headerlink" href="#lwmq-caching-api" title="Link to this heading">#</a></h1>
 <p>The caching API stores keyed values in memory. Entries can have a
 time-to-live (TTL), and the cache removes least recently used (LRU) entries
 when it needs capacity. Applications can select compression, encryption,
@@ -158,242 +270,242 @@ replaces that key’s previous value. Select keys that meet the
 application’s uniqueness requirements.</p>
 </div>
 <section id="header-file">
-<h2>Header File<a class="headerlink" href="#header-file" title="Link to this heading"></a></h2>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-cache.h&gt;</span>
-</pre></div>
+<h2>Header File<a class="headerlink" href="#header-file" title="Link to this heading">#</a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-cache.h&gt;</span>
+</span></pre></div>
 </div>
 </section>
 <section id="binaries">
-<h2>Binaries<a class="headerlink" href="#binaries" title="Link to this heading"></a></h2>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">cache</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
-</pre></div>
+<h2>Binaries<a class="headerlink" href="#binaries" title="Link to this heading">#</a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">cache</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
+</span></pre></div>
 </div>
 </section>
 <section id="dependencies">
-<h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h2>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">hash</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
-<span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">heap</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
-<span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">storage</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
-</pre></div>
+<h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">#</a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">hash</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
+</span><span data-line="2"><span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">heap</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
+</span><span data-line="3"><span class="n">api</span><span class="o">-</span><span class="n">lwmq</span><span class="o">-</span><span class="n">storage</span><span class="mi">-1</span><span class="mf">-0.</span><span class="n">dll</span>
+</span></pre></div>
 </div>
 </section>
 <section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
 <section id="types">
-<h3>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h3>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CACHE</span>
-<span class="n">LMQ_CACHEPARAMETERS</span>
-<span class="n">LMQ_CACHEMETRICS</span>
-</pre></div>
+<h3>Types<a class="headerlink" href="#types" title="Link to this heading">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LMQ_CACHE</span>
+</span><span data-line="2"><span class="n">LMQ_CACHEPARAMETERS</span>
+</span><span data-line="3"><span class="n">LMQ_CACHEMETRICS</span>
+</span></pre></div>
 </div>
 </section>
 <section id="in-memory-cache-functions">
-<h3>In-Memory Cache Functions<a class="headerlink" href="#in-memory-cache-functions" title="Link to this heading"></a></h3>
+<h3>In-Memory Cache Functions<a class="headerlink" href="#in-memory-cache-functions" title="Link to this heading">#</a></h3>
 <p>Describes the thread-safe in-memory cache API.</p>
 <section id="core-cache-functions">
-<h4>Core Cache Functions<a class="headerlink" href="#core-cache-functions" title="Link to this heading"></a></h4>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQAPI</span>
-<span class="nf">LmqCreateCache</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PCLMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PLMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqClearCache</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">BOOL</span><span class="w"> </span><span class="n">RemoveExtents</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqDestroyCache</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PLMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqGetCacheMetrics</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PLMQ_CACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqAddCacheEntry</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span><span class="p">,</span>
-<span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">EntryFlags</span><span class="p">,</span>
-<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">TTLSec</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqAddCacheEntryFromCallback</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span><span class="p">,</span>
-<span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">EntryFlags</span><span class="p">,</span>
-<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">TTLSec</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqRemoveCacheEntry</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqLookupCacheEntry</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">DataSize</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqRetrieveCacheEntry</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheMissContext</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqRetrieveCacheEntryFromCallback</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span>
-<span class="w">    </span><span class="p">);</span>
-</pre></div>
+<h4>Core Cache Functions<a class="headerlink" href="#core-cache-functions" title="Link to this heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LMQAPI</span>
+</span><span data-line="2"><span class="nf">LmqCreateCache</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">PCLMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">PLMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span>
+</span><span data-line="5"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="n">LMQAPI</span>
+</span><span data-line="8"><span class="nf">LmqClearCache</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">BOOL</span><span class="w"> </span><span class="n">RemoveExtents</span>
+</span><span data-line="11"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="n">LMQAPI</span>
+</span><span data-line="14"><span class="nf">LmqDestroyCache</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="15"><span class="w">    </span><span class="n">PLMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span>
+</span><span data-line="16"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="17">
+</span><span data-line="18"><span class="n">LMQAPI</span>
+</span><span data-line="19"><span class="nf">LmqGetCacheMetrics</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="20"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="21"><span class="w">    </span><span class="n">PLMQ_CACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span>
+</span><span data-line="22"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="23">
+</span><span data-line="24"><span class="n">LMQAPI</span>
+</span><span data-line="25"><span class="nf">LmqAddCacheEntry</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="26"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="27"><span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="28"><span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+</span><span data-line="29"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="30"><span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span><span class="p">,</span>
+</span><span data-line="31"><span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">EntryFlags</span><span class="p">,</span>
+</span><span data-line="32"><span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">TTLSec</span>
+</span><span data-line="33"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="34">
+</span><span data-line="35"><span class="n">LMQAPI</span>
+</span><span data-line="36"><span class="nf">LmqAddCacheEntryFromCallback</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="37"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="38"><span class="w">    </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
+</span><span data-line="39"><span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+</span><span data-line="40"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="41"><span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span><span class="p">,</span>
+</span><span data-line="42"><span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">EntryFlags</span><span class="p">,</span>
+</span><span data-line="43"><span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">TTLSec</span>
+</span><span data-line="44"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="45">
+</span><span data-line="46"><span class="n">LMQAPI</span>
+</span><span data-line="47"><span class="nf">LmqRemoveCacheEntry</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="48"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="49"><span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span>
+</span><span data-line="50"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="51">
+</span><span data-line="52"><span class="n">LMQAPI</span>
+</span><span data-line="53"><span class="nf">LmqLookupCacheEntry</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="54"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="55"><span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="56"><span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">DataSize</span>
+</span><span data-line="57"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="58">
+</span><span data-line="59"><span class="n">LMQAPI</span>
+</span><span data-line="60"><span class="nf">LmqRetrieveCacheEntry</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="61"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="62"><span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="63"><span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+</span><span data-line="64"><span class="w">    </span><span class="n">PSIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="65"><span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span><span class="p">,</span>
+</span><span data-line="66"><span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheMissContext</span>
+</span><span data-line="67"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="68">
+</span><span data-line="69"><span class="n">LMQAPI</span>
+</span><span data-line="70"><span class="nf">LmqRetrieveCacheEntryFromCallback</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="71"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="72"><span class="w">    </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
+</span><span data-line="73"><span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span>
+</span><span data-line="74"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="75"><span class="w">    </span><span class="n">PCLMQ_ENTROPY</span><span class="w"> </span><span class="n">AdditionalEntropy</span>
+</span><span data-line="76"><span class="w">    </span><span class="p">);</span>
+</span></pre></div>
 </div>
 </section>
 <section id="cache-memory-allocation-advanced">
-<h4>Cache Memory Allocation (Advanced)<a class="headerlink" href="#cache-memory-allocation-advanced" title="Link to this heading"></a></h4>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQAPI</span>
-<span class="nf">LmqAdvCacheMemAlloc</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="o">*</span><span class="w"> </span><span class="n">DataPointerAddress</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span>
-<span class="w">    </span><span class="p">);</span>
-
-<span class="n">LMQAPI</span>
-<span class="nf">LmqAdvCacheMemFree</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="o">*</span><span class="w"> </span><span class="n">DataPointerAddress</span>
-<span class="w">    </span><span class="p">);</span>
-</pre></div>
+<h4>Cache Memory Allocation (Advanced)<a class="headerlink" href="#cache-memory-allocation-advanced" title="Link to this heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LMQAPI</span>
+</span><span data-line="2"><span class="nf">LmqAdvCacheMemAlloc</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">PVOID</span><span class="o">*</span><span class="w"> </span><span class="n">DataPointerAddress</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span>
+</span><span data-line="6"><span class="w">    </span><span class="p">);</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="n">LMQAPI</span>
+</span><span data-line="9"><span class="nf">LmqAdvCacheMemFree</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">PVOID</span><span class="o">*</span><span class="w"> </span><span class="n">DataPointerAddress</span>
+</span><span data-line="12"><span class="w">    </span><span class="p">);</span>
+</span></pre></div>
 </div>
 </section>
 <section id="cache-extents-functions-advanced">
-<h4>Cache Extents Functions (Advanced)<a class="headerlink" href="#cache-extents-functions-advanced" title="Link to this heading"></a></h4>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQAPI</span>
-<span class="nf">LmqAdvAddCacheExtent</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">NewExtentSizeEntries</span>
-<span class="w">    </span><span class="p">);</span>
-</pre></div>
+<h4>Cache Extents Functions (Advanced)<a class="headerlink" href="#cache-extents-functions-advanced" title="Link to this heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LMQAPI</span>
+</span><span data-line="2"><span class="nf">LmqAdvAddCacheExtent</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">NewExtentSizeEntries</span>
+</span><span data-line="5"><span class="w">    </span><span class="p">);</span>
+</span></pre></div>
 </div>
 </section>
 </section>
 </section>
 <section id="constants">
-<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
-<span class="c1">// Cache types.</span>
-<span class="c1">//</span>
-
-<span class="cp">#define LMQ_CACHETYPE_IUNKNOWN_CACHE             1</span>
-<span class="cp">#define LMQ_CACHETYPE_DATA_CACHE                 2</span>
-
-<span class="c1">//</span>
-<span class="c1">// Cache flags.</span>
-<span class="c1">//</span>
-
-<span class="cp">#define LMQ_CACHEFLAGS_NONE                      0x0000</span>
-<span class="cp">#define LMQ_CACHEFLAGS_ENCRYPTED                 0x0010</span>
-<span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_NONE          0x0000</span>
-<span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_DEFLATE       0x0020</span>
-<span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_LZ4           0x0021</span>
-<span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_QAT_DEFLATE   0x0022</span>
-<span class="cp">#define LMQ_CACHEFLAGS_MAINTAIN_METRICS          0x0040</span>
-<span class="cp">#define LMQ_CACHEFLAGS_USE_TTL_EVICTION          0x0080</span>
-<span class="cp">#define LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS    0x0100</span>
-<span class="cp">#define LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION      0x0200</span>
-
-<span class="c1">//</span>
-<span class="c1">// Memory disposition of the data added to the cache.</span>
-<span class="c1">//</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">enum</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">,</span>
-<span class="w">    </span><span class="n">LMQ_CACHE_USER_BUFFER_FROM_CACHE_MEMORY</span><span class="p">,</span>
-<span class="w">    </span><span class="n">LMQ_CACHE_TRANSFER_CACHE_MEMORY_OWNERSHIP</span>
-<span class="p">}</span>
-<span class="n">LMQ_CACHE_ADVMEMORYDISPOSITION</span><span class="p">;</span>
-
-<span class="c1">//</span>
-<span class="c1">// Entry flags and constants.</span>
-<span class="c1">//</span>
-
-<span class="cp">#define LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY     nullptr</span>
-
-<span class="cp">#define LMQ_CACHEENTRY_FLAGS_NONE                0x0000</span>
-<span class="cp">#define LMQ_CACHEENTRY_FLAGS_SLIDING_TTL         0x8000</span>
-<span class="cp">#define LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL        0x4000</span>
-
-<span class="c1">//</span>
-<span class="c1">// HRESULT_FROM_NT(STATUS_UNSUPPORTED_COMPRESSION)</span>
-<span class="c1">//</span>
-
-<span class="cp">#define E_UNSUPPORTEDCOMPRESSION                 (0xd000025f)</span>
-</pre></div>
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1">//</span>
+</span><span data-line="2"><span class="c1">// Cache types.</span>
+</span><span data-line="3"><span class="c1">//</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="cp">#define LMQ_CACHETYPE_IUNKNOWN_CACHE             1</span>
+</span><span data-line="6"><span class="cp">#define LMQ_CACHETYPE_DATA_CACHE                 2</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="c1">//</span>
+</span><span data-line="9"><span class="c1">// Cache flags.</span>
+</span><span data-line="10"><span class="c1">//</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="cp">#define LMQ_CACHEFLAGS_NONE                      0x0000</span>
+</span><span data-line="13"><span class="cp">#define LMQ_CACHEFLAGS_ENCRYPTED                 0x0010</span>
+</span><span data-line="14"><span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_NONE          0x0000</span>
+</span><span data-line="15"><span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_DEFLATE       0x0020</span>
+</span><span data-line="16"><span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_LZ4           0x0021</span>
+</span><span data-line="17"><span class="cp">#define LMQ_CACHEFLAGS_COMPRESSION_QAT_DEFLATE   0x0022</span>
+</span><span data-line="18"><span class="cp">#define LMQ_CACHEFLAGS_MAINTAIN_METRICS          0x0040</span>
+</span><span data-line="19"><span class="cp">#define LMQ_CACHEFLAGS_USE_TTL_EVICTION          0x0080</span>
+</span><span data-line="20"><span class="cp">#define LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS    0x0100</span>
+</span><span data-line="21"><span class="cp">#define LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION      0x0200</span>
+</span><span data-line="22">
+</span><span data-line="23"><span class="c1">//</span>
+</span><span data-line="24"><span class="c1">// Memory disposition of the data added to the cache.</span>
+</span><span data-line="25"><span class="c1">//</span>
+</span><span data-line="26">
+</span><span data-line="27"><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span>
+</span><span data-line="28"><span class="p">{</span>
+</span><span data-line="29"><span class="w">    </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">,</span>
+</span><span data-line="30"><span class="w">    </span><span class="n">LMQ_CACHE_USER_BUFFER_FROM_CACHE_MEMORY</span><span class="p">,</span>
+</span><span data-line="31"><span class="w">    </span><span class="n">LMQ_CACHE_TRANSFER_CACHE_MEMORY_OWNERSHIP</span>
+</span><span data-line="32"><span class="p">}</span>
+</span><span data-line="33"><span class="n">LMQ_CACHE_ADVMEMORYDISPOSITION</span><span class="p">;</span>
+</span><span data-line="34">
+</span><span data-line="35"><span class="c1">//</span>
+</span><span data-line="36"><span class="c1">// Entry flags and constants.</span>
+</span><span data-line="37"><span class="c1">//</span>
+</span><span data-line="38">
+</span><span data-line="39"><span class="cp">#define LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY     nullptr</span>
+</span><span data-line="40">
+</span><span data-line="41"><span class="cp">#define LMQ_CACHEENTRY_FLAGS_NONE                0x0000</span>
+</span><span data-line="42"><span class="cp">#define LMQ_CACHEENTRY_FLAGS_SLIDING_TTL         0x8000</span>
+</span><span data-line="43"><span class="cp">#define LMQ_CACHEENTRY_FLAGS_RELATIVE_TTL        0x4000</span>
+</span><span data-line="44">
+</span><span data-line="45"><span class="c1">//</span>
+</span><span data-line="46"><span class="c1">// HRESULT_FROM_NT(STATUS_UNSUPPORTED_COMPRESSION)</span>
+</span><span data-line="47"><span class="c1">//</span>
+</span><span data-line="48">
+</span><span data-line="49"><span class="cp">#define E_UNSUPPORTEDCOMPRESSION                 (0xd000025f)</span>
+</span></pre></div>
 </div>
 <p>The three <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_COMPRESSION_*</span></code> values other than
 <code class="docutils literal notranslate"><span class="pre">LMQ_CACHEFLAGS_COMPRESSION_NONE</span></code> are values of one field, not independent
 bits. Combine at most one of them with the other flags.</p>
 </section>
 <section id="id1">
-<h2>Types<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h2>Types<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.LMQ_CACHE">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHE</span></span></span><a class="headerlink" href="#c.LMQ_CACHE" title="Link to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHE</span></span></span><a class="headerlink" href="#c.LMQ_CACHE" title="Link to this definition">#</a><br /></dt>
 <dd><p>An opaque cache handle. Pass only handles returned by
 LmqCreateCache(). An invalid handle can terminate the calling process.</p>
 </dd></dl>
 
 <dl class="c type">
 <dt class="sig sig-object c" id="c.LMQ_CACHECOOKIE">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></span><a class="headerlink" href="#c.LMQ_CACHECOOKIE" title="Link to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></span><a class="headerlink" href="#c.LMQ_CACHECOOKIE" title="Link to this definition">#</a><br /></dt>
 <dd><p>An opaque value that identifies an entry during one callback. It is
 valid only during that callback.</p>
 </dd></dl>
 
 <dl class="c type">
 <dt class="sig sig-object c" id="c.PLMQ_CACHECALLBACK">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_CACHECALLBACK</span></span></span><a class="headerlink" href="#c.PLMQ_CACHECALLBACK" title="Link to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PLMQ_CACHECALLBACK</span></span></span><a class="headerlink" href="#c.PLMQ_CACHECALLBACK" title="Link to this definition">#</a><br /></dt>
 <dd><p>The application callback for cache misses and evictions. Set it in
 LMQ_CACHEPARAMETERS, together with LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS,
 LMQ_CACHEFLAGS_CALLBACK_ON_EVICTION, or both.</p>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">HRESULT</span><span class="p">(</span><span class="n">REENTRANT_CALLBACK</span><span class="o">*</span><span class="w"> </span><span class="n">PLMQ_CACHECALLBACK</span><span class="p">)</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">    </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
-<span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheContext</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheMissContext</span><span class="p">,</span>
-<span class="w">    </span><span class="n">BOOL</span><span class="w"> </span><span class="n">IsCacheEviction</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PBOOL</span><span class="w"> </span><span class="n">CacheErrorOnFailure</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PWORD</span><span class="w"> </span><span class="n">FailureEntryFlags</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PFLOAT</span><span class="w"> </span><span class="n">FailureTTLSec</span>
-<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="n">LMQ_NOEXCEPT</span><span class="p">;</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">typedef</span><span class="w"> </span><span class="n">HRESULT</span><span class="p">(</span><span class="n">REENTRANT_CALLBACK</span><span class="o">*</span><span class="w"> </span><span class="n">PLMQ_CACHECALLBACK</span><span class="p">)</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="2"><span class="w">    </span><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">LMQ_CACHECOOKIE</span><span class="w"> </span><span class="n">Cookie</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheContext</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheMissContext</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">BOOL</span><span class="w"> </span><span class="n">IsCacheEviction</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">PBOOL</span><span class="w"> </span><span class="n">CacheErrorOnFailure</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">PWORD</span><span class="w"> </span><span class="n">FailureEntryFlags</span><span class="p">,</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">PFLOAT</span><span class="w"> </span><span class="n">FailureTTLSec</span>
+</span><span data-line="12"><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="n">LMQ_NOEXCEPT</span><span class="p">;</span>
+</span></pre></div>
 </div>
 <p>The cache supplies these values to the callback:</p>
 <ul class="simple">
@@ -419,7 +531,7 @@ error is evicted. The default is FALSE.</p></li>
 <p>On a cache miss, the cache calls the callback once for a key, also when
 several threads retrieve the same key at the same time. The other threads
 wait for the result. A failure that the callback returns goes to all of
-them. If the callback returns success but does not fill the entry, the
+them. If the callback returns success and leaves the entry empty, the
 retrieval fails with <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_CALLBACK_INVOKE_INLINE)</span></code>.
 On an eviction, the cache ignores the return value and always evicts the
 entry. When a callback fills an entry, other operations on the same key
@@ -441,25 +553,25 @@ Keep them short and follow the callback restrictions above. Code reached
 through an object’s <code class="docutils literal notranslate"><span class="pre">Release()</span></code> must also avoid re-entering this cache.</p>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.LMQ_CACHEPARAMETERS">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHEPARAMETERS</span></span></span><a class="headerlink" href="#c.LMQ_CACHEPARAMETERS" title="Link to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHEPARAMETERS</span></span></span><a class="headerlink" href="#c.LMQ_CACHEPARAMETERS" title="Link to this definition">#</a><br /></dt>
 <dd><p>The parameters of a new cache. Pass the structure to LmqCreateCache() or
 LmqCreateSegmentedCache().</p>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_LMQ_CACHEPARAMETERS</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">ParametersSize</span><span class="p">;</span>
-<span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">CacheType</span><span class="p">;</span>
-<span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheFlags</span><span class="p">;</span>
-<span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">MaxCacheEntries</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_CACHE_ADVMEMORYDISPOSITION</span><span class="w"> </span><span class="n">AdvMemoryDisposition</span><span class="p">;</span>
-<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">MaxCacheDataSizeGB</span><span class="p">;</span>
-<span class="w">    </span><span class="n">PLMQ_CACHECALLBACK</span><span class="w"> </span><span class="n">Callback</span><span class="p">;</span>
-<span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheContext</span><span class="p">;</span>
-<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">ExpectedAvgCompressedSizeFactor</span><span class="p">;</span>
-
-<span class="p">}</span><span class="w"> </span><span class="n">LMQ_CACHEPARAMETERS</span><span class="p">;</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_LMQ_CACHEPARAMETERS</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">ParametersSize</span><span class="p">;</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">CacheType</span><span class="p">;</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheFlags</span><span class="p">;</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">MaxCacheEntries</span><span class="p">;</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">LMQ_CACHE_ADVMEMORYDISPOSITION</span><span class="w"> </span><span class="n">AdvMemoryDisposition</span><span class="p">;</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">MaxCacheDataSizeGB</span><span class="p">;</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">PLMQ_CACHECALLBACK</span><span class="w"> </span><span class="n">Callback</span><span class="p">;</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">PVOID</span><span class="w"> </span><span class="n">CacheContext</span><span class="p">;</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">ExpectedAvgCompressedSizeFactor</span><span class="p">;</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="p">}</span><span class="w"> </span><span class="n">LMQ_CACHEPARAMETERS</span><span class="p">;</span>
+</span></pre></div>
 </div>
 <p>The fields have these values:</p>
 <ul class="simple">
@@ -523,28 +635,28 @@ memory. For tenant separation, use one cache for each tenant and a
 different <code class="docutils literal notranslate"><span class="pre">AdditionalEntropy</span></code> for each entry.</p>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.LMQ_CACHEMETRICS">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHEMETRICS</span></span></span><a class="headerlink" href="#c.LMQ_CACHEMETRICS" title="Link to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LMQ_CACHEMETRICS</span></span></span><a class="headerlink" href="#c.LMQ_CACHEMETRICS" title="Link to this definition">#</a><br /></dt>
 <dd><p>The metrics of a cache, from LmqGetCacheMetrics().</p>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_LMQ_CACHEMETRICS</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">MetricsSize</span><span class="p">;</span>
-<span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheType</span><span class="p">;</span>
-<span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheFlags</span><span class="p">;</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">InternalBufferCapacityBytes</span><span class="p">;</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">MinimumSizeForCompression</span><span class="p">;</span>
-<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">AvgCompressedSizeFactor</span><span class="p">;</span>
-<span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">MaxCacheDataSizeGB</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">EntryCount</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">AllocatedBytes</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">CacheHits</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">CacheMisses</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">MaxCacheEntries</span><span class="p">;</span>
-<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">CacheExtentCount</span><span class="p">;</span>
-
-<span class="p">}</span><span class="w"> </span><span class="n">LMQ_CACHEMETRICS</span><span class="p">;</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_LMQ_CACHEMETRICS</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">MetricsSize</span><span class="p">;</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheType</span><span class="p">;</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">WORD</span><span class="w"> </span><span class="n">CacheFlags</span><span class="p">;</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">InternalBufferCapacityBytes</span><span class="p">;</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">MinimumSizeForCompression</span><span class="p">;</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">AvgCompressedSizeFactor</span><span class="p">;</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">FLOAT</span><span class="w"> </span><span class="n">MaxCacheDataSizeGB</span><span class="p">;</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">EntryCount</span><span class="p">;</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">AllocatedBytes</span><span class="p">;</span>
+</span><span data-line="12"><span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">CacheHits</span><span class="p">;</span>
+</span><span data-line="13"><span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">CacheMisses</span><span class="p">;</span>
+</span><span data-line="14"><span class="w">    </span><span class="n">LONG64</span><span class="w"> </span><span class="n">MaxCacheEntries</span><span class="p">;</span>
+</span><span data-line="15"><span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">CacheExtentCount</span><span class="p">;</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="p">}</span><span class="w"> </span><span class="n">LMQ_CACHEMETRICS</span><span class="p">;</span>
+</span></pre></div>
 </div>
 <p>The fields have these values:</p>
 <ul class="simple">
@@ -572,10 +684,10 @@ adds work to each cache operation. Set <code class="docutils literal notranslate
 only when you need the data.</p>
 </section>
 <section id="functions">
-<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqCreateCache">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCreateCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PCLMQ_CACHEPARAMETERS" title="PCLMQ_CACHEPARAMETERS"><span class="n"><span class="pre">PCLMQ_CACHEPARAMETERS</span></span></a><span class="w"> </span><span class="n"><span class="pre">Parameters</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_CACHE" title="PLMQ_CACHE"><span class="n"><span class="pre">PLMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqCreateCache" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqCreateCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PCLMQ_CACHEPARAMETERS" title="PCLMQ_CACHEPARAMETERS"><span class="n"><span class="pre">PCLMQ_CACHEPARAMETERS</span></span></a><span class="w"> </span><span class="n"><span class="pre">Parameters</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_CACHE" title="PLMQ_CACHE"><span class="n"><span class="pre">PLMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqCreateCache" title="Link to this definition">#</a><br /></dt>
 <dd><p>Creates an in-memory cache. The function allocates the cache metadata
 for all entries of the initial extent.</p>
 <dl class="field-list simple">
@@ -589,25 +701,25 @@ for all entries of the initial extent.</p>
 <p>The function returns S_OK on success, E_INVALIDARG for an invalid parameter value, E_UNSUPPORTEDCOMPRESSION for an unavailable compression method, or an out-of-memory error.</p>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
-
-<span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
-<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
-<span class="n">Parameters</span><span class="p">.</span><span class="n">CacheFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEFLAGS_COMPRESSION_LZ4</span><span class="w"> </span><span class="o">|</span>
-<span class="w">                        </span><span class="n">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span><span class="p">;</span>
-<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">65535</span><span class="p">;</span>
-<span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
-<span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheDataSizeGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
-
-<span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">;</span>
-
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span>
-<span class="w">                            </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LMQ_CACHEPARAMETERS</span><span class="w"> </span><span class="n">Parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">Parameters</span><span class="p">.</span><span class="n">ParametersSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Parameters</span><span class="p">);</span>
+</span><span data-line="4"><span class="n">Parameters</span><span class="p">.</span><span class="n">CacheType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHETYPE_DATA_CACHE</span><span class="p">;</span>
+</span><span data-line="5"><span class="n">Parameters</span><span class="p">.</span><span class="n">CacheFlags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHEFLAGS_COMPRESSION_LZ4</span><span class="w"> </span><span class="o">|</span>
+</span><span data-line="6"><span class="w">                        </span><span class="n">LMQ_CACHEFLAGS_USE_TTL_EVICTION</span><span class="p">;</span>
+</span><span data-line="7"><span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">65535</span><span class="p">;</span>
+</span><span data-line="8"><span class="n">Parameters</span><span class="p">.</span><span class="n">AdvMemoryDisposition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LMQ_CACHE_USER_BUFFER</span><span class="p">;</span>
+</span><span data-line="9"><span class="n">Parameters</span><span class="p">.</span><span class="n">MaxCacheDataSizeGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="n">LMQ_CACHE</span><span class="w"> </span><span class="n">Cache</span><span class="p">;</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCreateCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Parameters</span><span class="p">,</span>
+</span><span data-line="14"><span class="w">                            </span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqClearCache">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqClearCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">BOOL</span></span><span class="w"> </span><span class="n"><span class="pre">RemoveExtents</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqClearCache" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqClearCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">BOOL</span></span><span class="w"> </span><span class="n"><span class="pre">RemoveExtents</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqClearCache" title="Link to this definition">#</a><br /></dt>
 <dd><p>Removes all entries from a cache. The cache stays available.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -623,13 +735,13 @@ for all entries of the initial extent.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqClearCache</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                           </span><span class="n">FALSE</span><span class="p">);</span><span class="w"> </span><span class="c1">// Keep the extents.</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqClearCache</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                           </span><span class="n">FALSE</span><span class="p">);</span><span class="w"> </span><span class="c1">// Keep the extents.</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqDestroyCache">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqDestroyCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PLMQ_CACHE" title="PLMQ_CACHE"><span class="n"><span class="pre">PLMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqDestroyCache" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqDestroyCache</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common-types.html#c.PLMQ_CACHE" title="PLMQ_CACHE"><span class="n"><span class="pre">PLMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqDestroyCache" title="Link to this definition">#</a><br /></dt>
 <dd><p>Removes all entries from a cache, then destroys the cache.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -644,12 +756,12 @@ for all entries of the initial extent.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDestroyCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDestroyCache</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Cache</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqGetCacheMetrics">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqGetCacheMetrics</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_CACHEMETRICS" title="PLMQ_CACHEMETRICS"><span class="n"><span class="pre">PLMQ_CACHEMETRICS</span></span></a><span class="w"> </span><span class="n"><span class="pre">Metrics</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqGetCacheMetrics" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqGetCacheMetrics</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PLMQ_CACHEMETRICS" title="PLMQ_CACHEMETRICS"><span class="n"><span class="pre">PLMQ_CACHEMETRICS</span></span></a><span class="w"> </span><span class="n"><span class="pre">Metrics</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqGetCacheMetrics" title="Link to this definition">#</a><br /></dt>
 <dd><p>Gets the metrics of a cache.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -661,17 +773,17 @@ for all entries of the initial extent.</p>
 </dl>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
-
-<span class="n">Metrics</span><span class="p">.</span><span class="n">MetricsSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Metrics</span><span class="p">);</span>
-
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetCacheMetrics</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                </span><span class="o">&amp;</span><span class="n">Metrics</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LMQ_CACHEMETRICS</span><span class="w"> </span><span class="n">Metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">Metrics</span><span class="p">.</span><span class="n">MetricsSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Metrics</span><span class="p">);</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetCacheMetrics</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                                </span><span class="o">&amp;</span><span class="n">Metrics</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqAddCacheEntry">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAddCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">WORD</span></span><span class="w"> </span><span class="n"><span class="pre">EntryFlags</span></span>, <span class="n"><span class="pre">FLOAT</span></span><span class="w"> </span><span class="n"><span class="pre">TTLSec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAddCacheEntry" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAddCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">WORD</span></span><span class="w"> </span><span class="n"><span class="pre">EntryFlags</span></span>, <span class="n"><span class="pre">FLOAT</span></span><span class="w"> </span><span class="n"><span class="pre">TTLSec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAddCacheEntry" title="Link to this definition">#</a><br /></dt>
 <dd><p>Adds an entry to a cache. The new entry replaces an entry with the same
 key. If the cache is full, the cache evicts the least recently used
 entry according to its LRU policy. Larger caches can use approximate
@@ -702,22 +814,25 @@ when the cache needs capacity.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The cache does not return an expired entry. It removes expired entries during later cache operations, not at the moment of expiry. A cache-miss callback is called for an expired entry. The LRU eviction applies to all entries, also entries with a TTL.</p>
+<p>The cache does not return an expired entry. It removes expired
+entries during later cache operations. A cache-miss callback is called for
+an expired entry. The LRU eviction applies to all entries, also entries
+with a TTL.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                              </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">Data</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">LMQ_CACHEENTRY_FLAGS_SLIDING_TTL</span><span class="p">,</span>
-<span class="w">                              </span><span class="mf">60.0f</span><span class="p">);</span><span class="w"> </span><span class="c1">// Expires after 60 seconds without a hit.</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                              </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">                              </span><span class="n">Data</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">                              </span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                              </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                              </span><span class="n">LMQ_CACHEENTRY_FLAGS_SLIDING_TTL</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                              </span><span class="mf">60.0f</span><span class="p">);</span><span class="w"> </span><span class="c1">// Expires after 60 seconds without a hit.</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqAddCacheEntryFromCallback">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAddCacheEntryFromCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="#c.LMQ_CACHECOOKIE" title="LMQ_CACHECOOKIE"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cookie</span></span>, <span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">WORD</span></span><span class="w"> </span><span class="n"><span class="pre">EntryFlags</span></span>, <span class="n"><span class="pre">FLOAT</span></span><span class="w"> </span><span class="n"><span class="pre">TTLSec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAddCacheEntryFromCallback" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAddCacheEntryFromCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="#c.LMQ_CACHECOOKIE" title="LMQ_CACHECOOKIE"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cookie</span></span>, <span class="n"><span class="pre">PCVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">WORD</span></span><span class="w"> </span><span class="n"><span class="pre">EntryFlags</span></span>, <span class="n"><span class="pre">FLOAT</span></span><span class="w"> </span><span class="n"><span class="pre">TTLSec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAddCacheEntryFromCallback" title="Link to this definition">#</a><br /></dt>
 <dd><p>Fills the missing entry from a cache-miss callback. Call this function
 only from the callback, and only when IsCacheEviction is FALSE.</p>
 <dl class="field-list simple">
@@ -736,22 +851,22 @@ only from the callback, and only when IsCacheEviction is FALSE.</p>
 <p>The function returns the codes of LmqAddCacheEntry(). If the function fails, the entry stays unfilled and the cookie stays valid: the callback can call the function again.</p>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
-<span class="c1">// In the callback, when IsCacheEviction is FALSE.</span>
-<span class="c1">//</span>
-
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                          </span><span class="n">Cookie</span><span class="p">,</span>
-<span class="w">                                          </span><span class="n">Record</span><span class="p">,</span>
-<span class="w">                                          </span><span class="n">RecordSize</span><span class="p">,</span>
-<span class="w">                                          </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
-<span class="w">                                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
-<span class="w">                                          </span><span class="mf">0.0f</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1">//</span>
+</span><span data-line="2"><span class="c1">// In the callback, when IsCacheEviction is FALSE.</span>
+</span><span data-line="3"><span class="c1">//</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                                          </span><span class="n">Cookie</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                                          </span><span class="n">Record</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">                                          </span><span class="n">RecordSize</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">                                          </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">                                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+</span><span data-line="11"><span class="w">                                          </span><span class="mf">0.0f</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqRemoveCacheEntry">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRemoveCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRemoveCacheEntry" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRemoveCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRemoveCacheEntry" title="Link to this definition">#</a><br /></dt>
 <dd><p>Removes an entry from a cache. In an IUnknown cache, the function
 releases the object reference.</p>
 <dl class="field-list simple">
@@ -765,13 +880,13 @@ releases the object reference.</p>
 <p>The function returns S_OK if it removed the entry, and HRESULT_FROM_WIN32(ERROR_NOT_FOUND) if the cache does not have the key. An entry can be evicted at any time by other cache operations.</p>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRemoveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                 </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRemoveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                                 </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqLookupCacheEntry">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqLookupCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqLookupCacheEntry" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqLookupCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqLookupCacheEntry" title="Link to this definition">#</a><br /></dt>
 <dd><p>Finds an entry and gets the buffer size necessary to retrieve it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -789,16 +904,16 @@ releases the object reference.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span>
-
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqLookupCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                 </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
-<span class="w">                                 </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqLookupCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">                                 </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                                 </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqRetrieveCacheEntry">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRetrieveCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">CacheMissContext</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRetrieveCacheEntry" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRetrieveCacheEntry</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_KEY" title="PCLMQ_KEY"><span class="n"><span class="pre">PCLMQ_KEY</span></span></a><span class="w"> </span><span class="n"><span class="pre">Key</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">PSIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">CacheMissContext</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRetrieveCacheEntry" title="Link to this definition">#</a><br /></dt>
 <dd><p>Finds an entry and copies its data. With
 LMQ_CACHEFLAGS_CALLBACK_ON_CACHE_MISS, the cache calls the callback to
 fill a missing or expired entry.</p>
@@ -829,20 +944,20 @@ fill a missing or expired entry.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">BYTE</span><span class="w"> </span><span class="n">Buffer</span><span class="p">[</span><span class="mi">1024</span><span class="p">];</span>
-<span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Buffer</span><span class="p">);</span>
-
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                   </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
-<span class="w">                                   </span><span class="n">Buffer</span><span class="p">,</span>
-<span class="w">                                   </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">                                   </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
-<span class="w">                                   </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="c1">// No cache-miss context.</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">BYTE</span><span class="w"> </span><span class="n">Buffer</span><span class="p">[</span><span class="mi">1024</span><span class="p">];</span>
+</span><span data-line="2"><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Buffer</span><span class="p">);</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                                   </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                                   </span><span class="n">Buffer</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                                   </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">                                   </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">                                   </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="c1">// No cache-miss context.</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqRetrieveCacheEntryFromCallback">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRetrieveCacheEntryFromCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="#c.LMQ_CACHECOOKIE" title="LMQ_CACHECOOKIE"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cookie</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRetrieveCacheEntryFromCallback" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqRetrieveCacheEntryFromCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <a class="reference internal" href="#c.LMQ_CACHECOOKIE" title="LMQ_CACHECOOKIE"><span class="n"><span class="pre">LMQ_CACHECOOKIE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cookie</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="n"><span class="pre">Data</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span>, <a class="reference internal" href="common-types.html#c.PCLMQ_ENTROPY" title="PCLMQ_ENTROPY"><span class="n"><span class="pre">PCLMQ_ENTROPY</span></span></a><span class="w"> </span><span class="n"><span class="pre">AdditionalEntropy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqRetrieveCacheEntryFromCallback" title="Link to this definition">#</a><br /></dt>
 <dd><p>Copies the data of an entry from an eviction callback, before the cache
 destroys the entry. Call this function only from the callback, and only
 when IsCacheEviction is TRUE.</p>
@@ -860,20 +975,20 @@ when IsCacheEviction is TRUE.</p>
 <p>The function returns S_OK on success. A buffer that is too small returns E_NOT_SUFFICIENT_BUFFER. The function can also return a cached callback error or a decryption error. If the function fails, the cookie stays valid: the callback can call the function again.</p>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
-<span class="c1">// In the callback, when IsCacheEviction is TRUE.</span>
-<span class="c1">//</span>
-
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                               </span><span class="n">Cookie</span><span class="p">,</span>
-<span class="w">                                               </span><span class="n">SaveBuffer</span><span class="p">,</span>
-<span class="w">                                               </span><span class="n">DataSize</span><span class="p">,</span><span class="w"> </span><span class="c1">// From the callback.</span>
-<span class="w">                                               </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1">//</span>
+</span><span data-line="2"><span class="c1">// In the callback, when IsCacheEviction is TRUE.</span>
+</span><span data-line="3"><span class="c1">//</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqRetrieveCacheEntryFromCallback</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                                               </span><span class="n">Cookie</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                                               </span><span class="n">SaveBuffer</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">                                               </span><span class="n">DataSize</span><span class="p">,</span><span class="w"> </span><span class="c1">// From the callback.</span>
+</span><span data-line="9"><span class="w">                                               </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqAdvCacheMemAlloc">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvCacheMemAlloc</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">DataPointerAddress</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvCacheMemAlloc" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvCacheMemAlloc</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">DataPointerAddress</span></span>, <span class="n"><span class="pre">SIZE_T</span></span><span class="w"> </span><span class="n"><span class="pre">DataSize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvCacheMemAlloc" title="Link to this definition">#</a><br /></dt>
 <dd><p>Allocates a buffer to carry data to the cache. Use the buffer only to
 add data to the cache, and free it as soon as possible.</p>
 <dl class="field-list simple">
@@ -897,43 +1012,43 @@ add data to the cache, and free it as soon as possible.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
-<span class="c1">// The cache was created with LMQ_CACHE_TRANSFER_CACHE_MEMORY_OWNERSHIP.</span>
-<span class="c1">//</span>
-
-<span class="n">PVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="p">;</span>
-
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvCacheMemAlloc</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                 </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">,</span>
-<span class="w">                                 </span><span class="n">DataSize</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Fill the buffer, then add it as the last step.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
-<span class="w">                          </span><span class="n">Buffer</span><span class="p">,</span>
-<span class="w">                          </span><span class="n">DataSize</span><span class="p">,</span>
-<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
-<span class="w">                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
-<span class="w">                          </span><span class="mf">0.0f</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">LmqAdvCacheMemFree</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                           </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">Buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w"> </span><span class="c1">// The cache owns it after success.</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1">//</span>
+</span><span data-line="2"><span class="c1">// The cache was created with LMQ_CACHE_TRANSFER_CACHE_MEMORY_OWNERSHIP.</span>
+</span><span data-line="3"><span class="c1">//</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">PVOID</span><span class="w"> </span><span class="n">Buffer</span><span class="p">;</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvCacheMemAlloc</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">                                 </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">                                 </span><span class="n">DataSize</span><span class="p">);</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="12"><span class="p">{</span>
+</span><span data-line="13"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="14"><span class="w">    </span><span class="c1">// Fill the buffer, then add it as the last step.</span>
+</span><span data-line="15"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAddCacheEntry</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="18"><span class="w">                          </span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="19"><span class="w">                          </span><span class="n">Buffer</span><span class="p">,</span>
+</span><span data-line="20"><span class="w">                          </span><span class="n">DataSize</span><span class="p">,</span>
+</span><span data-line="21"><span class="w">                          </span><span class="n">LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY</span><span class="p">,</span>
+</span><span data-line="22"><span class="w">                          </span><span class="n">LMQ_CACHEENTRY_FLAGS_NONE</span><span class="p">,</span>
+</span><span data-line="23"><span class="w">                          </span><span class="mf">0.0f</span><span class="p">);</span>
+</span><span data-line="24">
+</span><span data-line="25"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="26"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="27"><span class="w">        </span><span class="n">LmqAdvCacheMemFree</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="28"><span class="w">                           </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">);</span>
+</span><span data-line="29"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="30">
+</span><span data-line="31"><span class="w">    </span><span class="n">Buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w"> </span><span class="c1">// The cache owns it after success.</span>
+</span><span data-line="32"><span class="p">}</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqAdvCacheMemFree">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvCacheMemFree</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">DataPointerAddress</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvCacheMemFree" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvCacheMemFree</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">PVOID</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">DataPointerAddress</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvCacheMemFree" title="Link to this definition">#</a><br /></dt>
 <dd><p>Frees a buffer allocated with LmqAdvCacheMemAlloc().</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -949,13 +1064,13 @@ add data to the cache, and free it as soon as possible.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvCacheMemFree</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvCacheMemFree</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                                </span><span class="o">&amp;</span><span class="n">Buffer</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.LmqAdvAddCacheExtent">
-<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvAddCacheExtent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">ULONG</span></span><span class="w"> </span><span class="n"><span class="pre">NewExtentSizeEntries</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvAddCacheExtent" title="Link to this definition"></a><br /></dt>
+<a class="reference internal" href="index.html#c.LMQAPI" title="LMQAPI"><span class="n"><span class="pre">LMQAPI</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LmqAdvAddCacheExtent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.LMQ_CACHE" title="LMQ_CACHE"><span class="n"><span class="pre">LMQ_CACHE</span></span></a><span class="w"> </span><span class="n"><span class="pre">Cache</span></span>, <span class="n"><span class="pre">ULONG</span></span><span class="w"> </span><span class="n"><span class="pre">NewExtentSizeEntries</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LmqAdvAddCacheExtent" title="Link to this definition">#</a><br /></dt>
 <dd><p>Adds entries to a cache and keeps the existing entries. Use it when the
 memory available to the cache increases, for example with Hyper-V Dynamic
 Memory.</p>
@@ -974,39 +1089,62 @@ Memory.</p>
 </div>
 </dd></dl>
 
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvAddCacheExtent</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
-<span class="w">                                  </span><span class="mi">65535</span><span class="p">);</span><span class="w"> </span><span class="c1">// Add 65,535 entries.</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAdvAddCacheExtent</span><span class="p">(</span><span class="n">Cache</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                                  </span><span class="mi">65535</span><span class="p">);</span><span class="w"> </span><span class="c1">// Add 65,535 entries.</span>
+</span></pre></div>
 </div>
 </section>
 </section>
 
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="locator-wire.html" class="btn btn-neutral float-left" title="Locator Wire Contracts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="segmented-cache.html" class="btn btn-neutral float-right" title="LwMQ Segmented Cache API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
-  </div>
-
-   
-
-</footer>
-        </div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="locator-wire.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Locator Wire Contracts</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="segmented-cache.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">LwMQ Segmented Cache API</div>
       </div>
-    </section>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
-</body>
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
 </html>

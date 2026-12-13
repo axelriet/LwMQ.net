@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="guide-scenario-patterns-03" width="636" class="flowchart" height="582" viewBox="-10 -10 635.642578125 582" role="img" aria-roledescription="flowchart-v2" aria-labelledby="guide-scenario-patterns-03-title" aria-describedby="guide-scenario-patterns-03-description">
+  <title id="guide-scenario-patterns-03-title">Current-State Feeds with Snapshot Recovery</title>
+  <desc id="guide-scenario-patterns-03-description">Subscribers take updates from a multicast group and can request a private snapshot when joining or detecting a revision gap.</desc>
+  <style>#guide-scenario-patterns-03{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#guide-scenario-patterns-03 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#guide-scenario-patterns-03 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#guide-scenario-patterns-03 .error-icon{fill:#f5f8fa;}
+#guide-scenario-patterns-03 .error-text{fill:#0a0705;stroke:#0a0705;}
+#guide-scenario-patterns-03 .edge-thickness-normal{stroke-width:1px;}
+#guide-scenario-patterns-03 .edge-thickness-thick{stroke-width:3.5px;}
+#guide-scenario-patterns-03 .edge-pattern-solid{stroke-dasharray:0;}
+#guide-scenario-patterns-03 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#guide-scenario-patterns-03 .edge-pattern-dashed{stroke-dasharray:3;}
+#guide-scenario-patterns-03 .edge-pattern-dotted{stroke-dasharray:2;}
+#guide-scenario-patterns-03 .marker{fill:#476681;stroke:#476681;}
+#guide-scenario-patterns-03 .marker.cross{stroke:#476681;}
+#guide-scenario-patterns-03 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#guide-scenario-patterns-03 p{margin:0;}
+#guide-scenario-patterns-03 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#guide-scenario-patterns-03 .cluster-label text{fill:#0a0705;}
+#guide-scenario-patterns-03 .cluster-label span{color:#0a0705;}
+#guide-scenario-patterns-03 .cluster-label span p{background-color:transparent;}
+#guide-scenario-patterns-03 .label text,#guide-scenario-patterns-03 span{fill:#152f44;color:#152f44;}
+#guide-scenario-patterns-03 .node rect,#guide-scenario-patterns-03 .node circle,#guide-scenario-patterns-03 .node ellipse,#guide-scenario-patterns-03 .node polygon,#guide-scenario-patterns-03 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#guide-scenario-patterns-03 .rough-node .label text,#guide-scenario-patterns-03 .node .label text,#guide-scenario-patterns-03 .image-shape .label,#guide-scenario-patterns-03 .icon-shape .label{text-anchor:middle;}
+#guide-scenario-patterns-03 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#guide-scenario-patterns-03 .rough-node .label,#guide-scenario-patterns-03 .node .label,#guide-scenario-patterns-03 .image-shape .label,#guide-scenario-patterns-03 .icon-shape .label{text-align:center;}
+#guide-scenario-patterns-03 .node.clickable{cursor:pointer;}
+#guide-scenario-patterns-03 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#guide-scenario-patterns-03 .arrowheadPath{fill:#0b0b0b;}
+#guide-scenario-patterns-03 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#guide-scenario-patterns-03 .flowchart-link{stroke:#476681;fill:none;}
+#guide-scenario-patterns-03 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#guide-scenario-patterns-03 .edgeLabel p{background-color:#f5f8fa;}
+#guide-scenario-patterns-03 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-scenario-patterns-03 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#guide-scenario-patterns-03 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#guide-scenario-patterns-03 .cluster text{fill:#0a0705;}
+#guide-scenario-patterns-03 .cluster span{color:#0a0705;}
+#guide-scenario-patterns-03 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#guide-scenario-patterns-03 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#guide-scenario-patterns-03 rect.text{fill:none;stroke-width:0;}
+#guide-scenario-patterns-03 .icon-shape,#guide-scenario-patterns-03 .image-shape{background-color:#f5f8fa;text-align:center;}
+#guide-scenario-patterns-03 .icon-shape p,#guide-scenario-patterns-03 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#guide-scenario-patterns-03 .icon-shape rect,#guide-scenario-patterns-03 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-scenario-patterns-03 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#guide-scenario-patterns-03 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#guide-scenario-patterns-03 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="guide-scenario-patterns-03_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenario-patterns-03_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenario-patterns-03_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenario-patterns-03_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenario-patterns-03_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenario-patterns-03_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M328.172,70.6L318.15,74.933C308.128,79.267,288.083,87.933,278.061,95.933C268.039,103.933,268.039,111.267,268.039,114.933L268.039,118.6" id="L_P_N_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_N_0" data-points="W3sieCI6MzI4LjE3MTg2MjE2NjI3NzI2LCJ5Ijo3MC41OTk5OTg0NzQxMjExfSx7IngiOjI2OC4wMzkwNjI1LCJ5Ijo5Ni41OTk5OTg0NzQxMjExfSx7IngiOjI2OC4wMzkwNjI1LCJ5IjoxMjIuNTk5OTk4NDc0MTIxMX1d" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+        <path d="M163.494,185.2L149.021,189.533C134.547,193.867,105.6,202.533,91.126,210.533C76.652,218.533,76.652,225.867,76.652,229.533L76.652,233.2" id="L_N_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_N_A_0" data-points="W3sieCI6MTYzLjQ5NDQ4NjA0OTM5NDM3LCJ5IjoxODUuMTk5OTk2OTQ4MjQyMn0seyJ4Ijo3Ni42NTIzNDM3NSwieSI6MjExLjE5OTk5Njk0ODI0MjJ9LHsieCI6NzYuNjUyMzQzNzUsInkiOjIzNy4xOTk5OTY5NDgyNDIyfV0=" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+        <path d="M256.572,185.2L254.985,189.533C253.397,193.867,250.222,202.533,248.634,210.533C247.047,218.533,247.047,225.867,247.047,229.533L247.047,233.2" id="L_N_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_N_B_0" data-points="W3sieCI6MjU2LjU3MjEyNTk5OTQyNzQsInkiOjE4NS4xOTk5OTY5NDgyNDIyfSx7IngiOjI0Ny4wNDY4NzUsInkiOjIxMS4xOTk5OTY5NDgyNDIyfSx7IngiOjI0Ny4wNDY4NzUsInkiOjIzNy4xOTk5OTY5NDgyNDIyfV0=" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+        <path d="M373.403,185.2L387.99,189.533C402.577,193.867,431.752,202.533,446.339,210.533C460.926,218.533,460.926,225.867,460.926,229.533L460.926,233.2" id="L_N_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_N_C_0" data-points="W3sieCI6MzczLjQwMzAxMDY2OTI5MTksInkiOjE4NS4xOTk5OTY5NDgyNDIyfSx7IngiOjQ2MC45MjU3ODEyNSwieSI6MjExLjE5OTk5Njk0ODI0MjJ9LHsieCI6NDYwLjkyNTc4MTI1LCJ5IjoyMzcuMTk5OTk2OTQ4MjQyMn1d" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+        <path d="M485.513,70.6L497.273,74.933C509.034,79.267,532.556,87.933,544.317,101.817C556.078,115.7,556.078,134.8,556.078,153.9C556.078,173,556.078,192.1,556.078,209.733C556.078,227.367,556.078,243.533,556.078,263.25C556.078,282.967,556.078,306.233,550.983,325.202C545.888,344.172,535.698,358.843,530.603,366.179L525.508,373.515" id="L_P_K_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_K_0" data-points="W3sieCI6NDg1LjUxMjU2OTk1OTIxMDQsInkiOjcwLjU5OTk5ODQ3NDEyMTF9LHsieCI6NTU2LjA3ODEyNSwieSI6OTYuNTk5OTk4NDc0MTIxMX0seyJ4Ijo1NTYuMDc4MTI1LCJ5IjoxNTMuODk5OTk3NzExMTgxNjR9LHsieCI6NTU2LjA3ODEyNSwieSI6MjExLjE5OTk5Njk0ODI0MjJ9LHsieCI6NTU2LjA3ODEyNSwieSI6MjU5LjY5OTk5Njk0ODI0MjJ9LHsieCI6NTU2LjA3ODEyNSwieSI6MzI5LjQ5OTk5NjE4NTMwMjczfSx7IngiOjUyMy4yMjU4MDk0Njk4OTkyLCJ5IjozNzYuNzk5OTk1NDIyMzYzM31d" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+        <path d="M501.486,439.4L501.486,443.733C501.486,448.067,501.486,456.733,494.434,465.071C487.381,473.408,473.276,481.417,466.223,485.421L459.17,489.425" id="L_K_L_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_K_L_0" data-points="W3sieCI6NTAxLjQ4NjMyODEyNSwieSI6NDM5LjM5OTk5Mzg5NjQ4NDR9LHsieCI6NTAxLjQ4NjMyODEyNSwieSI6NDY1LjM5OTk5Mzg5NjQ4NDR9LHsieCI6NDU1LjY5MTkyMDMzODExNzYsInkiOjQ5MS4zOTk5OTM4OTY0ODQ0fV0=" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+        <path d="M236.216,282.2L232.421,290.083C228.626,297.967,221.037,313.733,217.242,334.717C213.447,355.7,213.447,381.9,213.447,404.55C213.447,427.2,213.447,446.3,226.96,459.988C240.474,473.676,267.5,481.953,281.013,486.091L294.527,490.229" id="L_B_L_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_L_0" data-points="W3sieCI6MjM2LjIxNjA1NTI0MDY3Njc4LCJ5IjoyODIuMTk5OTk2OTQ4MjQyMn0seyJ4IjoyMTMuNDQ3MjY1NjI1LCJ5IjozMjkuNDk5OTk2MTg1MzAyNzN9LHsieCI6MjEzLjQ0NzI2NTYyNSwieSI6NDA4LjA5OTk5NDY1OTQyMzh9LHsieCI6MjEzLjQ0NzI2NTYyNSwieSI6NDY1LjM5OTk5Mzg5NjQ4NDR9LHsieCI6Mjk4LjM1MTIxMjU0NTE4NDQ3LCJ5Ijo0OTEuMzk5OTkzODk2NDg0NH1d" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+        <path d="M289.818,284.187L303.009,291.74C316.199,299.292,342.581,314.396,368.49,329.491C394.399,344.586,419.836,359.673,432.554,367.216L445.273,374.759" id="L_B_K_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_K_0" data-points="W3sieCI6Mjg2LjM0NjQ1MDY2Njg0MzgsInkiOjI4Mi4xOTk5OTY5NDgyNDIyfSx7IngiOjM2OC45NjI4OTA2MjUsInkiOjMyOS40OTk5OTYxODUzMDI3M30seyJ4Ijo0NDguNzEzMDAwMjIyMDk0OCwieSI6Mzc2Ljc5OTk5NTQyMjM2MzN9XQ==" marker-start="url(#guide-scenario-patterns-03_flowchart-v2-pointStart)" marker-end="url(#guide-scenario-patterns-03_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_P_N_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_N_A_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_N_B_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_N_C_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_P_K_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_K_L_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(213.447265625, 408.0999946594238)">
+          <g class="label" data-id="L_B_L_0" transform="translate(-68.69140625, -21.299999237060547)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="137.3828125" height="42.599998474121094" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Discover</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> on</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> join</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> or</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">sequence</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> gap</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(368.962890625, 329.49999618530273)">
+          <g class="label" data-id="L_B_K_0" transform="translate(-89.18359375, -21.299999237060547)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="178.3671875" height="42.599998474121094" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Private</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> snapshot</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> request</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> response</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-P-0" transform="translate(400.5625, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-111.0859375" y="-31.299999237060547" width="222.171875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Publisher:</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> topic,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> revision,</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">value</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-N-1" transform="translate(268.0390625, 153.89999771118164)">
+          <rect class="basic label-container" style="" x="-110.13671875" y="-31.299999237060547" width="220.2734375" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">MUDP</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> or</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> PGM</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> multicast</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">group</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-A-3" transform="translate(76.65234375, 259.6999969482422)">
+          <rect class="basic label-container" style="" x="-68.65234375" y="-22.5" width="137.3046875" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Subscriber</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> A</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-B-5" transform="translate(247.046875, 259.6999969482422)">
+          <rect class="basic label-container" style="" x="-67.7421875" y="-22.5" width="135.484375" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Subscriber</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> B</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-C-7" transform="translate(460.92578125, 259.6999969482422)">
+          <rect class="basic label-container" style="" x="-68.15234375" y="-22.5" width="136.3046875" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Subscriber</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> C</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-K-9" transform="translate(501.486328125, 408.0999946594238)">
+          <rect class="basic label-container" style="" x="-106.15625" y="-31.299999237060547" width="212.3125" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Application</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> snapshot</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">service:</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> cache</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> storage</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-L-11" transform="translate(400.5625, 522.6999931335449)">
+          <rect class="basic label-container" style="" x="-112.546875" y="-31.299999237060547" width="225.09375" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Locator:</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> snapshot</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> service</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">GUID</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

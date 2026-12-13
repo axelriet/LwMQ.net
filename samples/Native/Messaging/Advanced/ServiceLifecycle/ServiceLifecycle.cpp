@@ -23,7 +23,7 @@ Abstract:
 
 Prerequisites:
 
-    Install the LwMQ SDK and WIL headers. Start LmqLocator.exe in a console,
+    Install the LwMQ SDK and WIL headers. Start lwmq-locator.exe in a console,
     or start a locator service configured through SCM. An account without
     locator administration rights can register instances only when the locator
     runs with -open-publishing or has a publisher policy that names the
@@ -704,7 +704,7 @@ wmain (
 
     if (FAILED(Result))
     {
-        printf("The service lifecycle demo failed (HRESULT 0x%08lx). Start LmqLocator.exe or your configured locator service.\n"
+        printf("The service lifecycle demo failed (HRESULT 0x%08lx). Start lwmq-locator.exe or your configured locator service.\n"
                "Registering an instance needs locator administration rights, a publisher policy that\n"
                "names the account, or a locator that runs with -open-publishing.\n",
                Result);

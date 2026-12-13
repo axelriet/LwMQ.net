@@ -6,6 +6,12 @@ UDP+RIO uses Windows Registered I/O (RIO) for UDP unicast. It can be a peer
 of :doc:`udp` or :doc:`xdp` within their configuration limits. Message
 channels and raw buffer access are supported.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why UDP+RIO?
 ============
 
@@ -46,6 +52,9 @@ URI and Requirements
 Use ``udp+rio://address:port``. Address syntax and roles follow :doc:`udp`.
 The Winsock provider must support Registered I/O. There is no fallback to
 the UDP adapter; select ``udp://`` if RIO is unavailable.
+
+Examples: ``udp+rio://127.0.0.1:5555``, ``udp+rio://[::1]:5555``, and
+``udp+rio://*:5555``.
 
 Adding a UDP+RIO Transport
 ==========================
@@ -107,3 +116,8 @@ Performance Tips
   resource limits and available receive capacity still constrain sustained load.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the UDP wire contract used by both I/O implementations.

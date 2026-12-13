@@ -68,7 +68,10 @@ Available Transports
      - Multicast-capable network and interface
    * - ``pgm://``
      - IPv4 multicast network
-     - Windows Reliable Multicast feature; sender access rights
+     - MSMQ Multicasting Support Windows feature; elevated sender
+   * - ``msmq://``
+     - Queues of this computer or another computer
+     - Message Queuing (MSMQ) Windows feature
    * - ``hvsocket://``
      - Within or between Hyper-V partitions
      - Hyper-V sockets. Cross-partition access can require host service registration.
@@ -78,6 +81,129 @@ Available Transports
    * - ``lldp://``
      - Layer 2 link
      - Separately installed LwMQ LLDP driver and device access rights
+
+Choosing a Transport
+====================
+
+Start with two questions: where are the peers, and what must the link
+guarantee? The pages of the individual transports have a "Why" section with
+strengths, limits, and alternatives. New to these terms? Read
+:doc:`../guide/concepts` first.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - The peers are
+     - Start with
+   * - In the same process
+     - :doc:`inproc`
+   * - On one machine, same account
+     - :doc:`ipc`, or :doc:`ipc-direct` for single-frame messages between
+       trusted peers in one session
+   * - On one machine, different accounts
+     - :doc:`alpc`, :doc:`npipe`, or :doc:`unix`
+   * - A Hyper-V host and its virtual machines
+     - :doc:`hvsocket`
+   * - On one Ethernet link, with no IP configuration
+     - :doc:`lldp`
+   * - On an IP network and the data must arrive in order
+     - :doc:`tcp`; add :doc:`tls` or :doc:`quic` for encryption
+   * - On an IP network and fresh data matters more than complete data
+     - :doc:`udp`
+   * - One sender and many receivers
+     - :doc:`mudp`, or :doc:`pgm` when lost packets need repair
+   * - The receiver can be offline, and messages must wait for it
+     - :doc:`msmq`
+   * - Servers with RDMA adapters
+     - :doc:`rdma`
+   * - A browser or a WebSocket gateway
+     - :doc:`ws`, or :doc:`wss` with encryption
+
+Compare the Properties
+----------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 24 18 36
+
+   * - Transport
+     - Loss handling
+     - Encryption
+     - Reach
+   * - ``inproc``, ``ipc``, ``ipc+direct``, ``alpc``, ``unix``
+     - Reliable while the peer exists
+     - Access control by the OS
+     - One machine
+   * - ``npipe``
+     - Reliable while the peer exists
+     - Windows security
+     - One machine or Windows peers over SMB
+   * - ``tcp``, ``tcp+rio``
+     - Retransmission by TCP
+     - No
+     - Any IP network
+   * - ``tls``, ``tls+rio``, ``wss``
+     - Retransmission by TCP
+     - TLS
+     - Any IP network
+   * - ``quic``
+     - Retransmission by QUIC
+     - TLS 1.3
+     - Any IP network that passes UDP
+   * - ``ws``
+     - Retransmission by TCP
+     - No
+     - Any IP network
+   * - ``udp``, ``udp+rio``, ``xdp``
+     - None
+     - No
+     - IP network
+   * - ``mudp``, ``mudp+rio``
+     - None
+     - No
+     - Multicast network
+   * - ``pgm``
+     - Repair within a window
+     - No
+     - IPv4 multicast network
+   * - ``msmq``
+     - Stored in a queue, on disk or in memory
+     - Windows access control
+     - Queues of this computer or another computer
+   * - ``hvsocket``
+     - Reliable while the peer exists
+     - No
+     - Host and guests
+   * - ``rdma``
+     - Reliable connection
+     - No
+     - RDMA fabric
+   * - ``lldp``
+     - None
+     - No
+     - One Layer 2 link
+
+What the RIO Variants Change
+----------------------------
+
+The ``+rio`` variants use the same wire protocol as their base transports.
+They change how the application talks to Windows, not what travels on the
+network. A ``tcp+rio://`` endpoint and a ``tcp://`` endpoint are peers. The
+RIO variants help when the message rate is high and the cost of each
+operation limits the application. Measure before you choose. See
+:doc:`tcp+rio`.
+
+Reliable, Fast, or Both
+-----------------------
+
+Reliable delivery needs acknowledgments and retransmission, which add delay
+after a loss. Fast delivery with no repair keeps the delay constant and
+loses the packets that the network drops. TCP, TLS, and QUIC retransmit. UDP,
+UDP multicast, XDP, and LLDP do not. PGM repairs within a window. When
+the application needs both speed and completeness, add its own sequence
+numbers and acknowledgments to a transport that does not repair. See
+:doc:`../guide/reliability`.
 
 Delivery and Interoperability
 =============================
@@ -105,7 +231,8 @@ Buffer Configuration
 
 Query ``LmqQueryTransportBufferLimits()`` for each descriptor. Limits can
 depend on the OS, driver, adapter, provider, or PGM configuration. A reported
-maximum is a configuration bound; it does not reserve the required resources.
+maximum is a configuration bound. The application reserves the required
+resources through its buffer settings.
 
 For buffered message transports, the complete encoded message must fit in
 a send buffer. Keep space for message metadata in addition to the payload.
@@ -135,8 +262,9 @@ Access and Deployment
 Requirements differ by operation. Installing a driver, registering a
 Hyper-V service, changing firewall policy, and opening a protected
 device can require different rights. See :doc:`../guide/permissions` and
-the transport's requirements. Elevation does not supply missing hardware,
-drivers, certificates, or network connectivity.
+the transport's requirements. Elevation supplies the privilege only. Install
+the required hardware, drivers, certificates, and network connectivity
+separately.
 
 .. toctree::
    :maxdepth: 1
@@ -160,6 +288,7 @@ drivers, certificates, or network connectivity.
    mudp
    mudp+rio
    pgm
+   msmq
    hvsocket
    rdma
    lldp
@@ -167,3 +296,4 @@ drivers, certificates, or network connectivity.
    performance
    wire-format
    transport-protocols
+   wireshark

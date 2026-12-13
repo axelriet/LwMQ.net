@@ -15,7 +15,7 @@ versions:
 
 Add this URL in Visual Studio under
 **Tools > Options > Debugging > Symbols**, or configure it as a symbol server
-in WinDbg. The URL is for debugger requests, not directory browsing.
+in WinDbg. The URL serves debugger requests.
 
 A symbol server lets a debugger load matching symbols for older binaries
 and crash dumps, including on machines without the SDK. See

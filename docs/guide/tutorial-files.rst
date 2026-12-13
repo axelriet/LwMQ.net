@@ -5,6 +5,15 @@ Cleaning Up and Hashing Files
 This tutorial builds a small console program around the LwMQ file and time
 functions. The program does these steps:
 
+.. tip::
+
+   Run :ref:`the sample instructions <run-file-utility-samples>` before working through the code.
+
+   Start with ``CleanupFiles`` using its default temporary directory. Compare
+   its considered and removed counts. The first runs leave the file beyond
+   the junction in place. The final run explicitly follows the junction in
+   the test tree.
+
 - It creates a temporary folder tree.
 - It deletes files from the tree by name and age with ``LmqCleanupFiles()``,
   and removes the folders that the deletions leave empty.
@@ -24,6 +33,11 @@ The code comes from the ``Files\CleanupFiles`` sample. The
 
 What the Program Needs
 ======================
+
+.. figure:: /diagrams/guide-tutorial-files-cleanup-checklist.svg
+   :alt: File cleanup and checksum tutorial. Create a test tree, run cleanup with name and age rules, and review its counters. Hash a selected file independently.
+   :width: 515px
+   :figclass: lwmq-diagram
 
 Include ``api-lwmq-files.h`` for the file functions and ``api-lwmq-time.h``
 for the time functions. Each header adds its import library to the link:
@@ -785,6 +799,8 @@ on the root and on the target folder. It treats
 ``HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND)`` as already removed. If that
 cleanup also fails, it names the folders to remove by hand. It returns a
 nonzero exit code.
+
+.. _run-file-utility-samples:
 
 Running the Samples
 ===================

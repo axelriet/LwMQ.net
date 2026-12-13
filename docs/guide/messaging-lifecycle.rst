@@ -32,15 +32,10 @@ Dispose of each received message with ``LmqDisposeReceivedMessage()`` when its
 consumer finishes. Application-held messages retain memory until disposal.
 Messages still pending in the receive queue are discarded on reopen or destroy.
 
-.. mermaid::
-
-   flowchart LR
-       A["Application owns outgoing reference"] -->|"Post succeeds"| C["Channel owns reference"]
-       A -->|"Post fails"| R["Application retries or destroys reference"]
-       C --> P["Peer channel"]
-       P -->|"Receive returns message"| W["Application owns received message"]
-       W -->|"Consumer finishes"| D["Dispose received message"]
-       W -.-> H["Message remains valid after channel close"]
+.. figure:: /diagrams/guide-messaging-lifecycle-01.svg
+   :alt: Posting and Receiving. A successful post transfers the supplied reference to the channel. A failed post leaves it with the caller. A returned receive message stays with the application until disposal.
+   :width: 1731px
+   :figclass: lwmq-diagram
 
 Borrowed Frames and Raw Buffers
 ===============================
@@ -144,3 +139,9 @@ A barrier discarded by queue policy or released before execution performs
 no signal, wait, or callback. Keep required coordination barriers on a queue
 whose retention policy preserves them. See :doc:`barriers` for phase-control
 patterns and :doc:`../api/messaging` for handle ownership.
+
+.. seealso::
+
+   * :doc:`tutorial-buffers-and-frames`
+     for external-frame callbacks, buffer limits, and statistics.
+   * :doc:`reliability` for application recovery after peer loss.

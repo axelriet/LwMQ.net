@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="transports-rdma-01" width="1039" class="flowchart" height="99" viewBox="-10 -10 1038.8515625 98.5999984741211" role="img" aria-roledescription="flowchart-v2" aria-labelledby="transports-rdma-01-title" aria-describedby="transports-rdma-01-description">
+  <title id="transports-rdma-01-title">LwMQ RDMA Transport</title>
+  <desc id="transports-rdma-01-description">RDMA adapters transfer data between registered buffers using the configured InfiniBand, RoCEv2, iWARP, or USB4 path.</desc>
+  <style>#transports-rdma-01{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#transports-rdma-01 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#transports-rdma-01 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#transports-rdma-01 .error-icon{fill:#f5f8fa;}
+#transports-rdma-01 .error-text{fill:#0a0705;stroke:#0a0705;}
+#transports-rdma-01 .edge-thickness-normal{stroke-width:1px;}
+#transports-rdma-01 .edge-thickness-thick{stroke-width:3.5px;}
+#transports-rdma-01 .edge-pattern-solid{stroke-dasharray:0;}
+#transports-rdma-01 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#transports-rdma-01 .edge-pattern-dashed{stroke-dasharray:3;}
+#transports-rdma-01 .edge-pattern-dotted{stroke-dasharray:2;}
+#transports-rdma-01 .marker{fill:#476681;stroke:#476681;}
+#transports-rdma-01 .marker.cross{stroke:#476681;}
+#transports-rdma-01 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#transports-rdma-01 p{margin:0;}
+#transports-rdma-01 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#transports-rdma-01 .cluster-label text{fill:#0a0705;}
+#transports-rdma-01 .cluster-label span{color:#0a0705;}
+#transports-rdma-01 .cluster-label span p{background-color:transparent;}
+#transports-rdma-01 .label text,#transports-rdma-01 span{fill:#152f44;color:#152f44;}
+#transports-rdma-01 .node rect,#transports-rdma-01 .node circle,#transports-rdma-01 .node ellipse,#transports-rdma-01 .node polygon,#transports-rdma-01 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#transports-rdma-01 .rough-node .label text,#transports-rdma-01 .node .label text,#transports-rdma-01 .image-shape .label,#transports-rdma-01 .icon-shape .label{text-anchor:middle;}
+#transports-rdma-01 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#transports-rdma-01 .rough-node .label,#transports-rdma-01 .node .label,#transports-rdma-01 .image-shape .label,#transports-rdma-01 .icon-shape .label{text-align:center;}
+#transports-rdma-01 .node.clickable{cursor:pointer;}
+#transports-rdma-01 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#transports-rdma-01 .arrowheadPath{fill:#0b0b0b;}
+#transports-rdma-01 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#transports-rdma-01 .flowchart-link{stroke:#476681;fill:none;}
+#transports-rdma-01 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#transports-rdma-01 .edgeLabel p{background-color:#f5f8fa;}
+#transports-rdma-01 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-rdma-01 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#transports-rdma-01 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#transports-rdma-01 .cluster text{fill:#0a0705;}
+#transports-rdma-01 .cluster span{color:#0a0705;}
+#transports-rdma-01 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#transports-rdma-01 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#transports-rdma-01 rect.text{fill:none;stroke-width:0;}
+#transports-rdma-01 .icon-shape,#transports-rdma-01 .image-shape{background-color:#f5f8fa;text-align:center;}
+#transports-rdma-01 .icon-shape p,#transports-rdma-01 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#transports-rdma-01 .icon-shape rect,#transports-rdma-01 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-rdma-01 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#transports-rdma-01 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#transports-rdma-01 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="transports-rdma-01_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-rdma-01_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-rdma-01_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-rdma-01_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-rdma-01_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-rdma-01_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M180.945,39.3L185.279,39.3C189.612,39.3,198.279,39.3,206.279,39.3C214.279,39.3,221.612,39.3,225.279,39.3L228.945,39.3" id="L_A_NA_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_NA_0" data-points="W3sieCI6MTgwLjk0NTMxMjUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjIwNi45NDUzMTI1LCJ5IjozOS4yOTk5OTkyMzcwNjA1NX0seyJ4IjoyMzIuOTQ1MzEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-end="url(#transports-rdma-01_flowchart-v2-pointEnd)" />
+        <path d="M408.039,39.3L424.937,39.3C441.835,39.3,475.63,39.3,509.426,39.3C543.221,39.3,577.017,39.3,593.915,39.3L610.813,39.3" id="L_NA_NB_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_NA_NB_0" data-points="W3sieCI6NDA0LjAzOTA2MjUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjUwOS40MjU3ODEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9LHsieCI6NjE0LjgxMjUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fV0=" marker-start="url(#transports-rdma-01_flowchart-v2-pointStart)" marker-end="url(#transports-rdma-01_flowchart-v2-pointEnd)" />
+        <path d="M785.906,39.3L790.24,39.3C794.573,39.3,803.24,39.3,811.24,39.3C819.24,39.3,826.573,39.3,830.24,39.3L833.906,39.3" id="L_NB_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_NB_B_0" data-points="W3sieCI6Nzg1LjkwNjI1LCJ5IjozOS4yOTk5OTkyMzcwNjA1NX0seyJ4Ijo4MTEuOTA2MjUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjgzNy45MDYyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-end="url(#transports-rdma-01_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_A_NA_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(509.42578125, 39.29999923706055)">
+          <g class="label" data-id="L_NA_NB_0" transform="translate(-79.38671875, -21.299999237060547)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="158.7734375" height="42.599998474121094" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">InfiniBand,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> RoCEv2,</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">iWARP, or USB4</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_NB_B_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-A-0" transform="translate(94.47265625, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-86.47265625" y="-31.299999237060547" width="172.9453125" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Process</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> A</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">registered</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> buffers</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-NA-1" transform="translate(318.4921875, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-85.546875" y="-31.299999237060547" width="171.09375" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">RDMA</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> adapter</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">NetworkDirect</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> v2</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-NB-3" transform="translate(700.359375, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-85.546875" y="-31.299999237060547" width="171.09375" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">RDMA</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> adapter</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">NetworkDirect</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> v2</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-B-5" transform="translate(924.37890625, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-86.47265625" y="-31.299999237060547" width="172.9453125" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Process</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> B</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">registered</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> buffers</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

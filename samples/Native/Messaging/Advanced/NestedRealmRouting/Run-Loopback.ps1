@@ -11,8 +11,8 @@
 
     The two host links use Hyper-V socket loopback by default, which needs the
     Hyper-V socket provider of Windows. Use -HostLink npipe on a Windows
-    instance without it. Each locator host uses LmqLocator.ScenarioHost.exe
-    from the SDK tools directory: the production LmqLocator.exe serves one
+    instance without it. Each locator host uses lwmq-locator-scenariohost.exe
+    from the SDK tools directory: the production lwmq-locator.exe serves one
     Windows realm, and this run needs five separate directories.
 
     The script uses ordinary user access. It writes its key file, state files,
@@ -28,8 +28,8 @@
 [CmdletBinding()]
 param(
     [string] $Sample = (Join-Path $PSScriptRoot '..\..\..\..\bin\NestedRealmRouting\x64\Release\NestedRealmRouting.exe'),
-    [string] $LocatorHost = (Join-Path $env:ProgramFiles 'LwMQ.SDK\tools\LmqLocator.ScenarioHost.exe'),
-    [string] $Switch = (Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'),
+    [string] $LocatorHost = (Join-Path $env:ProgramFiles 'LwMQ.SDK\tools\lwmq-locator-scenariohost.exe'),
+    [string] $Switch = (Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'),
     [string] $RuntimeDirectory,
     [ValidateSet('hvsocket', 'npipe')]
     [string] $HostLink = 'hvsocket',

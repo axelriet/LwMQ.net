@@ -86,6 +86,8 @@ Output:
    =========================  =====================================
 
 See :doc:`coding-assistants` for a task-to-guide-and-source index.
+Use :doc:`verify-examples` to run the core samples and a TCP exchange
+and check their results.
 
 Sample Programs
 ===============
@@ -98,7 +100,7 @@ Messaging
 
    - ``ServiceDiscovery`` - Publish a local named-pipe endpoint, query its
      instance, resolve a route, and send a message with a route envelope. Start
-     ``LmqLocator.exe`` first, or start your configured locator service. An
+     ``lwmq-locator.exe`` first, or start your configured locator service. An
      optional positional argument selects its local RPC endpoint.
 
    - ``ServiceLifecycle`` - Follow a service record through its life. A
@@ -107,7 +109,7 @@ Messaging
      its connection, which withdraws the registration. A second connection
      waits for each change with ``LmqLocatorWaitForChange()`` and reads the
      service again. A ``DRAINING`` instance stays in the directory, and a
-     default route no longer selects it. Start ``LmqLocator.exe`` first.
+     default route no longer selects it. Start ``lwmq-locator.exe`` first.
      Options: ``-locator ENDPOINT``; ``-watch`` runs only the watcher, which
      prints the instances of the sample service after each directory change.
      Run it in a second terminal next to a run of the sample.
@@ -123,7 +125,7 @@ Messaging
      Each worker opens a raw TCP endpoint and registers it with the locator
      as a READY instance of one service; the switch gives each buffer of the
      producer to one worker, the worker on the least loaded node first, and
-     workers on the same node take turns. Start ``LmqLocator.exe``, then
+     workers on the same node take turns. Start ``lwmq-locator.exe``, then
      ``BalancedWorkers worker URI`` for each worker, then ``LmqSwitch
      -balance {4C2F6A1D-8E3B-4F57-9A0C-2D1E7B6F5A93} -in URI -buffer-size
      256``, then ``BalancedWorkers produce URI``. Options: ``-count N`` and,
@@ -132,7 +134,7 @@ Messaging
    - ``NamespaceDiscovery`` - Take part in several locator namespaces from one
      process. Publish the same service GUID in each namespace, find a
      separate instance in each one, and exchange a routed message inside each
-     namespace. Start ``LmqLocator.exe`` with one ``-namespace`` option for
+     namespace. Start ``lwmq-locator.exe`` with one ``-namespace`` option for
      each namespace. Options: ``-locator NAME``, ``-namespace GUID`` (repeat).
 
    - ``NamespaceGateway`` - A gateway that takes part in two namespaces. The
@@ -159,6 +161,7 @@ The ``Native/Messaging/Advanced`` group contains:
 
    - ``RawChannels`` - Interactive raw buffer exchanges, with a timestamp and bounded UTF-16 text.
    - ``RawPingPong`` - A finite request/reply exchange with explicit server and client roles.
+   - ``BluetoothLink`` - A finite request/reply exchange between two computers over a Bluetooth RFCOMM link (``bth://``). It lists the Bluetooth radios of the computer.
    - ``MultipartMessages`` - Copied and static frames, per-frame size queries, and message references.
    - ``TransportSwitch`` - Relay opaque buffers between ports. Each port has a client or server role and send or receive flags. Select one-to-many fan-out with ``-one-to-many`` and raw payload intent with ``-raw``. The ``-send`` and ``-receive`` modes supply finite one-way endpoints. See :doc:`switch` for examples.
    - ``SwitchMessages`` - Exchange multipart request/reply messages through a switch and verify their frames and timestamps. ``RawPingPong`` provides the raw buffer counterpart.
@@ -170,21 +173,17 @@ The ``Native/Messaging/Advanced`` group contains:
    - ``QueuePolicies`` - Bounded blocking timeouts and discard-oldest/discard-newest behavior, including tagged queues, with deterministic backlog checks.
    - ``TaggedTopics`` - Two topic IDs, several revisions, and untagged events. The sample verifies last-pending-value replacement and puts the topic and revision in the payload.
    - ``BarrierPhases`` - Local signal-and-wait coordination, two paused send queues, explicit approval, and finite waits.
+   - ``AutoIncrementBarrier`` - Auto-increment barriers count batches that a paused channel hands to its transport. The sample waits on the address of the counter, then runs the six combinations of the increment and wake flags. It verifies the counter and the message order. See :doc:`barrier-autoincrement`.
    - ``FanInMessages`` - Two independent in-process producers feed one n:1 application receive queue.
    - ``MultiPeerChannels`` - A round-robin channel hands six jobs to three workers and sends one message to the last worker only. A broadcast channel publishes four messages with topics; one subscriber takes a topic class, one an exact topic, and one, without a subscription, every message. The sample verifies the counts.
    - ``PeerAdmission`` - A round-robin channel with a TCP listener. Its peer callback admits the peers that connect from the loopback address. Three clients connect; the server sends a message to each client and hands six jobs to the next ready client. One client leaves: the callback reports it, and a message addressed to it fails with ``ERROR_CONNECTION_ABORTED``. Option: ``-port``.
    - ``PeerRecovery`` - One process, TCP loopback. A receiver closes while the sender channel stays open and posts 20 messages. A new receiver opens on the same endpoint, the flow resumes on the same sender channel, and the sample verifies 20 messages in order. See :doc:`reliability`.
    - ``MulticastFeed`` - One publisher sends a MUDP multicast feed with 10 messages on each of three topics. Three subscribers select an exact topic, a topic class, and every message. The sample verifies each subscriber count. Run it on a multicast-capable interface. See :doc:`pub-sub`.
    - ``PeerRelay`` - A raw broadcast channel with a TCP listener. Its peer callback admits the loopback peers with their gate closed. A peer whose first buffer is the greeting has its gate opened; another peer is disconnected. The relay sends each other buffer to every peer whose gate is open, except the sender. Option: ``-port``.
-   - ``SwitchPlugin`` - An in-process DLL plug-in that counts accepted
-     buffers before screening and drops buffers larger than 1,024 bytes.
-     The project builds ``SwitchPlugin.lmq`` with the required interface
-     marker. Authenticode-sign it before loading. See :ref:`sample-switch-tap`
-     for the sender and audit listener.
    - ``GatewayPlugin`` - An in-process adapter DLL for ``LmqGateway`` that has no external protocol.
      It writes one trace line for each call of the gateway to the adapter,
      to a file or to the debug output, and can echo submitted messages back
-     to LwMQ. The project builds ``GatewayPlugin.lmq`` with the required
+     to LwMQ. The project builds ``GatewayPlugin.dll`` with the required
      interface marker. Authenticode-sign it before loading.
    - ``FanInBuffers`` - Two named-pipe inputs feed one raw n:1 endpoint. The application drains each transport handle and validates every buffer.
    - ``BufferLimits`` - Query ``LmqQueryTransportBufferLimits()`` for ``inproc://``, ``npipe://``, ``tcp://``, and ``udp://`` descriptors. Size the buffers of a TCP loopback channel from the limits, and show ``LmqQueryMaxInlineFrameSize()``. The post rejects a message larger than a buffer, and the caller keeps the message. The sample builds a multipart message and enumerates its frames with an enumeration hint. It sends the message over TCP loopback, and verifies the frame count and contents on receipt. Options: ``-frames COUNT``, ``-bytes SIZE``, ``-port PORT``.
@@ -199,7 +198,17 @@ The ``Native/Messaging/Advanced`` group contains:
      moniker, rejects a changed moniker, and writes a correlated reply
      envelope. It runs in one process. Option: ``-moniker
      TEXT``. ``ServiceDiscovery`` shows live route resolution with a running
-     ``LmqLocator.exe``.
+     ``lwmq-locator.exe``.
+
+The ``Native/Messaging/Protobuf`` group shows Protocol Buffers payloads. See
+:doc:`protobuf` for the guide:
+
+   - ``ProtobufMessages`` - One process, TCP loopback. The sample encodes the ``Greeting`` message of ``greeting.proto`` with the text ``Hello Protobuf over LwMQ Messages``. It appends the protobuf bytes as the frame of an ``LMQ_MESSAGE``, posts it, receives it, and decodes the frame. It prints the bytes at each stage. A second message has a field that the schema does not declare, which the decoder skips. Option: ``-port PORT``.
+   - ``ProtobufRawSender`` and ``ProtobufRawReceiver`` - Send the text ``Hello Protobuf over LwMQ Raw Buffers`` as a protobuf message in a raw transport buffer. The sender encodes into the buffer that the transport lends. The receiver decodes the buffer and checks the result of the disposal. Start the receiver, then the sender. Both take an optional transport URI; the default is ``tcp://127.0.0.1:5558``.
+
+The protobuf samples share ``Native/Assets/greeting.proto``,
+``Native/Assets/greeting.options``, and the nanopb runtime and generated code in
+``Native/Assets/nanopb``. See :doc:`protobuf`.
 
 The samples cover the eight standard channel types and the round-robin and
 broadcast types. ``IpcDirect`` also demonstrates the IPC Direct application
@@ -213,7 +222,7 @@ endpoint. See
    * - Channel type
      - Example
    * - ``ONE_TO_ONE``
-     - The chat samples, ``SendQueues``, ``MultipartMessages``, and ``SwitchMessages`` endpoints.
+     - The chat samples, ``SendQueues``, ``MultipartMessages``, ``ProtobufMessages``, and ``SwitchMessages`` endpoints.
    * - ``ONE_TO_MANY``
      - ``TransportSwitch -one-to-many`` forwards one ingress to its egress ports.
    * - ``MANY_TO_ONE``
@@ -221,7 +230,7 @@ endpoint. See
    * - ``MANY_TO_MANY``
      - ``TransportSwitch`` forwards between ports; add ``-post TEXT`` for a local message broadcast.
    * - ``RAW_ONE_TO_ONE``
-     - ``RawChannels``, ``RawPingPong``, and finite ``TransportSwitch`` peer helpers.
+     - ``RawChannels``, ``RawPingPong``, ``ProtobufRawSender``, ``ProtobufRawReceiver``, and finite ``TransportSwitch`` peer helpers.
    * - ``RAW_ONE_TO_MANY``
      - ``TransportSwitch -one-to-many -raw``. One egress is valid, giving a 1:1 buffer forwarder.
    * - ``RAW_MANY_TO_ONE``
@@ -243,9 +252,10 @@ command line. For an installed console tool or Windows service with
 ``-in``, ``-out``, and ``-inout`` options, use :doc:`lmqswitch`. That guide
 includes host IPC and Hyper-V socket topologies for isolated VM workloads.
 
-The chat programs and ``RawChannels`` need two instances. ``MultipartMessages``
-and ``SendQueues`` run both endpoints within one process. ``QueuePolicies``,
-``TaggedTopics``, ``PeerRecovery``, ``BarrierPhases``, ``ReceiveWorkers``, ``CallbackBarriers``, and
+The chat programs and ``RawChannels`` need two instances, as do
+``ProtobufRawSender`` and ``ProtobufRawReceiver``. ``MultipartMessages``,
+``ProtobufMessages``, and ``SendQueues`` run both endpoints within one process. ``QueuePolicies``,
+``TaggedTopics``, ``PeerRecovery``, ``BarrierPhases``, ``AutoIncrementBarrier``, ``ReceiveWorkers``, ``CallbackBarriers``, and
 ``BoundedReceiveQueues`` also run both endpoints in one process over ``inproc://``;
 ``BufferLimits``, ``ExternalFrames``, and ``ChannelStatistics`` do the same over
 ``tcp://127.0.0.1``. They run with default arguments and without elevation.
@@ -260,6 +270,20 @@ start a server and a client with the same URI:
 
 You can also use a bidirectional transport such as ``tcp://``, ``npipe://``,
 or ``unix://``. The program sends requests, verifies the replies, and exits.
+
+For a Bluetooth example, pair the radios of two computers in Windows. Run
+``BluetoothLink server`` on the first computer. It prints the address of each
+of its radios. Run ``BluetoothLink client`` on the second computer with the
+address of the radio that the client has paired with, a 12-digit hexadecimal
+number without separators:
+
+.. code:: text
+
+   BluetoothLink server
+   BluetoothLink client 5CF3707F3F17
+
+An optional last argument gives the service identifier, a GUID that both peers
+use. See :doc:`../transports/bth`.
 
 For a WebSocket compatibility example, run these in separate terminals:
 
@@ -412,17 +436,12 @@ runtime and SDK use the terms described in :doc:`licensing`.
 
 .. _sample-switch-tap:
 
-Screen and Audit With LmqSwitch
-===============================
+Audit With LmqSwitch
+====================
 
 The ``samples/Python/switch_tap.py`` sample sends a multipart message or
 listens for decoded messages. Use two listeners, one on a regular
-destination port and one on a send-only tap port. The ``SwitchPlugin``
-sample demonstrates a real-time screen based on the complete buffer size.
-
-Build and sign ``SwitchPlugin.lmq`` with a code-signing certificate trusted
-on the host. Run the four-terminal walkthrough in the
-`sample README <https://github.com/axelriet/LwMQ.net/tree/main/samples#screen-and-audit-messages-through-lmqswitch>`_.
-A small message reaches both listeners. A message that exceeds the sample
-screen limit reaches neither. See :doc:`lmqswitch` for the plug-in
-interface, tap delivery limits, and the Hyper-V deployment.
+destination port and one on a send-only tap port. Run the four-terminal walkthrough in the
+`sample README <https://github.com/axelriet/LwMQ.net/tree/main/samples#audit-messages-through-lmqswitch>`_.
+Both listeners receive the message. See :doc:`lmqswitch` for tap delivery limits
+and the Hyper-V deployment.

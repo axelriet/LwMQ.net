@@ -5,6 +5,12 @@ LwMQ In-Process Transport
 The in-process transport connects message channels within one process.
 Use it on message channels.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why In-Process?
 ===============
 
@@ -51,6 +57,8 @@ fewer than 120 characters. The last colon separates the port; a name in
 square brackets can contain colons, as an IPv6 address does. An optional
 port is a decimal number from 1 to 65,535 within the process, with no sign
 and no blanks.
+
+Examples: ``inproc://example`` and ``inproc://example:5000``.
 
 Use the same descriptor at both ends. One endpoint has the server role and
 the other has the client role. A name and role can have one endpoint at a
@@ -106,3 +114,10 @@ Performance Tips
   disposal costs in end-to-end measurements.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :ref:`scenario-inproc-stages`
+     for connecting stages running on different threads of one process.
+   * :doc:`../guide/messaging-lifecycle`
+     for the lifetime of posted and received messages.

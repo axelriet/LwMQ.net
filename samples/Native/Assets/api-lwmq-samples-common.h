@@ -1118,13 +1118,14 @@ Arguments:
            "  ipc://, alpc://, inproc://, npipe://, unix://,\n"
            "  tcp://, tcp+rio://, tls://, tls+rio://, ws://, wss://,\n"
            "  udp://, udp+rio://, mudp://, mudp+rio://, pgm://, xdp://,\n"
-           "  hvsocket://, rdma://, quic://, lldp://.\n"
+           "  hvsocket://, bth://, rdma://, quic://, lldp://.\n"
            "WS and WSS are compatibility paths. Check each transport's requirements.\n"
            "TLS, TLS+RIO, WSS and QUIC listeners need certificate controls; these samples do not set them.\n"
            "IPC needs SeCreateGlobalPrivilege for global sections; use elevation or a granted privilege.\n"
            "LLDP and XDP normally need SYSTEM or elevation; explicit device/socket access can permit another account.\n"
            "PGM senders can need elevation to bind; receivers normally do not.\n"
            "Hyper-V VM name/index lookup needs HCS access; a known VM GUID avoids that lookup.\n"
+           "Bluetooth needs radios that are paired in Windows before the connection.\n"
            "Other transports have no general elevation requirement; resource permissions still apply.\n");
 
     if (RawBuffers)

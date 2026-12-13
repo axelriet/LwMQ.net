@@ -6,17 +6,55 @@ The Unix domain socket transport connects processes on the same Windows
 machine. It needs Windows 10 version 1803 or later. Standard users can use
 it when the socket directory and file permissions permit access.
 
+Why Unix Domain Sockets?
+========================
+
+A Unix domain socket names its endpoint with a file path. Windows 10
+version 1803 and later provide this socket family. The permissions of the
+folder that holds the socket file control who can connect, so standard users
+can use it without elevation.
+
+**Use it when**
+
+- Processes on one machine, including standard users, must communicate and
+  the access policy is a folder permission.
+- The application already uses this socket family on other platforms and
+  keeps one addressing model.
+- An independent client that follows the wire contracts in
+  :doc:`transport-protocols` connects through a socket file.
+
+**Strengths**
+
+- No port, certificate, or firewall rule.
+- Access control uses the folder ACL that the deployment already manages.
+- A server removes its socket file on a normal close and can replace a stale
+  file left by a stopped process.
+
+**Limits**
+
+- Same machine only. One server and one client for each endpoint.
+- The path must fit in 107 UTF-8 bytes. The Linux abstract socket namespace
+  is not supported.
+- Use a socket path in an existing directory.
+
+**Compare**
+
+- :doc:`alpc` and :doc:`npipe`: operating system object names with a fixed
+  set of permitted accounts.
+- :doc:`ipc`: shared memory with the full feature set.
+- :doc:`tcp` on the loopback address: the same machine, with a port and the
+  Windows network stack.
+
 URI Format
 ==========
 
-Use ``unix://path``, where ``path`` is an absolute path with a drive
-letter, for example ``unix://C:/ProgramData/MyProduct/channel.sock``.
-Forward slashes and backslashes are accepted. The path must fit in 107
-UTF-8 bytes; non-ASCII characters can use more than one byte each.
+Use ``unix://path``, where ``path`` is the path of the socket file, for
+example ``unix://C:\ProgramData\MyProduct\channel.sock``. The transport
+gives the path to Windows as it is. Windows accepts or refuses the path
+when the socket is bound or connected, and the transport reports that
+result. The path must fit in 107 UTF-8 bytes; non-ASCII characters can use
+more than one byte each.
 
-Relative paths, UNC and device paths, empty components, a trailing
-separator, and ``.`` or ``..`` components are not accepted. Control
-characters and ``< > : " | ? *`` after the drive are not accepted.
 The Linux abstract socket namespace is not supported.
 
 The server creates the socket file; the client connects to that path.

@@ -6,8 +6,7 @@ release = '1.0'
 extensions = [
     'sphinx_rtd_theme',
     'sphinx_copybutton',
-    'sphinx_inline_svg',
-    'sphinxcontrib.mermaid'
+    'sphinx_inline_svg'
 ]
 
 html_static_path = ['_static']
@@ -38,13 +37,13 @@ html_css_files = [
 html_show_sphinx = False
 
 def setup(app):
-    app.add_js_file("js/diagrams.js")
+    app.add_js_file("js/diagrams.js", defer="defer")
     app.add_js_file("sc.js")
     app.add_js_file("https://www.statcounter.com/counter/counter.js")
     app.add_js_file("ga.js")
     app.add_js_file("https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48")
 
-mermaid_params = ['-p', 'puppeteer-config.json']
+nitpicky = True
 
 # Windows SDK typedefs are external to the LwMQ API reference.
 # Keep other missing identifiers and cross-references visible in strict builds.

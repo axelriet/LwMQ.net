@@ -32,6 +32,7 @@ User Guide Sections
       :maxdepth: 1
 
       concepts
+      getting-started
       why-lwmq
       scenarios
       scenario-patterns
@@ -42,8 +43,13 @@ User Guide Sections
       performance
       queues
       barriers
+      barrier-tutorials
+      barrier-autoincrement
+      barrier-patterns
+      barrier-labs
       pub-sub
       channel-types
+      protobuf
       switch
       switch-graphs
       lmqswitch
@@ -57,10 +63,11 @@ User Guide Sections
       bugcheck
       tracelogging
       debugging
+      troubleshooting
       exceptions
       telemetry
-      getting-started
       installation
+      compatibility
       licensing
       platform
       requirements
@@ -69,10 +76,20 @@ User Guide Sections
 Tutorials
 =========
 
+If you are new to messaging, run the first exchange in :doc:`getting-started`.
+Use the frame tutorial to see what the channel delivers. Then try the
+:ref:`TCP recovery exercise <peer-recovery-exercise>` to see what changes
+when the receiver disconnects.
+
+For data handling, start with a cache miss, a compression round trip, or
+verification of an authentication tag. Each tutorial links a complete
+sample you can run before adapting the code.
+
    .. toctree::
       :maxdepth: 1
 
       tutorial-buffers-and-frames
+      deployment-labs
       lmqgateway
       tutorial-cache-callbacks
       tutorial-secure-cache
@@ -96,6 +113,7 @@ Software Development Kit
       python
       csharp
       samples
+      verify-examples
       tools
 
 

@@ -11,6 +11,16 @@ This adapter requires a LwMQ QUIC peer. It interoperates with LwMQ QUIC
 endpoints. Encryption does not supply
 an application's authorization policy.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - External transport adapter (:ref:`external-transport-adapters`)
+   * - Adapter file
+     - ``lwmq-transport-adapter-1-0-QUIC.dll``
+   * - Location
+     - ``%SystemRoot%\System32\LwMQ``
+
 Why QUIC?
 =========
 
@@ -41,7 +51,8 @@ as :doc:`tls` does, with UDP underneath.
 - Both ends use the LwMQ QUIC adapter, with ``msquic.dll`` installed.
 - The network and firewall must pass the UDP endpoint. Some networks limit
   UDP.
-- No mutual TLS and no QUIC DATAGRAM delivery. One peer for each transport.
+- A server does not request a client certificate. No QUIC DATAGRAM delivery.
+  One peer for each transport.
 
 **Compare**
 
@@ -235,6 +246,10 @@ QUIC also supports these controls before opening:
   (``LMQ_CERTIFICATEHASH``).
 - ``LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEPKCS12``
   (``LMQ_CERTIFICATEPKCS12``).
+- ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEHASH``
+  (``LMQ_CERTIFICATEHASH``).
+- ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEPKCS12``
+  (``LMQ_CERTIFICATEPKCS12``).
 - ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION``
   (``LMQ_CERTIFICATEVALIDATION``).
 
@@ -264,8 +279,9 @@ receive queue can remain available. Check send, receive, and disposal
 results, and follow the raw-channel buffer ownership rules when using raw
 access.
 
-A new connection uses TLS 1.3 and certificate validation. Mutual TLS and
-QUIC DATAGRAM delivery are not supported by this adapter.
+A new connection uses TLS 1.3 and certificate validation. A server does not
+request a client certificate. QUIC DATAGRAM delivery is not supported by this
+adapter.
 
 See :doc:`addressing` for host-name retries, address changes, certificate
 names, and the listener or adapter limits that apply during recovery.
@@ -282,3 +298,8 @@ Performance Tips
   certificate validation.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the LwMQ stream preamble and frame layout over QUIC.

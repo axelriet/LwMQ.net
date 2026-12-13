@@ -18,7 +18,7 @@ Abstract:
 
 Prerequisites:
 
-    Install the LwMQ SDK and WIL headers. Start LmqLocator.exe in a console,
+    Install the LwMQ SDK and WIL headers. Start lwmq-locator.exe in a console,
     or start a locator service configured through SCM.
 
 Author:
@@ -486,7 +486,7 @@ wmain (
 
     if (FAILED(Result))
     {
-        printf("The directory inspection failed (HRESULT 0x%08lx). Start LmqLocator.exe, and check the namespace the locator serves.\n",
+        printf("The directory inspection failed (HRESULT 0x%08lx). Start lwmq-locator.exe, and check the namespace the locator serves.\n",
                Result);
     }
 

@@ -692,3 +692,8 @@ at index 1 of its own path. Each path can contain at most 32 entries,
 including endpoints. A path cannot name a node twice. The switch's configured
 buffer capacity includes the envelope and payload. See
 :ref:`directed-switch-two-hosts` for the deployment sequence.
+
+.. seealso::
+
+   * :doc:`../transports/transport-protocols`
+     for the transport framing used to carry application data.

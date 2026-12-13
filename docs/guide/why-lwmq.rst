@@ -25,8 +25,11 @@ payload format. See :doc:`queues` for policy selection and runnable samples.
 
 These are application building blocks, independent of the communication
 path. Combine ordered commands, replaceable state, and background data as
-the workload requires. Use :doc:`barriers` for local phase coordination and
-application replies when a next phase depends on remote completion.
+the workload requires. :doc:`barriers` put waits and signals in the send
+queue with the messages they coordinate. Prepare a batch before its release
+time, signal a coordinator at local transport handoff, or pace a work channel
+with a device event. See :doc:`barrier-tutorials` for runnable examples and
+:doc:`barrier-patterns` for applications that depend on peer completion.
 
 The API provides a common way to configure transports. Supported options,
 buffer limits, permissions, ordering, and loss behavior remain

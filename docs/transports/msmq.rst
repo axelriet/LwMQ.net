@@ -7,14 +7,19 @@ Queuing (MSMQ) messages. It supports message channels and raw buffer access.
 A queue can hold messages after the sender exits and before the receiver
 starts.
 
-.. mermaid::
-
-   flowchart LR
-       S["Sender<br/>msmq:// with SEND"] --> Q[("MSMQ queue<br/>memory or disk")]
-       Q --> R["Receiver<br/>msmq:// with RECEIVE"]
+.. figure:: /diagrams/transports-msmq-01.svg
+   :alt: LwMQ MSMQ Transport. A send-only transport puts an LwMQ buffer into MSMQ. A receive-only transport takes it from the queue.
+   :width: 654px
+   :figclass: lwmq-diagram
 
 The sender hands each message to Message Queuing and continues. The queue
 keeps the message until a receiver reads it, or until its time limit ends.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
 
 Why MSMQ?
 =========
@@ -235,3 +240,8 @@ See :doc:`transport-protocols` for the MSMQ message body format.
 
 When all receive buffers are in use, the transport leaves the next message in
 the queue until a buffer is free.
+
+.. seealso::
+
+   * :doc:`../guide/reliability`
+     for using application replies to confirm processing after a queued send.

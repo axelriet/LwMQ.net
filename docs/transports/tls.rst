@@ -10,8 +10,19 @@ TLS and :doc:`tls+rio` share the LwMQ TLS transport framing and can be peers.
 Use :doc:`wss` framing for a WebSocket endpoint. Applications define their
 request authorization policy in addition to TLS peer validation.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why TLS?
 ========
+
+.. figure:: /diagrams/transports-tls-tls-validation.svg
+   :alt: Server validation and encrypted transport. The server presents its certificate. The client validates it against the expected identity and trust settings. The connection carries encrypted LwMQ buffer traffic.
+   :width: 280px
+   :figclass: lwmq-diagram
 
 TLS encrypts the TCP stream and lets the client verify the identity of the
 server from its certificate. The transport uses Windows Schannel, so it
@@ -38,8 +49,9 @@ uses the certificates and trust settings of the system.
   configuration, and the certificate name must match the name that the
   client expects.
 - Each connection runs a TLS handshake. Encryption adds CPU and memory use.
-- The adapter does not support mutual TLS, session resumption, renegotiation,
-  or TLS versions before 1.2.
+- A client can present a certificate. A server does not request or validate
+  client certificates. The adapter does not support session resumption,
+  renegotiation, or TLS versions before 1.2.
 - TLS does not decide who may send requests. The application authorizes
   them.
 - The TCP limits apply: head-of-line blocking and one peer for each
@@ -92,9 +104,10 @@ Other values are rejected. Requiring TLS 1.3 prevents connection to a
 TLS 1.2-only endpoint.
 
 Supported connections use authenticated encryption cipher suites. TLS
-versions older than 1.2, mutual TLS, renegotiation, and session resumption
-are not supported by this adapter. Use network and application access
-controls to restrict clients where required.
+versions older than 1.2, renegotiation, and session resumption are not
+supported by this adapter. A server does not request a client certificate.
+Use network and application access controls to restrict clients where
+required.
 
 Server Certificate
 ==================
@@ -156,6 +169,28 @@ retrieval, a close of the transport can wait until that timeout.
 See :ref:`transport-certificates` for certificate requirements, store
 permissions, and test setup.
 
+Client Certificate
+==================
+
+A client presents a certificate when its server requests one. Set one of
+these controls before opening; the last certificate control set selects the
+certificate, for the role of the control:
+
+- ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEHASH`` takes
+  ``LMQ_CERTIFICATEHASH``: the SHA-1 thumbprint of a certificate with a
+  private key in a system store.
+- ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEPKCS12`` takes
+  ``LMQ_CERTIFICATEPKCS12``: a PKCS#12/PFX blob and an optional UTF-8
+  password. The call copies both.
+
+A client that sets no certificate presents none. A server does not use a
+client certificate: it needs a server certificate. The open of a server with
+only a client certificate fails with ``SEC_E_NO_CREDENTIALS``. The open of a
+client reports the credential errors that are listed for the server
+certificate. An LwMQ server does not request a client certificate, so the
+control serves connections to servers that do, such as a web server
+that requires mutual TLS.
+
 Control Codes
 =============
 
@@ -175,6 +210,10 @@ TLS also supports:
 - ``LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEHASH``
   (``LMQ_CERTIFICATEHASH``).
 - ``LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEPKCS12``
+  (``LMQ_CERTIFICATEPKCS12``).
+- ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEHASH``
+  (``LMQ_CERTIFICATEHASH``).
+- ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEPKCS12``
   (``LMQ_CERTIFICATEPKCS12``).
 - ``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION``
   (``LMQ_CERTIFICATEVALIDATION``).
@@ -216,3 +255,8 @@ Performance Tips
   operator and include competing traffic in the assessment.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the framing carried inside the TLS connection.

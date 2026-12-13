@@ -14,7 +14,7 @@ programs that the snippets are adapted from.
 :doc:`caching` introduces the regular and the segmented cache, the key
 choices, read-through callbacks, and metrics. :doc:`../api/caching` is the
 reference for the functions, structures, flags, and return codes used here.
-This page links to them instead of repeating them.
+This page links to them.
 
 .. contents:: On this page
    :local:
@@ -82,8 +82,8 @@ The fields have these roles:
   entry of a given size.
 * ``LMQ_CACHEFLAGS_COMPRESSION_LZ4`` selects LZ4 compression, and
   ``LMQ_CACHEFLAGS_COMPRESSION_DEFLATE`` selects DEFLATE. The compression
-  values are one field of the flags, not independent bits: combine at most
-  one of them with the other flags. ``LMQ_CACHEFLAGS_COMPRESSION_QAT_DEFLATE``
+  values are one field of the flags: combine at most one of them with the
+  other flags. ``LMQ_CACHEFLAGS_COMPRESSION_QAT_DEFLATE``
   returns ``E_UNSUPPORTEDCOMPRESSION`` when the build has no Intel
   QuickAssist Technology (QAT) support, or when the computer has no QAT
   hardware or ``qatzip.dll``.
@@ -125,8 +125,8 @@ Query them once after creation, with ``MetricsSize`` set:
 ``InternalBufferCapacityBytes`` is the largest entry that the cache stores
 in the cache entry itself, without a memory allocation.
 ``MinimumSizeForCompression`` is the smallest entry that the cache tries to
-compress. Both are properties of the runtime, not parameters: read them
-from the metrics instead of assuming values. The two values do not require
+compress. Both are properties of the runtime: read them from the metrics. The
+two values do not require
 ``LMQ_CACHEFLAGS_MAINTAIN_METRICS``.
 
 Add and Retrieve an Entry with Additional Entropy

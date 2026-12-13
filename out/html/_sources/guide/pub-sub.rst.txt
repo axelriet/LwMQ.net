@@ -11,6 +11,31 @@ packet repair within its configured window.
 Build this application pattern from LwMQ message frames and multicast
 transports. The application defines topic names, matching rules, and payloads.
 
+Why Publish and Subscribe?
+==========================
+
+In publish and subscribe, a publisher sends information without knowing who
+receives it. Subscribers choose what they need. The publisher stays simple,
+and subscribers can join and leave at any time. This pattern fits data that
+many programs consume: prices, telemetry, simulation state.
+
+Multicast delivers one send to every subscriber in a group. A topic in each
+message lets every subscriber skip the messages it does not need.
+
+**Use it when**
+
+- Many receivers need the same data, and the publisher must not do work for
+  each receiver.
+- Receivers differ in what they need.
+
+**Choose the transport**
+
+- :doc:`../transports/mudp`: no repair. A lost packet stays lost.
+- :doc:`../transports/pgm`: repair within a window, on IPv4.
+- A broadcast channel over TCP connections: reliable for each receiver, and
+  the sender work grows with the number of receivers. See
+  :doc:`channel-types`.
+
 One Feed, Many Subscribers
 ==========================
 
@@ -25,12 +50,13 @@ One Feed, Many Subscribers
        M --> N["Additional subscribers<br/>Local topic filters"]
 
 The publisher posts a message once to its multicast transport. The network
-replicates traffic along the multicast distribution tree. The publisher
-does not need a separate application send or TCP connection for every
-subscriber. A subscriber joins the IP multicast group and then applies its
+replicates traffic along the multicast distribution tree. One multicast send
+reaches every subscriber in the group. A subscriber joins the IP multicast
+group and then applies its
 topic filter to received messages.
 
-LwMQ imposes no fixed recipient-count limit on that group. The model can
+The group size depends on network multicast support, traffic rate, and
+receiver resources. The model can
 serve groups with thousands of recipients where network and endpoint
 capacity permit. Size the deployment for its traffic rate, multicast
 support, bandwidth, receiver resources, and recovery requirements.
@@ -67,6 +93,11 @@ publisher identity and sequence information where the application needs
 them. A topic can use its own sequence if gaps must be detected after
 unwanted topics have been filtered out.
 
+The native API carries a 16-byte topic outside the frames. Set it with
+``LmqSetMessageTopic()``. A subscriber calls ``LmqSubscribeTopic()`` for an
+exact topic or a topic class, and its channel skips the other messages
+before it allocates them. See the topics section of :doc:`channel-types`.
+
 Keep every complete encoded message, including its frame metadata, within
 the selected transport buffer capacity. Query
 ``LmqQueryTransportBufferLimits()``. Size buffers for the UDP path MTU and
@@ -85,7 +116,9 @@ other must-preserve events on a separate policy.
 Late joiners obtain their initial snapshot through an application exchange.
 Include freshness checks and recovery logic for the feed.
 See :ref:`queue-tags` for capacity behavior, concurrency, and a runnable
-``TaggedTopics`` example.
+``TaggedTopics`` example. The ``MulticastFeed`` sample publishes one MUDP
+feed to three subscribers that select by exact topic, topic class, and every
+message.
 
 Python Publisher
 ================
@@ -121,7 +154,8 @@ interface, and scope suitable for the deployment.
 
        publisher.flush(5)
 
-The sender does not wait for subscribers. Start receivers before the
+The sender continues at its own pace and does not depend on subscriber
+progress. Start receivers before the
 publisher when they must receive this publication. Include receiver replies
 when the application must confirm receipt. Run a continuing publication loop
 in an actual feed; this small example sends one message.
@@ -187,14 +221,15 @@ MUDP, MUDP+RIO, or PGM
      - Windows MSMQ Multicasting Support and sender access rights; senders
        can require elevation.
 
-MUDP and MUDP+RIO can share a group. PGM is a different protocol, so changing
-only one endpoint's scheme does not create a compatible peer. Multicast
-roles do not determine direction: explicitly create send-only or
-receive-only transports. For replies, use a separate application path.
+MUDP and MUDP+RIO can share a group. PGM is a different protocol. Use the same
+scheme on both endpoints. Create send-only or receive-only transports
+explicitly. The multicast role alone does not set the direction. For replies,
+use a separate application path.
 
 Select the interface, group scope, TTL/hop limit, and firewall rules before
-deployment. Do not assume a routed network or a cloud virtual network
-carries IP multicast. Verify the path and its multicast configuration.
+deployment. Verify that a routed network or a cloud virtual network carries IP
+multicast before you depend on it. Verify the path and its multicast
+configuration.
 
 See :doc:`../transports/mudp`, :doc:`../transports/mudp+rio`,
 :doc:`../transports/pgm`, and :doc:`permissions` for controls, buffer limits,
@@ -203,9 +238,9 @@ privileges, and feature installation.
 Timing and Skew
 ===============
 
-A multicast publisher needs no application send loop for each subscriber.
-As a result, it has no added send-order skew from such a loop when the
-receiver count increases. The network distributes the publication through
+A multicast publisher sends once for all subscribers.
+The send order stays the same when the receiver count increases. The network
+distributes the publication through
 its multicast tree and makes the copies.
 
 Path length, switches, congestion, adapter queues, interrupt moderation,
@@ -216,7 +251,7 @@ time explicitly and supply the required clock synchronization separately.
 
 Measure publisher-to-receiver latency and inter-receiver skew with the
 intended recipient count and traffic. Use clocks with a known relationship;
-timestamps from unsynchronized machines cannot establish one-way latency.
+one-way latency needs timestamps from synchronized machines.
 Include bursts, slow receivers, loss, and receiver restarts in the assessment.
 See :doc:`samples` for the SDK tests and workload tools.
 

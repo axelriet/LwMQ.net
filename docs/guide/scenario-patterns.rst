@@ -54,32 +54,10 @@ private jobs, and results across the host boundary. The VMs can have no
 network adapter or guest IP configuration. Register the required Hyper-V
 service GUIDs on the host and permit only the intended endpoints.
 
-.. mermaid::
-
-   flowchart TB
-       subgraph H["Windows host"]
-           O["Orchestrator: select READY instance"]
-           L["Host locator"]
-           S["LmqSwitch: shared commands"]
-           O -.->|"Local query"| L
-           O -->|"IPC: same account, or named pipe"| S
-       end
-       subgraph A["VM A: no NIC"]
-           LA["VM locator"]
-           WA["Worker A"]
-           WA -.-> LA
-       end
-       subgraph B["VM B: no NIC"]
-           LB["VM locator"]
-           WB["Worker B"]
-           WB -.-> LB
-       end
-       L <-.->|"HvSocket: directory"| LA
-       L <-.->|"HvSocket: directory"| LB
-       O <-->|"Private HvSocket: job and result"| WA
-       O <-->|"Private HvSocket: job and result"| WB
-       S -->|"Send-only HvSocket: drain or reload"| WA
-       S -->|"Send-only HvSocket: drain or reload"| WB
+.. figure:: /diagrams/guide-scenario-patterns-01.svg
+   :alt: Isolated Agents, Renderers, and Risk Workers. The host locates ready workers, sends shared commands through a switch, and exchanges individual jobs and results over private Hyper-V socket channels.
+   :width: 1030px
+   :figclass: lwmq-diagram
 
 Use one channel per private worker connection. The orchestrator queries
 READY instances and chooses a worker using the application's capacity and
@@ -108,26 +86,14 @@ A network stage uses RDMA to reach an analysis service on another Windows
 machine. The locators advertise service instances and their buffer limits;
 application channels carry the actual data.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph A["Acquisition node"]
-           Q["Acquisition process"] -->|"Raw IPC: same account"| F["Local preparation stage"]
-           LA["Locator A"]
-           F -.->|"Find analysis service"| LA
-       end
-       subgraph B["Analysis node"]
-           LB["Locator B"]
-           P["Analysis service"] -->|"IPC or private channel"| V["Viewer or result service"]
-           P -.-> LB
-       end
-       LA <-.->|"Directory over configured network link"| LB
-       F -->|"Raw RDMA: bounded chunks"| P
-       P -.->|"Private control: results and flow policy"| F
+.. figure:: /diagrams/guide-scenario-patterns-02.svg
+   :alt: Acquisition to Analysis with IPC and RDMA. Acquisition passes raw blocks over local IPC and RDMA. The locator finds the analysis service, and a separate path carries its results.
+   :width: 1608px
+   :figclass: lwmq-diagram
 
 The local IPC link shares its payload memory between its peers. RDMA requires
-compatible NetworkDirect v2 providers and an enabled fabric: InfiniBand,
-RoCEv2, or iWARP as supported by the adapters and drivers. Each link has its
+compatible NetworkDirect v2 providers and a configured InfiniBand, RoCEv2,
+iWARP, or :ref:`USB4 link <rdma-over-usb4>`. Each link has its
 own acquired buffers and ownership rules. Use explicit adapter addresses when
 the node has more than one network path.
 
@@ -151,17 +117,10 @@ receivers. Use MUDP for a lossy feed or PGM for repair within its configured
 window. Each subscriber filters the topic or object identifier in the
 application payload.
 
-.. mermaid::
-
-   flowchart TB
-       P["Publisher: topic, revision, value"] --> N["MUDP or PGM multicast group"]
-       N --> A["Subscriber A"]
-       N --> B["Subscriber B"]
-       N --> C["Subscriber C"]
-       P --> K["Application snapshot service: cache / storage"]
-       K -.-> L["Locator: snapshot service GUID"]
-       B -.->|"Discover on join or sequence gap"| L
-       B <-->|"Private snapshot request and response"| K
+.. figure:: /diagrams/guide-scenario-patterns-03.svg
+   :alt: Current-State Feeds with Snapshot Recovery. Subscribers take updates from a multicast group and can request a private snapshot when joining or detecting a revision gap.
+   :width: 636px
+   :figclass: lwmq-diagram
 
 Use a tagged send queue when only the newest pending value for a topic is
 needed. Queue tags act locally. Put the topic ID and revision into the
@@ -186,23 +145,10 @@ stations, or image viewers. Each participant acknowledges the phase after its
 own work is complete. The coordinator releases the next phase according to
 the application policy.
 
-.. mermaid::
-
-   sequenceDiagram
-       participant C as Coordinator
-       participant Q as Local send channel
-       participant F as Switch or multicast feed
-       participant A as Participant A
-       participant B as Participant B
-       C->>Q: Phase 42 data, then signal-and-wait barrier
-       Q->>F: Phase 42 data
-       F->>A: Phase 42
-       F->>B: Phase 42
-       Q-->>C: Local barrier signal
-       A-->>C: Private reply: phase 42 completed
-       B-->>C: Private reply: phase 42 completed
-       C->>Q: Release barrier after application decision
-       Q->>F: Phase 43
+.. figure:: /diagrams/guide-scenario-patterns-04.svg
+   :alt: Simulation Phases and Synchronized Displays. The coordinator sends phase data through a local barrier and a shared feed, collects completion replies, and releases the next phase.
+   :width: 1210px
+   :figclass: lwmq-diagram
 
 The barrier orders local sending and signals that local processing reached
 the barrier. The replies establish participant completion. Use a queue that
@@ -216,7 +162,8 @@ whether a missed deadline cancels or degrades the phase. Different hosts
 have different arrival and execution times; the application supplies any
 clock synchronization and presentation schedule it needs.
 
-See :doc:`barriers` for maintenance, calibration, and timed release patterns.
+See :doc:`barriers` for maintenance and calibration. See
+:doc:`barrier-patterns` for timed capture, GPU completion, and epoch release.
 The same controls can coordinate a robotics calibration batch or an
 industrial recipe change with explicit participant replies.
 
@@ -228,16 +175,10 @@ instance GUID. A new instance opens its data endpoint, then advertises READY.
 An old instance changes to DRAINING, and the application completes its
 accepted work. Clients resolve READY instances for new work.
 
-.. mermaid::
-
-   flowchart LR
-       C["Client: new requests"] -.-> L["Local locator: READY query or route"]
-       L -.-> A["Instance A: DRAINING"]
-       L -.-> B["Instance B: READY"]
-       C -->|"Previously accepted requests finish"| A
-       C -->|"Newly selected path"| B
-       B --> R["Reply service at client"]
-       A --> R
+.. figure:: /diagrams/guide-scenario-patterns-05.svg
+   :alt: Rolling Replacement and Alternate Routes. New requests select a ready replacement instance. The draining instance finishes previously accepted work and sends replies on the configured path.
+   :width: 1024px
+   :figclass: lwmq-diagram
 
 Use a separate locator connection for ``LmqLocatorWaitForChange()``. Refresh
 the query or route after a change. Existing query and route handles remain
@@ -264,18 +205,10 @@ VMs. Small command messages request a trace session, crash dump, or log range.
 Agents send status and results on private channels. Bulk artifacts use
 separate raw-buffer transfers so that a large dump has its own resource budget.
 
-.. mermaid::
-
-   flowchart TB
-       O["Operations coordinator"] -.-> L["Locator: diagnostic agent instances"]
-       O --> S["Command switch: selected nodes"]
-       S -->|"HvSocket"| A["Agent: isolated VM"]
-       S -->|"TCP or TLS"| B["Agent: another host"]
-       A -->|"Private status / command reply"| O
-       B -->|"Private status / command reply"| O
-       A -->|"Raw HvSocket: chunks"| C["Artifact collector"]
-       B -->|"Raw RDMA or TLS: chunks"| C
-       C --> F["Application files and retention policy"]
+.. figure:: /diagrams/guide-scenario-patterns-06.svg
+   :alt: Fleet Diagnostics and Artifact Collection. The coordinator discovers agents, sends diagnostic commands, and collects status and artifacts over separate links.
+   :width: 954px
+   :figclass: lwmq-diagram
 
 Use an explicit target set for a command switch. Every writable egress
 receives each input buffer. So separate the groups by topology, or
@@ -311,3 +244,8 @@ Deployment Checklist
 Use :doc:`coding-assistants` to find the matching API and complete sample for
 each part of an implementation. The :doc:`sdk` includes end-to-end scenario
 tests for discovery, routed payloads, and mixed-protocol switch trees.
+
+.. seealso::
+
+   * :doc:`reliability`
+     for recovery, resource limits, and shutdown behavior across the patterns.

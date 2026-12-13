@@ -203,7 +203,7 @@ coverage, feature mapping, and pointer-width aliases. Check it against an SDK:
 python tools/check_api.py $env:LMQ_SDK_INCLUDE
 ```
 
-To regenerate, use an x64 MSVC developer shell with Python, bindgen-cli 0.72.1,
+To regenerate, use an x64 MSVC developer shell with Python, bindgen-cli 0.73.2,
 rustfmt, and libclang available. Set `LIBCLANG_PATH` to the directory containing
 `libclang.dll`. The shell's `INCLUDE` supplies the Windows SDK and MSVC headers.
 

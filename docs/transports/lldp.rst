@@ -11,15 +11,23 @@ terminate this traffic. Use a direct link or a network
 that explicitly forwards the group. This transport does not retransmit
 lost data, encrypt it, or authenticate senders.
 
-.. mermaid::
-
-   flowchart LR
-       A["Process on host A<br/>lldp://"] --> DA["LwMQ LLDP driver"]
-       DA <-->|"Ethernet link<br/>nearest-bridge group"| DB["LwMQ LLDP driver"]
-       DB --> B["Process on host B<br/>lldp://"]
+.. figure:: /diagrams/transports-lldp-01.svg
+   :alt: LwMQ LLDP Transport. LLDP data crosses the local Ethernet link using the LwMQ driver and the nearest-bridge multicast address.
+   :width: 1050px
+   :figclass: lwmq-diagram
 
 Each host sends and receives Ethernet frames through the LwMQ LLDP driver. The
 path carries LwMQ buffers in Ethernet frames.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - External transport adapter (:ref:`external-transport-adapters`)
+   * - Adapter file
+     - ``lwmq-transport-adapter-1-0-LLDP.dll``
+   * - Location
+     - ``%SystemRoot%\System32\LwMQ``
 
 Why LLDP?
 =========
@@ -126,6 +134,8 @@ adapter GUID, in braces. The logical port ranges from
 1 to 65,535 and must match at both ends. Client and server roles have the
 same link behavior; creation flags select send, receive, or both.
 
+Examples: ``lldp://{01234567-89ab-cdef-0123-456789abcdef}:5555``.
+
 .. code:: cpp
 
    HRESULT hr = LmqAddTransport(Channel,
@@ -139,7 +149,9 @@ same link behavior; creation flags select send, receive, or both.
 Query ``LmqQueryTransportBufferLimits()`` for the selected adapter. A buffer
 must fit in one LLDP frame, including the transport's overhead. The usable
 capacity depends on the adapter MTU and driver limits. A larger buffer is
-not split across several frames.
+not split across several frames. When the adapter or the driver is not there
+yet, the query reports the limit of a standard Ethernet frame (1500 bytes of
+MTU).
 
 Delivery and Adapter Lifecycle
 ==============================
@@ -190,3 +202,9 @@ Performance Tips
   device lifecycle. Use vendor network tools for fabric and DCB configuration.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols` for the LLDP envelope and private TLV layout.
+   * :ref:`scenario-link-local-maintenance`
+     for a maintenance application on a local Ethernet link.

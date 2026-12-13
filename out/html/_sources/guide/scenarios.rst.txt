@@ -28,9 +28,9 @@ AI Workers in VMs Without Networking
 ====================================
 
 Run the orchestrator on a Windows Hyper-V host and each AI worker in its own
-Windows VM. Assign work and collect results through ``hvsocket://``. The VMs
-need no network adapter, IP address, DNS configuration, or virtual network
-switch for these connections. Hyper-V sockets use VMBus independently of
+Windows VM. Assign work and collect results through ``hvsocket://``. These
+connections run over Hyper-V sockets between the host and each VM. The VMs use
+their existing configuration. Hyper-V sockets use VMBus independently of
 guest IP networking. See `Microsoft's Hyper-V socket guide`_.
 
 .. mermaid::
@@ -112,8 +112,8 @@ Container isolation modes differ: process isolation shares the host kernel;
 Hyper-V isolation provides a separate kernel. Choose the boundary required
 by the content being processed. See `Microsoft's container isolation guide`_
 and the `HCS schema reference`_ for container HvSocket configuration. Runtime
-endpoint exposure and permissions are prerequisites, not consequences of
-using a container identifier in a descriptor.
+endpoint exposure and permissions are prerequisites for a container identifier
+in a descriptor.
 
 .. _scenario-file-inspection:
 
@@ -216,9 +216,9 @@ Isolated Risk Engine in a Headless VM
 
 A trading or order service can run on a Windows or Windows Server host. It
 can exchange risk inputs and decisions with a separate risk engine in a
-headless Windows Server VM. Run the risk engine as a service. It needs no
-interactive desktop. Use a private 1:1 ``hvsocket://`` channel for requests
-and responses. The guest needs no IP network connection.
+headless Windows Server VM. Run the risk engine as a service. It runs without
+an interactive desktop. Use a private 1:1 ``hvsocket://`` channel for requests
+and responses. The guest uses the Hyper-V socket connection.
 
 .. mermaid::
 
@@ -265,15 +265,17 @@ Terminals join the group on a multicast-capable network. Use ``mudp://``,
        R -.->|"TLS: state or gap recovery"| B
 
 One multicast transport addresses the group. Multicast-capable switches and
-routers replicate the feed through the network. The publisher does not need
-one application send or forwarding port for each receiver. LwMQ imposes no
-fixed recipient-count limit on the multicast group; practical capacity
-depends on network multicast support, traffic rate, and receiver resources. A 1:n forwarder instead serves relatively small
+routers replicate the feed through the network. The publisher uses one send
+port for all receivers. The multicast group size depends on network multicast
+support, traffic rate, and receiver resources. A 1:n forwarder instead serves
+relatively small
 routing and dispatch groups with one transport per destination.
 
-UDP multicast does not repair loss. PGM repair is limited to its repair
+The application repairs loss on UDP multicast. PGM repair is limited to its
+repair
 window. Applications can combine live updates with snapshots and gap
-detection; late joiners do not receive earlier traffic automatically.
+detection; a late joiner receives traffic from the time it joins, and obtains
+earlier state through a snapshot.
 Distinguish replaceable current values from events that must all be processed.
 At the publisher, a tagged send queue can keep the last pending price per
 topic. Include topic and revision in the message; subscribers maintain their
@@ -306,8 +308,9 @@ the controller choose different content for each viewer. The IPC ingress and
 TLS egress ports can share a forwarder when their buffer capacities match.
 
 Define synchronization in the application: a desired state, its revision,
-and reports of loaded or presented content. Arrival order does not synchronize
-display refresh. Supply clock synchronization separately when presentation
+and reports of loaded or presented content. Use a barrier or a shared clock to
+synchronize display refresh with arrival order. Supply clock synchronization
+separately when presentation
 uses a shared time. Tagged posts can replace unsent intermediate view state
 when that is acceptable; see :ref:`queue-tags` and ``TaggedTopics`` in
 :doc:`samples`. Keep prepare/present commands on a nondiscarding queue.
@@ -414,8 +417,8 @@ application keeps the message or raw-buffer model of LwMQ. Both peers need
 suitable adapters, NetworkDirect v2 providers, and a configured network.
 Query the buffer limits for each selected endpoint.
 
-The API exchanges buffers; it does not expose arbitrary remote-memory
-operations. Split objects that exceed a buffer's capacity at the application
+The API exchanges buffers between peers. Split objects that exceed a buffer's
+capacity at the application
 level. Assess the intended workload in Release, including bursts and slow
 consumers. See :doc:`../transports/rdma` for prerequisites and loss behavior.
 
@@ -552,7 +555,8 @@ updates. Frequently used metadata or rendered results can stay in the cache.
 This puts the store under one owning process. Other processes access it
 through a service API. The application defines request formats, consistency,
 and when a write is complete. Return an operation result after the data is
-stored. A successful message post alone does not confirm persistence.
+stored. A successful message post confirms the local post. Persistence needs
+an application acknowledgment after the write.
 
 Use the cache for in-memory data and the store for persistent key-value data.
 Review their data and protection limits when choosing values and options. See :doc:`caching` and :doc:`storage`.

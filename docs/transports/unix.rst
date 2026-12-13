@@ -6,6 +6,12 @@ The Unix domain socket transport connects processes on the same Windows
 machine. It needs Windows 10 version 1803 or later. Standard users can use
 it when the socket directory and file permissions permit access.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why Unix Domain Sockets?
 ========================
 
@@ -134,3 +140,7 @@ Performance Tips
   permits. Retain the required socket-file access permissions.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`../guide/permissions` for checking access to a local endpoint.

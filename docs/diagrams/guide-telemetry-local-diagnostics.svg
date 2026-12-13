@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="guide-telemetry-local-diagnostics" width="273" class="flowchart" height="293" viewBox="-10 -10 272.4453125 292.6000061035156" role="img" aria-roledescription="flowchart-v2" aria-labelledby="guide-telemetry-local-diagnostics-title" aria-describedby="guide-telemetry-local-diagnostics-description">
+  <title id="guide-telemetry-local-diagnostics-title">Local telemetry and collection</title>
+  <desc id="guide-telemetry-local-diagnostics-description">The runtime writes eligible diagnostics and ETW events locally. An application can choose to collect or forward its diagnostics.</desc>
+  <style>#guide-telemetry-local-diagnostics{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#guide-telemetry-local-diagnostics .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#guide-telemetry-local-diagnostics .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#guide-telemetry-local-diagnostics .error-icon{fill:#f5f8fa;}
+#guide-telemetry-local-diagnostics .error-text{fill:#0a0705;stroke:#0a0705;}
+#guide-telemetry-local-diagnostics .edge-thickness-normal{stroke-width:1px;}
+#guide-telemetry-local-diagnostics .edge-thickness-thick{stroke-width:3.5px;}
+#guide-telemetry-local-diagnostics .edge-pattern-solid{stroke-dasharray:0;}
+#guide-telemetry-local-diagnostics .edge-thickness-invisible{stroke-width:0;fill:none;}
+#guide-telemetry-local-diagnostics .edge-pattern-dashed{stroke-dasharray:3;}
+#guide-telemetry-local-diagnostics .edge-pattern-dotted{stroke-dasharray:2;}
+#guide-telemetry-local-diagnostics .marker{fill:#476681;stroke:#476681;}
+#guide-telemetry-local-diagnostics .marker.cross{stroke:#476681;}
+#guide-telemetry-local-diagnostics svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#guide-telemetry-local-diagnostics p{margin:0;}
+#guide-telemetry-local-diagnostics .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#guide-telemetry-local-diagnostics .cluster-label text{fill:#0a0705;}
+#guide-telemetry-local-diagnostics .cluster-label span{color:#0a0705;}
+#guide-telemetry-local-diagnostics .cluster-label span p{background-color:transparent;}
+#guide-telemetry-local-diagnostics .label text,#guide-telemetry-local-diagnostics span{fill:#152f44;color:#152f44;}
+#guide-telemetry-local-diagnostics .node rect,#guide-telemetry-local-diagnostics .node circle,#guide-telemetry-local-diagnostics .node ellipse,#guide-telemetry-local-diagnostics .node polygon,#guide-telemetry-local-diagnostics .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#guide-telemetry-local-diagnostics .rough-node .label text,#guide-telemetry-local-diagnostics .node .label text,#guide-telemetry-local-diagnostics .image-shape .label,#guide-telemetry-local-diagnostics .icon-shape .label{text-anchor:middle;}
+#guide-telemetry-local-diagnostics .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#guide-telemetry-local-diagnostics .rough-node .label,#guide-telemetry-local-diagnostics .node .label,#guide-telemetry-local-diagnostics .image-shape .label,#guide-telemetry-local-diagnostics .icon-shape .label{text-align:center;}
+#guide-telemetry-local-diagnostics .node.clickable{cursor:pointer;}
+#guide-telemetry-local-diagnostics .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#guide-telemetry-local-diagnostics .arrowheadPath{fill:#0b0b0b;}
+#guide-telemetry-local-diagnostics .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#guide-telemetry-local-diagnostics .flowchart-link{stroke:#476681;fill:none;}
+#guide-telemetry-local-diagnostics .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#guide-telemetry-local-diagnostics .edgeLabel p{background-color:#f5f8fa;}
+#guide-telemetry-local-diagnostics .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-telemetry-local-diagnostics .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#guide-telemetry-local-diagnostics .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#guide-telemetry-local-diagnostics .cluster text{fill:#0a0705;}
+#guide-telemetry-local-diagnostics .cluster span{color:#0a0705;}
+#guide-telemetry-local-diagnostics div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#guide-telemetry-local-diagnostics .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#guide-telemetry-local-diagnostics rect.text{fill:none;stroke-width:0;}
+#guide-telemetry-local-diagnostics .icon-shape,#guide-telemetry-local-diagnostics .image-shape{background-color:#f5f8fa;text-align:center;}
+#guide-telemetry-local-diagnostics .icon-shape p,#guide-telemetry-local-diagnostics .image-shape p{background-color:#f5f8fa;padding:2px;}
+#guide-telemetry-local-diagnostics .icon-shape rect,#guide-telemetry-local-diagnostics .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-telemetry-local-diagnostics .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#guide-telemetry-local-diagnostics .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#guide-telemetry-local-diagnostics :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="guide-telemetry-local-diagnostics_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-telemetry-local-diagnostics_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-telemetry-local-diagnostics_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-telemetry-local-diagnostics_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-telemetry-local-diagnostics_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-telemetry-local-diagnostics_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M126.223,53L126.223,57.333C126.223,61.667,126.223,70.333,126.223,78.333C126.223,86.333,126.223,93.667,126.223,97.333L126.223,101" id="L_R_L_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R_L_0" data-points="W3sieCI6MTI2LjIyMjY1NjI1LCJ5Ijo1M30seyJ4IjoxMjYuMjIyNjU2MjUsInkiOjc5fSx7IngiOjEyNi4yMjI2NTYyNSwieSI6MTA1fV0=" marker-end="url(#guide-telemetry-local-diagnostics_flowchart-v2-pointEnd)" />
+        <path d="M126.223,150L126.223,154.333C126.223,158.667,126.223,167.333,126.223,175.333C126.223,183.333,126.223,190.667,126.223,194.333L126.223,198" id="L_L_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_L_A_0" data-points="W3sieCI6MTI2LjIyMjY1NjI1LCJ5IjoxNTB9LHsieCI6MTI2LjIyMjY1NjI1LCJ5IjoxNzZ9LHsieCI6MTI2LjIyMjY1NjI1LCJ5IjoyMDJ9XQ==" marker-end="url(#guide-telemetry-local-diagnostics_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_R_L_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_L_A_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-R-0" transform="translate(126.22265625, 30.5)">
+          <rect class="basic label-container" style="" x="-76.125" y="-22.5" width="152.25" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">LwMQ</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> runtime</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-L-1" transform="translate(126.22265625, 127.5)">
+          <rect class="basic label-container" style="" x="-118.22265625" y="-22.5" width="236.4453125" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Local</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> diagnostics</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ETW</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-A-3" transform="translate(126.22265625, 233.29999923706055)">
+          <rect class="basic label-container" style="" x="-96.7734375" y="-31.299999237060547" width="193.546875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Application-selected</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">collector</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

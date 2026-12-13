@@ -3,8 +3,9 @@ LwMQ for C++20
 ##############
 
 The `C++ projection <https://github.com/axelriet/LwMQ.net/tree/main/projections/Cpp>`_
-provides one header for each published LwMQ SDK header. Add
-``projections/Cpp/include`` and the installed SDK include directory to the
+provides one header for each published LwMQ SDK header, except the plug-in
+header ``api-lwmq-gateway-plugin.h``, which
+plug-in DLLs include directly. Add ``projections/Cpp/include`` and the installed SDK include directory to the
 include path. Add the matching native import libraries to the library
 search path and use the matching runtime DLLs. The SDK headers select
 the import libraries.
@@ -22,14 +23,10 @@ adapters throw ``lwmq::Error`` on failure. ``Error::Status()`` returns the
 original HRESULT. Success values such as ``S_FALSE`` are preserved.
 BOOL, numeric, and void functions retain their native results.
 
-.. mermaid::
-
-   flowchart LR
-       A["C++20 application"] --> B["Subject header and C++ owners"]
-       B --> C["Published C declarations"]
-       C --> D["LwMQ runtime DLL"]
-       D -->|"HRESULT"| B
-       B -->|"Status or exception"| A
+.. figure:: /diagrams/guide-cpp-01.svg
+   :alt: Functions and Ownership. A C++20 application calls the published C declarations through wrapper objects. The projection exposes results as statuses or exceptions.
+   :width: 1136px
+   :figclass: lwmq-diagram
 
 Use move-only owners for native handles. ``Get()`` borrows the handle.
 ``Put()`` closes the current resource and supplies an output pointer for
@@ -117,3 +114,11 @@ and session. Start the second peer within 15 seconds. The
 Use ``-receive-many direct-eight`` and ``-send-many direct-eight`` for eight
 producer threads. The receiver checks 128 messages per producer in queue
 order and acknowledges the total.
+
+.. seealso::
+
+   * :doc:`getting-started`
+     for the native SDK, headers, and import libraries that the projection
+     uses.
+   * :doc:`messaging-lifecycle`
+     for the native ownership rules that the wrapper follows.

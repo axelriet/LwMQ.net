@@ -19,17 +19,85 @@ use an application reply when processing by a receiver must be confirmed.
 The network copies each packet to the receivers in the group. A receiver that
 misses a packet asks the sender for a repair, within the repair window.
 
+Why PGM?
+========
+
+PGM (Pragmatic General Multicast, RFC 3208) adds loss repair to multicast.
+Each sender numbers its packets. A receiver that finds a gap sends a
+repair request to the sender, and the sender sends the missing packets again
+from its repair window. Only the missing packets are requested, so the
+sender does not process an acknowledgment for each packet from each
+receiver. Windows provides PGM through its Reliable Multicast feature.
+
+**Use it when**
+
+- One sender feeds many receivers and a gap in the data costs more than the
+  extra repair traffic: for example a price feed, a state distribution, or
+  a software update feed.
+- Receivers are on a network that supports IPv4 multicast.
+- The application can tolerate a repair window: a receiver that falls behind
+  by more than the window loses data.
+
+**Strengths**
+
+- Repair of loss without a connection for each receiver.
+- The sender sets its rate and repair window with
+  ``LMQ_TRANSPORTCONTROL_SETSENDRATE``.
+- One feed serves large receiver groups. :doc:`../guide/pub-sub` shows topic
+  filtering at each subscriber.
+
+**Limits**
+
+- The Windows **Message Queuing > Multicasting Support** feature must be
+  installed (see Requirements for an automated installation), and a sender
+  needs an elevated process.
+- IPv4 only. A transport is send-only or receive-only.
+- A record is at most 65,535 bytes by default, and the usable LwMQ buffer
+  is smaller. Query the limit.
+- Repair has a limit: the repair window and the network path. A sender reset
+  or an exhausted window can lose data. The sender does not report whether
+  receivers processed a message; use an application reply for that.
+- No encryption and no authentication. A receiver accepts up to 256
+  sender sessions.
+
+**Compare**
+
+- :doc:`mudp`: no repair and no optional Windows feature. It also supports
+  IPv6 groups.
+- :doc:`udp`: one receiver for each transport.
+- :doc:`tcp`: delivery is reliable for each receiver, and the sender needs a
+  connection for each one. See :doc:`../guide/switch`.
+
 Requirements
 ============
 
-Install the **Microsoft Message Queue (MSMQ) Server > Multicasting
-Support** Windows feature. It supplies the Windows ``IPPROTO_RM`` protocol.
-The selected interface and network must support IPv4 multicast.
+PGM has two separate prerequisites. Both must be met:
 
-Receivers usually operate without elevation. Windows can refuse PGM sender
-binding with ``WSAEACCES`` for a process that is not elevated. Start
-senders, and tests that create senders, from an elevated terminal. Sender
-access does not install the feature or supply a multicast path. See
+1. **The Windows feature.** Install **Message Queuing > Microsoft Message
+   Queue (MSMQ) Server > Multicasting Support**. It adds the ``RMCAST``
+   driver and the ``IPPROTO_RM`` protocol. The feature is not available on
+   Windows Server Core. From an elevated PowerShell prompt, this command
+   installs it, with the features that it depends on:
+
+   .. code:: powershell
+
+      Enable-WindowsOptionalFeature -Online -FeatureName MSMQ-Multicast -All -NoRestart
+
+   On Windows Server, use ``Install-WindowsFeature`` with the name that
+   ``Get-WindowsFeature *MSMQ*`` shows. Use
+   ``Get-WindowsOptionalFeature -Online | Where-Object FeatureName -like 'MSMQ*'``
+   to list the names on a client system. Listing and installing need
+   elevation. A restart can be necessary. Without elevation, ``sc query
+   rmcast`` shows whether the driver is present and running.
+
+2. **An elevated sender.** Windows refuses to bind a PGM sender in a process
+   that is not elevated. The error is ``WSAEACCES``, which LwMQ reports as
+   ``0x8007271d``. An installed feature does not change this. Receivers
+   usually run without elevation. Start senders, and tests that create
+   senders, from an elevated terminal.
+
+The selected interface and network must also support IPv4 multicast.
+Neither the feature nor the sender access supplies a multicast path. See
 :doc:`../guide/permissions`.
 
 URI and Roles
@@ -80,7 +148,7 @@ these problems:
 
 **Keep the default.** LwMQ reads this value; it does not write it. If an
 administrator changes it, **restart Windows** before using the new limit,
-and use the **same value on all peers**. Reading the registry cannot prove
+and use the **same value on all peers**. Reading the registry cannot confirm
 that the running driver loaded a recent change. Restart LwMQ processes
 after changing the configuration and completing the required reboot.
 
@@ -134,7 +202,7 @@ returns to waiting when its last active sender is gone.
 PGM repair is limited by the sender's retained repair window and network
 conditions. A sender reset or exhausted repair window can lose data.
 Complete buffers already received can remain queued. Repeated reception
-after a restart is not proof that earlier traffic was delivered.
+after a restart is not confirmation that earlier traffic was delivered.
 
 Topic-Based Pub/Sub
 ===================

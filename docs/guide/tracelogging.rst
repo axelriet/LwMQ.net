@@ -25,3 +25,7 @@ The ETW provider GUID for the messaging component is:
 
    {7da8eabe-76ce-556e-7a7e-63e75c6c78f5}
 
+.. seealso::
+
+   * :doc:`telemetry` for the scope of runtime diagnostic output.
+   * :doc:`debugging` for using traces together with other diagnostic evidence.

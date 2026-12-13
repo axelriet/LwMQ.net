@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: MIT
+//
+// nanopb generator options for greeting.proto.
+// The text field is a fixed array of 64 bytes, including the terminating NUL,
+// so the generated structure needs no allocation.
+//
+
+lwmq.samples.Greeting.text max_size:64

@@ -22,3 +22,8 @@ access policy or key management.
 Applications can combine the components. For example, a service can expose
 a cache through messaging channels. Its protocol, authorization, consistency,
 and recovery behavior remain application responsibilities.
+
+.. seealso::
+
+   * :doc:`concepts`
+     for the components and the conditions in which to use them.

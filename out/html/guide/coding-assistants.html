@@ -1,558 +1,225 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-accent-color="violet" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coding with LwMQ and an AI Assistant &mdash; LwMQ 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
-
-  
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
-      <script src="../_static/sc.js?v=51d7b002"></script>
-      <script src="https://www.statcounter.com/counter/counter.js"></script>
-      <script src="../_static/ga.js?v=3f0458de"></script>
-      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
-      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
-
-
-
-
-
-const initStyles = () => {
-    const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Coding with LwMQ and an AI Assistant - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Linux Interoperability Samples" href="linux-interop.html" /><link rel="prev" title="LwMQ SDK" href="sdk.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
 }
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
-    document.head.appendChild(defaultStyle);
-
-    const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
-    document.head.appendChild(fullscreenStyle);
-}
-
-// Detect if page has dark background
-const isDarkTheme = () => {
-    // We use a set of heuristics:
-    // 1. Check for common dark mode classes or attributes
-    // 2. Check computed background color brightness
-    if (document.documentElement.classList.contains('dark') ||
-        document.documentElement.getAttribute('data-theme') === 'dark' ||
-        document.body.classList.contains('dark') ||
-        document.body.getAttribute('data-theme') === 'dark') {
-        // console.log("Dark theme detected via class/attribute");
-        return true;
-    }
-    if (document.documentElement.classList.contains('light') ||
-        document.documentElement.getAttribute('data-theme') === 'light' ||
-        document.body.classList.contains('light') ||
-        document.body.getAttribute('data-theme') === 'light') {
-        // console.log("Light theme detected via class/attribute");
-        return false;
-    }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        // console.log("Dark theme detected via prefers-color-scheme");
-        return true;
-    }
-    const bgColor = window.getComputedStyle(document.body).backgroundColor;
-    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
-    if (match) {
-        const r = parseInt(match[1]);
-        const g = parseInt(match[2]);
-        const b = parseInt(match[3]);
-        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-        // console.log("Background color brightness:", brightness);
-        return brightness < 128;
-    }
-    // console.log("No dark or light theme detected, defaulting to light theme");
-    return false;
-};
-
-let darkTheme = isDarkTheme();
-let modal = null;
-let modalContent = null;
-let previousScrollOffset = [window.scrollX, window.scrollY];
-
-const runMermaid = async (rerun) => {
-    console.log("Running mermaid diagrams, rerun =", rerun);
-    // clear all existing mermaid charts
-    let all_mermaids = document.querySelectorAll(".mermaid");
-
-    if (rerun) {
-        all_mermaids.forEach((el) => {
-            if(!el.hasAttribute("data-original-code")) {
-                // store original code
-                // console.log(`Storing original code for first run: `, el.innerHTML);
-                el.setAttribute('data-original-code', el.innerHTML);
-            }
-            if(el.getAttribute("data-processed") === "true") {
-                // remove and restore original
-                el.removeAttribute("data-processed");
-                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
-                el.innerHTML = el.getAttribute('data-original-code');
-            } else {
-                // store original code
-                // console.log(`Storing original code for re-run: `, el.innerHTML);
-                el.setAttribute('data-original-code', el.innerHTML);
-            }
-        });
-        await mermaid.run();
-    }
-
-    all_mermaids = document.querySelectorAll(".mermaid");
-    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
-
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
-        if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
-            if(all_mermaids.length !== mermaids_processed.length) {
-                setTimeout(() => runMermaid(false), 200);
-                return;
-            } else if(svgs.size() !== mermaids_to_add_zoom) {
-                setTimeout(() => runMermaid(false), 200);
-                return;
-            } else {
-                svgs.each(function() {
-                    var svg = d3.select(this);
-                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
-                    var inner = svg.select("g");
-                    var zoom = d3.zoom().on("zoom", function(event) {
-                        inner.attr("transform", event.transform);
-                    });
-                    svg.call(zoom);
-                });
-            }
-        }
-    } else if(all_mermaids.length !== mermaids_processed.length) {
-        // Wait for mermaid to process all diagrams
-        setTimeout(() => runMermaid(false), 200);
-        return;
-    }
-
-    // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
-
-    if (modal !== null ) {
-        // Destroy existing modal
-        modal.remove();
-        modal = null;
-        modalContent = null;
-    }
-
-    modal = document.createElement('div');
-    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
-    modal.innerHTML = `
-        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
-        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
-    `;
-    document.body.appendChild(modal);
-
-    modalContent = modal.querySelector('.mermaid-container-fullscreen');
-    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
-
-    const closeModal = () => {
-        modal.classList.remove('active');
-        modalContent.innerHTML = '';
-        document.body.style.overflow = ''
-        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
-    };
-
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
-    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
-        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
-            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
-            // Already processed, adjust button class if needed
-            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
-            if (existingBtn) {
-                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
-            }
-            return;
-        }
-
-        const container = document.createElement('div');
-        container.className = 'mermaid-container';
-        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
-        container.appendChild(mermaidDiv);
-
-        const fullscreenBtn = document.createElement('button');
-        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
-        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
-
-        // Calculate dynamic position based on diagram's margin and padding
-        const diagramStyle = window.getComputedStyle(mermaidDiv);
-        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
-        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
-        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
-        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
-        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
-        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
-
-        fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
-            const clone = mermaidDiv.cloneNode(true);
-            modalContent.innerHTML = '';
-            modalContent.appendChild(clone);
-
-            const svg = clone.querySelector('svg');
-            if (svg) {
-                svg.removeAttribute('width');
-                svg.removeAttribute('height');
-                svg.style.width = '100%';
-                svg.style.height = 'auto';
-                svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
-
-                if ("False" === "True") {
-                    setTimeout(() => {
-                        const g = svg.querySelector('g');
-                        if (g) {
-                            var svgD3 = d3.select(svg);
-                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
-                            var inner = svgD3.select("g");
-                            var zoom = d3.zoom().on("zoom", function(event) {
-                                inner.attr("transform", event.transform);
-                            });
-                            svgD3.call(zoom);
-                        }
-                    }, 100);
-                }
-            }
-
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        });
-        container.appendChild(fullscreenBtn);
-    });
-};
-
-const load = async () => {
-    initStyles();
-
-    await runMermaid(true);
-
-    const reRunIfThemeChanges = async () => {
-        const newDarkTheme = isDarkTheme();
-        if (newDarkTheme !== darkTheme) {
-            darkTheme = newDarkTheme;
-            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
-            await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
-                }
-            );
-            await runMermaid(true);
-        }
-    };
-
-    // Update theme classes when theme changes
-    const themeObserver = new MutationObserver(reRunIfThemeChanges);
-    themeObserver.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['class', 'style', 'data-theme']
-    });
-    themeObserver.observe(document.body, {
-        attributes: true,
-        attributeFilter: ['class', 'style', 'data-theme']
-    });
-};
-
-
-
-
-
-console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
-mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
-    }
-);
-
-window.addEventListener("load", load);
-window.runMermaid = runMermaid;</script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="author" title="About these documents" href="../about.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Linux Interoperability Samples" href="linux-interop.html" />
-    <link rel="prev" title="LwMQ SDK" href="sdk.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            LwMQ
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Coding with LwMQ and an AI Assistant"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#tutorials">Tutorials</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Coding with LwMQ and an AI Assistant</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#start-with-the-contract">Start with the Contract</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#find-a-task-guide-and-sample">Find a Task, Guide, and Sample</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#advanced-task-paths">Advanced Task Paths</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#details-to-keep-in-generated-code">Details to Keep in Generated Code</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#a-useful-application-brief">A Useful Application Brief</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#program-and-plan-a-routed-deployment">Program and plan a routed deployment</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#machine-readable-entry-points">Machine-Readable Entry Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
-<li class="toctree-l3"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
-<li class="toctree-l3"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
-<li class="toctree-l3"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
-<li class="toctree-l3"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transports/inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wireshark.html">LwMQ Dissector for Wireshark</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
 </ul>
 
         </div>
       </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">LwMQ</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
-      <li class="breadcrumb-item active">Coding with LwMQ and an AI Assistant</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/guide/coding-assistants.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="coding-with-lwmq-and-an-ai-assistant">
-<h1>Coding with LwMQ and an AI Assistant<a class="headerlink" href="#coding-with-lwmq-and-an-ai-assistant" title="Link to this heading"></a></h1>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#start-with-the-contract">Start with the Contract</a></li>
+<li><a class="reference internal" href="#find-a-task-guide-and-sample">Find a Task, Guide, and Sample</a></li>
+<li><a class="reference internal" href="#advanced-task-paths">Advanced Task Paths</a></li>
+<li><a class="reference internal" href="#details-to-keep-in-generated-code">Details to Keep in Generated Code</a></li>
+<li><a class="reference internal" href="#a-useful-application-brief">A Useful Application Brief</a></li>
+<li><a class="reference internal" href="#program-and-plan-a-routed-deployment">Program and plan a routed deployment</a></li>
+<li><a class="reference internal" href="#machine-readable-entry-points">Machine-Readable Entry Points</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ User Guide</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Coding with LwMQ and an AI Assistant</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="coding-with-lwmq-and-an-ai-assistant">
+<h1>Coding with LwMQ and an AI Assistant<a class="headerlink" href="#coding-with-lwmq-and-an-ai-assistant" title="Link to this heading">#</a></h1>
 <p>Use this page to find the API contract, tutorial, and complete sample for an
 application task. It also provides a reading path for coding assistants that
 work from the public repository or installed SDK.</p>
 <section id="start-with-the-contract">
-<h2>Start with the Contract<a class="headerlink" href="#start-with-the-contract" title="Link to this heading"></a></h2>
+<h2>Start with the Contract<a class="headerlink" href="#start-with-the-contract" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Read <a class="reference internal" href="requirements.html"><span class="doc">Runtime Requirements</span></a> and <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> for runtime, architecture,
 installation, and build requirements. The native runtime uses Windows or
@@ -574,9 +241,10 @@ interop tools. The guides explain behavior and provide application examples.
 Use a projection’s documented wrapper API or its available native bindings.</p>
 </section>
 <section id="find-a-task-guide-and-sample">
-<h2>Find a Task, Guide, and Sample<a class="headerlink" href="#find-a-task-guide-and-sample" title="Link to this heading"></a></h2>
+<h2>Find a Task, Guide, and Sample<a class="headerlink" href="#find-a-task-guide-and-sample" title="Link to this heading">#</a></h2>
 <p>The linked samples include setup, error handling, and cleanup. Build instructions
 and command-line options are in <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> and each sample’s help output.</p>
+<div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 37.0%" />
@@ -614,7 +282,7 @@ and command-line options are in <a class="reference internal" href="samples.html
 <td><p><a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp">SwitchMessages</a></p></td>
 </tr>
-<tr class="row-even"><td><p>Exchange messages with a Linux or POSIX peer (proof of concept)</p></td>
+<tr class="row-even"><td><p>Exchange messages with a Linux or POSIX peer (sample)</p></td>
 <td><p><a class="reference internal" href="linux-interop.html"><span class="doc">Linux Interoperability Samples</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Interop/Posix/lwmq-posix-peer.c">lwmq-posix-peer</a></p></td>
 </tr>
@@ -622,45 +290,77 @@ and command-line options are in <a class="reference internal" href="samples.html
 <td><p><a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/FanInMessages/FanInMessages.cpp">FanInMessages</a></p></td>
 </tr>
-<tr class="row-even"><td><p>Receive from several raw inputs</p></td>
+<tr class="row-even"><td><p>Hand work to several peers and select broadcast messages by topic</p></td>
+<td><p><a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/MultiPeerChannels/MultiPeerChannels.cpp">MultiPeerChannels</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Admit the peers of a TCP listener with a peer callback</p></td>
+<td><p><a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/PeerAdmission/PeerAdmission.cpp">PeerAdmission</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Relay raw buffers between the peers of a listener, with peer gates</p></td>
+<td><p><a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/PeerRelay/PeerRelay.cpp">PeerRelay</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Receive from several raw inputs</p></td>
 <td><p><a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/FanInBuffers/FanInBuffers.cpp">FanInBuffers</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Share a send queue between producers</p></td>
+<tr class="row-even"><td><p>Share a send queue between producers</p></td>
 <td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/SendQueues/SendQueues.cpp">SendQueues</a></p></td>
 </tr>
-<tr class="row-even"><td><p>Share a receive queue between workers</p></td>
+<tr class="row-odd"><td><p>Share a receive queue between workers</p></td>
 <td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ReceiveWorkers/ReceiveWorkers.cpp">ReceiveWorkers</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Bound pending work and choose a discard policy</p></td>
+<tr class="row-even"><td><p>Bound pending work and choose a discard policy</p></td>
 <td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/QueuePolicies/QueuePolicies.cpp">QueuePolicies</a></p></td>
 </tr>
-<tr class="row-even"><td><p>Keep the latest pending value per topic</p></td>
+<tr class="row-odd"><td><p>Keep the latest pending value per topic</p></td>
 <td><p><a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/TaggedTopics/TaggedTopics.cpp">TaggedTopics</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Bound received-message backlog</p></td>
+<tr class="row-even"><td><p>Resume the flow after a peer restarts</p></td>
+<td><p><a class="reference internal" href="reliability.html"><span class="doc">Reliability and Long-Running</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/PeerRecovery/PeerRecovery.cpp">PeerRecovery</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Publish one multicast feed and select by topic in each subscriber</p></td>
+<td><p><a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/MulticastFeed/MulticastFeed.cpp">MulticastFeed</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Bound received-message backlog</p></td>
 <td><p><a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BoundedReceiveQueues/BoundedReceiveQueues.cpp">BoundedReceiveQueues</a></p></td>
 </tr>
-<tr class="row-even"><td><p>Coordinate send phases</p></td>
+<tr class="row-odd"><td><p>Coordinate send phases</p></td>
 <td><p><a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BarrierPhases/BarrierPhases.cpp">BarrierPhases</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Run a local callback at a queue barrier</p></td>
+<tr class="row-even"><td><p>Run a local callback at a queue barrier</p></td>
 <td><p><a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/CallbackBarriers/CallbackBarriers.cpp">CallbackBarriers</a></p></td>
 </tr>
-<tr class="row-even"><td><p>Read channel counters and failure status</p></td>
+<tr class="row-odd"><td><p>Read channel counters and failure status</p></td>
 <td><p><a class="reference internal" href="messaging.html"><span class="doc">Process-to-Process Messaging</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ChannelStatistics/ChannelStatistics.cpp">ChannelStatistics</a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Register a service and resolve a route</p></td>
+<tr class="row-even"><td><p>Register a service and resolve a route</p></td>
 <td><p><a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a></p></td>
 <td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ServiceDiscovery/ServiceDiscovery.cpp">ServiceDiscovery</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Update, withdraw, and watch a service record</p></td>
+<td><p><a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ServiceLifecycle/ServiceLifecycle.cpp">ServiceLifecycle</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Read the services, nodes, and node load of a namespace</p></td>
+<td><p><a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/DirectoryInspector/DirectoryInspector.cpp">DirectoryInspector</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Balance work across the instances of a service with a switch</p></td>
+<td><p><a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BalancedWorkers/BalancedWorkers.cpp">BalancedWorkers</a></p></td>
 </tr>
 <tr class="row-even"><td><p>Take part in several locator namespaces</p></td>
 <td><p><a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a></p></td>
@@ -732,6 +432,7 @@ and command-line options are in <a class="reference internal" href="samples.html
 </tr>
 </tbody>
 </table>
+</div>
 <p>Use these references:</p>
 <ul class="simple">
 <li><p>Cache contracts: <a class="reference internal" href="../api/caching.html"><span class="doc">LwMQ Caching API</span></a> and <a class="reference internal" href="../api/segmented-cache.html"><span class="doc">LwMQ Segmented Cache API</span></a>.</p></li>
@@ -747,7 +448,7 @@ For service discovery and directed routes, read <a class="reference internal" hr
 <a class="reference internal" href="../api/locator-wire.html"><span class="doc">Locator Wire Contracts</span></a>.</p>
 </section>
 <section id="advanced-task-paths">
-<h2>Advanced Task Paths<a class="headerlink" href="#advanced-task-paths" title="Link to this heading"></a></h2>
+<h2>Advanced Task Paths<a class="headerlink" href="#advanced-task-paths" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Discovery across namespaces:</strong> read <a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a>, then
 <a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a> and the <code class="docutils literal notranslate"><span class="pre">NamespaceDiscovery</span></code> sample.
@@ -773,7 +474,7 @@ and adapter reachability in the deployment environment.</p></li>
 </ul>
 </section>
 <section id="details-to-keep-in-generated-code">
-<h2>Details to Keep in Generated Code<a class="headerlink" href="#details-to-keep-in-generated-code" title="Link to this heading"></a></h2>
+<h2>Details to Keep in Generated Code<a class="headerlink" href="#details-to-keep-in-generated-code" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Check HRESULTs with <code class="docutils literal notranslate"><span class="pre">SUCCEEDED()</span></code> or <code class="docutils literal notranslate"><span class="pre">FAILED()</span></code>. Interpret <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code>
 according to the function’s contract. Native C++ samples use WIL macros
@@ -807,17 +508,17 @@ Their prerequisites and skip messages identify which paths were exercised.</p></
 </ul>
 </section>
 <section id="a-useful-application-brief">
-<h2>A Useful Application Brief<a class="headerlink" href="#a-useful-application-brief" title="Link to this heading"></a></h2>
+<h2>A Useful Application Brief<a class="headerlink" href="#a-useful-application-brief" title="Link to this heading">#</a></h2>
 <p>Give an assistant the application constraints and the relevant guide or sample.
 For example:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Build a Windows x64 C++ application with LwMQ.
-Two processes exchange multipart requests over TCP on a trusted network.
-Use one sender and one receiver per endpoint, bounded send queues,
-a 4 KiB maximum encoded message, finite waits, and explicit shutdown.
-Start from the MultipartMessages and BufferLimits samples.
-Check the installed SDK declarations, transport limits, ownership rules,
-and all HRESULT results. Include a loopback test and cleanup on failure.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Build a Windows x64 C++ application with LwMQ.
+</span><span data-line="2">Two processes exchange multipart requests over TCP on a trusted network.
+</span><span data-line="3">Use one sender and one receiver per endpoint, bounded send queues,
+</span><span data-line="4">a 4 KiB maximum encoded message, finite waits, and explicit shutdown.
+</span><span data-line="5">Start from the MultipartMessages and BufferLimits samples.
+</span><span data-line="6">Check the installed SDK declarations, transport limits, ownership rules,
+</span><span data-line="7">and all HRESULT results. Include a loopback test and cleanup on failure.
+</span></pre></div>
 </div>
 <p>For a deployed system, also specify authentication, confidentiality, service
 identity, restart policy, loss handling, and whether a reply confirms receipt
@@ -825,7 +526,7 @@ or completed work. <a class="reference internal" href="scenarios.html"><span cla
 architecture examples to discuss with an assistant.</p>
 </section>
 <section id="program-and-plan-a-routed-deployment">
-<h2>Program and plan a routed deployment<a class="headerlink" href="#program-and-plan-a-routed-deployment" title="Link to this heading"></a></h2>
+<h2>Program and plan a routed deployment<a class="headerlink" href="#program-and-plan-a-routed-deployment" title="Link to this heading">#</a></h2>
 <p>Give the assistant the SDK version, application language, realm hierarchy,
 service identities, traffic directions, and trust boundaries. Include the
 transport providers available at each boundary. Ask it to produce separate
@@ -838,18 +539,18 @@ connecting side, endpoint, and port access for every link.</p>
     Ports --&gt; Code[&quot;Select sample and map APIs&quot;]
     Code --&gt; Test[&quot;Run local and deployment checks&quot;]
     </pre><p>Give the assistant this brief for the two-host example:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A in Container A sends a request to the service GUID of B in Container B.
-Each container runs in a separate VM on a separate Windows host.
-Use HvSocket at both guest boundaries and RDMA between hosts.
-One locator runs in each realm. Use one namespace for this pair.
-Produce separate directory and data graphs and a per-link setup table.
-Describe how A publishes its reply service and resolves both paths.
-Give configuration for directed egress. Give a mirroring layout only for
-traffic intended for every peer on its bus.
-Check the installed SDK declarations and the switch help before
-generating code. Start from directed_switch.py for a one-machine check.
-List the real HvSocket and RDMA checks that still need the target machines.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">A in Container A sends a request to the service GUID of B in Container B.
+</span><span data-line="2">Each container runs in a separate VM on a separate Windows host.
+</span><span data-line="3">Use HvSocket at both guest boundaries and RDMA between hosts.
+</span><span data-line="4">One locator runs in each realm. Use one namespace for this pair.
+</span><span data-line="5">Produce separate directory and data graphs and a per-link setup table.
+</span><span data-line="6">Describe how A publishes its reply service and resolves both paths.
+</span><span data-line="7">Give configuration for directed egress. Give a mirroring layout only for
+</span><span data-line="8">traffic intended for every peer on its bus.
+</span><span data-line="9">Check the installed SDK declarations and the switch help before
+</span><span data-line="10">generating code. Start from directed_switch.py for a one-machine check.
+</span><span data-line="11">List the real HvSocket and RDMA checks that still need the target machines.
+</span></pre></div>
 </div>
 <p>Ask for tests of exact recipient, reply correlation, stale link generation,
 wrong ingress, repeated hop, and link loss. Size the buffer for the
@@ -859,7 +560,7 @@ prerequisites for each endpoint. Keep mesh keys and other credentials in
 protected local files.</p>
 </section>
 <section id="machine-readable-entry-points">
-<h2>Machine-Readable Entry Points<a class="headerlink" href="#machine-readable-entry-points" title="Link to this heading"></a></h2>
+<h2>Machine-Readable Entry Points<a class="headerlink" href="#machine-readable-entry-points" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> is a compact link map for the documentation and sample sources.
 The website also provides <code class="docutils literal notranslate"><span class="pre">llms-full.txt</span></code> with a longer product and application
 summary. Public documentation is available as HTML and RST source through each
@@ -877,32 +578,413 @@ and their URL targets for programmatic lookup. The public repository includes
 </section>
 </section>
 
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="sdk.html" class="btn btn-neutral float-left" title="LwMQ SDK" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="linux-interop.html" class="btn btn-neutral float-right" title="Linux Interoperability Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
-  </div>
-
-   
-
-</footer>
-        </div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="sdk.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">LwMQ SDK</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="linux-interop.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Linux Interoperability Samples</div>
       </div>
-    </section>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
-</body>
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script></body>
 </html>

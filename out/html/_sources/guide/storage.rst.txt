@@ -7,6 +7,29 @@ The storage component provides a persistent key-value store. Keys are
 Deflate compression. Deflate compression stores a raw DEFLATE stream, without
 a zlib or gzip header.
 
+Why a Key-Value Store?
+======================
+
+A key-value store keeps data on disk under a key, and returns it when you
+present the key again. The data remains after the program exits. The
+interface has few operations: add, look up, and delete. This suits settings,
+indexes, and cached data that must survive a restart.
+
+**Use it when**
+
+- Data must remain between runs, and you look it up by one key.
+- A full database is more than the program needs.
+
+**Limits**
+
+- Lookup by key only. There are no queries over the values.
+- One store handle opens a file at a time. Threads in the process share the
+  handle.
+- A memory cache is faster for data that need not remain. See :doc:`caching`.
+
+Using the Store
+===============
+
 Open or create a store with ``LmqOpenKvStore()``. Use the returned handle to
 add, look up, retrieve, or delete entries. Close it with
 ``LmqCloseKvStore()``. ``MaximumSizeBytes`` is the maximum size of the memory

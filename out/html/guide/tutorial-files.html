@@ -1,123 +1,229 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-accent-color="violet" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cleaning Up and Hashing Files &mdash; LwMQ 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
-
-  
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
-      <script src="../_static/sc.js?v=51d7b002"></script>
-      <script src="https://www.statcounter.com/counter/counter.js"></script>
-      <script src="../_static/ga.js?v=3f0458de"></script>
-      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="author" title="About these documents" href="../about.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="LwMQ SDK" href="sdk.html" />
-    <link rel="prev" title="Keys, Message Authentication and Encodings" href="tutorial-keys-and-authentication.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            LwMQ
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cleaning Up and Hashing Files - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="LwMQ SDK" href="sdk.html" /><link rel="prev" title="Keys, Message Authentication and Encodings" href="tutorial-keys-and-authentication.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Cleaning Up and Hashing Files"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#tutorials">Tutorials</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Cleaning Up and Hashing Files</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#what-the-program-needs">What the Program Needs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#the-temporary-tree">The Temporary Tree</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#sizes-and-ages">Sizes and Ages</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#deleting-files-by-name-and-age">Deleting Files by Name and Age</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#reading-the-counters">Reading the Counters</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#read-only-files">Read-Only Files</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#removing-empty-folders">Removing Empty Folders</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#junctions-links-and-mount-points">Junctions, Links, and Mount Points</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#the-timeout">The Timeout</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#access-rights-and-trust">Access Rights and Trust</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#checksums-of-a-file">Checksums of a File</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#a-sha-256-digest">A SHA-256 Digest</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#measuring-the-run">Measuring the Run</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#putting-it-together">Putting It Together</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#running-the-samples">Running the Samples</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#return-codes">Return Codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transports/inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wireshark.html">LwMQ Dissector for Wireshark</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
 </ul>
 
         </div>
       </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">LwMQ</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
-      <li class="breadcrumb-item active">Cleaning Up and Hashing Files</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/guide/tutorial-files.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="cleaning-up-and-hashing-files">
-<h1>Cleaning Up and Hashing Files<a class="headerlink" href="#cleaning-up-and-hashing-files" title="Link to this heading"></a></h1>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#what-the-program-needs">What the Program Needs</a></li>
+<li><a class="reference internal" href="#the-temporary-tree">The Temporary Tree</a></li>
+<li><a class="reference internal" href="#sizes-and-ages">Sizes and Ages</a></li>
+<li><a class="reference internal" href="#deleting-files-by-name-and-age">Deleting Files by Name and Age</a></li>
+<li><a class="reference internal" href="#reading-the-counters">Reading the Counters</a></li>
+<li><a class="reference internal" href="#read-only-files">Read-Only Files</a></li>
+<li><a class="reference internal" href="#removing-empty-folders">Removing Empty Folders</a></li>
+<li><a class="reference internal" href="#junctions-links-and-mount-points">Junctions, Links, and Mount Points</a></li>
+<li><a class="reference internal" href="#the-timeout">The Timeout</a></li>
+<li><a class="reference internal" href="#access-rights-and-trust">Access Rights and Trust</a></li>
+<li><a class="reference internal" href="#checksums-of-a-file">Checksums of a File</a></li>
+<li><a class="reference internal" href="#a-sha-256-digest">A SHA-256 Digest</a></li>
+<li><a class="reference internal" href="#measuring-the-run">Measuring the Run</a></li>
+<li><a class="reference internal" href="#putting-it-together">Putting It Together</a></li>
+<li><a class="reference internal" href="#running-the-samples">Running the Samples</a></li>
+<li><a class="reference internal" href="#return-codes">Return Codes</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ User Guide</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Cleaning Up and Hashing Files</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="cleaning-up-and-hashing-files">
+<h1>Cleaning Up and Hashing Files<a class="headerlink" href="#cleaning-up-and-hashing-files" title="Link to this heading">#</a></h1>
 <p>This tutorial builds a small console program around the LwMQ file and time
 functions. The program does these steps:</p>
 <ul class="simple">
@@ -155,7 +261,7 @@ checksums and a SHA-256 digest with <code class="docutils literal notranslate"><
 </ul>
 </nav>
 <section id="what-the-program-needs">
-<h2><a class="toc-backref" href="#id1" role="doc-backlink">What the Program Needs</a><a class="headerlink" href="#what-the-program-needs" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">What the Program Needs</a><a class="headerlink" href="#what-the-program-needs" title="Link to this heading">#</a></h2>
 <p>Include <code class="docutils literal notranslate"><span class="pre">api-lwmq-files.h</span></code> for the file functions and <code class="docutils literal notranslate"><span class="pre">api-lwmq-time.h</span></code>
 for the time functions. Each header adds its import library to the link:
 <code class="docutils literal notranslate"><span class="pre">api-lwmq-files-1-0.lib</span></code> or <code class="docutils literal notranslate"><span class="pre">api-lwmq-time-1-0.lib</span></code>. At run time, the
@@ -164,22 +270,22 @@ program loads <code class="docutils literal notranslate"><span class="pre">api-l
 <code class="docutils literal notranslate"><span class="pre">CryptAcquireContextW()</span></code> and <code class="docutils literal notranslate"><span class="pre">CryptReleaseContext()</span></code> come from
 <code class="docutils literal notranslate"><span class="pre">advapi32.lib</span></code>. See <a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a> for the SDK include and
 library paths.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-files.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-time.h&gt;</span>
-
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-
-<span class="cp">#pragma comment(lib, &quot;advapi32.lib&quot;)</span>
-
-<span class="c1">//</span>
-<span class="c1">// LmqCleanupFiles() and LmqTimeElapsed() count time in 100-nanosecond</span>
-<span class="c1">// units. Every cleanup below gets a budget of 10 seconds.</span>
-<span class="c1">//</span>
-
-<span class="cp">#define CLUNKS_PER_SECOND  10000000ULL</span>
-<span class="cp">#define CLUNKS_PER_DAY     (24ULL * 60 * 60 * CLUNKS_PER_SECOND)</span>
-<span class="cp">#define CLEANUP_TIMEOUT_MS 10000</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-files.h&gt;</span>
+</span><span data-line="2"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-time.h&gt;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span data-line="5">
+</span><span data-line="6"><span class="cp">#pragma comment(lib, &quot;advapi32.lib&quot;)</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="c1">//</span>
+</span><span data-line="9"><span class="c1">// LmqCleanupFiles() and LmqTimeElapsed() count time in 100-nanosecond</span>
+</span><span data-line="10"><span class="c1">// units. Every cleanup below gets a budget of 10 seconds.</span>
+</span><span data-line="11"><span class="c1">//</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="cp">#define CLUNKS_PER_SECOND  10000000ULL</span>
+</span><span data-line="14"><span class="cp">#define CLUNKS_PER_DAY     (24ULL * 60 * 60 * CLUNKS_PER_SECOND)</span>
+</span><span data-line="15"><span class="cp">#define CLEANUP_TIMEOUT_MS 10000</span>
+</span></pre></div>
 </div>
 <p>The 100-nanosecond unit is the unit of <code class="docutils literal notranslate"><span class="pre">FILETIME</span></code>. <code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code>
 takes the minimum file age in this unit, and <code class="docutils literal notranslate"><span class="pre">LmqTimeElapsed()</span></code> returns
@@ -200,20 +306,20 @@ conventions, and <a class="reference internal" href="../api/utilities/files.html
 <a class="reference internal" href="../api/utilities/time.html"><span class="doc">LwMQ Time Functions</span></a> for the reference of the two headers.</p>
 </section>
 <section id="the-temporary-tree">
-<h2><a class="toc-backref" href="#id2" role="doc-backlink">The Temporary Tree</a><a class="headerlink" href="#the-temporary-tree" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">The Temporary Tree</a><a class="headerlink" href="#the-temporary-tree" title="Link to this heading">#</a></h2>
 <p>The sample creates its tree under <code class="docutils literal notranslate"><span class="pre">%TEMP%</span></code>, or under the folder that
 its <code class="docutils literal notranslate"><span class="pre">-root</span></code> option names. The names of the root folder and of the
 junction target are unique for each run:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;root&gt;\old.tmp         written two days ago
-&lt;root&gt;\recent.log
-&lt;root&gt;\locked.tmp      read-only
-&lt;root&gt;\check.txt       &quot;123456789&quot;
-&lt;root&gt;\notes.txt
-&lt;root&gt;\sub\old.log     written two days ago
-&lt;root&gt;\sub\deep\       empty
-&lt;root&gt;\link            junction to &lt;root&gt;-target
-&lt;root&gt;-target\outside.tmp
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;root&gt;\old.tmp         written two days ago
+</span><span data-line="2">&lt;root&gt;\recent.log
+</span><span data-line="3">&lt;root&gt;\locked.tmp      read-only
+</span><span data-line="4">&lt;root&gt;\check.txt       &quot;123456789&quot;
+</span><span data-line="5">&lt;root&gt;\notes.txt
+</span><span data-line="6">&lt;root&gt;\sub\old.log     written two days ago
+</span><span data-line="7">&lt;root&gt;\sub\deep\       empty
+</span><span data-line="8">&lt;root&gt;\link            junction to &lt;root&gt;-target
+</span><span data-line="9">&lt;root&gt;-target\outside.tmp
+</span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code> returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> for a <code class="docutils literal notranslate"><span class="pre">Path</span></code> that is <code class="docutils literal notranslate"><span class="pre">.</span></code>
 or that starts with <code class="docutils literal notranslate"><span class="pre">..</span></code> or <code class="docutils literal notranslate"><span class="pre">.\</span></code>. So the sample makes the selected
@@ -224,36 +330,36 @@ function accepts extended-length paths.</p>
 <code class="docutils literal notranslate"><span class="pre">FILE_ATTRIBUTE_READONLY</span></code>. To give a file an age, the sample moves its
 last write time into the past with <code class="docutils literal notranslate"><span class="pre">SetFileTime()</span></code>.
 <code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code> compares this time with the time its call started:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">AgeFile</span><span class="p">(</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64</span><span class="w"> </span><span class="n">Age</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">FILETIME</span><span class="w"> </span><span class="n">Now</span><span class="p">;</span>
-<span class="w">    </span><span class="n">FILETIME</span><span class="w"> </span><span class="n">LastWrite</span><span class="p">;</span>
-<span class="w">    </span><span class="n">ULARGE_INTEGER</span><span class="w"> </span><span class="n">Time</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">GetSystemTimeAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Now</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">Time</span><span class="p">.</span><span class="n">LowPart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Now</span><span class="p">.</span><span class="n">dwLowDateTime</span><span class="p">;</span>
-<span class="w">    </span><span class="n">Time</span><span class="p">.</span><span class="n">HighPart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Now</span><span class="p">.</span><span class="n">dwHighDateTime</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ULongLongSub</span><span class="p">(</span><span class="n">Time</span><span class="p">.</span><span class="n">QuadPart</span><span class="p">,</span><span class="w"> </span><span class="n">Age</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Time</span><span class="p">.</span><span class="n">QuadPart</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">LastWrite</span><span class="p">.</span><span class="n">dwLowDateTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Time</span><span class="p">.</span><span class="n">LowPart</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LastWrite</span><span class="p">.</span><span class="n">dwHighDateTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Time</span><span class="p">.</span><span class="n">HighPart</span><span class="p">;</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">SetFileTime</span><span class="p">(</span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">LastWrite</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">AgeFile</span><span class="p">(</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">UINT64</span><span class="w"> </span><span class="n">Age</span><span class="p">)</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">FILETIME</span><span class="w"> </span><span class="n">Now</span><span class="p">;</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">FILETIME</span><span class="w"> </span><span class="n">LastWrite</span><span class="p">;</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">ULARGE_INTEGER</span><span class="w"> </span><span class="n">Time</span><span class="p">;</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="w">    </span><span class="n">GetSystemTimeAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Now</span><span class="p">);</span>
+</span><span data-line="9">
+</span><span data-line="10"><span class="w">    </span><span class="n">Time</span><span class="p">.</span><span class="n">LowPart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Now</span><span class="p">.</span><span class="n">dwLowDateTime</span><span class="p">;</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">Time</span><span class="p">.</span><span class="n">HighPart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Now</span><span class="p">.</span><span class="n">dwHighDateTime</span><span class="p">;</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ULongLongSub</span><span class="p">(</span><span class="n">Time</span><span class="p">.</span><span class="n">QuadPart</span><span class="p">,</span><span class="w"> </span><span class="n">Age</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Time</span><span class="p">.</span><span class="n">QuadPart</span><span class="p">);</span>
+</span><span data-line="14">
+</span><span data-line="15"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="16"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="17"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="18"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="19">
+</span><span data-line="20"><span class="w">    </span><span class="n">LastWrite</span><span class="p">.</span><span class="n">dwLowDateTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Time</span><span class="p">.</span><span class="n">LowPart</span><span class="p">;</span>
+</span><span data-line="21"><span class="w">    </span><span class="n">LastWrite</span><span class="p">.</span><span class="n">dwHighDateTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Time</span><span class="p">.</span><span class="n">HighPart</span><span class="p">;</span>
+</span><span data-line="22">
+</span><span data-line="23"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">SetFileTime</span><span class="p">(</span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">LastWrite</span><span class="p">))</span>
+</span><span data-line="24"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="25"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+</span><span data-line="26"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="27">
+</span><span data-line="28"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="29"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>The sample ages <code class="docutils literal notranslate"><span class="pre">old.tmp</span></code> and <code class="docutils literal notranslate"><span class="pre">sub\old.log</span></code> this way, by
 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">CLUNKS_PER_DAY</span></code>.</p>
@@ -265,71 +371,71 @@ applies the same rules to both. If the volume or a policy refuses the
 junction, the sample reports the result and skips the reparse-point steps.</p>
 </section>
 <section id="sizes-and-ages">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">Sizes and Ages</a><a class="headerlink" href="#sizes-and-ages" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Sizes and Ages</a><a class="headerlink" href="#sizes-and-ages" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">LmqGetFileSizeBytes()</span></code> returns the size of a file in bytes. For a file
 symbolic link, it follows the link and returns the size of the target
 file. <code class="docutils literal notranslate"><span class="pre">LmqTimeElapsed()</span></code> subtracts two <code class="docutils literal notranslate"><span class="pre">FILETIME</span></code> values: here the
 last write time of the file and the current time. The result has the unit
 of the <code class="docutils literal notranslate"><span class="pre">MinimumAge</span></code> argument of <code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code>:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">DescribeFile</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Path</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">ULONGLONG</span><span class="w"> </span><span class="n">Size</span><span class="p">;</span>
-<span class="w">    </span><span class="n">WIN32_FILE_ATTRIBUTE_DATA</span><span class="w"> </span><span class="n">Data</span><span class="p">;</span>
-<span class="w">    </span><span class="n">FILETIME</span><span class="w"> </span><span class="n">Now</span><span class="p">;</span>
-<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">Age</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetFileSizeBytes</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">GetFileAttributesExW</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span><span class="w"> </span><span class="n">GetFileExInfoStandard</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Data</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">GetSystemTimeAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Now</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">Age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqTimeElapsed</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Data</span><span class="p">.</span><span class="n">ftLastWriteTime</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Now</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%ls: %llu bytes, last write %llu s ago</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Path</span><span class="p">,</span><span class="w"> </span><span class="n">Size</span><span class="p">,</span><span class="w"> </span><span class="n">Age</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">CLUNKS_PER_SECOND</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">DescribeFile</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Path</span><span class="p">)</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">ULONGLONG</span><span class="w"> </span><span class="n">Size</span><span class="p">;</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">WIN32_FILE_ATTRIBUTE_DATA</span><span class="w"> </span><span class="n">Data</span><span class="p">;</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">FILETIME</span><span class="w"> </span><span class="n">Now</span><span class="p">;</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">Age</span><span class="p">;</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetFileSizeBytes</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Size</span><span class="p">);</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="12"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="13"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="14"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">GetFileAttributesExW</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span><span class="w"> </span><span class="n">GetFileExInfoStandard</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Data</span><span class="p">))</span>
+</span><span data-line="17"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="18"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+</span><span data-line="19"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="20">
+</span><span data-line="21"><span class="w">    </span><span class="n">GetSystemTimeAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Now</span><span class="p">);</span>
+</span><span data-line="22">
+</span><span data-line="23"><span class="w">    </span><span class="n">Age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqTimeElapsed</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Data</span><span class="p">.</span><span class="n">ftLastWriteTime</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Now</span><span class="p">);</span>
+</span><span data-line="24">
+</span><span data-line="25"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%ls: %llu bytes, last write %llu s ago</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Path</span><span class="p">,</span><span class="w"> </span><span class="n">Size</span><span class="p">,</span><span class="w"> </span><span class="n">Age</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">CLUNKS_PER_SECOND</span><span class="p">);</span>
+</span><span data-line="26">
+</span><span data-line="27"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="28"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>For three files of the tree, the sample prints:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>old.tmp      18 bytes, last write 172800 s ago
-recent.log   15 bytes, last write 0 s ago
-check.txt     9 bytes, last write 0 s ago
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">old.tmp      18 bytes, last write 172800 s ago
+</span><span data-line="2">recent.log   15 bytes, last write 0 s ago
+</span><span data-line="3">check.txt     9 bytes, last write 0 s ago
+</span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">LmqTimeElapsed()</span></code> returns zero when <code class="docutils literal notranslate"><span class="pre">Now</span></code> is earlier than <code class="docutils literal notranslate"><span class="pre">Then</span></code> or
 equal to it. A file whose last write time lies in the future has an age of
 zero.</p>
 </section>
 <section id="deleting-files-by-name-and-age">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Deleting Files by Name and Age</a><a class="headerlink" href="#deleting-files-by-name-and-age" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Deleting Files by Name and Age</a><a class="headerlink" href="#deleting-files-by-name-and-age" title="Link to this heading">#</a></h2>
 <p>The first cleanup deletes the <code class="docutils literal notranslate"><span class="pre">*.tmp</span></code> and <code class="docutils literal notranslate"><span class="pre">*.log</span></code> files that are at
 least one day old, in the root folder and in its subfolders:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LMQ_CLEANUPFILES_STATS</span><span class="w"> </span><span class="n">Stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
-<span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.tmp;*.log&quot;</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CLUNKS_PER_DAY</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LMQ_CLEANUPFILES_STATS</span><span class="w"> </span><span class="n">Stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+</span><span data-line="2"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.tmp;*.log&quot;</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                     </span><span class="n">CLUNKS_PER_DAY</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="12"><span class="p">{</span>
+</span><span data-line="13"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="14"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>The arguments:</p>
 <ul class="simple">
@@ -354,12 +460,12 @@ considers only the files in <code class="docutils literal notranslate"><span cla
 <li><p><code class="docutils literal notranslate"><span class="pre">Stats</span></code> optionally receives the counters of the call.</p></li>
 </ul>
 <p>After this run, <code class="docutils literal notranslate"><span class="pre">old.tmp</span></code> and <code class="docutils literal notranslate"><span class="pre">sub\old.log</span></code> are gone. <code class="docutils literal notranslate"><span class="pre">recent.log</span></code>
-and <code class="docutils literal notranslate"><span class="pre">locked.tmp</span></code> match a specification but are too young. <code class="docutils literal notranslate"><span class="pre">check.txt</span></code>
+and <code class="docutils literal notranslate"><span class="pre">locked.tmp</span></code> match a specification. Their age is below the threshold. <code class="docutils literal notranslate"><span class="pre">check.txt</span></code>
 and <code class="docutils literal notranslate"><span class="pre">notes.txt</span></code> match no specification. <code class="docutils literal notranslate"><span class="pre">outside.tmp</span></code> is behind the
 junction, which the function does not enter.</p>
 </section>
 <section id="reading-the-counters">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Reading the Counters</a><a class="headerlink" href="#reading-the-counters" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Reading the Counters</a><a class="headerlink" href="#reading-the-counters" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_STATS</span></code> holds six counters:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">FilesConsidered</span></code>: the files the function examined.</p></li>
@@ -376,21 +482,21 @@ structure holds the counts of the work done before the return. After
 <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code> or <code class="docutils literal notranslate"><span class="pre">E_ACCESSDENIED</span></code>, the counters
 tell how far the cleanup went. Pass <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> when the counters are not
 needed.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">PrintStats</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_CLEANUPFILES_STATS</span><span class="o">*</span><span class="w"> </span><span class="n">Stats</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Files: %u considered, %u removed, %llu bytes. Folders: %u visited, %u removed. Elapsed: %u ms.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
-<span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FilesConsidered</span><span class="p">,</span>
-<span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FilesRemoved</span><span class="p">,</span>
-<span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FilesRemovedSizeBytes</span><span class="p">,</span>
-<span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FoldersVisited</span><span class="p">,</span>
-<span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FoldersRemoved</span><span class="p">,</span>
-<span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">ElapsedTimeMs</span><span class="p">);</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">PrintStats</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">LMQ_CLEANUPFILES_STATS</span><span class="o">*</span><span class="w"> </span><span class="n">Stats</span><span class="p">)</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Files: %u considered, %u removed, %llu bytes. Folders: %u visited, %u removed. Elapsed: %u ms.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FilesConsidered</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FilesRemoved</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FilesRemovedSizeBytes</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FoldersVisited</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">FoldersRemoved</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">           </span><span class="n">Stats</span><span class="o">-&gt;</span><span class="n">ElapsedTimeMs</span><span class="p">);</span>
+</span><span data-line="10"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>For the first cleanup, the counters read:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Files: 6 considered, 2 removed, 30 bytes. Folders: 3 visited, 0 removed.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Files: 6 considered, 2 removed, 30 bytes. Folders: 3 visited, 0 removed.
+</span></pre></div>
 </div>
 <p>The six files are the five files of the root folder and <code class="docutils literal notranslate"><span class="pre">sub\old.log</span></code>.
 The three folders are the root, <code class="docutils literal notranslate"><span class="pre">sub</span></code>, and <code class="docutils literal notranslate"><span class="pre">sub\deep</span></code>. The junction is
@@ -398,7 +504,7 @@ not visited. The elapsed time follows on the same line of the sample
 output; it depends on the machine.</p>
 </section>
 <section id="read-only-files">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Read-Only Files</a><a class="headerlink" href="#read-only-files" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Read-Only Files</a><a class="headerlink" href="#read-only-files" title="Link to this heading">#</a></h2>
 <p>Without <code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_DELETE_READONLY_FILES</span></code>, a matching read-only
 file stops the cleanup with <code class="docutils literal notranslate"><span class="pre">E_ACCESSDENIED</span></code>. The counters hold the work
 done before the failure. <code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_IGNORE_FILE_DELETION_ERRORS</span></code>
@@ -407,52 +513,52 @@ deleted, and the call continues. With
 <code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_DELETE_READONLY_FILES</span></code>, the function clears the
 read-only attribute and deletes the file. If the deletion fails anyway,
 the function restores the read-only attribute.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">//</span>
-<span class="c1">// locked.tmp is read-only: the cleanup stops with E_ACCESSDENIED.</span>
-<span class="c1">//</span>
-
-<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
-<span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.tmp&quot;</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_ACCESSDENIED</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="c1">//</span>
-<span class="c1">// The flag clears the attribute and deletes the file.</span>
-<span class="c1">//</span>
-
-<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
-<span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.tmp&quot;</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_DELETE_READONLY_FILES</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1">//</span>
+</span><span data-line="2"><span class="c1">// locked.tmp is read-only: the cleanup stops with E_ACCESSDENIED.</span>
+</span><span data-line="3"><span class="c1">//</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.tmp&quot;</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_ACCESSDENIED</span><span class="p">)</span>
+</span><span data-line="13"><span class="p">{</span>
+</span><span data-line="14"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="15"><span class="p">}</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="18">
+</span><span data-line="19"><span class="c1">//</span>
+</span><span data-line="20"><span class="c1">// The flag clears the attribute and deletes the file.</span>
+</span><span data-line="21"><span class="c1">//</span>
+</span><span data-line="22">
+</span><span data-line="23"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
+</span><span data-line="24"><span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.tmp&quot;</span><span class="p">,</span>
+</span><span data-line="25"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="26"><span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_DELETE_READONLY_FILES</span><span class="p">,</span>
+</span><span data-line="27"><span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
+</span><span data-line="28"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="29">
+</span><span data-line="30"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="31"><span class="p">{</span>
+</span><span data-line="32"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="33"><span class="p">}</span>
+</span><span data-line="34">
+</span><span data-line="35"><span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">locked.tmp</span></code> is the only <code class="docutils literal notranslate"><span class="pre">*.tmp</span></code> file left in the root folder, and
 these calls do not recurse:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Files: 1 considered, 0 removed, 0 bytes. Folders: 1 visited, 0 removed.
-Files: 1 considered, 1 removed, 14 bytes. Folders: 1 visited, 0 removed.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Files: 1 considered, 0 removed, 0 bytes. Folders: 1 visited, 0 removed.
+</span><span data-line="2">Files: 1 considered, 1 removed, 14 bytes. Folders: 1 visited, 0 removed.
+</span></pre></div>
 </div>
 </section>
 <section id="removing-empty-folders">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Removing Empty Folders</a><a class="headerlink" href="#removing-empty-folders" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Removing Empty Folders</a><a class="headerlink" href="#removing-empty-folders" title="Link to this heading">#</a></h2>
 <p>Three flags remove folders. They act on the folders that the call visits,
 so the subfolder flags need <code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS</span></code>:</p>
 <ul class="simple">
@@ -469,25 +575,25 @@ when it is empty at the end of the call.</p></li>
 write time of the folder itself, the root folder included, whatever the
 file specification. It needs one of the three folder flags; without one,
 the call returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
-<span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.log&quot;</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                     </span><span class="sa">L</span><span class="s">&quot;*.log&quot;</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_RECURSE_SUBFOLDERS</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">LMQ_CLEANUPFILES_DELETE_EMPTY_SUBFOLDERS</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="9"><span class="p">{</span>
+</span><span data-line="10"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="11"><span class="p">}</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <p>This call deletes <code class="docutils literal notranslate"><span class="pre">recent.log</span></code>. <code class="docutils literal notranslate"><span class="pre">sub\deep</span></code> is empty and goes first;
 then <code class="docutils literal notranslate"><span class="pre">sub</span></code>, which is left empty, goes too:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Files: 3 considered, 1 removed, 15 bytes. Folders: 3 visited, 2 removed.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Files: 3 considered, 1 removed, 15 bytes. Folders: 3 visited, 2 removed.
+</span></pre></div>
 </div>
 <p>Two aggregate flags combine the common options. <code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_DEFAULT</span></code>
 recurses, deletes read-only files, removes the subfolders left empty, and
@@ -501,7 +607,7 @@ that the caller cannot list. Neither aggregate includes
 <code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_ALSO_AGE_FOLDERS</span></code>.</p>
 </section>
 <section id="junctions-links-and-mount-points">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">Junctions, Links, and Mount Points</a><a class="headerlink" href="#junctions-links-and-mount-points" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Junctions, Links, and Mount Points</a><a class="headerlink" href="#junctions-links-and-mount-points" title="Link to this heading">#</a></h2>
 <p>By default, the function does not enter a subfolder that is a link to
 another location: a directory junction, a directory symbolic link, or a
 volume mount point. Their targets can be outside <code class="docutils literal notranslate"><span class="pre">Path</span></code>. The function does
@@ -513,85 +619,85 @@ the function deletes the link itself, and its target stays. If <code class="docu
 itself is a link, the function follows it. With
 <code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_DELETE_ROOT_FOLDER_IF_EMPTY</span></code>, it removes the link, and
 the target stays.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
-<span class="w">                     </span><span class="k">nullptr</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                     </span><span class="k">nullptr</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="9"><span class="p">{</span>
+</span><span data-line="10"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="11"><span class="p">}</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <p>This call deletes the two files left in the root folder, <code class="docutils literal notranslate"><span class="pre">check.txt</span></code>
 and <code class="docutils literal notranslate"><span class="pre">notes.txt</span></code>. The junction stays, <code class="docutils literal notranslate"><span class="pre">outside.tmp</span></code> in its target
 stays, and the root folder is not empty, so it stays as well:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Files: 2 considered, 2 removed, 14 bytes. Folders: 1 visited, 0 removed.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Files: 2 considered, 2 removed, 14 bytes. Folders: 1 visited, 0 removed.
+</span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS</span></code> enters links as it enters
 regular subfolders. The function then deletes the matching files in their
 targets, also outside <code class="docutils literal notranslate"><span class="pre">Path</span></code>. When a folder flag applies, it removes the
 link, not its target, and it removes the link also when the target still
 holds files. The flag is never part of an aggregate: pass it explicitly.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
-<span class="w">                     </span><span class="k">nullptr</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                     </span><span class="k">nullptr</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_TRY_DELETING_EVERYTHING</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">LMQ_CLEANUPFILES_FOLLOW_REPARSE_POINTS</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                     </span><span class="n">CLEANUP_TIMEOUT_MS</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="9"><span class="p">{</span>
+</span><span data-line="10"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="11"><span class="p">}</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <p>The function enters the junction, deletes <code class="docutils literal notranslate"><span class="pre">outside.tmp</span></code>, removes the
 junction, and then removes the empty root folder. The target folder
 itself stays; the sample removes it with a separate call on that folder:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Files: 1 considered, 1 removed, 24 bytes. Folders: 2 visited, 2 removed.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Files: 1 considered, 1 removed, 24 bytes. Folders: 2 visited, 2 removed.
+</span></pre></div>
 </div>
 </section>
 <section id="the-timeout">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">The Timeout</a><a class="headerlink" href="#the-timeout" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">The Timeout</a><a class="headerlink" href="#the-timeout" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">TimeoutMs</span></code> is the maximum run time of the call. Pass <code class="docutils literal notranslate"><span class="pre">INFINITE</span></code> to
 disable it. When the time runs out, the function returns
 <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code>, and the counters hold the work done
 until then. A value of zero returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code>
 before any work; the sample uses it to show that nothing is deleted:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
-<span class="w">                     </span><span class="k">nullptr</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_DEFAULT</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">WAIT_TIMEOUT</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqCleanupFiles</span><span class="p">(</span><span class="n">Root</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                     </span><span class="k">nullptr</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">                     </span><span class="n">LMQ_CLEANUPFILES_DEFAULT</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">WAIT_TIMEOUT</span><span class="p">))</span>
+</span><span data-line="9"><span class="p">{</span>
+</span><span data-line="10"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="11"><span class="p">}</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="n">PrintStats</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Stats</span><span class="p">);</span>
+</span></pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Files: 0 considered, 0 removed, 0 bytes. Folders: 0 visited, 0 removed.
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Files: 0 considered, 0 removed, 0 bytes. Folders: 0 visited, 0 removed.
+</span></pre></div>
 </div>
 <p>Give a scheduled cleanup a budget that fits its maintenance window, and
 log the counters when the call returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(WAIT_TIMEOUT)</span></code>.
 A later call examines the files that are left.</p>
 </section>
 <section id="access-rights-and-trust">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">Access Rights and Trust</a><a class="headerlink" href="#access-rights-and-trust" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Access Rights and Trust</a><a class="headerlink" href="#access-rights-and-trust" title="Link to this heading">#</a></h2>
 <p>The function deletes files with the access rights of the caller. It needs
 no general elevation; access depends on the ACLs of the files and
 folders, and elevation does not grant access to every file. See
@@ -610,7 +716,7 @@ during the run.</p>
 function stops with <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_STACK_OVERFLOW)</span></code>.</p>
 </section>
 <section id="checksums-of-a-file">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">Checksums of a File</a><a class="headerlink" href="#checksums-of-a-file" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Checksums of a File</a><a class="headerlink" href="#checksums-of-a-file" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">LmqHashFile()</span></code> hashes the content of a file. For a file symbolic link,
 it follows the link and hashes the target file. <code class="docutils literal notranslate"><span class="pre">AlgID</span></code> selects the
 algorithm: <code class="docutils literal notranslate"><span class="pre">CALG_CRC32C</span></code>, <code class="docutils literal notranslate"><span class="pre">CALG_ZIPCRC</span></code>, and <code class="docutils literal notranslate"><span class="pre">CALG_ADLER</span></code> are defined
@@ -620,60 +726,61 @@ significant byte first. The checksum algorithms ignore the <code class="docutils
 argument. <code class="docutils literal notranslate"><span class="pre">HashLength</span></code> holds the buffer capacity on input and the number
 of bytes written on success. <code class="docutils literal notranslate"><span class="pre">FileSizeBytes</span></code> is an optional output for
 the file size.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">PrintChecksum</span><span class="p">(</span><span class="n">PCSTR</span><span class="w"> </span><span class="n">Algorithm</span><span class="p">,</span><span class="w"> </span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">ALG_ID</span><span class="w"> </span><span class="n">AlgID</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
-<span class="w">    </span><span class="n">UINT32</span><span class="w"> </span><span class="n">Length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Checksum</span><span class="p">);</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// The checksum algorithms ignore the provider. The file size is an</span>
-<span class="w">    </span><span class="c1">// optional output.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqHashFile</span><span class="p">(</span><span class="n">File</span><span class="p">,</span>
-<span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">AlgID</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">Checksum</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Length</span><span class="p">,</span>
-<span class="w">                     </span><span class="k">nullptr</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Checksum</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-11s %02x %02x %02x %02x</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Algorithm</span><span class="p">,</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">3</span><span class="p">]);</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">PrintChecksum</span><span class="p">(</span><span class="n">PCSTR</span><span class="w"> </span><span class="n">Algorithm</span><span class="p">,</span><span class="w"> </span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">ALG_ID</span><span class="w"> </span><span class="n">AlgID</span><span class="p">)</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">UINT32</span><span class="w"> </span><span class="n">Length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Checksum</span><span class="p">);</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="8"><span class="w">    </span><span class="c1">// The checksum algorithms ignore the provider. The file size is an</span>
+</span><span data-line="9"><span class="w">    </span><span class="c1">// optional output.</span>
+</span><span data-line="10"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqHashFile</span><span class="p">(</span><span class="n">File</span><span class="p">,</span>
+</span><span data-line="13"><span class="w">                     </span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="14"><span class="w">                     </span><span class="n">AlgID</span><span class="p">,</span>
+</span><span data-line="15"><span class="w">                     </span><span class="n">Checksum</span><span class="p">,</span>
+</span><span data-line="16"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Length</span><span class="p">,</span>
+</span><span data-line="17"><span class="w">                     </span><span class="k">nullptr</span><span class="p">);</span>
+</span><span data-line="18">
+</span><span data-line="19"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="20"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="21"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="22"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="23">
+</span><span data-line="24"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Checksum</span><span class="p">))</span>
+</span><span data-line="25"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="26"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="27"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="28">
+</span><span data-line="29"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-11s %02x %02x %02x %02x</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Algorithm</span><span class="p">,</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">Checksum</span><span class="p">[</span><span class="mi">3</span><span class="p">]);</span>
+</span><span data-line="30">
+</span><span data-line="31"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="32"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>The sample checks the three checksums of <code class="docutils literal notranslate"><span class="pre">check.txt</span></code>, whose content is
 <code class="docutils literal notranslate"><span class="pre">123456789</span></code>, against reference values:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintChecksum</span><span class="p">(</span><span class="s">&quot;CRC-32C&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">CALG_CRC32C</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintChecksum</span><span class="p">(</span><span class="s">&quot;ZIP CRC-32&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">CALG_ZIPCRC</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintChecksum</span><span class="p">(</span><span class="s">&quot;Adler-32&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">CALG_ADLER</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintChecksum</span><span class="p">(</span><span class="s">&quot;CRC-32C&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">CALG_CRC32C</span><span class="p">);</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="4"><span class="p">{</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintChecksum</span><span class="p">(</span><span class="s">&quot;ZIP CRC-32&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">CALG_ZIPCRC</span><span class="p">);</span>
+</span><span data-line="6"><span class="p">}</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="9"><span class="p">{</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintChecksum</span><span class="p">(</span><span class="s">&quot;Adler-32&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">CALG_ADLER</span><span class="p">);</span>
+</span><span data-line="11"><span class="p">}</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="14"><span class="p">{</span>
+</span><span data-line="15"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="16"><span class="p">}</span>
+</span></pre></div>
 </div>
+<div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 25.0%" />
@@ -701,6 +808,7 @@ the file size.</p>
 </tr>
 </tbody>
 </table>
+</div>
 <p>An empty file returns <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_FILE_INVALID)</span></code>. A buffer
 of fewer than four bytes returns
 <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)</span></code> and sets <code class="docutils literal notranslate"><span class="pre">HashLength</span></code>
@@ -711,7 +819,7 @@ authentication construction instead; see <a class="reference internal" href="sup
 <a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a>.</p>
 </section>
 <section id="a-sha-256-digest">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">A SHA-256 Digest</a><a class="headerlink" href="#a-sha-256-digest" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">A SHA-256 Digest</a><a class="headerlink" href="#a-sha-256-digest" title="Link to this heading">#</a></h2>
 <p>For a cryptographic hash, <code class="docutils literal notranslate"><span class="pre">AlgID</span></code> is a CryptoAPI hash algorithm such as
 <code class="docutils literal notranslate"><span class="pre">CALG_SHA_256</span></code>, and <code class="docutils literal notranslate"><span class="pre">Provider</span></code> is a CryptoAPI provider that supports
 it. The sample acquires a <code class="docutils literal notranslate"><span class="pre">PROV_RSA_AES</span></code> provider with
@@ -721,82 +829,82 @@ function returns <code class="docutils literal notranslate"><span class="pre">HR
 sets <code class="docutils literal notranslate"><span class="pre">HashLength</span></code> to the necessary size before it reads the file. The
 function checks for an empty file first; an empty file returns
 <code class="docutils literal notranslate"><span class="pre">HRESULT_FROM_WIN32(ERROR_FILE_INVALID)</span></code> also from this query.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">PrintSha256</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">HCRYPTPROV</span><span class="w"> </span><span class="n">Provider</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Digest</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
-<span class="w">    </span><span class="n">UINT32</span><span class="w"> </span><span class="n">Length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">UINT32</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// A buffer length of zero asks for the required length. The function</span>
-<span class="w">    </span><span class="c1">// reports it before it reads the file.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqHashFile</span><span class="p">(</span><span class="n">File</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">Provider</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CALG_SHA_256</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">Digest</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Length</span><span class="p">,</span>
-<span class="w">                     </span><span class="k">nullptr</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_INSUFFICIENT_BUFFER</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Digest</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqHashFile</span><span class="p">(</span><span class="n">File</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">Provider</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">CALG_SHA_256</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">Digest</span><span class="p">,</span>
-<span class="w">                     </span><span class="o">&amp;</span><span class="n">Length</span><span class="p">,</span>
-<span class="w">                     </span><span class="k">nullptr</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;SHA-256 &quot;</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Length</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%02x&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Digest</span><span class="p">[</span><span class="n">Index</span><span class="p">]);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">static</span><span class="w"> </span><span class="n">HRESULT</span><span class="w"> </span><span class="nf">PrintSha256</span><span class="p">(</span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">HCRYPTPROV</span><span class="w"> </span><span class="n">Provider</span><span class="p">)</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Digest</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">UINT32</span><span class="w"> </span><span class="n">Length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">UINT32</span><span class="w"> </span><span class="n">Index</span><span class="p">;</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="9"><span class="w">    </span><span class="c1">// A buffer length of zero asks for the required length. The function</span>
+</span><span data-line="10"><span class="w">    </span><span class="c1">// reports it before it reads the file.</span>
+</span><span data-line="11"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqHashFile</span><span class="p">(</span><span class="n">File</span><span class="p">,</span>
+</span><span data-line="14"><span class="w">                     </span><span class="n">Provider</span><span class="p">,</span>
+</span><span data-line="15"><span class="w">                     </span><span class="n">CALG_SHA_256</span><span class="p">,</span>
+</span><span data-line="16"><span class="w">                     </span><span class="n">Digest</span><span class="p">,</span>
+</span><span data-line="17"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Length</span><span class="p">,</span>
+</span><span data-line="18"><span class="w">                     </span><span class="k">nullptr</span><span class="p">);</span>
+</span><span data-line="19">
+</span><span data-line="20"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_INSUFFICIENT_BUFFER</span><span class="p">))</span>
+</span><span data-line="21"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="22"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">hr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="23"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="24">
+</span><span data-line="25"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Digest</span><span class="p">))</span>
+</span><span data-line="26"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="27"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="28"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="29">
+</span><span data-line="30"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqHashFile</span><span class="p">(</span><span class="n">File</span><span class="p">,</span>
+</span><span data-line="31"><span class="w">                     </span><span class="n">Provider</span><span class="p">,</span>
+</span><span data-line="32"><span class="w">                     </span><span class="n">CALG_SHA_256</span><span class="p">,</span>
+</span><span data-line="33"><span class="w">                     </span><span class="n">Digest</span><span class="p">,</span>
+</span><span data-line="34"><span class="w">                     </span><span class="o">&amp;</span><span class="n">Length</span><span class="p">,</span>
+</span><span data-line="35"><span class="w">                     </span><span class="k">nullptr</span><span class="p">);</span>
+</span><span data-line="36">
+</span><span data-line="37"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="38"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="39"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="40"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="41">
+</span><span data-line="42"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;SHA-256 &quot;</span><span class="p">);</span>
+</span><span data-line="43">
+</span><span data-line="44"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Length</span><span class="p">;</span><span class="w"> </span><span class="n">Index</span><span class="o">++</span><span class="p">)</span>
+</span><span data-line="45"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="46"><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%02x&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Digest</span><span class="p">[</span><span class="n">Index</span><span class="p">]);</span>
+</span><span data-line="47"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="48">
+</span><span data-line="49"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+</span><span data-line="50">
+</span><span data-line="51"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="52"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>The caller owns the provider. Acquire it, hash, and release it, and check
 the result of every step:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HCRYPTPROV</span><span class="w"> </span><span class="n">Provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">CryptAcquireContextW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Provider</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">PROV_RSA_AES</span><span class="p">,</span><span class="w"> </span><span class="n">CRYPT_VERIFYCONTEXT</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
-<span class="p">}</span>
-
-<span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintSha256</span><span class="p">(</span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">Provider</span><span class="p">);</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">CryptReleaseContext</span><span class="p">(</span><span class="n">Provider</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
-<span class="p">}</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HCRYPTPROV</span><span class="w"> </span><span class="n">Provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span data-line="2"><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">CryptAcquireContextW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Provider</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">PROV_RSA_AES</span><span class="p">,</span><span class="w"> </span><span class="n">CRYPT_VERIFYCONTEXT</span><span class="p">))</span>
+</span><span data-line="5"><span class="p">{</span>
+</span><span data-line="6"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+</span><span data-line="7"><span class="p">}</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrintSha256</span><span class="p">(</span><span class="n">CheckFile</span><span class="p">,</span><span class="w"> </span><span class="n">Provider</span><span class="p">);</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">CryptReleaseContext</span><span class="p">(</span><span class="n">Provider</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
+</span><span data-line="12"><span class="p">{</span>
+</span><span data-line="13"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">GetLastError</span><span class="p">());</span>
+</span><span data-line="14"><span class="p">}</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="17"><span class="p">{</span>
+</span><span data-line="18"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="19"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>For <code class="docutils literal notranslate"><span class="pre">check.txt</span></code>, the sample prints that SHA-256 needs a buffer of 32
 bytes, and then the digest
@@ -807,24 +915,24 @@ with one call. It passes a 32-byte buffer and the optional
 the file.</p>
 </section>
 <section id="measuring-the-run">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">Measuring the Run</a><a class="headerlink" href="#measuring-the-run" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">Measuring the Run</a><a class="headerlink" href="#measuring-the-run" title="Link to this heading">#</a></h2>
 <p>The sample reads a <code class="docutils literal notranslate"><span class="pre">FILETIME</span></code> with <code class="docutils literal notranslate"><span class="pre">GetSystemTimePreciseAsFileTime()</span></code>
 when it starts and another one when it ends. <code class="docutils literal notranslate"><span class="pre">LmqTimeElapsed()</span></code> returns
 their difference in 100-nanosecond units; divide by 10,000 for
 milliseconds:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">FILETIME</span><span class="w"> </span><span class="n">Started</span><span class="p">;</span>
-<span class="n">FILETIME</span><span class="w"> </span><span class="n">Finished</span><span class="p">;</span>
-
-<span class="n">GetSystemTimePreciseAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Started</span><span class="p">);</span>
-
-<span class="c1">//</span>
-<span class="c1">// Create the tree, hash check.txt, and run the cleanups.</span>
-<span class="c1">//</span>
-
-<span class="n">GetSystemTimePreciseAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Finished</span><span class="p">);</span>
-
-<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Done in %.1f ms (LmqTimeElapsed on two FILETIMEs).</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">LmqTimeElapsed</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Started</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Finished</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">);</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">FILETIME</span><span class="w"> </span><span class="n">Started</span><span class="p">;</span>
+</span><span data-line="2"><span class="n">FILETIME</span><span class="w"> </span><span class="n">Finished</span><span class="p">;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="n">GetSystemTimePreciseAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Started</span><span class="p">);</span>
+</span><span data-line="5">
+</span><span data-line="6"><span class="c1">//</span>
+</span><span data-line="7"><span class="c1">// Create the tree, hash check.txt, and run the cleanups.</span>
+</span><span data-line="8"><span class="c1">//</span>
+</span><span data-line="9">
+</span><span data-line="10"><span class="n">GetSystemTimePreciseAsFileTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Finished</span><span class="p">);</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Done in %.1f ms (LmqTimeElapsed on two FILETIMEs).</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">LmqTimeElapsed</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Started</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Finished</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">);</span>
+</span></pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">FILETIME</span></code> values for calendar timestamps, such as file times and the
 system time. For interval measurements, <code class="docutils literal notranslate"><span class="pre">LmqGetTickCountNs()</span></code> supplies
@@ -836,7 +944,7 @@ no unsigned underflow. Subtract values from the same clock and use the
 matching units. See <a class="reference internal" href="../api/utilities/time.html"><span class="doc">LwMQ Time Functions</span></a>.</p>
 </section>
 <section id="putting-it-together">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">Putting It Together</a><a class="headerlink" href="#putting-it-together" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Putting It Together</a><a class="headerlink" href="#putting-it-together" title="Link to this heading">#</a></h2>
 <p>The sample runs these steps in order, and stops at the first failure:</p>
 <ol class="arabic simple">
 <li><p>Make the parent folder absolute and build the tree, with aged files,
@@ -868,17 +976,17 @@ cleanup also fails, it names the folders to remove by hand. It returns a
 nonzero exit code.</p>
 </section>
 <section id="running-the-samples">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">Running the Samples</a><a class="headerlink" href="#running-the-samples" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Running the Samples</a><a class="headerlink" href="#running-the-samples" title="Link to this heading">#</a></h2>
 <p>Build the samples solution as described in <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>. The binaries
 are in the <code class="docutils literal notranslate"><span class="pre">bin</span></code> subfolder of the samples folder, for example
 <code class="docutils literal notranslate"><span class="pre">bin\CleanupFiles\x64\Release</span></code>. The samples need no elevation.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CleanupFiles
-CleanupFiles -root D:\Scratch
-
-HashFile D:\Data\orders.db
-
-Stopwatch
-</pre></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">CleanupFiles
+</span><span data-line="2">CleanupFiles -root D:\Scratch
+</span><span data-line="3">
+</span><span data-line="4">HashFile D:\Data\orders.db
+</span><span data-line="5">
+</span><span data-line="6">Stopwatch
+</span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">CleanupFiles</span></code> creates its tree under <code class="docutils literal notranslate"><span class="pre">%TEMP%</span></code>. <code class="docutils literal notranslate"><span class="pre">-root</span></code> selects
 another parent folder. Each run prints these items: the paths of the tree;
@@ -890,7 +998,7 @@ elapsed time. <code class="docutils literal notranslate"><span class="pre">HashF
 See <a class="reference internal" href="tools.html"><span class="doc">LwMQ SDK Tools</span></a>.</p>
 </section>
 <section id="return-codes">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">Return Codes</a><a class="headerlink" href="#return-codes" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">Return Codes</a><a class="headerlink" href="#return-codes" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">LmqCleanupFiles()</span></code> returns:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">S_OK</span></code> on success. A folder that cannot be removed because it is not
@@ -924,32 +1032,55 @@ small; a file I/O or CryptoAPI error as an <code class="docutils literal notrans
 </section>
 </section>
 
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tutorial-keys-and-authentication.html" class="btn btn-neutral float-left" title="Keys, Message Authentication and Encodings" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="sdk.html" class="btn btn-neutral float-right" title="LwMQ SDK" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
-  </div>
-
-   
-
-</footer>
-        </div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="tutorial-keys-and-authentication.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Keys, Message Authentication and Encodings</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="sdk.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">LwMQ SDK</div>
       </div>
-    </section>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
-</body>
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
 </html>

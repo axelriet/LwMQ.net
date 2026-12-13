@@ -9,6 +9,53 @@ can be peers.
 TCP does not encrypt traffic or authenticate the peer. Use :doc:`tls` when
 those protections are required.
 
+Why TCP?
+========
+
+TCP gives two endpoints a reliable, ordered stream of bytes. The network
+stack numbers the data, sends it again when a segment is lost, and slows
+down when the network is congested. LwMQ keeps message boundaries on top of
+the stream: a message arrives whole or it does not arrive.
+
+**Use it when**
+
+- Two hosts on a trusted LAN, a data-center network, or a managed WAN
+  exchange messages and need them in order, with retransmission by the
+  network stack.
+- The path crosses routers, NAT devices, and firewalls. Most networks
+  pass TCP.
+- A peer runs on another platform and implements the wire contracts in
+  :doc:`transport-protocols`.
+- No other transport is clearly better for the link. TCP is the default
+  starting point for IP networks.
+
+**Strengths**
+
+- Reliable and ordered while the connection exists.
+- Flow control stops a fast sender from overrunning a slow receiver.
+- Congestion control shares the link with other traffic.
+- IPv4, IPv6, and host names. The same code runs on the loopback address.
+
+**Limits**
+
+- No encryption and no peer authentication. Use :doc:`tls` for these.
+- A lost segment delays all later data on the connection until it arrives
+  again (head-of-line blocking).
+- A new connection needs a handshake round trip before data flows.
+- One peer for each transport. Data in flight can be lost when the
+  connection fails, so the application defines acknowledgments and recovery.
+
+**Compare**
+
+- :doc:`tcp+rio`: the same protocol and the same peers, through a different
+  Windows I/O path for high message rates.
+- :doc:`tls`: TCP with encryption and server authentication.
+- :doc:`udp`: no retransmission, no head-of-line delay. Use it when a late
+  message has no value.
+- :doc:`quic`: encrypted, over UDP.
+- :doc:`rdma`: adapter-driven transfer between servers.
+- :doc:`mudp` and :doc:`pgm`: one sender and many receivers.
+
 URI and Roles
 =============
 

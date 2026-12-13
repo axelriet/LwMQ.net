@@ -20,6 +20,53 @@ to UDP.
 XDP for Windows sends and receives the UDP packets at the adapter. The peer
 can use UDP, UDP+RIO, or XDP.
 
+Why XDP?
+========
+
+XDP for Windows is a Microsoft open-source component. It lets a user-mode
+program send and receive packets close to the network adapter driver. The
+traffic bypasses most of the Windows network stack. ``xdp://`` carries UDP
+packets this way, so it exchanges the same datagrams as :doc:`udp`.
+
+**Use it when**
+
+- The packet rate is so high that the per-packet cost of the operating
+  system network stack limits throughput.
+- The network is a controlled LAN with known adapters: capture, measurement,
+  and feed pipelines.
+- The application accepts the loss behavior of UDP.
+- One fast host needs XDP while the other hosts keep ``udp://``. The peers
+  can mix the adapters.
+
+**Strengths**
+
+- Peers can use :doc:`udp`, :doc:`udp+rio`, or XDP.
+- AUTO mode selects native XDP when the driver supports it and generic mode
+  otherwise.
+- Interface selection by index or by address.
+
+**Limits**
+
+- The XDP for Windows runtime, version 1.4 or later, must be installed and
+  running. Socket access needs SYSTEM or an elevated administrator token
+  under the default policy.
+- An Ethernet-like interface. Each buffer fits in one Ethernet frame within
+  the MTU.
+- No IP fragments, VLAN-tagged frames, IPv4 options, IPv6 extension
+  headers, multicast, or broadcast. Turn off UDP receive offload features
+  that combine datagrams.
+- The same-machine loopback test uses ``udp://``.
+- No retransmission, no ordering, no encryption, and no authentication.
+  Size the receive buffer count for bursts. Too few buffers lose
+  datagrams.
+
+**Compare**
+
+- :doc:`udp+rio`: no driver, no elevation, lower rates.
+- :doc:`udp`: the baseline for UDP traffic.
+- :doc:`rdma`: adapter-driven transfer on RDMA hardware, with reliable
+  delivery.
+
 Requirements
 ============
 

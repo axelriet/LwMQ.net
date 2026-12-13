@@ -11,6 +11,14 @@ relative or a sliding time-to-live (TTL). The ``Caching/SecureCache`` and
 ``Caching/ExpiringCache`` samples of the samples repository are the complete
 programs that the snippets are adapted from.
 
+.. tip::
+
+   Run :ref:`the sample instructions <run-secure-cache-samples>` before working through the code.
+
+   Start with ``ExpiringCache`` to observe a cache miss after expiry. Then run
+   ``SecureCache``. It verifies its allocation limits and shows how repeated
+   reads extend a sliding TTL. The reported times vary with the system.
+
 :doc:`caching` introduces the regular and the segmented cache, the key
 choices, read-through callbacks, and metrics. :doc:`../api/caching` is the
 reference for the functions, structures, flags, and return codes used here.
@@ -131,6 +139,11 @@ two values do not require
 
 Add and Retrieve an Entry with Additional Entropy
 =================================================
+
+.. figure:: /diagrams/guide-tutorial-secure-cache-matching-entropy.svg
+   :alt: Use matching entropy for a cache entry. Add the record with its key and additional entropy. For retrieval, pass the same key and entropy to the cache.
+   :width: 273px
+   :figclass: lwmq-diagram
 
 An encrypted data cache accepts 16 bytes of additional entropy for each
 entry, as an ``LMQ_ENTROPY``. The cache mixes the entropy into the key that
@@ -862,6 +875,8 @@ it, and destroys the cache:
         return 0;
     }
 
+.. _run-secure-cache-samples:
+
 Run the Samples
 ===============
 
@@ -881,3 +896,8 @@ TTL policies. It prints the inline capacity and the compression threshold of
 the runtime, the metrics after the additions, and the measured expiry times.
 ``ExpiringCache`` runs the relative TTL loop and prints that the entry
 expired.
+
+.. seealso::
+
+   * :doc:`tutorial-cache-callbacks`
+     for filling or writing back entries through application callbacks.

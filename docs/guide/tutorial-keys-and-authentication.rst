@@ -13,6 +13,14 @@ from three samples that you can build and run: ``Hashing/KeyProtection``,
 :doc:`samples` for the build instructions and :doc:`../api/hashing` for the
 reference of every function on this page.
 
+.. tip::
+
+   Run :ref:`the sample instructions <run-authentication-samples>` before working through the code.
+
+   Start with ``AuthenticatedPayload``. Check that the original payload passes
+   and the modified payload fails authentication. Then use ``KeyProtection``
+   to see the key encodings and memory protection operations.
+
 .. contents:: On this page
    :local:
    :depth: 1
@@ -234,6 +242,11 @@ access controls as well as memory protection.
 
 Authenticating Data with the LwMQ HMAC
 ======================================
+
+.. figure:: /diagrams/guide-tutorial-keys-and-authentication-verify-tag.svg
+   :alt: Recompute and compare an authentication tag. The sender computes a tag over the record with a secret key. The receiver recomputes it with the same key and checks the received tag.
+   :width: 464px
+   :figclass: lwmq-diagram
 
 .. important::
 
@@ -766,6 +779,8 @@ metadata included.
         return S_OK;
     }
 
+.. _run-authentication-samples:
+
 Running the Samples
 ===================
 
@@ -806,3 +821,8 @@ Rules to Keep
   cryptographic API such as Windows CNG.
 - Base64 output is counted and has no null terminator. GUID string
   comparison does not validate its input.
+
+.. seealso::
+
+   * :ref:`transport-certificates`
+     for configuring transport-level peer validation.

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="guide-scenarios-09" width="765" class="flowchart" height="292" viewBox="-10 -10 764.765625 291.79998779296875" role="img" aria-roledescription="flowchart-v2" aria-labelledby="guide-scenarios-09-title" aria-describedby="guide-scenarios-09-description">
+  <title id="guide-scenarios-09-title">Synchronized Image Viewers Across Computers</title>
+  <desc id="guide-scenarios-09-description">A presentation controller sends commands over IPC to a forwarder. The forwarder distributes them over TLS to several viewers.</desc>
+  <style>#guide-scenarios-09{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#guide-scenarios-09 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#guide-scenarios-09 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#guide-scenarios-09 .error-icon{fill:#f5f8fa;}
+#guide-scenarios-09 .error-text{fill:#0a0705;stroke:#0a0705;}
+#guide-scenarios-09 .edge-thickness-normal{stroke-width:1px;}
+#guide-scenarios-09 .edge-thickness-thick{stroke-width:3.5px;}
+#guide-scenarios-09 .edge-pattern-solid{stroke-dasharray:0;}
+#guide-scenarios-09 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#guide-scenarios-09 .edge-pattern-dashed{stroke-dasharray:3;}
+#guide-scenarios-09 .edge-pattern-dotted{stroke-dasharray:2;}
+#guide-scenarios-09 .marker{fill:#476681;stroke:#476681;}
+#guide-scenarios-09 .marker.cross{stroke:#476681;}
+#guide-scenarios-09 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#guide-scenarios-09 p{margin:0;}
+#guide-scenarios-09 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#guide-scenarios-09 .cluster-label text{fill:#0a0705;}
+#guide-scenarios-09 .cluster-label span{color:#0a0705;}
+#guide-scenarios-09 .cluster-label span p{background-color:transparent;}
+#guide-scenarios-09 .label text,#guide-scenarios-09 span{fill:#152f44;color:#152f44;}
+#guide-scenarios-09 .node rect,#guide-scenarios-09 .node circle,#guide-scenarios-09 .node ellipse,#guide-scenarios-09 .node polygon,#guide-scenarios-09 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#guide-scenarios-09 .rough-node .label text,#guide-scenarios-09 .node .label text,#guide-scenarios-09 .image-shape .label,#guide-scenarios-09 .icon-shape .label{text-anchor:middle;}
+#guide-scenarios-09 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#guide-scenarios-09 .rough-node .label,#guide-scenarios-09 .node .label,#guide-scenarios-09 .image-shape .label,#guide-scenarios-09 .icon-shape .label{text-align:center;}
+#guide-scenarios-09 .node.clickable{cursor:pointer;}
+#guide-scenarios-09 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#guide-scenarios-09 .arrowheadPath{fill:#0b0b0b;}
+#guide-scenarios-09 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#guide-scenarios-09 .flowchart-link{stroke:#476681;fill:none;}
+#guide-scenarios-09 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#guide-scenarios-09 .edgeLabel p{background-color:#f5f8fa;}
+#guide-scenarios-09 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-scenarios-09 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#guide-scenarios-09 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#guide-scenarios-09 .cluster text{fill:#0a0705;}
+#guide-scenarios-09 .cluster span{color:#0a0705;}
+#guide-scenarios-09 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#guide-scenarios-09 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#guide-scenarios-09 rect.text{fill:none;stroke-width:0;}
+#guide-scenarios-09 .icon-shape,#guide-scenarios-09 .image-shape{background-color:#f5f8fa;text-align:center;}
+#guide-scenarios-09 .icon-shape p,#guide-scenarios-09 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#guide-scenarios-09 .icon-shape rect,#guide-scenarios-09 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-scenarios-09 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#guide-scenarios-09 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#guide-scenarios-09 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="guide-scenarios-09_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenarios-09_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenarios-09_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenarios-09_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenarios-09_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-scenarios-09_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M217.07,135.9L223.672,135.9C230.273,135.9,243.477,135.9,256.013,135.9C268.549,135.9,280.419,135.9,286.354,135.9L292.289,135.9" id="L_C_S_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_S_0" data-points="W3sieCI6MjE3LjA3MDMxMjUsInkiOjEzNS44OTk5OTc3MTExODE2NH0seyJ4IjoyNTYuNjc5Njg3NSwieSI6MTM1Ljg5OTk5NzcxMTE4MTY0fSx7IngiOjI5Ni4yODkwNjI1LCJ5IjoxMzUuODk5OTk3NzExMTgxNjR9XQ==" marker-end="url(#guide-scenarios-09_flowchart-v2-pointEnd)" />
+        <path d="M439.961,113.4L459.029,101.05C478.097,88.7,516.232,64,541.335,51.65C566.438,39.3,578.508,39.3,584.543,39.3L590.578,39.3" id="L_S_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_A_0" data-points="W3sieCI6NDM5Ljk2MTI4OTg1Mzg1MDQsInkiOjExMy4zOTk5OTc3MTExODE2NH0seyJ4Ijo1NTQuMzY3MTg3NSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9LHsieCI6NTk0LjU3ODEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-end="url(#guide-scenarios-09_flowchart-v2-pointEnd)" />
+        <path d="M514.156,135.9L520.858,135.9C527.56,135.9,540.964,135.9,553.701,135.9C566.438,135.9,578.508,135.9,584.543,135.9L590.578,135.9" id="L_S_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_B_0" data-points="W3sieCI6NTE0LjE1NjI1LCJ5IjoxMzUuODk5OTk3NzExMTgxNjR9LHsieCI6NTU0LjM2NzE4NzUsInkiOjEzNS44OTk5OTc3MTExODE2NH0seyJ4Ijo1OTQuNTc4MTI1LCJ5IjoxMzUuODk5OTk3NzExMTgxNjR9XQ==" marker-end="url(#guide-scenarios-09_flowchart-v2-pointEnd)" />
+        <path d="M439.961,158.4L459.029,170.75C478.097,183.1,516.232,207.8,541.335,220.15C566.438,232.5,578.508,232.5,584.543,232.5L590.578,232.5" id="L_S_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_D_0" data-points="W3sieCI6NDM5Ljk2MTI4OTg1Mzg1MDQsInkiOjE1OC4zOTk5OTc3MTExODE2NH0seyJ4Ijo1NTQuMzY3MTg3NSwieSI6MjMyLjQ5OTk5NjE4NTMwMjczfSx7IngiOjU5NC41NzgxMjUsInkiOjIzMi40OTk5OTYxODUzMDI3M31d" marker-end="url(#guide-scenarios-09_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g class="edgeLabel" transform="translate(256.6796875, 135.89999771118164)">
+          <g class="label" data-id="L_C_S_0" transform="translate(-13.609375, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="27.21875" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">IPC</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(554.3671875, 39.29999923706055)">
+          <g class="label" data-id="L_S_A_0" transform="translate(-14.2109375, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="28.421875" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">TLS</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(554.3671875, 135.89999771118164)">
+          <g class="label" data-id="L_S_B_0" transform="translate(-14.2109375, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="28.421875" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">TLS</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(514.0393, 206.37987)">
+          <g class="label" data-id="L_S_D_0" transform="translate(-14.2109375, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="28.421875" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">TLS</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-C-0" transform="translate(112.53515625, 135.89999771118164)">
+          <rect class="basic label-container" style="" x="-104.53515625" y="-22.5" width="209.0703125" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Presentation</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> controller</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-S-1" transform="translate(405.22265625, 135.89999771118164)">
+          <rect class="basic label-container" style="" x="-108.93359375" y="-22.5" width="217.8671875" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1:n</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> command</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> forwarder</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-A-3" transform="translate(665.671875, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-71.09375" y="-31.299999237060547" width="142.1875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Computer</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> A</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> viewer</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-B-5" transform="translate(665.671875, 135.89999771118164)">
+          <rect class="basic label-container" style="" x="-71.09375" y="-31.299999237060547" width="142.1875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Computer</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> B</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> viewer</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-D-7" transform="translate(665.671875, 232.49999618530273)">
+          <rect class="basic label-container" style="" x="-71.09375" y="-31.299999237060547" width="142.1875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Computer</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> C</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> viewer</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

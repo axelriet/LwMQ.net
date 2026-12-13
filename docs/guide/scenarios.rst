@@ -33,18 +33,10 @@ connections run over Hyper-V sockets between the host and each VM. The VMs use
 their existing configuration. Hyper-V sockets use VMBus independently of
 guest IP networking. See `Microsoft's Hyper-V socket guide`_.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph Host["Windows Hyper-V host"]
-           O["Orchestrator<br/>Work dispatch and results<br/>Approved tools / model access"]
-       end
-       A["Windows VM A<br/>AI worker A<br/>No network adapter"]
-       B["Windows VM B<br/>AI worker B<br/>No network adapter"]
-       C["Windows VM C<br/>AI worker C<br/>No network adapter"]
-       O <-->|"Hyper-V socket"| A
-       O <-->|"Hyper-V socket"| B
-       O <-->|"Hyper-V socket"| C
+.. figure:: /diagrams/guide-scenarios-01.svg
+   :alt: AI Workers in VMs Without Networking. A Windows host orchestrator exchanges work and results with three isolated VM workers over Hyper-V sockets.
+   :width: 675px
+   :figclass: lwmq-diagram
 
 Use a separate 1:1 channel per worker for private jobs and replies. The host
 selects the worker and can mediate requests for external models or tools,
@@ -66,13 +58,10 @@ prepare for shutdown through a separate command path. A host application
 can post to IPC, and a forwarder copies each buffer to a send-only Hyper-V
 socket port for each VM.
 
-.. mermaid::
-
-   flowchart LR
-       O["Host controller"] -->|"IPC"| S["LmqSwitch<br/>1:n command topology"]
-       S -->|"Hyper-V socket: send only"| A["VM A<br/>No guest networking"]
-       S -->|"Hyper-V socket: send only"| B["VM B<br/>No guest networking"]
-       S -->|"Hyper-V socket: send only"| C["VM C<br/>No guest networking"]
+.. figure:: /diagrams/guide-scenarios-02.svg
+   :alt: Shared Commands for Isolated Workers. The host sends commands over IPC to a switch. Send-only Hyper-V socket ports distribute commands to three VMs.
+   :width: 920px
+   :figclass: lwmq-diagram
 
 This is a one-way command feed. Keep acknowledgments on private worker
 connections when they are required. Message barriers
@@ -97,12 +86,10 @@ that worker environment without a guest IP connection. A Windows container
 deployment needs a runtime that exposes a Hyper-V socket endpoint to the
 worker and permits the required host connections.
 
-.. mermaid::
-
-   flowchart LR
-       H["Host document service<br/>Jobs and output checks"]
-       H <-->|"Hyper-V socket"| A["Windows render worker A<br/>VM or container"]
-       H <-->|"Hyper-V socket"| B["Windows render worker B<br/>VM or container"]
+.. figure:: /diagrams/guide-scenarios-03.svg
+   :alt: HTML and Document Rendering Workers. A host document service distributes render jobs to Windows workers over Hyper-V sockets and checks their output.
+   :width: 649px
+   :figclass: lwmq-diagram
 
 This arrangement lets the host control access to input resources and replace
 a worker without changing the application's job interface. The application
@@ -125,12 +112,10 @@ worker in a Windows VM with no network adapter. The worker returns findings
 through a private Hyper-V socket connection. This applies to format parsers,
 metadata extraction, and content-analysis tools.
 
-.. mermaid::
-
-   flowchart LR
-       I["Host file intake"] --> H["Host inspection controller"]
-       H <-->|"Hyper-V socket: input and findings"| W["Inspection worker VM<br/>No network adapter"]
-       H --> R["Application decision<br/>Accept, reject, or review"]
+.. figure:: /diagrams/guide-scenarios-04.svg
+   :alt: File Inspection in a VM Without Networking. A host controller sends file data to an isolated inspection VM and uses the findings to accept, reject, or review the file.
+   :width: 930px
+   :figclass: lwmq-diagram
 
 The host can supply the required data through the command path without
 exposing an IP service in the guest. Large inputs need application-defined
@@ -151,21 +136,10 @@ diagnostic commands. It can contact local guest agents through Hyper-V
 sockets, and keep a network connection to an operations application. Guest
 control then does not depend on the guest IP configuration.
 
-.. mermaid::
-
-   flowchart TB
-       O["Operations application"] <-->|"TLS: commands and status"| A
-       O <-->|"TLS: commands and status"| B
-       subgraph NA["Windows node A"]
-           A["Host management service"]
-           A <-->|"Hyper-V socket"| GA["Guest agent"]
-           A -.->|"Windows management APIs"| VA["VM lifecycle operations"]
-       end
-       subgraph NB["Windows node B"]
-           B["Host management service"]
-           B <-->|"Hyper-V socket"| GB["Guest agent"]
-           B -.->|"Windows diagnostic APIs"| D["Dumps and ETW capture"]
-       end
+.. figure:: /diagrams/guide-scenarios-05.svg
+   :alt: Node Management and Diagnostic Collection. The operations application connects to node services for remote management and diagnostic collection. Host services reach guest agents over Hyper-V sockets.
+   :width: 992px
+   :figclass: lwmq-diagram
 
 The application can request state reports, VM lifecycle actions, crash dumps,
 or TraceLogging captures. Node services perform those actions through Windows
@@ -191,13 +165,10 @@ Cooperating services in different VMs can share a host-based bus through
 Hyper-V sockets, without configuring guest IP networks. Give VM ports send
 and receive capability, and attach a receive-only host collector over IPC.
 
-.. mermaid::
-
-   flowchart LR
-       A["VM service A"] <-->|"Hyper-V socket"| S["Host LmqSwitch<br/>n:m bus"]
-       B["VM service B"] <-->|"Hyper-V socket"| S
-       C["VM service C"] <-->|"Hyper-V socket"| S
-       S -->|"IPC: audit copies"| L["Host audit collector"]
+.. figure:: /diagrams/guide-scenarios-06.svg
+   :alt: A VM Service Bus with a Host Audit Collector. VM services exchange data on an n:m host bus. An IPC tap delivers copies to the audit collector.
+   :width: 864px
+   :figclass: lwmq-diagram
 
 A buffer from one VM is forwarded to every other writable port, excluding
 its ingress. The collector is an eligible destination for VM-to-VM traffic.
@@ -220,18 +191,10 @@ headless Windows Server VM. Run the risk engine as a service. It runs without
 an interactive desktop. Use a private 1:1 ``hvsocket://`` channel for requests
 and responses. The guest uses the Hyper-V socket connection.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph Host["Windows / Windows Server host"]
-           T["Trading or order service<br/>Input checks and decision handling"]
-           C["Private 1:1 LwMQ channel"]
-           T <--> C
-       end
-       subgraph Guest["Headless Windows Server VM<br/>No guest IP network"]
-           R["Risk engine service<br/>Application risk logic"]
-       end
-       C <-->|"Hyper-V socket / VMBus<br/>Risk inputs and decisions"| R
+.. figure:: /diagrams/guide-scenarios-07.svg
+   :alt: Isolated Risk Engine in a Headless VM. A trading service exchanges risk inputs and decisions with a headless VM over a private Hyper-V socket channel.
+   :width: 1081px
+   :figclass: lwmq-diagram
 
 This puts a VM boundary around the risk computation and keeps a direct
 host-to-guest communication path. Hyper-V and Windows configuration supply
@@ -254,15 +217,10 @@ Publish quotes, prices, or live measurements to an IP multicast group.
 Terminals join the group on a multicast-capable network. Use ``mudp://``,
 ``mudp+rio://``, or ``pgm://`` to distribute one feed through network multicast.
 
-.. mermaid::
-
-   flowchart LR
-       P["Feed publisher"] --> G["IP multicast group<br/>UDP multicast or PGM"]
-       G --> A["Terminal A"]
-       G --> B["Terminal B"]
-       G --> N["Additional terminals"]
-       R["Application snapshot service"] -.->|"TLS: state or gap recovery"| A
-       R -.->|"TLS: state or gap recovery"| B
+.. figure:: /diagrams/guide-scenarios-08.svg
+   :alt: Market Data for Many Terminals. A multicast feed carries live market data to many terminals. A separate application snapshot service supplies state or gap recovery over TLS.
+   :width: 875px
+   :figclass: lwmq-diagram
 
 One multicast transport addresses the group. Multicast-capable switches and
 routers replicate the feed through the network. The publisher uses one send
@@ -295,13 +253,10 @@ review room, inspection bench, or display wall. Send image selection, view
 state, and presentation commands through LwMQ. Images can be stored locally
 at each viewer or transferred through a separate data path.
 
-.. mermaid::
-
-   flowchart LR
-       C["Presentation controller"] -->|"IPC"| S["1:n command forwarder"]
-       S -->|"TLS"| A["Computer A<br/>Image viewer"]
-       S -->|"TLS"| B["Computer B<br/>Image viewer"]
-       S -->|"TLS"| D["Computer C<br/>Image viewer"]
+.. figure:: /diagrams/guide-scenarios-09.svg
+   :alt: Synchronized Image Viewers Across Computers. A presentation controller sends commands over IPC to a forwarder. The forwarder distributes them over TLS to several viewers.
+   :width: 765px
+   :figclass: lwmq-diagram
 
 A forwarder suits commands that every viewer needs. Private connections let
 the controller choose different content for each viewer. The IPC ingress and
@@ -329,16 +284,10 @@ Use IPC within a node and RDMA or network transports between nodes. Keep
 high-volume perception data and operational commands on separate paths
 when their queue and pressure policies differ.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph Robot["Windows robotics node"]
-           P["Perception service"] -->|"IPC: frames and features"| L["Planning service"]
-           L -->|"Application commands"| S["Supervision service"]
-       end
-       P -->|"RDMA or network transport"| A["Windows Server<br/>Analysis / shared compute"]
-       O["Operator tools"] <-->|"TLS: commands and status"| S
-       S -->|"Telemetry"| T["Recording / diagnostics"]
+.. figure:: /diagrams/guide-scenarios-10.svg
+   :alt: Robotics and Distributed Perception Services. Local IPC and command paths connect robotics services. Network links carry analysis data and operator commands or status.
+   :width: 1515px
+   :figclass: lwmq-diagram
 
 The application supplies the robotics logic, command checks, timing model,
 operational safety policy, and required safety interlocks. Budget scheduling,
@@ -356,12 +305,10 @@ Shared-memory IPC carries samples, images, and results without an IP
 connection between the stages. Device access and user-interface work can
 then have separate process lifetimes and access rights.
 
-.. mermaid::
-
-   flowchart LR
-       A["Acquisition process<br/>Device access"] -->|"IPC: raw samples"| B["Analysis process"]
-       B -->|"IPC: results"| C["Display process"]
-       C -->|"IPC: settings"| A
+.. figure:: /diagrams/guide-scenarios-11.svg
+   :alt: Acquisition, Analysis, and Display on One Machine. Acquisition sends sample blocks over local IPC to analysis. Analysis sends results to a display, which can send settings over IPC.
+   :width: 850px
+   :figclass: lwmq-diagram
 
 Use raw 1:1 channels when stages own their data format and exchange transport
 buffers directly. Use message channels for framed records and timestamps.
@@ -383,13 +330,10 @@ process in the same Windows session. Give each acquisition thread its own
 send queue. Process each item in the receive callback, or retain it for
 work that continues after the receive call.
 
-.. mermaid::
-
-   flowchart LR
-       A["Acquisition thread A"] --> QA["Direct send queue A"]
-       B["Acquisition thread B"] --> QB["Direct send queue B"]
-       QA -->|"Single-frame work items"| R["Analysis process<br/>One receiving thread"]
-       QB -->|"Single-frame work items"| R
+.. figure:: /diagrams/guide-scenarios-12.svg
+   :alt: Single-Frame Work Items Between Trusted Processes. Two acquisition threads use separate IPC Direct send queues. One analysis thread receives the single-frame work items.
+   :width: 897px
+   :figclass: lwmq-diagram
 
 Choose a payload limit that fits each work item. Set a send timeout that
 matches the application's response to backpressure. Release retained
@@ -406,11 +350,10 @@ network. ``rdma://`` supports raw application blocks and framed messages
 through the same channel API used for local IPC and other network paths.
 An operator interface can use a separate TLS connection for results.
 
-.. mermaid::
-
-   flowchart LR
-       A["Windows acquisition machine<br/>Images or measurements"] -->|"RDMA: data blocks"| B["Windows analysis service"]
-       B -->|"TLS: results and status"| V["Operator workstation"]
+.. figure:: /diagrams/guide-scenarios-13.svg
+   :alt: Image and Measurement Pipelines Over RDMA. A Windows acquisition service transfers images or measurements over RDMA. The analysis service sends results and status to an operator over TLS.
+   :width: 1088px
+   :figclass: lwmq-diagram
 
 Use this design when a data path must use existing RDMA hardware and the
 application keeps the message or raw-buffer model of LwMQ. Both peers need
@@ -432,12 +375,10 @@ a local process and an isolated VM. The connections can use different
 protocols, and the payload format stays the same. The same design also
 works with several instances of one protocol.
 
-.. mermaid::
-
-   flowchart LR
-       I["Instrument service<br/>LwMQ endpoint"] -->|"TLS"| S["Host buffer forwarder"]
-       S -->|"IPC"| A["Local analysis process"]
-       S -->|"Hyper-V socket"| B["Windows VM consumer<br/>No guest networking"]
+.. figure:: /diagrams/guide-scenarios-14.svg
+   :alt: A Bridge Between Local, VM, and Network Paths. The host receives instrument data over TLS and forwards buffers over IPC to local analysis and over a Hyper-V socket to a VM.
+   :width: 877px
+   :figclass: lwmq-diagram
 
 A switch copies opaque transport buffers without decoding and re-encoding
 messages. This lets one application format cross a TLS, shared-memory, and
@@ -459,13 +400,10 @@ exchange stimuli and observations through a shared bus. A simulator can run
 inside a VM, and the device service stays on the host with access to the
 physical hardware.
 
-.. mermaid::
-
-   flowchart LR
-       C["Test controller"] <-->|"IPC"| S["n:m test bus"]
-       D["Windows device service"] <-->|"IPC"| S
-       V["Simulation VM"] <-->|"Hyper-V socket"| S
-       S -->|"TLS: observations"| R["Run recorder"]
+.. figure:: /diagrams/guide-scenarios-15.svg
+   :alt: Hardware-in-the-Loop and Simulation Test Benches. A test controller, device service, and simulation VM exchange data on a test bus. A recorder receives observations over TLS.
+   :width: 870px
+   :figclass: lwmq-diagram
 
 The bus reflects each input to the other writable ports. A receive-only
 recorder can collect the shared traffic without injecting stimuli. This
@@ -496,10 +434,10 @@ configuration data without IP addresses. Use this link to diagnose an IP
 configuration problem, or to operate equipment whose application link does
 not use IP.
 
-.. mermaid::
-
-   flowchart LR
-       A["Windows maintenance console<br/>Selected Ethernet adapter"] <-->|"LLDP: no IP"| B["Windows equipment service<br/>Selected Ethernet adapter"]
+.. figure:: /diagrams/guide-scenarios-16.svg
+   :alt: Maintenance on an Ethernet Link Without IP. A maintenance console and equipment service exchange data using LLDP on selected Ethernet adapters.
+   :width: 650px
+   :figclass: lwmq-diagram
 
 ``lldp://`` selects a local adapter and logical port. Both machines need the
 separately installed LwMQ LLDP driver and device access. Use a direct Ethernet
@@ -518,11 +456,10 @@ A Windows service can communicate with desktop applications in other Windows
 sessions through shared-memory IPC. The service keeps its device or system
 access. The user interfaces run with their own tokens and lifetimes.
 
-.. mermaid::
-
-   flowchart LR
-       S["Windows service<br/>Session 0"] <-->|"Named pipe with client ACL"| A["Desktop application<br/>User session A"]
-       S <-->|"Named pipe with client ACL"| B["Desktop application<br/>User session B"]
+.. figure:: /diagrams/guide-scenarios-17.svg
+   :alt: A Windows Service Connected to Desktop Sessions. A Windows service in Session 0 uses a named pipe with a client access list to serve applications in different desktop sessions.
+   :width: 644px
+   :figclass: lwmq-diagram
 
 Use a separate channel and endpoint for each private client connection.
 A single duplex 1:1 channel has one send-capable and one receive-capable
@@ -544,13 +481,10 @@ persistent key-value store. The service accepts requests through local
 channels and applies an application policy for access, expiration, and
 updates. Frequently used metadata or rendered results can stay in the cache.
 
-.. mermaid::
-
-   flowchart LR
-       A["Desktop application A"] <-->|"IPC or ALPC"| S["Application data service"]
-       B["Desktop application B"] <-->|"IPC or ALPC"| S
-       S --> C["In-process LwMQ cache"]
-       S --> K["LwMQ persistent key-value store"]
+.. figure:: /diagrams/guide-scenarios-18.svg
+   :alt: A Local Data Service for Desktop Applications. Desktop applications reach a local service over IPC or ALPC. The service uses a memory cache and persistent key-value storage.
+   :width: 888px
+   :figclass: lwmq-diagram
 
 This puts the store under one owning process. Other processes access it
 through a service API. The application defines request formats, consistency,
@@ -570,13 +504,10 @@ An importer, a parser, and a result consumer can run on separate threads
 and use ``inproc://`` channels between the stages. The processing stages
 then have a message interface without a local socket or a separate process.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph P["One Windows process"]
-           I["Importer thread"] -->|"inproc: messages"| A["Analysis thread"]
-           A -->|"inproc: messages"| R["Result consumer thread"]
-       end
+.. figure:: /diagrams/guide-scenarios-19.svg
+   :alt: Message Processing Between Threads in One Process. Importer, analysis, and result consumer threads exchange messages through in-process channels.
+   :width: 305px
+   :figclass: lwmq-diagram
 
 The in-process transport moves message objects between stages that share
 an address space. Use it with the message API. Choose a buffered transport
@@ -597,12 +528,10 @@ WebSocket client through ``wss://``. A browser dashboard can use an agreed
 binary payload over a raw channel. The service uses IPC or other transports
 for its local data paths.
 
-.. mermaid::
-
-   flowchart LR
-       B["Browser console<br/>Application binary payload"] <-->|"WSS"| S["Windows service<br/>Raw channel endpoint"]
-       S <-->|"IPC"| D["Local data process"]
-       W["Application web server"] -->|"HTTPS: page and scripts"| B
+.. figure:: /diagrams/guide-scenarios-20.svg
+   :alt: A Browser Console for a Native Windows Service. A browser connects to a Windows raw endpoint over WSS. The endpoint connects to local processing over IPC. A web server delivers the page over HTTPS.
+   :width: 1262px
+   :figclass: lwmq-diagram
 
 This is a compatibility path for WebSocket clients. The application supplies
 the web content, authentication, authorization, and command handling. Its
@@ -624,11 +553,10 @@ application using the published message encoding and transport wire protocol.
 This is useful for a device application, another language runtime, or a peer
 that cannot load Windows DLLs.
 
-.. mermaid::
-
-   flowchart LR
-       A["Independent client<br/>Application and wire codec"] <-->|"TCP or TLS"| B["Windows LwMQ application"]
-       B <-->|"IPC"| C["Local Windows component"]
+.. figure:: /diagrams/guide-scenarios-21.svg
+   :alt: Clients in Other Languages or Operating Systems. An independent wire codec exchanges data with a Windows LwMQ application over TCP or TLS. The application reaches local components over IPC.
+   :width: 973px
+   :figclass: lwmq-diagram
 
 The client implements the selected connection preamble, framing, byte order,
 and version checks. It can exchange LwMQ messages or use an agreed raw-buffer

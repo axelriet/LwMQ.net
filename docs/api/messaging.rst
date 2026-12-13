@@ -398,6 +398,13 @@ code, in three different ways:
 Callback barriers require coordination with the callback execution
 context. For notification without a callback, use a signal barrier.
 
+An auto-increment barrier adds one to a 64-bit counter that the
+application owns. It does nothing else. The flags select a plain
+increment followed by a store fence, or an interlocked increment, and
+optionally wake one waiter or all waiters on the address of the counter,
+as WakeByAddressSingle() or WakeByAddressAll() do. A barrier that the
+channel releases without executing it does not change the counter.
+
 A tagged or discarding send queue can replace or discard a barrier
 before the channel processes it. The queue releases that barrier
 without executing it: no signal, no wait, and no callback.
@@ -421,6 +428,12 @@ See :doc:`../guide/barriers` for advanced workflows, local-versus-remote
 completion rules, handle ownership, and timeout behavior.
 
 LmqCreateMessageBarrier() returns E_INVALIDARG for an invalid barrier type.
+LmqCreateAutoIncrementMessageBarrier() returns E_INVALIDARG for a null
+counter, for a counter address that is not aligned on 8 bytes, for a flag
+that LMQ_AUTOINCREMENT_FLAGS does not define, and for
+LMQ_AUTOINCREMENT_WAKE_SINGLE combined with LMQ_AUTOINCREMENT_WAKE_ALL.
+The counter must stay valid until the channel executes or releases the
+barrier. See :doc:`../guide/barrier-autoincrement`.
 
 .. code:: cpp
 
@@ -462,6 +475,22 @@ LmqCreateMessageBarrier() returns E_INVALIDARG for an invalid barrier type.
         PLMQ_MESSAGEBARRIERCALLBACK Callback,
         ULONG_PTR Context,
         ULONG Flags,
+        PLMQ_MESSAGEBARRIER MessageBarrier
+        );
+
+    typedef enum _LMQ_AUTOINCREMENT_FLAGS
+    {
+        LMQ_AUTOINCREMENT_NONE = 0x00000000,        // Plain increment, then a store fence.
+        LMQ_AUTOINCREMENT_INTERLOCKED = 0x00000001, // Interlocked increment.
+        LMQ_AUTOINCREMENT_WAKE_SINGLE = 0x00000002, // Wake one waiter on the address.
+        LMQ_AUTOINCREMENT_WAKE_ALL = 0x00000004     // Wake every waiter on the address.
+    }
+    LMQ_AUTOINCREMENT_FLAGS;
+
+    LMQAPI
+    LmqCreateAutoIncrementMessageBarrier (
+        PUINT64 Counter,
+        UINT32 Flags,
         PLMQ_MESSAGEBARRIER MessageBarrier
         );
 
@@ -1704,13 +1733,29 @@ Types
     another peer. ``LMQ_PEER_NONE`` is zero. ``LMQ_PEER_ANY`` requests
     round-robin delivery on a round-robin channel.
 
+.. c:type:: PLMQ_PEER
+
+    Pointer to an :c:type:`LMQ_PEER` value.
+
 .. c:type:: LMQ_TOPIC
 
     The topic of a message, a 16-byte ``LMQ_KEY``. ``QWord0`` is the class of
     the topic and ``QWord1`` its item. A message has at most one topic. The
     all-zero topic is not valid.
 
+.. c:type:: PLMQ_TOPIC
+
+    Pointer to a writable :c:type:`LMQ_TOPIC` value.
+
+.. c:type:: PCLMQ_TOPIC
+
+    Pointer to a read-only :c:type:`LMQ_TOPIC` value.
+
 .. cpp:type:: LMQ_TOPICMATCH
+    :no-typesetting:
+    :no-index-entry:
+
+.. c:type:: LMQ_TOPICMATCH
 
 .. code:: cpp
 
@@ -1828,6 +1873,7 @@ interface.
   it is the address of the RDMA adapter of the client.
 - A ``SOCKADDR_HV`` (the VM id and the service id of the peer) for
   ``hvsocket://``.
+- A ``SOCKADDR_BTH`` (the radio address and the service id) for ``bth://``.
 - An ``LMQ_NPIPE_PEERADDRESS`` for ``npipe://``: the process id and the
   session id of the client, as the pipe reports them (a client on another
   machine reports its process and session on that machine), and the user SID
@@ -2077,9 +2123,9 @@ Functions
     :param Capacity: Maximum pending queue entries. For MONOPRODUCER_UNBOUNDED, MULTIPRODUCER_UNBOUNDED, and MULTIPRODUCER_UNBOUNDED_TAGGED, zero (LMQ_QUEUECAPACITY_UNBOUNDED) selects unbounded behavior and a positive value selects bounded blocking behavior. All DISCARD types require a positive capacity. Negative capacities are invalid. The limit counts entries, including barriers, not payload bytes.
 
     See :doc:`../guide/queues` for policy selection, tag replacement, and
-    receive-queue differences. A full blocking tagged queue can time out
-    before replacement; tagged discarding queues can replace a matching
-    pending tag even when full. Successful message posting transfers
+    receive-queue differences. Tagged queues replace a matching pending
+    tag even when full; a post with no pending tag waits for room in a
+    blocking queue and can time out. Successful message posting transfers
     ownership even if a discard policy removes the message.
 
     :param SendQueue: A pointer to a variable that receives the newly created send queue instance.
@@ -2190,7 +2236,7 @@ Functions
 
     :param Channel: The communication channel to add the transport to.
 
-    :param TransportDescriptor: The descriptor of the transport to add. The scheme selects the transport and the format of the rest of the descriptor is transport-specific: "inproc://name[:port]", "ipc://name[:port]", "ipc+direct://name", "alpc://name", "npipe://[host/]name", "unix://path", "tcp://address:port", "tcp+rio://address:port", "tls://address:port", "tls+rio://address:port", "quic://address:port", "ws://address:port/path", "wss://address:port/path", "udp://address:port", "udp+rio://address:port", "xdp://address:port", "mudp://group:port", "mudp+rio://group:port", "pgm://group:port", "hvsocket://vm:service", "rdma://address:port", or "lldp://{adapter-guid}:port". See :doc:`../transports/index` for the details of each transport.
+    :param TransportDescriptor: The descriptor of the transport to add. The scheme selects the transport and the format of the rest of the descriptor is transport-specific: "inproc://name[:port]", "ipc://name[:port]", "ipc+direct://name", "alpc://name", "npipe://[host/]name", "unix://path", "tcp://address:port", "tcp+rio://address:port", "tls://address:port", "tls+rio://address:port", "quic://address:port", "ws://address:port/path", "wss://address:port/path", "udp://address:port", "udp+rio://address:port", "xdp://address:port", "mudp://group:port", "mudp+rio://group:port", "pgm://group:port", "hvsocket://vm:service", "bth://radio/service", "rdma://address:port", or "lldp://{adapter-guid}:port". See :doc:`../transports/index` for the details of each transport.
 
     :param BufferSizeBytes: The size of the buffers to use for sending and receiving messages through the transport, in bytes. See the note below for important details about the buffer size.
 
@@ -2228,7 +2274,8 @@ Functions
     ``LMQ_PEERADMISSION_ALLOW``. The channel requires the callback
     (``LMQ_CHANNELCONTROLCODE_PEERCALLBACK``). ``tcp://``, ``tcp+rio://``,
     ``tls://``, ``tls+rio://``, ``quic://``, ``npipe://``, ``ipc://``,
-    ``rdma://`` and ``hvsocket://`` support listeners; other transports return
+    ``rdma://``, ``hvsocket://`` and ``bth://`` support listeners; other
+    transports return
     ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, and other channel types
     ``E_INVALIDARG``.
 
@@ -2439,11 +2486,13 @@ The header names the control codes (``LMQ_TRANSPORTCONTROLCODE``), the modes
 of ``SETXDPMODE``, and the inputs of the certificate codes of the ``quic://``,
 ``tls://``, ``tls+rio://`` and ``wss://`` transports:
 
-- ``LMQ_CERTIFICATEHASH`` (``SETSERVERCERTIFICATEHASH``): the SHA-1
+- ``LMQ_CERTIFICATEHASH`` (``SETSERVERCERTIFICATEHASH``,
+  ``SETCLIENTCERTIFICATEHASH``): the SHA-1
   thumbprint of a certificate in a system store, ``MY`` when ``StoreName`` is
   empty, of the current user, or of the local machine with
   ``LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE``.
-- ``LMQ_CERTIFICATEPKCS12`` (``SETSERVERCERTIFICATEPKCS12``): a PKCS#12 blob
+- ``LMQ_CERTIFICATEPKCS12`` (``SETSERVERCERTIFICATEPKCS12``,
+  ``SETCLIENTCERTIFICATEPKCS12``): a PKCS#12 blob
   with the certificate and its private key, and its optional password. The
   transport copies both.
 - ``LMQ_CERTIFICATEVALIDATION`` (``SETCLIENTCERTIFICATEVALIDATION``): the name
@@ -2598,7 +2647,11 @@ callback, ``LMQ_CHANNELCONTROLCODE_ENUMERATEPEERS``, ``FINDPEER``,
 - One thread at a time makes the sending calls of a channel (get, send,
   disposal of a buffer obtained for sending, ``LmqRawChannelNotifyWhenReady()``,
   ``LmqRawChannelBroadcast()``), and one thread at a time its receiving calls
-  (receive, disposal of a received buffer). The two can be the same thread.
+  (receive, disposal of a received buffer). The two can be the same thread or
+  two threads. A sending thread and a receiving thread of one channel run
+  at the same time and do not wait for each other, so a bidirectional peer
+  can receive on one thread and send on another. Threads that serve different
+  channels are independent of each other.
 - A peer that a listener admitted can leave. Its ``LMQ_PEER`` then fails with
   ``HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED)`` for new buffers. The
   buffers that the application holds stay valid until it gives them back,
@@ -2607,6 +2660,14 @@ callback, ``LMQ_CHANNELCONTROLCODE_ENUMERATEPEERS``, ``FINDPEER``,
 - A transport that the application added is a peer for as long as the
   channel is open. When its connection is lost, its calls wait for the
   connection, as on a raw one-to-one channel.
+
+.. c:type:: LMQ_BROADCASTRESULT
+
+    Counts peers served or skipped by :c:func:`LmqRawChannelBroadcast`.
+
+.. c:type:: PLMQ_BROADCASTRESULT
+
+    Pointer to an :c:type:`LMQ_BROADCASTRESULT` value.
 
 .. code:: cpp
 
@@ -3025,3 +3086,11 @@ Use these functions with :doc:`../transports/ipc-direct`.
     returns ``E_INVALIDARG``. Use the channel's one receiving thread for
     this function, :c:func:`LmqReadIpcDirectMessage` and
     :c:func:`LmqReceiveMessage`.
+
+.. seealso::
+
+   * :doc:`../guide/messaging-lifecycle`
+     for ownership transfers, borrowed data, and shutdown order.
+   * :doc:`../guide/tutorial-buffers-and-frames`
+     for sample code that checks buffer limits and assembles multipart
+     messages.

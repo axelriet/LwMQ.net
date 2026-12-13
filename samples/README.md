@@ -25,6 +25,9 @@ name and saved topology.
 First-party sample source in this directory is open source under the
 [MIT license](LICENSE). Preserve any separate third-party or contributed-file
 copyright and license notices; this license does not replace them.
+The files in `Native/Assets/nanopb` are the third-party nanopb runtime, with its
+license in `LICENSE.txt`, and code that the nanopb generator made from
+`Native/Assets/greeting.proto`.
 
 The native LwMQ runtime and SDK are proprietary, copyrighted software and remain
 subject to their own terms. The samples' MIT license does not grant a license to
@@ -43,8 +46,9 @@ function declarations, ownership, return values, and limits.
 | Select buffer capacity and enumerate frames | [BufferLimits](Native/Messaging/Advanced/BufferLimits/BufferLimits.cpp) |
 | Use externally owned frame data | [ExternalFrames](Native/Messaging/Advanced/ExternalFrames/ExternalFrames.cpp) |
 | Exchange raw buffers with explicit ownership | [RawPingPong](Native/Messaging/Advanced/RawPingPong/RawPingPong.cpp) |
+| Exchange raw buffers between two computers over a Bluetooth RFCOMM link | [BluetoothLink](Native/Messaging/Advanced/BluetoothLink/BluetoothLink.cpp) |
 | Forward buffers across transports | [TransportSwitch](Native/Messaging/Advanced/TransportSwitch/TransportSwitch.cpp) |
-| Screen buffers and decode tapped messages | [SwitchPlugin](Native/Messaging/Advanced/SwitchPlugin/SwitchPlugin.cpp) and [switch_tap.py](Python/switch_tap.py) |
+| Decode tapped messages | [switch_tap.py](Python/switch_tap.py) |
 | Trace the calls of LmqGateway to an adapter | [GatewayPlugin](Native/Messaging/Advanced/GatewayPlugin/GatewayPlugin.cpp) |
 | Send multipart requests through a switch | [SwitchMessages](Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp) |
 | Exchange messages with a Linux or POSIX peer (sample) | [lwmq-posix-peer](Native/Messaging/Interop/Posix/lwmq-posix-peer.c) |
@@ -53,6 +57,8 @@ function declarations, ownership, return values, and limits.
 | Admit the peers that connect to a TCP listener with a peer callback | [PeerAdmission](Native/Messaging/Advanced/PeerAdmission/PeerAdmission.cpp) |
 | Relay raw buffers between the peers of a listener, with peer gates and disconnection | [PeerRelay](Native/Messaging/Advanced/PeerRelay/PeerRelay.cpp) |
 | Receive from several raw inputs | [FanInBuffers](Native/Messaging/Advanced/FanInBuffers/FanInBuffers.cpp) |
+| Send a Protocol Buffers message in an LwMQ message frame | [ProtobufMessages](Native/Messaging/Protobuf/ProtobufMessages/ProtobufMessages.cpp) |
+| Send a Protocol Buffers message in a raw transport buffer | [ProtobufRawSender](Native/Messaging/Protobuf/ProtobufRawSender/ProtobufRawSender.cpp), [ProtobufRawReceiver](Native/Messaging/Protobuf/ProtobufRawReceiver/ProtobufRawReceiver.cpp) |
 | Exchange IPC Direct messages with one or eight producers | [IpcDirect](Native/Messaging/Advanced/IpcDirect/IpcDirect.cpp) |
 | Share a send queue between producers | [SendQueues](Native/Messaging/Advanced/SendQueues/SendQueues.cpp) |
 | Share a receive queue between workers | [ReceiveWorkers](Native/Messaging/Advanced/ReceiveWorkers/ReceiveWorkers.cpp) |
@@ -62,6 +68,7 @@ function declarations, ownership, return values, and limits.
 | Publish one multicast feed and select by topic in each subscriber | [MulticastFeed](Native/Messaging/Advanced/MulticastFeed/MulticastFeed.cpp) |
 | Bound received-message backlog | [BoundedReceiveQueues](Native/Messaging/Advanced/BoundedReceiveQueues/BoundedReceiveQueues.cpp) |
 | Coordinate send phases | [BarrierPhases](Native/Messaging/Advanced/BarrierPhases/BarrierPhases.cpp) |
+| Count batches handed to the transport with an auto-increment barrier | [AutoIncrementBarrier](Native/Messaging/Advanced/AutoIncrementBarrier/AutoIncrementBarrier.cpp) |
 | Run a local callback at a queue barrier | [CallbackBarriers](Native/Messaging/Advanced/CallbackBarriers/CallbackBarriers.cpp) |
 | Read channel counters and failure status | [ChannelStatistics](Native/Messaging/Advanced/ChannelStatistics/ChannelStatistics.cpp) |
 | Register a service and resolve a route | [ServiceDiscovery](Native/Messaging/Advanced/ServiceDiscovery/ServiceDiscovery.cpp) |
@@ -87,18 +94,11 @@ function declarations, ownership, return values, and limits.
 | Remove selected files | [CleanupFiles](Native/Files/CleanupFiles/CleanupFiles.cpp) |
 | Measure an elapsed interval | [Stopwatch](Native/Time/Stopwatch/Stopwatch.cpp) |
 
-## Screen and audit messages through LmqSwitch
+## Audit messages through LmqSwitch
 
-The `SwitchPlugin` DLL counts buffers before screening. Its sample policy
-allows buffers up to 1,024 bytes and drops larger buffers. The limit
-applies to the whole encoded buffer, including framing and any packed
-messages. `switch_tap.py` uses a receive-only LwMQ message channel, which
+`switch_tap.py` uses a receive-only LwMQ message channel, which
 decodes buffers from the switch and prints the sizes of the decoded frames.
-
-Install the matching LwMQ SDK, build `SwitchPlugin` with the sample
-solution, and Authenticode-sign `SwitchPlugin.lmq` with a code-signing
-certificate trusted by the switch host. The project embeds the version
-resource required by LmqSwitch. Use the installed Python projection or run
+Use the installed Python projection or run
 these commands from `samples\Python` after setting
 `$env:PYTHONPATH = (Resolve-Path '..\..\projections\Python\src').Path`.
 
@@ -110,15 +110,12 @@ the host if the example pipe names are already in use.
 | --- | --- |
 | Audit listener | `python switch_tap.py -receive npipe://SwitchSampleAudit` |
 | Destination | `python switch_tap.py -receive npipe://SwitchSampleConsumer` |
-| Switch | `LmqSwitch.exe -in npipe://SwitchSampleInput -out npipe://SwitchSampleConsumer -tap npipe://SwitchSampleAudit -plugin "C:\path\to\SwitchPlugin.lmq" -buffer-size 4096 -buffer-count 8` |
+| Switch | `lwmq-switch.exe -in npipe://SwitchSampleInput -out npipe://SwitchSampleConsumer -tap npipe://SwitchSampleAudit -buffer-size 4096 -buffer-count 8` |
 | Producer | `python switch_tap.py -send npipe://SwitchSampleInput -bytes 16` |
 
-Run `LmqSwitch.exe` by its full installed path if needed. Both listeners
-report two decoded frames of 13 and 16 bytes for the accepted message.
-Repeat with fresh listeners and `-bytes 2048`. Both receive calls time
-out because the switch screens out the entire buffer. Stop the switch
-with Ctrl+C and check the screened and tap counts in its summary. The
-plug-in also reports its pre-screen counts through debugger output.
+Run `lwmq-switch.exe` by its full installed path if needed. Both listeners
+report two decoded frames of 13 and 16 bytes for the message. Stop the switch
+with Ctrl+C and check the tap counts in its summary.
 
 To inspect the tap connection with the LwMQ dissector for Wireshark, replace
 `npipe://SwitchSampleAudit` in both the audit listener and switch commands

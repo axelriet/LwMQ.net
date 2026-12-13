@@ -2,7 +2,7 @@
 LmqGateway Command
 ####################
 
-``LmqGateway.exe`` connects LwMQ channels to an external protocol. A signed
+``lwmq-gateway.exe`` connects LwMQ channels to an external protocol. A signed
 adapter DLL carries the protocol. The program runs in a console or as an
 own-process Windows service. One process serves one route with one adapter
 instance. Run several processes for several routes.
@@ -17,6 +17,11 @@ A route has one or two LwMQ ports. Each port uses a one-to-one channel.
 
 Why a Gateway?
 ==============
+
+.. figure:: /diagrams/guide-lmqgateway-route-directions.svg
+   :alt: Gateway route directions. The input port sends LwMQ messages to the adapter. The output port carries data the adapter receives. A capable adapter can use both directions on one inout port.
+   :width: 398px
+   :figclass: lwmq-diagram
 
 Use a gateway when an LwMQ application must exchange data with a system
 that uses an external protocol. For example, a Windows test application can
@@ -69,13 +74,6 @@ spaces. Use braced GUIDs.
      - Accept every external sender, also a message without a sender
        identity. A route with neither ``-allow-peer`` nor this option
        refuses every message from the adapter.
-   * - ``-allow-signer hex:SHA256``
-     - Signing certificate that the adapter DLL may carry, as the SHA-256
-       thumbprint (64 hexadecimal digits). Repeat up to 8 times. The
-       signing certificate of ``LmqGateway.exe`` is allowed when the
-       program is signed.
-   * - ``-allow-any-signer``
-     - Accept every trusted Authenticode signer of the adapter DLL.
    * - ``-allow-offline-revocation``
      - Load the adapter DLL when the revocation status of the signing
        certificate chain cannot be determined. Without this option the
@@ -130,7 +128,7 @@ elevated console (Run as administrator) or an account with write access to
 the key. This step saves only the route configuration.
 
 Register an own-process service with the Windows Service Control Manager.
-Set its command line to the full path of ``LmqGateway.exe`` followed by
+Set its command line to the full path of ``lwmq-gateway.exe`` followed by
 ``-service "Name"``. Creating the service needs permission to create
 services in the Service Control Manager. Use Run as administrator if
 your account lacks delegated permission. The service account needs read
@@ -141,19 +139,18 @@ Adapter DLL
 
 The adapter DLL has these properties:
 
-* The file name extension is ``.lmq``.
-* The file has an Authenticode signature with a trusted certificate chain.
-  The gateway requires a revocation result by default. The option
+* The file name extension is ``.dll``.
+* The file carries a signature of LwMQ, or a counter-signature of LwMQ on a
+  signature of the adapter author. The gateway accepts no other signer.
+  A production gateway loads adapters from the ``LwMQ`` folder of the
+  System32 folder only and requires a revocation result. The option
   ``-allow-offline-revocation`` permits an unavailable revocation result.
-* The gateway trusts the certificate of its own signed executable and the
-  certificates listed with ``-allow-signer``. The option ``-allow-any-signer``
-  accepts any signer that passes Authenticode trust checks.
 * The DLL imports only system DLLs. The gateway loads imports from the
   System32 folder only and checks the signature of the image again when it
   maps it.
-* The Comments string of the version resource is
-  ``LwMQ Gateway Plug-In Interface v1.0.0.0``.
-* The DLL exports ``LmqGatewayGetAdapterApi``.
+* The Comments string of the version resource is ``LwMQ Gateway Adapter 1.0``. The
+  gateway checks this string before it loads the DLL.
+* The DLL exports ``LmqGetGatewayAdapter``.
 
 The gateway refuses a DLL that does not meet one of these conditions and
 reports the reason in the console. The header
@@ -214,7 +211,7 @@ needs the publisher rights that the locator requires. See :doc:`locator`.
 MQTT Publisher
 ==============
 
-``LmqGatewayMqtt.lmq`` publishes to an MQTT 3.1.1 broker over unencrypted
+``lwmq-gateway-adapter-1-0-MQTT.dll`` publishes to an MQTT 3.1.1 broker over unencrypted
 TCP. It sends no credentials. Use a trusted network with a broker endpoint
 that accepts connections without credentials. Configure an ``-in`` port for
 this adapter.
@@ -250,12 +247,31 @@ The adapter reconnects after a connection loss. A QoS 1 publication
 awaiting PUBACK can complete with an unknown outcome if the connection ends.
 A process restart clears pending publications.
 
+.. _mqtt-broker-exercise:
+
 Publish to an MQTT Broker
 =========================
 
+.. figure:: /diagrams/guide-lmqgateway-mqtt-publication.svg
+   :alt: MQTT loopback tutorial. The LwMQ application sends a measurement to the gateway over local TCP. The adapter publishes it to the broker, and the subscriber displays the reading.
+   :width: 251px
+   :figclass: lwmq-diagram
+
 Send one test reading from an LwMQ application to a local MQTT subscriber.
-Obtain ``LmqGateway.exe`` and a signed ``LmqGatewayMqtt.lmq`` from a build
-or distribution that supplies both files. Check the signer against
+Use a fresh test broker or a topic with no retained publication. A
+retained reading from an earlier run can appear when the subscriber
+connects.
+
+Obtain ``lwmq-gateway.exe`` and a signed ``lwmq-gateway-adapter-1-0-MQTT.dll`` from a build
+or distribution that supplies both files. In the gateway directory,
+check the adapter's signature in PowerShell:
+
+.. code-block:: powershell
+
+   Get-AuthenticodeSignature -LiteralPath .\lwmq-gateway-adapter-1-0-MQTT.dll |
+       Select-Object Status, StatusMessage, SignerCertificate
+
+Use a trusted signature and a signer allowed by the policy in
 `Adapter DLL`_.
 
 1. Start an MQTT 3.1.1 test broker on ``127.0.0.1:1883``. Allow connections
@@ -271,15 +287,42 @@ or distribution that supplies both files. Check the signer against
 
    .. code-block:: powershell
 
-      .\LmqGateway.exe -plugin .\LmqGatewayMqtt.lmq -in tcp://127.0.0.1:5555 -profile 'broker=127.0.0.1:1883;topic=lab/readings;qos=1'
+      .\lwmq-gateway.exe -plugin .\lwmq-gateway-adapter-1-0-MQTT.dll -in tcp://127.0.0.1:5555 -profile 'broker=127.0.0.1:1883;topic=lab/readings;qos=1'
 
-   If the adapter uses a different trusted signing certificate from the
-   gateway, add ``-allow-signer hex:SHA256`` with the adapter signer's
-   certificate thumbprint.
+3. Set up the Python projection as described in :doc:`getting-started`.
+   Open a third PowerShell window at the sample repository root and run:
 
-3. Use a send-only, one-to-one LwMQ client channel. Connect to
-   ``tcp://127.0.0.1:5555`` with a 65536-byte transport buffer. Follow
-   :doc:`tutorial-buffers-and-frames` for the send sequence. Post a
-   single frame that contains the UTF-8 bytes for ``temperature=23.5``.
-4. Check that the subscriber prints ``temperature=23.5``. Press Ctrl+C
-   in the gateway and subscriber consoles when the test is complete.
+   .. code-block:: powershell
+
+      .\.venv\Scripts\python.exe .\samples\Python\gateway_publish.py
+
+   If you changed the gateway input port, pass ``-uri`` with the same
+   endpoint. The sample opens a send-only channel with a 65536-byte
+   transport buffer and posts a single UTF-8 frame.
+
+4. Verify the publication in the subscriber window:
+
+   .. code-block:: text
+
+      temperature=23.5
+
+   The sender reports when its LwMQ send queue drains. The subscriber's
+   output confirms that it received the MQTT payload. The gateway's QoS 1
+   result describes the broker's acknowledgment.
+
+If the gateway reports ``0x800B0100``, check that you selected the signed
+adapter file. For other signing errors, check the certificate settings in
+`Adapter DLL`_. If the sender times out, check
+that the gateway is listening on the same input URI. If the sender drains
+and the subscriber prints nothing, check the broker address, gateway
+diagnostics, and exact topic name.
+
+Press Ctrl+C in the gateway window. In the route summary, look for
+``1 protocol acknowledged`` if you sent one reading with QoS 1. Stop the
+subscriber and the broker that you started for the exercise.
+
+.. seealso::
+
+   * :doc:`lmqswitch` for forwarding LwMQ buffers between transports.
+   * :doc:`../transports/tcp` for the LwMQ side of the loopback MQTT example.
+   * :ref:`deploy-mqtt-route` for a topic check and deployment evidence.

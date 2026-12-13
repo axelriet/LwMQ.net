@@ -13,6 +13,15 @@ the failure status of a channel. The ``BufferLimits``,
 ``MultipartMessages`` and ``BoundedReceiveQueues``, use the in-process
 transport. See :doc:`samples` for how to build and run them.
 
+.. tip::
+
+   Run :ref:`the sample instructions <run-frame-samples>` before working through the code.
+
+   Start with ``MultipartMessages`` to see the frame boundaries. Then run
+   ``BufferLimits`` to see how buffer size affects a TCP exchange. The default
+   ``BoundedReceiveQueues`` run keeps messages 9 through 12 with discard-oldest
+   and messages 1 through 4 with discard-newest.
+
 The page builds on the delivery model of :doc:`messaging`: a message holds
 zero or more frames, a successful post transfers the message to the channel,
 and a peer receives a whole message or nothing. Send queue policies, tags,
@@ -47,11 +56,19 @@ programs also close and destroy the channels on every path.
 Query the Transport Limits
 ==========================
 
+.. figure:: /diagrams/guide-tutorial-buffers-and-frames-fit-a-message.svg
+   :alt: Fit an encoded message in a buffer. Query the transport limits before choosing a buffer size. Include the wire headers and all frame bytes when checking that a message fits.
+   :width: 518px
+   :figclass: lwmq-diagram
+
 ``LmqQueryTransportBufferLimits()`` returns the limits of the transport that
 handles a descriptor. It does not create a transport. For most transports,
 only the scheme of the descriptor matters. The RDMA transport loads the
 provider of the adapter that the descriptor selects, because its limits
-depend on the adapter.
+depend on the adapter. For a configured USB4 link, query the limits with
+the USB4 interface address in the ``rdma://`` descriptor. See
+:ref:`deploy-usb4-rdma` to verify raw buffer transfers between two
+Windows PCs before sending AI workload data.
 
 .. code:: cpp
 
@@ -760,13 +777,12 @@ transports can change state, and the next open resets them. Once every
 sending transport has failed, ``LmqPostMessage()`` returns the same
 ``HRESULT`` as ``SendFailure``, and the caller keeps the message.
 
-The ``ChannelStatistics`` sample provokes a permanent failure with an
-``inproc://`` sender whose peer was created without
-``LMQ_TRANSPORTCREATIONFLAGS_RECEIVE``. The first post succeeds, because the
-message is queued. The handover then fails the sending transport for good:
-after ``LmqFlushChannel()``, the status reports ``SendFailure`` equal to
-``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)`` and one failed sending
-transport, and the next post returns that ``HRESULT``.
+The ``ChannelStatistics`` sample shows the status of an ``inproc://`` sender
+whose peer was created without ``LMQ_TRANSPORTCREATIONFLAGS_RECEIVE``. The
+peer discards the messages, and the posts succeed: a peer that cannot receive
+is not a failure of the channel, because the next peer can be one that
+receives. After ``LmqFlushChannel()``, the status reports an ``S_OK``
+``SendFailure`` and no failed sending transport.
 
 Place the Service Thread
 ------------------------
@@ -859,6 +875,8 @@ message. ``LmqCloseChannel()`` returns after these calls have returned. A
 received message stays valid after the close and the destroy: dispose of it
 at any later time, on any thread.
 
+.. _run-frame-samples:
+
 Run the Samples
 ===============
 
@@ -888,5 +906,23 @@ be free. The in-process samples need no network configuration.
   thread, and reads the failure status of a healthy channel and of a
   channel with a permanent failure. The default port is 5556.
 
-See :doc:`samples` for the build steps, and :doc:`queues` for the
-``QueuePolicies`` sample, which covers the send queue policies.
+Try changing one variable in ``BoundedReceiveQueues``. From the repository
+root, run:
+
+.. code-block:: powershell
+
+   .\samples\bin\BoundedReceiveQueues\x64\Release\BoundedReceiveQueues.exe -capacity 3 -burst 8
+
+Predict which sequence numbers remain after the burst. Discard-oldest keeps
+6 through 8. Discard-newest keeps 1 through 3. The unbounded queue keeps
+all eight. The program checks these ranges after it lets the queue fill
+and before the consumer starts removing messages.
+
+See :doc:`samples` for build steps and :doc:`queues` for the separate send
+queue policies.
+
+.. seealso::
+
+   * :doc:`messaging-lifecycle`
+     for the lifetimes of external frames and borrowed raw buffers.
+   * :doc:`lmqgateway` for publishing selected frames to an MQTT test broker.

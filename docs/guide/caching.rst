@@ -55,6 +55,11 @@ See :doc:`../api/segmented-cache` for key types and partition parameters.
 Read-Through Callbacks
 ======================
 
+.. figure:: /diagrams/guide-caching-read-through.svg
+   :alt: Concurrent reads of one missing key. The first request starts a fill callback. Other requests for the same key wait for its result.
+   :width: 528px
+   :figclass: lwmq-diagram
+
 With read-through enabled, a miss can call an application callback to fill
 the entry. Concurrent requests for the same missing key are coordinated.
 Operations on that key wait for the active fill. Operations on other keys
@@ -108,3 +113,10 @@ query ``LmqGetCacheMetrics()`` or ``LmqGetSegmentedCacheMetrics()``.
 Metrics collection has a cost. Use it only when you need the information.
 
 See :doc:`../api/caching` and :doc:`../api/segmented-cache` for the APIs.
+
+.. seealso::
+
+   * :doc:`tutorial-cache-callbacks`
+     for working read-through and eviction callbacks.
+   * :doc:`tutorial-secure-cache`
+     for a cache with encryption, TTL, and capacity limits.

@@ -1,117 +1,223 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-accent-color="violet" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keys, Message Authentication and Encodings &mdash; LwMQ 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
-
-  
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
-      <script src="../_static/sc.js?v=51d7b002"></script>
-      <script src="https://www.statcounter.com/counter/counter.js"></script>
-      <script src="../_static/ga.js?v=3f0458de"></script>
-      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="author" title="About these documents" href="../about.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Cleaning Up and Hashing Files" href="tutorial-files.html" />
-    <link rel="prev" title="Compressed Data and the Key-Value Store" href="tutorial-compressed-storage.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            LwMQ
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Keys, Message Authentication and Encodings - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Cleaning Up and Hashing Files" href="tutorial-files.html" /><link rel="prev" title="Compressed Data and the Key-Value Store" href="tutorial-compressed-storage.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Keys, Message Authentication and Encodings"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="index.html#introduction">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#user-guide-sections">User Guide Sections</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#tutorials">Tutorials</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Keys, Message Authentication and Encodings</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#making-keys">Making Keys</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#protecting-a-key-in-memory">Protecting a Key in Memory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#authenticating-data-with-the-lwmq-hmac">Authenticating Data with the LwMQ HMAC</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#reusing-a-prepared-context">Reusing a Prepared Context</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#comparing-values-in-constant-time">Comparing Values in Constant Time</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#text-forms">Text Forms</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#authenticated-messages-on-a-channel">Authenticated Messages on a Channel</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#running-the-samples">Running the Samples</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#rules-to-keep">Rules to Keep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#software-development-kit">Software Development Kit</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transports/inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wireshark.html">LwMQ Dissector for Wireshark</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
 </ul>
 
         </div>
       </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">LwMQ</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">LwMQ User Guide</a></li>
-      <li class="breadcrumb-item active">Keys, Message Authentication and Encodings</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/guide/tutorial-keys-and-authentication.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="keys-message-authentication-and-encodings">
-<h1>Keys, Message Authentication and Encodings<a class="headerlink" href="#keys-message-authentication-and-encodings" title="Link to this heading"></a></h1>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#making-keys">Making Keys</a></li>
+<li><a class="reference internal" href="#protecting-a-key-in-memory">Protecting a Key in Memory</a></li>
+<li><a class="reference internal" href="#authenticating-data-with-the-lwmq-hmac">Authenticating Data with the LwMQ HMAC</a></li>
+<li><a class="reference internal" href="#reusing-a-prepared-context">Reusing a Prepared Context</a></li>
+<li><a class="reference internal" href="#comparing-values-in-constant-time">Comparing Values in Constant Time</a></li>
+<li><a class="reference internal" href="#text-forms">Text Forms</a></li>
+<li><a class="reference internal" href="#authenticated-messages-on-a-channel">Authenticated Messages on a Channel</a></li>
+<li><a class="reference internal" href="#running-the-samples">Running the Samples</a></li>
+<li><a class="reference internal" href="#rules-to-keep">Rules to Keep</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ User Guide</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Keys, Message Authentication and Encodings</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="keys-message-authentication-and-encodings">
+<h1>Keys, Message Authentication and Encodings<a class="headerlink" href="#keys-message-authentication-and-encodings" title="Link to this heading">#</a></h1>
 <p>This tutorial builds a small C program with the LwMQ hashing component.
 The program derives lookup keys from text and from bytes, generates a random
 secret key, protects that key in memory, authenticates a record with the
@@ -138,7 +244,7 @@ reference of every function on this page.</p>
 </ul>
 </nav>
 <section id="prerequisites">
-<h2><a class="toc-backref" href="#id1" role="doc-backlink">Prerequisites</a><a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Prerequisites</a><a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
 <p>Install the SDK as <a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a> describes, and include
 <code class="docutils literal notranslate"><span class="pre">api-lwmq-hash.h</span></code>. The header links <code class="docutils literal notranslate"><span class="pre">api-lwmq-hash-1-0.lib</span></code> with a
 <code class="docutils literal notranslate"><span class="pre">#pragma</span> <span class="pre">comment(lib,</span> <span class="pre">...)</span></code> directive, and the application loads
@@ -151,20 +257,20 @@ They check every <code class="docutils literal notranslate"><span class="pre">HR
 returns the first failure to the caller. The samples are C++ programs that
 use the Windows Implementation Libraries (WIL) macros of
 <code class="docutils literal notranslate"><span class="pre">api-lwmq-samples-common.h</span></code> instead, and they exit on the first failure.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-hash.h&gt;</span>
-
-<span class="cp">#define CHECK_HR(__expr__)                        \</span>
-<span class="cp">    do                                            \</span>
-<span class="cp">    {                                             \</span>
-<span class="cp">        const HRESULT CheckedResult = (__expr__); \</span>
-<span class="cp">                                                  \</span>
-<span class="cp">        if (FAILED(CheckedResult))                \</span>
-<span class="cp">        {                                         \</span>
-<span class="cp">            return CheckedResult;                 \</span>
-<span class="cp">        }                                         \</span>
-<span class="cp">    } while (0)</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span data-line="2"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-hash.h&gt;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="cp">#define CHECK_HR(__expr__)                        \</span>
+</span><span data-line="5"><span class="cp">    do                                            \</span>
+</span><span data-line="6"><span class="cp">    {                                             \</span>
+</span><span data-line="7"><span class="cp">        const HRESULT CheckedResult = (__expr__); \</span>
+</span><span data-line="8"><span class="cp">                                                  \</span>
+</span><span data-line="9"><span class="cp">        if (FAILED(CheckedResult))                \</span>
+</span><span data-line="10"><span class="cp">        {                                         \</span>
+</span><span data-line="11"><span class="cp">            return CheckedResult;                 \</span>
+</span><span data-line="12"><span class="cp">        }                                         \</span>
+</span><span data-line="13"><span class="cp">    } while (0)</span>
+</span></pre></div>
 </div>
 <p>The functions work with four 16-byte structures: <code class="docutils literal notranslate"><span class="pre">LMQ_KEY</span></code> holds a key,
 <code class="docutils literal notranslate"><span class="pre">LMQ_HASH</span></code> a 128-bit hash, <code class="docutils literal notranslate"><span class="pre">LMQ_HMAC</span></code> an authentication value, and
@@ -176,23 +282,23 @@ views of the same bytes, such as <code class="docutils literal notranslate"><spa
 <code class="docutils literal notranslate"><span class="pre">LmqBytesToHexStringA()</span></code> converts bytes in memory order and writes
 <code class="docutils literal notranslate"><span class="pre">(Count</span> <span class="pre">*</span> <span class="pre">2)</span> <span class="pre">+</span> <span class="pre">1</span></code> characters, the null terminator included. The buffer
 must have that capacity.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">VOID</span>
-<span class="nf">PrintValue</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PCSTR</span><span class="w"> </span><span class="n">Label</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Value</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Hex</span><span class="p">[(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_KEY</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span>
-
-<span class="w">    </span><span class="n">LmqBytesToHexStringA</span><span class="p">(</span><span class="n">Value</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_KEY</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hex</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Label</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hex</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">VOID</span>
+</span><span data-line="2"><span class="nf">PrintValue</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">PCSTR</span><span class="w"> </span><span class="n">Label</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Value</span>
+</span><span data-line="5"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="6"><span class="p">{</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Hex</span><span class="p">[(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_KEY</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="w">    </span><span class="n">LmqBytesToHexStringA</span><span class="p">(</span><span class="n">Value</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_KEY</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hex</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Label</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hex</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span data-line="12"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="making-keys">
-<h2><a class="toc-backref" href="#id2" role="doc-backlink">Making Keys</a><a class="headerlink" href="#making-keys" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Making Keys</a><a class="headerlink" href="#making-keys" title="Link to this heading">#</a></h2>
 <p>Three functions fill an <code class="docutils literal notranslate"><span class="pre">LMQ_KEY</span></code>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">LmqStringToKeyW()</span></code> and <code class="docutils literal notranslate"><span class="pre">LmqStringToKeyA()</span></code> derive a key from a
@@ -215,7 +321,7 @@ are fixed. On failure, the function returns the error of
 and different inputs can give the same key. Derived keys suit lookups in a
 cache or a store when the application accepts this collision risk; see
 <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a> and <a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a>. When keys must be unique, generate them
-with <code class="docutils literal notranslate"><span class="pre">LmqMakeRfc4122Key()</span></code> instead of deriving them from data. Peers that
+with <code class="docutils literal notranslate"><span class="pre">LmqMakeRfc4122Key()</span></code>. Peers that
 derive a shared key from the same text must call the same function:
 <code class="docutils literal notranslate"><span class="pre">LmqStringToKeyA()</span></code> hashes the bytes of the narrow string and
 <code class="docutils literal notranslate"><span class="pre">LmqStringToKeyW()</span></code> hashes the bytes of the UTF-16 string, so the two
@@ -225,36 +331,36 @@ distributes a shared key to its peers; LwMQ does not exchange keys.</p>
 cryptographic random number generator, for applications that need 16 random
 bytes that are not a key, such as the additional entropy of an encrypted
 cache entry; see <a class="reference internal" href="tutorial-secure-cache.html"><span class="doc">Encrypted, Compressed and Bounded Cache Entries</span></a>.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">MakeKeys</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">NameKey</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">RecordKey</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">Secret</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Record</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 3 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// The maximum length is a limit, not the length of the string.</span>
-<span class="w">    </span><span class="c1">// A Windows command line has at most 32,767 characters.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqStringToKeyW</span><span class="p">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="mi">32768</span><span class="p">,</span><span class="w"> </span><span class="n">NameKey</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="n">RecordKey</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="n">Secret</span><span class="p">));</span>
-
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqStringToKeyW, key from the text:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">NameKey</span><span class="p">);</span>
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqBytesToKey, key from the record:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">RecordKey</span><span class="p">);</span>
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqMakeRfc4122Key, random key:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Secret</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">MakeKeys</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">PCWSTR</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">NameKey</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">RecordKey</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">Secret</span>
+</span><span data-line="7"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="8"><span class="p">{</span>
+</span><span data-line="9"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Record</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 3 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="12"><span class="w">    </span><span class="c1">// The maximum length is a limit, not the length of the string.</span>
+</span><span data-line="13"><span class="w">    </span><span class="c1">// A Windows command line has at most 32,767 characters.</span>
+</span><span data-line="14"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqStringToKeyW</span><span class="p">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="mi">32768</span><span class="p">,</span><span class="w"> </span><span class="n">NameKey</span><span class="p">));</span>
+</span><span data-line="17"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="n">RecordKey</span><span class="p">));</span>
+</span><span data-line="18"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="n">Secret</span><span class="p">));</span>
+</span><span data-line="19">
+</span><span data-line="20"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqStringToKeyW, key from the text:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">NameKey</span><span class="p">);</span>
+</span><span data-line="21"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqBytesToKey, key from the record:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">RecordKey</span><span class="p">);</span>
+</span><span data-line="22"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqMakeRfc4122Key, random key:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Secret</span><span class="p">);</span>
+</span><span data-line="23">
+</span><span data-line="24"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="25"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="protecting-a-key-in-memory">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">Protecting a Key in Memory</a><a class="headerlink" href="#protecting-a-key-in-memory" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Protecting a Key in Memory</a><a class="headerlink" href="#protecting-a-key-in-memory" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">LmqProtectKey()</span></code> encrypts a key in place in process memory. Only the same
 process, during the same run, can unprotect it. The protected form is of no
 use to another process or to a later run: do not store it and do not send
@@ -281,67 +387,67 @@ Call it for every copy that the application holds, the protected copy
 included, when the key is no longer needed. An attacker who can inspect the
 process while it uses the key can access that material: apply process
 access controls as well as memory protection.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">ProtectAndUse</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Record</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">RecordSize</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Copy</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Expected</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Computed</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Protect the secret where it rests, then use it in its</span>
-<span class="w">    </span><span class="c1">// protected form.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqProtectKey</span><span class="p">(</span><span class="n">Secret</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="n">Record</span><span class="p">,</span><span class="w"> </span><span class="n">RecordSize</span><span class="p">,</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Expected</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Copy the protected key, unprotect the copy in place, use the</span>
-<span class="w">    </span><span class="c1">// copy, then erase it. The protected key stays at rest.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">Copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">Secret</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqUnprotectKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="n">Record</span><span class="p">,</span><span class="w"> </span><span class="n">RecordSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Computed</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Erase the copy on every path, then report the first failure.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqEraseKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqProtectKey, protected in place:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Secret</span><span class="p">);</span>
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqComputeHMAC, protected key:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Expected</span><span class="p">);</span>
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqComputeHMAC, unprotected copy:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Computed</span><span class="p">);</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Both calls give the same value.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualHMACs</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Expected</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Computed</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">ProtectAndUse</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">PLMQ_KEY</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Record</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">RecordSize</span>
+</span><span data-line="6"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="7"><span class="p">{</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Copy</span><span class="p">;</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Expected</span><span class="p">;</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Computed</span><span class="p">;</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="14"><span class="w">    </span><span class="c1">// Protect the secret where it rests, then use it in its</span>
+</span><span data-line="15"><span class="w">    </span><span class="c1">// protected form.</span>
+</span><span data-line="16"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="17">
+</span><span data-line="18"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqProtectKey</span><span class="p">(</span><span class="n">Secret</span><span class="p">));</span>
+</span><span data-line="19"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="n">Record</span><span class="p">,</span><span class="w"> </span><span class="n">RecordSize</span><span class="p">,</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Expected</span><span class="p">));</span>
+</span><span data-line="20">
+</span><span data-line="21"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="22"><span class="w">    </span><span class="c1">// Copy the protected key, unprotect the copy in place, use the</span>
+</span><span data-line="23"><span class="w">    </span><span class="c1">// copy, then erase it. The protected key stays at rest.</span>
+</span><span data-line="24"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="25">
+</span><span data-line="26"><span class="w">    </span><span class="n">Copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">Secret</span><span class="p">;</span>
+</span><span data-line="27">
+</span><span data-line="28"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqUnprotectKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">);</span>
+</span><span data-line="29">
+</span><span data-line="30"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="31"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="32"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="n">Record</span><span class="p">,</span><span class="w"> </span><span class="n">RecordSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Computed</span><span class="p">);</span>
+</span><span data-line="33"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="34">
+</span><span data-line="35"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="36"><span class="w">    </span><span class="c1">// Erase the copy on every path, then report the first failure.</span>
+</span><span data-line="37"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="38">
+</span><span data-line="39"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqEraseKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Copy</span><span class="p">));</span>
+</span><span data-line="40"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
+</span><span data-line="41">
+</span><span data-line="42"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqProtectKey, protected in place:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Secret</span><span class="p">);</span>
+</span><span data-line="43"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqComputeHMAC, protected key:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Expected</span><span class="p">);</span>
+</span><span data-line="44"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqComputeHMAC, unprotected copy:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Computed</span><span class="p">);</span>
+</span><span data-line="45">
+</span><span data-line="46"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="47"><span class="w">    </span><span class="c1">// Both calls give the same value.</span>
+</span><span data-line="48"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="49">
+</span><span data-line="50"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualHMACs</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Expected</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Computed</span><span class="p">))</span>
+</span><span data-line="51"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="52"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="53"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="54">
+</span><span data-line="55"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="56"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="authenticating-data-with-the-lwmq-hmac">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Authenticating Data with the LwMQ HMAC</a><a class="headerlink" href="#authenticating-data-with-the-lwmq-hmac" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Authenticating Data with the LwMQ HMAC</a><a class="headerlink" href="#authenticating-data-with-the-lwmq-hmac" title="Link to this heading">#</a></h2>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>The HMAC-named functions compute 128-bit authentication values with a
@@ -368,41 +474,41 @@ neither can compare the result with the value of that <code class="docutils lite
 <code class="docutils literal notranslate"><span class="pre">0xD000A000</span></code>. Both functions return <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code> for a length of zero,
 and the error of the key unprotection when a protected key cannot be
 unprotected. Send the authentication value with the data, never the key.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">RejectChangedRecord</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Secret</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Record</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 3 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Changed</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 4 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="p">;</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// The key is protected: IsProtectedKey is TRUE.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqVerifyHMAC</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// The changed record fails the check with</span>
-<span class="w">    </span><span class="c1">// HRESULT_FROM_NT(STATUS_INVALID_SIGNATURE).</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">LmqVerifyHMAC</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Changed</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Changed</span><span class="p">),</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">RejectChangedRecord</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Secret</span>
+</span><span data-line="4"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="5"><span class="p">{</span>
+</span><span data-line="6"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Record</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 3 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
+</span><span data-line="7"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Changed</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 4 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="p">;</span>
+</span><span data-line="9">
+</span><span data-line="10"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="11"><span class="w">    </span><span class="c1">// The key is protected: IsProtectedKey is TRUE.</span>
+</span><span data-line="12"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="13">
+</span><span data-line="14"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">));</span>
+</span><span data-line="15"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqVerifyHMAC</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">));</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="18"><span class="w">    </span><span class="c1">// The changed record fails the check with</span>
+</span><span data-line="19"><span class="w">    </span><span class="c1">// HRESULT_FROM_NT(STATUS_INVALID_SIGNATURE).</span>
+</span><span data-line="20"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="21">
+</span><span data-line="22"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">LmqVerifyHMAC</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Changed</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Changed</span><span class="p">),</span><span class="w"> </span><span class="n">Secret</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">)))</span>
+</span><span data-line="23"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="24"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="25"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="26">
+</span><span data-line="27"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="28"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="reusing-a-prepared-context">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Reusing a Prepared Context</a><a class="headerlink" href="#reusing-a-prepared-context" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Reusing a Prepared Context</a><a class="headerlink" href="#reusing-a-prepared-context" title="Link to this heading">#</a></h2>
 <p>An application that authenticates many buffers with one key prepares a
-context once instead of supplying the key to every call:</p>
+context once and reuses it:</p>
 <ol class="arabic simple">
 <li><p>Call <code class="docutils literal notranslate"><span class="pre">LmqInitHMACEx()</span></code> with the key. With <code class="docutils literal notranslate"><span class="pre">IsProtectedKey</span></code> set to
 <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>, the function also protects the context in memory, and only
@@ -418,63 +524,63 @@ key.</p></li>
 </ol>
 <p><code class="docutils literal notranslate"><span class="pre">AuthenticatedPayload</span></code> runs this sequence, verifies a payload, and rejects
 a changed payload:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">AuthenticatePayloads</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">VOID</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HMAC_CONTEXT</span><span class="w"> </span><span class="n">Context</span><span class="p">;</span>
-<span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Payload</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">RtlFillMemory</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="mh">0x5A</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqInitHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Keep the key private. The context serves the repeated calls.</span>
-<span class="w">    </span><span class="c1">// Send the authentication value with the payload, never the key.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqComputeHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqVerifyHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">//</span>
-<span class="w">        </span><span class="c1">// A changed payload must be rejected.</span>
-<span class="w">        </span><span class="c1">//</span>
-
-<span class="w">        </span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">LmqVerifyHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">)))</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Destroy the context and erase the key on every path.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqDestroyHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Context</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqEraseKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">AuthenticatePayloads</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">VOID</span>
+</span><span data-line="4"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="5"><span class="p">{</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">;</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="p">;</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">LMQ_HMAC_CONTEXT</span><span class="w"> </span><span class="n">Context</span><span class="p">;</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Payload</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="w">    </span><span class="n">RtlFillMemory</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="mh">0x5A</span><span class="p">);</span>
+</span><span data-line="13">
+</span><span data-line="14"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqMakeRfc4122Key</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">));</span>
+</span><span data-line="15"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqInitHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">));</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="18"><span class="w">    </span><span class="c1">// Keep the key private. The context serves the repeated calls.</span>
+</span><span data-line="19"><span class="w">    </span><span class="c1">// Send the authentication value with the payload, never the key.</span>
+</span><span data-line="20"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="21">
+</span><span data-line="22"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqComputeHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">);</span>
+</span><span data-line="23">
+</span><span data-line="24"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="25"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="26"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqVerifyHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">);</span>
+</span><span data-line="27"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="28">
+</span><span data-line="29"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="30"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="31"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="32"><span class="w">        </span><span class="c1">// A changed payload must be rejected.</span>
+</span><span data-line="33"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="34">
+</span><span data-line="35"><span class="w">        </span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span data-line="36">
+</span><span data-line="37"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">LmqVerifyHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Payload</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">)))</span>
+</span><span data-line="38"><span class="w">        </span><span class="p">{</span>
+</span><span data-line="39"><span class="w">            </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="40"><span class="w">        </span><span class="p">}</span>
+</span><span data-line="41"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="42">
+</span><span data-line="43"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="44"><span class="w">    </span><span class="c1">// Destroy the context and erase the key on every path.</span>
+</span><span data-line="45"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="46">
+</span><span data-line="47"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqDestroyHMACEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Context</span><span class="p">));</span>
+</span><span data-line="48"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqEraseKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="p">));</span>
+</span><span data-line="49"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
+</span><span data-line="50">
+</span><span data-line="51"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="52"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="comparing-values-in-constant-time">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Comparing Values in Constant Time</a><a class="headerlink" href="#comparing-values-in-constant-time" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Comparing Values in Constant Time</a><a class="headerlink" href="#comparing-values-in-constant-time" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">LmqAreEqualHMACs()</span></code> compares two authentication values. The comparison
 takes the same time for all values, so its duration does not reveal how
 many bytes matched. <code class="docutils literal notranslate"><span class="pre">LmqVerifyHMAC()</span></code> and <code class="docutils literal notranslate"><span class="pre">LmqVerifyHMACEx()</span></code> compare
@@ -486,37 +592,37 @@ values from <code class="docutils literal notranslate"><span class="pre">LmqByte
 detects accidental changes. In C++, the <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">!=</span></code> operators of
 <code class="docutils literal notranslate"><span class="pre">LMQ_HASH</span></code> and <code class="docutils literal notranslate"><span class="pre">LMQ_HMAC</span></code> call these functions; C code calls the
 functions.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">CompareRecords</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">VOID</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Record</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 3 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Changed</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 4 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HASH</span><span class="w"> </span><span class="n">RecordHash</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HASH</span><span class="w"> </span><span class="n">SameHash</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HASH</span><span class="w"> </span><span class="n">ChangedHash</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToHash</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToHash</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">SameHash</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToHash</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Changed</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Changed</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ChangedHash</span><span class="p">));</span>
-
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqBytesToHash, record:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">);</span>
-<span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqBytesToHash, changed record:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ChangedHash</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualHashes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">SameHash</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
-<span class="w">        </span><span class="n">LmqAreEqualHashes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ChangedHash</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">CompareRecords</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">VOID</span>
+</span><span data-line="4"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="5"><span class="p">{</span>
+</span><span data-line="6"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Record</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 3 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
+</span><span data-line="7"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Changed</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Order 1042: 4 x widget, ship 2026-11-07&quot;</span><span class="p">;</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">LMQ_HASH</span><span class="w"> </span><span class="n">RecordHash</span><span class="p">;</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">LMQ_HASH</span><span class="w"> </span><span class="n">SameHash</span><span class="p">;</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">LMQ_HASH</span><span class="w"> </span><span class="n">ChangedHash</span><span class="p">;</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToHash</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">));</span>
+</span><span data-line="13"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToHash</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Record</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Record</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">SameHash</span><span class="p">));</span>
+</span><span data-line="14"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToHash</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Changed</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Changed</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ChangedHash</span><span class="p">));</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqBytesToHash, record:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">);</span>
+</span><span data-line="17"><span class="w">    </span><span class="n">PrintValue</span><span class="p">(</span><span class="s">&quot;LmqBytesToHash, changed record:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ChangedHash</span><span class="p">);</span>
+</span><span data-line="18">
+</span><span data-line="19"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualHashes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">SameHash</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+</span><span data-line="20"><span class="w">        </span><span class="n">LmqAreEqualHashes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RecordHash</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ChangedHash</span><span class="p">))</span>
+</span><span data-line="21"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="22"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="23"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="24">
+</span><span data-line="25"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="26"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="text-forms">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Text Forms</a><a class="headerlink" href="#text-forms" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Text Forms</a><a class="headerlink" href="#text-forms" title="Link to this heading">#</a></h2>
 <p>An <code class="docutils literal notranslate"><span class="pre">LMQ_KEY</span></code> has the layout of a GUID, and <code class="docutils literal notranslate"><span class="pre">AsGuid</span></code> gives that view.
 <code class="docutils literal notranslate"><span class="pre">LmqGuidToStringW()</span></code> writes the form
 <code class="docutils literal notranslate"><span class="pre">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span></code> with lowercase hexadecimal digits:
@@ -548,93 +654,93 @@ small buffer and the exact decoded size the same way. Text that is not
 valid Base64 returns <code class="docutils literal notranslate"><span class="pre">E_INVALIDARG</span></code>; the variable then holds the number
 of bytes decoded before the invalid character, and the output must be
 discarded.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">ConvertToText</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCLMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">WCHAR</span><span class="w"> </span><span class="n">Plain</span><span class="p">[</span><span class="mi">37</span><span class="p">];</span>
-<span class="w">    </span><span class="n">WCHAR</span><span class="w"> </span><span class="n">Braced</span><span class="p">[</span><span class="mi">39</span><span class="p">];</span>
-<span class="w">    </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Encoded</span><span class="p">[</span><span class="n">LmqInputSizeToBase64BufferSize</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">))];</span>
-<span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Decoded</span><span class="p">[</span><span class="n">LmqBase64BufferSizeToMaxOutputSize</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Encoded</span><span class="p">))];</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">EncodedSize</span><span class="p">;</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DecodedSize</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Received</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">Width</span><span class="p">;</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// REFGUID is a pointer in C.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">LmqGuidToStringW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="o">-&gt;</span><span class="n">AsGuid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Plain</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-<span class="w">    </span><span class="n">LmqGuidToBracedStringW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="o">-&gt;</span><span class="n">AsGuid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Braced</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %ls</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;LmqGuidToStringW, the random key:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Plain</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %ls</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;LmqGuidToBracedStringW:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Braced</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// The compare ignores the braces and the case of the letters.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualStringGuidsW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Plain</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Braced</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="o">||</span>
-<span class="w">        </span><span class="o">!</span><span class="n">LmqAreEqualStringGuidsW</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;{0f8fad5b-d9cb-469f-a165-70867728950e}&quot;</span><span class="p">,</span>
-<span class="w">                                 </span><span class="sa">L</span><span class="s">&quot;0F8FAD5B-D9CB-469F-A165-70867728950E&quot;</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// A capacity of zero queries the size.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">EncodedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqBytesToBase64</span><span class="p">(</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">EncodedSize</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_INSUFFICIENT_BUFFER</span><span class="p">))</span><span class="w"> </span><span class="o">||</span>
-<span class="w">        </span><span class="p">(</span><span class="n">EncodedSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Encoded</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">EncodedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Encoded</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToBase64</span><span class="p">(</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">EncodedSize</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// The output is counted, without a null terminator: print it with</span>
-<span class="w">    </span><span class="c1">// its size. The decoder takes the same count.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">SizeTToInt</span><span class="p">(</span><span class="n">EncodedSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Width</span><span class="p">));</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %.*s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;LmqBytesToBase64, the HMAC:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-
-<span class="w">    </span><span class="n">DecodedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Decoded</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBase64ToBytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">EncodedSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Decoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">DecodedSize</span><span class="p">));</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DecodedSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Received</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">RtlCopyMemory</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Received</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Decoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Received</span><span class="p">));</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualHMACs</span><span class="p">(</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Received</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">ConvertToText</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">PCLMQ_KEY</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">PCLMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span>
+</span><span data-line="5"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="6"><span class="p">{</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">WCHAR</span><span class="w"> </span><span class="n">Plain</span><span class="p">[</span><span class="mi">37</span><span class="p">];</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">WCHAR</span><span class="w"> </span><span class="n">Braced</span><span class="p">[</span><span class="mi">39</span><span class="p">];</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">CHAR</span><span class="w"> </span><span class="n">Encoded</span><span class="p">[</span><span class="n">LmqInputSizeToBase64BufferSize</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">))];</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">BYTE</span><span class="w"> </span><span class="n">Decoded</span><span class="p">[</span><span class="n">LmqBase64BufferSizeToMaxOutputSize</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Encoded</span><span class="p">))];</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">EncodedSize</span><span class="p">;</span>
+</span><span data-line="12"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">DecodedSize</span><span class="p">;</span>
+</span><span data-line="13"><span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Received</span><span class="p">;</span>
+</span><span data-line="14"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="15"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">Width</span><span class="p">;</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="18"><span class="w">    </span><span class="c1">// REFGUID is a pointer in C.</span>
+</span><span data-line="19"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="20">
+</span><span data-line="21"><span class="w">    </span><span class="n">LmqGuidToStringW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="o">-&gt;</span><span class="n">AsGuid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Plain</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span data-line="22"><span class="w">    </span><span class="n">LmqGuidToBracedStringW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Key</span><span class="o">-&gt;</span><span class="n">AsGuid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Braced</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span data-line="23">
+</span><span data-line="24"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %ls</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;LmqGuidToStringW, the random key:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Plain</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span data-line="25"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %ls</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;LmqGuidToBracedStringW:&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Braced</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span data-line="26">
+</span><span data-line="27"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="28"><span class="w">    </span><span class="c1">// The compare ignores the braces and the case of the letters.</span>
+</span><span data-line="29"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="30">
+</span><span data-line="31"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualStringGuidsW</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Plain</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Braced</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="o">||</span>
+</span><span data-line="32"><span class="w">        </span><span class="o">!</span><span class="n">LmqAreEqualStringGuidsW</span><span class="p">(</span><span class="sa">L</span><span class="s">&quot;{0f8fad5b-d9cb-469f-a165-70867728950e}&quot;</span><span class="p">,</span>
+</span><span data-line="33"><span class="w">                                 </span><span class="sa">L</span><span class="s">&quot;0F8FAD5B-D9CB-469F-A165-70867728950E&quot;</span><span class="p">))</span>
+</span><span data-line="34"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="35"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="36"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="37">
+</span><span data-line="38"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="39"><span class="w">    </span><span class="c1">// A capacity of zero queries the size.</span>
+</span><span data-line="40"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="41">
+</span><span data-line="42"><span class="w">    </span><span class="n">EncodedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span data-line="43">
+</span><span data-line="44"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqBytesToBase64</span><span class="p">(</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">EncodedSize</span><span class="p">);</span>
+</span><span data-line="45">
+</span><span data-line="46"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">hr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HRESULT_FROM_WIN32</span><span class="p">(</span><span class="n">ERROR_INSUFFICIENT_BUFFER</span><span class="p">))</span><span class="w"> </span><span class="o">||</span>
+</span><span data-line="47"><span class="w">        </span><span class="p">(</span><span class="n">EncodedSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Encoded</span><span class="p">)))</span>
+</span><span data-line="48"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="49"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="50"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="51">
+</span><span data-line="52"><span class="w">    </span><span class="n">EncodedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Encoded</span><span class="p">);</span>
+</span><span data-line="53">
+</span><span data-line="54"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBytesToBase64</span><span class="p">(</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">EncodedSize</span><span class="p">));</span>
+</span><span data-line="55">
+</span><span data-line="56"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="57"><span class="w">    </span><span class="c1">// The output is counted, without a null terminator: print it with</span>
+</span><span data-line="58"><span class="w">    </span><span class="c1">// its size. The decoder takes the same count.</span>
+</span><span data-line="59"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="60">
+</span><span data-line="61"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">SizeTToInt</span><span class="p">(</span><span class="n">EncodedSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Width</span><span class="p">));</span>
+</span><span data-line="62">
+</span><span data-line="63"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-36s %.*s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;LmqBytesToBase64, the HMAC:&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span data-line="64">
+</span><span data-line="65"><span class="w">    </span><span class="n">DecodedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Decoded</span><span class="p">);</span>
+</span><span data-line="66">
+</span><span data-line="67"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqBase64ToBytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">EncodedSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Decoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">DecodedSize</span><span class="p">));</span>
+</span><span data-line="68">
+</span><span data-line="69"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DecodedSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Received</span><span class="p">))</span>
+</span><span data-line="70"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="71"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="72"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="73">
+</span><span data-line="74"><span class="w">    </span><span class="n">RtlCopyMemory</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Received</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Decoded</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Received</span><span class="p">));</span>
+</span><span data-line="75">
+</span><span data-line="76"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LmqAreEqualHMACs</span><span class="p">(</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Received</span><span class="p">))</span>
+</span><span data-line="77"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="78"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_UNEXPECTED</span><span class="p">;</span>
+</span><span data-line="79"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="80">
+</span><span data-line="81"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="82"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="authenticated-messages-on-a-channel">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">Authenticated Messages on a Channel</a><a class="headerlink" href="#authenticated-messages-on-a-channel" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Authenticated Messages on a Channel</a><a class="headerlink" href="#authenticated-messages-on-a-channel" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">MiniChatHMAC</span></code> is a chat between two instances over an <code class="docutils literal notranslate"><span class="pre">ipc://</span></code>
 transport. Each instance derives the key from a shared password with
 <code class="docutils literal notranslate"><span class="pre">LmqStringToKeyA()</span></code> and protects it. For each line of text, the sender
@@ -650,123 +756,123 @@ See <a class="reference internal" href="messaging.html"><span class="doc">Proces
 belongs to the caller: destroy it with <code class="docutils literal notranslate"><span class="pre">LmqDestroyUnpostedMessage()</span></code>.
 After a successful post, the channel owns the message and sets the handle
 to null.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-hash.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-messaging.h&gt;</span>
-
-<span class="k">static</span><span class="w"> </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">g_HmacKey</span><span class="p">;</span><span class="w"> </span><span class="c1">// Protected at rest.</span>
-
-<span class="n">HRESULT</span>
-<span class="nf">PostAuthenticatedMessage</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_SENDQUEUE</span><span class="w"> </span><span class="n">SendQueue</span><span class="p">,</span>
-<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Payload</span><span class="p">,</span>
-<span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">PayloadSizeBytes</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Message</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">PayloadSizeBytes</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqCreateMessage</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// By convention for this application, frame 0 holds the</span>
-<span class="w">    </span><span class="c1">// authentication value and frame 1 holds the payload.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAppendFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Hmac</span><span class="p">),</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAppendFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">PayloadSizeBytes</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqPostMessage</span><span class="p">(</span><span class="n">SendQueue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">//</span>
-<span class="w">        </span><span class="c1">// A message that was never posted must be destroyed.</span>
-<span class="w">        </span><span class="c1">//</span>
-
-<span class="w">        </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqDestroyUnpostedMessage</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-hash.h&gt;</span>
+</span><span data-line="2"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;api-lwmq-messaging.h&gt;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="k">static</span><span class="w"> </span><span class="n">LMQ_KEY</span><span class="w"> </span><span class="n">g_HmacKey</span><span class="p">;</span><span class="w"> </span><span class="c1">// Protected at rest.</span>
+</span><span data-line="5">
+</span><span data-line="6"><span class="n">HRESULT</span>
+</span><span data-line="7"><span class="nf">PostAuthenticatedMessage</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">LMQ_SENDQUEUE</span><span class="w"> </span><span class="n">SendQueue</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Payload</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">SIZE_T</span><span class="w"> </span><span class="n">PayloadSizeBytes</span>
+</span><span data-line="11"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="12"><span class="p">{</span>
+</span><span data-line="13"><span class="w">    </span><span class="n">LMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="p">;</span>
+</span><span data-line="14"><span class="w">    </span><span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Message</span><span class="p">;</span>
+</span><span data-line="15"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqComputeHMAC</span><span class="p">(</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">PayloadSizeBytes</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">));</span>
+</span><span data-line="18"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqCreateMessage</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+</span><span data-line="19">
+</span><span data-line="20"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="21"><span class="w">    </span><span class="c1">// By convention for this application, frame 0 holds the</span>
+</span><span data-line="22"><span class="w">    </span><span class="c1">// authentication value and frame 1 holds the payload.</span>
+</span><span data-line="23"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="24">
+</span><span data-line="25"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAppendFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Hmac</span><span class="p">),</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">);</span>
+</span><span data-line="26">
+</span><span data-line="27"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="28"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="29"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqAppendFrame</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">PayloadSizeBytes</span><span class="p">,</span><span class="w"> </span><span class="n">LMQ_TIMESTAMP_NONE</span><span class="p">);</span>
+</span><span data-line="30"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="31">
+</span><span data-line="32"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="33"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="34"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqPostMessage</span><span class="p">(</span><span class="n">SendQueue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span data-line="35"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="36">
+</span><span data-line="37"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FAILED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="38"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="39"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="40"><span class="w">        </span><span class="c1">// A message that was never posted must be destroyed.</span>
+</span><span data-line="41"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="42">
+</span><span data-line="43"><span class="w">        </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqDestroyUnpostedMessage</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+</span><span data-line="44"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="45">
+</span><span data-line="46"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="47"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>The receiver verifies before it uses the payload. <code class="docutils literal notranslate"><span class="pre">LmqGetFrameData()</span></code>
 returns a pointer to data that the message owns, so the message stays
 alive until the data is no longer needed, and the function disposes of the
 message on every path.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">ReceiveAuthenticatedMessage</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">LMQ_CHANNEL</span><span class="w"> </span><span class="n">Channel</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Message</span><span class="p">;</span>
-<span class="w">    </span><span class="n">USHORT</span><span class="w"> </span><span class="n">FrameCount</span><span class="p">;</span>
-<span class="w">    </span><span class="n">PCLMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">HmacSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">Disposed</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqReceiveMessage</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span><span class="w"> </span><span class="n">INFINITE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">FrameCount</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">FrameCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">S_OK</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_FAIL</span><span class="p">;</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetFrameData</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">PPCVOID</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">HmacSize</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">HmacSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_FAIL</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetFrameData</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">//</span>
-<span class="w">        </span><span class="c1">// A changed payload, or a peer with another key, fails with</span>
-<span class="w">        </span><span class="c1">// HRESULT_FROM_NT(STATUS_INVALID_SIGNATURE).</span>
-<span class="w">        </span><span class="c1">//</span>
-
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqVerifyHMAC</span><span class="p">(</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">Hmac</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">//</span>
-<span class="w">        </span><span class="c1">// The payload is authentic: use Data for DataSize bytes here.</span>
-<span class="w">        </span><span class="c1">//</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// The message belongs to this function on every path.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">Disposed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDisposeReceivedMessage</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Message</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Disposed</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">ReceiveAuthenticatedMessage</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">LMQ_CHANNEL</span><span class="w"> </span><span class="n">Channel</span>
+</span><span data-line="4"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="5"><span class="p">{</span>
+</span><span data-line="6"><span class="w">    </span><span class="n">LMQ_MESSAGE</span><span class="w"> </span><span class="n">Message</span><span class="p">;</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">USHORT</span><span class="w"> </span><span class="n">FrameCount</span><span class="p">;</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">PCLMQ_HMAC</span><span class="w"> </span><span class="n">Hmac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">PCVOID</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+</span><span data-line="10"><span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">HmacSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span data-line="11"><span class="w">    </span><span class="n">UINT64</span><span class="w"> </span><span class="n">DataSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span data-line="12"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="13"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">Disposed</span><span class="p">;</span>
+</span><span data-line="14">
+</span><span data-line="15"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqReceiveMessage</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span><span class="w"> </span><span class="n">INFINITE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">FrameCount</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Message</span><span class="p">));</span>
+</span><span data-line="16">
+</span><span data-line="17"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">FrameCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">S_OK</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E_FAIL</span><span class="p">;</span>
+</span><span data-line="18">
+</span><span data-line="19"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="20"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="21"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetFrameData</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">PPCVOID</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Hmac</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">HmacSize</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+</span><span data-line="22"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="23">
+</span><span data-line="24"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">HmacSize</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">LMQ_HMAC</span><span class="p">)))</span>
+</span><span data-line="25"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="26"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_FAIL</span><span class="p">;</span>
+</span><span data-line="27"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="28">
+</span><span data-line="29"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="30"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="31"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqGetFrameData</span><span class="p">(</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">DataSize</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+</span><span data-line="32"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="33">
+</span><span data-line="34"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="35"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="36"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="37"><span class="w">        </span><span class="c1">// A changed payload, or a peer with another key, fails with</span>
+</span><span data-line="38"><span class="w">        </span><span class="c1">// HRESULT_FROM_NT(STATUS_INVALID_SIGNATURE).</span>
+</span><span data-line="39"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="40">
+</span><span data-line="41"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqVerifyHMAC</span><span class="p">(</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">DataSize</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">Hmac</span><span class="p">);</span>
+</span><span data-line="42"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="43">
+</span><span data-line="44"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="45"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="46"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="47"><span class="w">        </span><span class="c1">// The payload is authentic: use Data for DataSize bytes here.</span>
+</span><span data-line="48"><span class="w">        </span><span class="c1">//</span>
+</span><span data-line="49"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="50">
+</span><span data-line="51"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="52"><span class="w">    </span><span class="c1">// The message belongs to this function on every path.</span>
+</span><span data-line="53"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="54">
+</span><span data-line="55"><span class="w">    </span><span class="n">Disposed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LmqDisposeReceivedMessage</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Message</span><span class="p">);</span>
+</span><span data-line="56">
+</span><span data-line="57"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="58"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="59"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Disposed</span><span class="p">;</span>
+</span><span data-line="60"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="61">
+</span><span data-line="62"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="63"><span class="p">}</span>
+</span></pre></div>
 </div>
 <p>The complete sequence creates the channel, adds a transport and a send
 queue, opens the channel, exchanges one message, then closes and destroys
@@ -777,84 +883,84 @@ fails, as a client, so it takes no command-line option; a server open can
 fail for other reasons, so the function below takes the role as a parameter
 instead. The 64 KiB transport buffer bounds each encoded message, frames and
 metadata included.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HRESULT</span>
-<span class="nf">RunAuthenticatedChat</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">PCSTR</span><span class="w"> </span><span class="n">Password</span><span class="p">,</span>
-<span class="w">    </span><span class="n">LMQ_CHANNELROLE</span><span class="w"> </span><span class="n">Role</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">LMQ_CHANNEL</span><span class="w"> </span><span class="n">Channel</span><span class="p">;</span>
-<span class="w">    </span><span class="n">LMQ_SENDQUEUE</span><span class="w"> </span><span class="n">SendQueue</span><span class="p">;</span>
-<span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqInitialize</span><span class="p">(</span><span class="n">LMQ_CURRENT_API_VERSION</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Both instances derive the key from the same password with the</span>
-<span class="w">    </span><span class="c1">// same function, then protect it. Do not store the password in</span>
-<span class="w">    </span><span class="c1">// the code.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqStringToKeyA</span><span class="p">(</span><span class="n">Password</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqProtectKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// A bidirectional 1:1 channel with one transport and one send</span>
-<span class="w">    </span><span class="c1">// queue.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqCreateChannel</span><span class="p">(</span><span class="n">LMQ_CHANNELTYPE_ONE_TO_ONE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Channel</span><span class="p">));</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
-<span class="w">                             </span><span class="sa">L</span><span class="s">&quot;ipc://MiniChatHMAC-v1&quot;</span><span class="p">,</span>
-<span class="w">                             </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
-<span class="w">                             </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">                             </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">                             </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE</span><span class="p">,</span>
-<span class="w">                             </span><span class="nb">NULL</span><span class="p">));</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqAddSendQueue</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
-<span class="w">                             </span><span class="n">LMQ_SENDQUEUETYPE_MONOPRODUCER_UNBOUNDED</span><span class="p">,</span>
-<span class="w">                             </span><span class="n">LMQ_SENDQUEUEPRIORITY_NORMAL</span><span class="p">,</span>
-<span class="w">                             </span><span class="n">LMQ_QUEUECAPACITY_UNBOUNDED</span><span class="p">,</span>
-<span class="w">                             </span><span class="o">&amp;</span><span class="n">SendQueue</span><span class="p">));</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqOpenChannel</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
-<span class="w">                            </span><span class="n">Role</span><span class="p">,</span>
-<span class="w">                            </span><span class="n">LMQ_RECEIVEQUEUETYPE_MONOCONSUMER_UNBOUNDED</span><span class="p">,</span>
-<span class="w">                            </span><span class="n">LMQ_QUEUECAPACITY_UNBOUNDED</span><span class="p">));</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Send a greeting of five UTF-16 characters and wait for the</span>
-<span class="w">    </span><span class="c1">// greeting of the peer.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PostAuthenticatedMessage</span><span class="p">(</span><span class="n">SendQueue</span><span class="p">,</span><span class="w"> </span><span class="sa">L</span><span class="s">&quot;Hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReceiveAuthenticatedMessage</span><span class="p">(</span><span class="n">Channel</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="c1">//</span>
-<span class="w">    </span><span class="c1">// Wait up to one second for queued sends, then close and destroy</span>
-<span class="w">    </span><span class="c1">// the channel, shut the component down, and erase the key. Run</span>
-<span class="w">    </span><span class="c1">// these calls on every path once the channel exists.</span>
-<span class="w">    </span><span class="c1">//</span>
-
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqCloseChannel</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqDestroyChannel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Channel</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqTerminate</span><span class="p">());</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqEraseKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">));</span>
-<span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">HRESULT</span>
+</span><span data-line="2"><span class="nf">RunAuthenticatedChat</span><span class="w"> </span><span class="p">(</span>
+</span><span data-line="3"><span class="w">    </span><span class="n">PCSTR</span><span class="w"> </span><span class="n">Password</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="n">LMQ_CHANNELROLE</span><span class="w"> </span><span class="n">Role</span>
+</span><span data-line="5"><span class="w">    </span><span class="p">)</span>
+</span><span data-line="6"><span class="p">{</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">LMQ_CHANNEL</span><span class="w"> </span><span class="n">Channel</span><span class="p">;</span>
+</span><span data-line="8"><span class="w">    </span><span class="n">LMQ_SENDQUEUE</span><span class="w"> </span><span class="n">SendQueue</span><span class="p">;</span>
+</span><span data-line="9"><span class="w">    </span><span class="n">HRESULT</span><span class="w"> </span><span class="n">hr</span><span class="p">;</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqInitialize</span><span class="p">(</span><span class="n">LMQ_CURRENT_API_VERSION</span><span class="p">));</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="14"><span class="w">    </span><span class="c1">// Both instances derive the key from the same password with the</span>
+</span><span data-line="15"><span class="w">    </span><span class="c1">// same function, then protect it. Do not store the password in</span>
+</span><span data-line="16"><span class="w">    </span><span class="c1">// the code.</span>
+</span><span data-line="17"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="18">
+</span><span data-line="19"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqStringToKeyA</span><span class="p">(</span><span class="n">Password</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">));</span>
+</span><span data-line="20"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqProtectKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">));</span>
+</span><span data-line="21">
+</span><span data-line="22"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="23"><span class="w">    </span><span class="c1">// A bidirectional 1:1 channel with one transport and one send</span>
+</span><span data-line="24"><span class="w">    </span><span class="c1">// queue.</span>
+</span><span data-line="25"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="26">
+</span><span data-line="27"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqCreateChannel</span><span class="p">(</span><span class="n">LMQ_CHANNELTYPE_ONE_TO_ONE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Channel</span><span class="p">));</span>
+</span><span data-line="28">
+</span><span data-line="29"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqAddTransport</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
+</span><span data-line="30"><span class="w">                             </span><span class="sa">L</span><span class="s">&quot;ipc://MiniChatHMAC-v1&quot;</span><span class="p">,</span>
+</span><span data-line="31"><span class="w">                             </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+</span><span data-line="32"><span class="w">                             </span><span class="mi">4</span><span class="p">,</span>
+</span><span data-line="33"><span class="w">                             </span><span class="mi">4</span><span class="p">,</span>
+</span><span data-line="34"><span class="w">                             </span><span class="n">LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE</span><span class="p">,</span>
+</span><span data-line="35"><span class="w">                             </span><span class="nb">NULL</span><span class="p">));</span>
+</span><span data-line="36">
+</span><span data-line="37"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqAddSendQueue</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
+</span><span data-line="38"><span class="w">                             </span><span class="n">LMQ_SENDQUEUETYPE_MONOPRODUCER_UNBOUNDED</span><span class="p">,</span>
+</span><span data-line="39"><span class="w">                             </span><span class="n">LMQ_SENDQUEUEPRIORITY_NORMAL</span><span class="p">,</span>
+</span><span data-line="40"><span class="w">                             </span><span class="n">LMQ_QUEUECAPACITY_UNBOUNDED</span><span class="p">,</span>
+</span><span data-line="41"><span class="w">                             </span><span class="o">&amp;</span><span class="n">SendQueue</span><span class="p">));</span>
+</span><span data-line="42">
+</span><span data-line="43"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqOpenChannel</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span>
+</span><span data-line="44"><span class="w">                            </span><span class="n">Role</span><span class="p">,</span>
+</span><span data-line="45"><span class="w">                            </span><span class="n">LMQ_RECEIVEQUEUETYPE_MONOCONSUMER_UNBOUNDED</span><span class="p">,</span>
+</span><span data-line="46"><span class="w">                            </span><span class="n">LMQ_QUEUECAPACITY_UNBOUNDED</span><span class="p">));</span>
+</span><span data-line="47">
+</span><span data-line="48"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="49"><span class="w">    </span><span class="c1">// Send a greeting of five UTF-16 characters and wait for the</span>
+</span><span data-line="50"><span class="w">    </span><span class="c1">// greeting of the peer.</span>
+</span><span data-line="51"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="52">
+</span><span data-line="53"><span class="w">    </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PostAuthenticatedMessage</span><span class="p">(</span><span class="n">SendQueue</span><span class="p">,</span><span class="w"> </span><span class="sa">L</span><span class="s">&quot;Hello&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+</span><span data-line="54">
+</span><span data-line="55"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SUCCEEDED</span><span class="p">(</span><span class="n">hr</span><span class="p">))</span>
+</span><span data-line="56"><span class="w">    </span><span class="p">{</span>
+</span><span data-line="57"><span class="w">        </span><span class="n">hr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReceiveAuthenticatedMessage</span><span class="p">(</span><span class="n">Channel</span><span class="p">);</span>
+</span><span data-line="58"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="59">
+</span><span data-line="60"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="61"><span class="w">    </span><span class="c1">// Wait up to one second for queued sends, then close and destroy</span>
+</span><span data-line="62"><span class="w">    </span><span class="c1">// the channel, shut the component down, and erase the key. Run</span>
+</span><span data-line="63"><span class="w">    </span><span class="c1">// these calls on every path once the channel exists.</span>
+</span><span data-line="64"><span class="w">    </span><span class="c1">//</span>
+</span><span data-line="65">
+</span><span data-line="66"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqCloseChannel</span><span class="p">(</span><span class="n">Channel</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
+</span><span data-line="67"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqDestroyChannel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Channel</span><span class="p">));</span>
+</span><span data-line="68"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqTerminate</span><span class="p">());</span>
+</span><span data-line="69"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">LmqEraseKey</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_HmacKey</span><span class="p">));</span>
+</span><span data-line="70"><span class="w">    </span><span class="n">CHECK_HR</span><span class="p">(</span><span class="n">hr</span><span class="p">);</span>
+</span><span data-line="71">
+</span><span data-line="72"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">S_OK</span><span class="p">;</span>
+</span><span data-line="73"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="running-the-samples">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">Running the Samples</a><a class="headerlink" href="#running-the-samples" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Running the Samples</a><a class="headerlink" href="#running-the-samples" title="Link to this heading">#</a></h2>
 <p>Build the samples as <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a> describes. The build places each
 program in <code class="docutils literal notranslate"><span class="pre">bin\&lt;Name&gt;\x64\Release</span></code> under the samples folder.</p>
 <ul class="simple">
@@ -877,7 +983,7 @@ check reports the error and exits.</p></li>
 </ul>
 </section>
 <section id="rules-to-keep">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">Rules to Keep</a><a class="headerlink" href="#rules-to-keep" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Rules to Keep</a><a class="headerlink" href="#rules-to-keep" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Derive shared keys with the same function on every peer, and distribute
 them in the application protocol. Generate unique keys and secrets with
@@ -897,32 +1003,55 @@ comparison does not validate its input.</p></li>
 </section>
 </section>
 
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tutorial-compressed-storage.html" class="btn btn-neutral float-left" title="Compressed Data and the Key-Value Store" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="tutorial-files.html" class="btn btn-neutral float-right" title="Cleaning Up and Hashing Files" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
-  </div>
-
-   
-
-</footer>
-        </div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="tutorial-compressed-storage.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Compressed Data and the Key-Value Store</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="tutorial-files.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Cleaning Up and Hashing Files</div>
       </div>
-    </section>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
-</body>
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
 </html>

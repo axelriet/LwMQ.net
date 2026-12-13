@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="transports-lldp-01" width="1050" class="flowchart" height="99" viewBox="-10 -10 1049.7578125 98.5999984741211" role="img" aria-roledescription="flowchart-v2" aria-labelledby="transports-lldp-01-title" aria-describedby="transports-lldp-01-description">
+  <title id="transports-lldp-01-title">LwMQ LLDP Transport</title>
+  <desc id="transports-lldp-01-description">LLDP data crosses the local Ethernet link using the LwMQ driver and the nearest-bridge multicast address.</desc>
+  <style>#transports-lldp-01{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#transports-lldp-01 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#transports-lldp-01 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#transports-lldp-01 .error-icon{fill:#f5f8fa;}
+#transports-lldp-01 .error-text{fill:#0a0705;stroke:#0a0705;}
+#transports-lldp-01 .edge-thickness-normal{stroke-width:1px;}
+#transports-lldp-01 .edge-thickness-thick{stroke-width:3.5px;}
+#transports-lldp-01 .edge-pattern-solid{stroke-dasharray:0;}
+#transports-lldp-01 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#transports-lldp-01 .edge-pattern-dashed{stroke-dasharray:3;}
+#transports-lldp-01 .edge-pattern-dotted{stroke-dasharray:2;}
+#transports-lldp-01 .marker{fill:#476681;stroke:#476681;}
+#transports-lldp-01 .marker.cross{stroke:#476681;}
+#transports-lldp-01 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#transports-lldp-01 p{margin:0;}
+#transports-lldp-01 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#transports-lldp-01 .cluster-label text{fill:#0a0705;}
+#transports-lldp-01 .cluster-label span{color:#0a0705;}
+#transports-lldp-01 .cluster-label span p{background-color:transparent;}
+#transports-lldp-01 .label text,#transports-lldp-01 span{fill:#152f44;color:#152f44;}
+#transports-lldp-01 .node rect,#transports-lldp-01 .node circle,#transports-lldp-01 .node ellipse,#transports-lldp-01 .node polygon,#transports-lldp-01 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#transports-lldp-01 .rough-node .label text,#transports-lldp-01 .node .label text,#transports-lldp-01 .image-shape .label,#transports-lldp-01 .icon-shape .label{text-anchor:middle;}
+#transports-lldp-01 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#transports-lldp-01 .rough-node .label,#transports-lldp-01 .node .label,#transports-lldp-01 .image-shape .label,#transports-lldp-01 .icon-shape .label{text-align:center;}
+#transports-lldp-01 .node.clickable{cursor:pointer;}
+#transports-lldp-01 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#transports-lldp-01 .arrowheadPath{fill:#0b0b0b;}
+#transports-lldp-01 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#transports-lldp-01 .flowchart-link{stroke:#476681;fill:none;}
+#transports-lldp-01 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#transports-lldp-01 .edgeLabel p{background-color:#f5f8fa;}
+#transports-lldp-01 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-lldp-01 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#transports-lldp-01 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#transports-lldp-01 .cluster text{fill:#0a0705;}
+#transports-lldp-01 .cluster span{color:#0a0705;}
+#transports-lldp-01 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#transports-lldp-01 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#transports-lldp-01 rect.text{fill:none;stroke-width:0;}
+#transports-lldp-01 .icon-shape,#transports-lldp-01 .image-shape{background-color:#f5f8fa;text-align:center;}
+#transports-lldp-01 .icon-shape p,#transports-lldp-01 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#transports-lldp-01 .icon-shape rect,#transports-lldp-01 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-lldp-01 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#transports-lldp-01 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#transports-lldp-01 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="transports-lldp-01_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-lldp-01_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-lldp-01_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-lldp-01_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-lldp-01_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-lldp-01_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M182.461,39.3L186.794,39.3C191.128,39.3,199.794,39.3,207.794,39.3C215.794,39.3,223.128,39.3,226.794,39.3L230.461,39.3" id="L_A_DA_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_DA_0" data-points="W3sieCI6MTgyLjQ2MDkzNzUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjIwOC40NjA5Mzc1LCJ5IjozOS4yOTk5OTkyMzcwNjA1NX0seyJ4IjoyMzQuNDYwOTM3NSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-end="url(#transports-lldp-01_flowchart-v2-pointEnd)" />
+        <path d="M416.109,39.3L432.723,39.3C449.336,39.3,482.563,39.3,515.789,39.3C549.016,39.3,582.242,39.3,598.855,39.3L615.469,39.3" id="L_DA_DB_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_DA_DB_0" data-points="W3sieCI6NDEyLjEwOTM3NSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9LHsieCI6NTE1Ljc4OTA2MjUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjYxOS40Njg3NSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-start="url(#transports-lldp-01_flowchart-v2-pointStart)" marker-end="url(#transports-lldp-01_flowchart-v2-pointEnd)" />
+        <path d="M797.117,39.3L801.451,39.3C805.784,39.3,814.451,39.3,822.451,39.3C830.451,39.3,837.784,39.3,841.451,39.3L845.117,39.3" id="L_DB_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_DB_B_0" data-points="W3sieCI6Nzk3LjExNzE4NzUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjgyMy4xMTcxODc1LCJ5IjozOS4yOTk5OTkyMzcwNjA1NX0seyJ4Ijo4NDkuMTE3MTg3NSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-end="url(#transports-lldp-01_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_A_DA_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(515.7890625, 39.29999923706055)">
+          <g class="label" data-id="L_DA_DB_0" transform="translate(-77.6796875, -21.299999237060547)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="155.359375" height="42.599998474121094" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Ethernet</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> link</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">nearest-bridge</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> group</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_DB_B_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-A-0" transform="translate(95.23046875, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-87.23046875" y="-31.299999237060547" width="174.4609375" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Process</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> on</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> host</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> A</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">lldp://</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-DA-1" transform="translate(323.28515625, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-88.82421875" y="-22.5" width="177.6484375" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">LwMQ</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> LLDP</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> driver</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-DB-3" transform="translate(708.29296875, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-88.82421875" y="-22.5" width="177.6484375" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">LwMQ</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> LLDP</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> driver</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-B-5" transform="translate(935.4375, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-86.3203125" y="-31.299999237060547" width="172.640625" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Process</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> on</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> host</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> B</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">lldp://</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

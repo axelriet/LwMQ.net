@@ -41,21 +41,34 @@ html.writer-html4 .rst-content dl:not(.docutils)>dt,html.writer-html5 .rst-conte
     font-size: 100%;
 }
 
-/* Keep diagram text at its rendered size; wide graphs scroll within the page. */
-.rst-content pre.mermaid {
+/* Keep the diagram labels readable at their designed size. */
+.rst-content figure.lwmq-diagram {
+    margin: 1.5rem 0;
     max-width: 100%;
-    overflow: auto;
+    overflow-x: auto;
     overscroll-behavior-inline: contain;
 }
-.rst-content pre.mermaid > svg {
+
+.rst-content figure.lwmq-diagram .image-reference {
     display: block;
+    width: max-content;
     margin-inline: auto;
 }
-.rst-content pre.mermaid:focus-visible {
+
+.rst-content figure.lwmq-diagram img {
+    display: block;
+    max-width: none;
+    height: auto;
+}
+
+.rst-content figure.lwmq-diagram:focus-visible {
     outline: 2px solid #2980b9;
     outline-offset: 2px;
 }
-.mermaid-fullscreen-modal svg {
-    min-width: 0 !important;
-    min-height: 0 !important;
+
+@media print {
+    .rst-content figure.lwmq-diagram .image-reference,
+    .rst-content figure.lwmq-diagram img {
+        max-width: 100%;
+    }
 }

@@ -66,3 +66,8 @@ See :doc:`permissions` for the operations that need elevation, the reason
 for each requirement, and alternatives based on explicit access rights.
 Installed sizes depend on the version and optional components. The SDK
 also needs disk space for headers, libraries, symbols, and test tools.
+
+.. seealso::
+
+   * :doc:`installation`
+     for installing the runtime and optional transport components.

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="transports-addressing-01" width="1623" class="flowchart" height="178" viewBox="-10 -10 1622.03125 177.60000610351562" role="img" aria-roledescription="flowchart-v2" aria-labelledby="transports-addressing-01-title" aria-describedby="transports-addressing-01-description">
+  <title id="transports-addressing-01-title">Names That Follow Address Changes</title>
+  <desc id="transports-addressing-01-description">A connection uses the resolved address until loss. A retry resolves the name again and can use the last address if lookup fails.</desc>
+  <style>#transports-addressing-01{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#transports-addressing-01 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#transports-addressing-01 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#transports-addressing-01 .error-icon{fill:#f5f8fa;}
+#transports-addressing-01 .error-text{fill:#0a0705;stroke:#0a0705;}
+#transports-addressing-01 .edge-thickness-normal{stroke-width:1px;}
+#transports-addressing-01 .edge-thickness-thick{stroke-width:3.5px;}
+#transports-addressing-01 .edge-pattern-solid{stroke-dasharray:0;}
+#transports-addressing-01 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#transports-addressing-01 .edge-pattern-dashed{stroke-dasharray:3;}
+#transports-addressing-01 .edge-pattern-dotted{stroke-dasharray:2;}
+#transports-addressing-01 .marker{fill:#476681;stroke:#476681;}
+#transports-addressing-01 .marker.cross{stroke:#476681;}
+#transports-addressing-01 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#transports-addressing-01 p{margin:0;}
+#transports-addressing-01 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#transports-addressing-01 .cluster-label text{fill:#0a0705;}
+#transports-addressing-01 .cluster-label span{color:#0a0705;}
+#transports-addressing-01 .cluster-label span p{background-color:transparent;}
+#transports-addressing-01 .label text,#transports-addressing-01 span{fill:#152f44;color:#152f44;}
+#transports-addressing-01 .node rect,#transports-addressing-01 .node circle,#transports-addressing-01 .node ellipse,#transports-addressing-01 .node polygon,#transports-addressing-01 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#transports-addressing-01 .rough-node .label text,#transports-addressing-01 .node .label text,#transports-addressing-01 .image-shape .label,#transports-addressing-01 .icon-shape .label{text-anchor:middle;}
+#transports-addressing-01 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#transports-addressing-01 .rough-node .label,#transports-addressing-01 .node .label,#transports-addressing-01 .image-shape .label,#transports-addressing-01 .icon-shape .label{text-align:center;}
+#transports-addressing-01 .node.clickable{cursor:pointer;}
+#transports-addressing-01 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#transports-addressing-01 .arrowheadPath{fill:#0b0b0b;}
+#transports-addressing-01 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#transports-addressing-01 .flowchart-link{stroke:#476681;fill:none;}
+#transports-addressing-01 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#transports-addressing-01 .edgeLabel p{background-color:#f5f8fa;}
+#transports-addressing-01 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-addressing-01 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#transports-addressing-01 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#transports-addressing-01 .cluster text{fill:#0a0705;}
+#transports-addressing-01 .cluster span{color:#0a0705;}
+#transports-addressing-01 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#transports-addressing-01 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#transports-addressing-01 rect.text{fill:none;stroke-width:0;}
+#transports-addressing-01 .icon-shape,#transports-addressing-01 .image-shape{background-color:#f5f8fa;text-align:center;}
+#transports-addressing-01 .icon-shape p,#transports-addressing-01 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#transports-addressing-01 .icon-shape rect,#transports-addressing-01 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-addressing-01 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#transports-addressing-01 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#transports-addressing-01 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="transports-addressing-01_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-addressing-01_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-addressing-01_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-addressing-01_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-addressing-01_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-addressing-01_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M206.109,83.2L210.443,83.2C214.776,83.2,223.443,83.2,231.443,83.2C239.443,83.2,246.776,83.2,250.443,83.2L254.109,83.2" id="L_C_W_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_W_0" data-points="W3sieCI6MjA2LjEwOTM3NSwieSI6ODMuMTk5OTk4ODU1NTkwODJ9LHsieCI6MjMyLjEwOTM3NSwieSI6ODMuMTk5OTk4ODU1NTkwODJ9LHsieCI6MjU4LjEwOTM3NSwieSI6ODMuMTk5OTk4ODU1NTkwODJ9XQ==" marker-end="url(#transports-addressing-01_flowchart-v2-pointEnd)" />
+        <path d="M489.602,83.2L493.935,83.2C498.268,83.2,506.935,83.2,514.935,83.2C522.935,83.2,530.268,83.2,533.935,83.2L537.602,83.2" id="L_W_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_W_A_0" data-points="W3sieCI6NDg5LjYwMTU2MjUsInkiOjgzLjE5OTk5ODg1NTU5MDgyfSx7IngiOjUxNS42MDE1NjI1LCJ5Ijo4My4xOTk5OTg4NTU1OTA4Mn0seyJ4Ijo1NDEuNjAxNTYyNSwieSI6ODMuMTk5OTk4ODU1NTkwODJ9XQ==" marker-end="url(#transports-addressing-01_flowchart-v2-pointEnd)" />
+        <path d="M739.906,83.2L753.848,83.2C767.789,83.2,795.672,83.2,822.888,83.2C850.104,83.2,876.654,83.2,889.928,83.2L903.203,83.2" id="L_A_R_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_R_0" data-points="W3sieCI6NzM5LjkwNjI1LCJ5Ijo4My4xOTk5OTg4NTU1OTA4Mn0seyJ4Ijo4MjMuNTU0Njg3NSwieSI6ODMuMTk5OTk4ODU1NTkwODJ9LHsieCI6OTA3LjIwMzEyNSwieSI6ODMuMTk5OTk4ODU1NTkwODJ9XQ==" marker-end="url(#transports-addressing-01_flowchart-v2-pointEnd)" />
+        <path d="M1114.109,62.944L1134.235,59.003C1154.361,55.063,1194.612,47.181,1234.197,43.241C1273.781,39.3,1312.699,39.3,1332.158,39.3L1351.617,39.3" id="L_R_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R_B_0" data-points="W3sieCI6MTExNC4xMDkzNzUsInkiOjYyLjk0Mzc1NTY3Mzk0MDk4NH0seyJ4IjoxMjM0Ljg2MzI4MTI1LCJ5IjozOS4yOTk5OTkyMzcwNjA1NX0seyJ4IjoxMzU1LjYxNzE4NzUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fV0=" marker-end="url(#transports-addressing-01_flowchart-v2-pointEnd)" />
+        <path d="M1114.109,103.456L1134.235,107.397C1154.361,111.337,1194.612,119.219,1238.943,123.159C1283.273,127.1,1331.684,127.1,1355.889,127.1L1380.094,127.1" id="L_R_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_R_P_0" data-points="W3sieCI6MTExNC4xMDkzNzUsInkiOjEwMy40NTYyNDIwMzcyNDA2Nn0seyJ4IjoxMjM0Ljg2MzI4MTI1LCJ5IjoxMjcuMDk5OTk4NDc0MTIxMX0seyJ4IjoxMzg0LjA5Mzc1LCJ5IjoxMjcuMDk5OTk4NDc0MTIxMX1d" marker-end="url(#transports-addressing-01_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_C_W_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_W_A_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(823.5546875, 83.19999885559082)">
+          <g class="label" data-id="L_A_R_0" transform="translate(-57.6484375, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="115.296875" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Connection</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> lost</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_R_B_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(1234.86328125, 127.0999984741211)">
+          <g class="label" data-id="L_R_P_0" transform="translate(-94.75390625, -21.299999237060547)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="189.5078125" height="42.599998474121094" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Lookup</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> fails;</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> prior</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> address</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">exists</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-C-0" transform="translate(107.0546875, 83.19999885559082)">
+          <rect class="basic label-container" style="" x="-99.0546875" y="-31.299999237060547" width="198.109375" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Configure</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> client:</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">worker.example:5555</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-W-1" transform="translate(373.85546875, 83.19999885559082)">
+          <rect class="basic label-container" style="" x="-115.74609375" y="-22.5" width="231.4921875" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Wait</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> for</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> address</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> peer</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-A-3" transform="translate(640.75390625, 83.19999885559082)">
+          <rect class="basic label-container" style="" x="-99.15234375" y="-31.299999237060547" width="198.3046875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Connected</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> session</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> at</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">address</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> A</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-R-5" transform="translate(1010.65625, 83.19999885559082)">
+          <rect class="basic label-container" style="" x="-103.453125" y="-22.5" width="206.90625" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Resolve</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> name</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> for</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> retry</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-B-7" transform="translate(1474.82421875, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-119.20703125" y="-31.299999237060547" width="238.4140625" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Connect</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> at</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> current</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> address</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">B</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-P-9" transform="translate(1474.82421875, 127.0999984741211)">
+          <rect class="basic label-container" style="" x="-90.73046875" y="-22.5" width="181.4609375" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Retry</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> prior</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> address</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

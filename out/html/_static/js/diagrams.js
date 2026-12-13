@@ -14,7 +14,12 @@
             const region = svg.parentElement;
             region.tabIndex = 0;
             region.setAttribute('role', 'region');
-            region.setAttribute('aria-label', 'Architecture diagram. Scroll for the complete graph.');
+            const title = svg.querySelector('title[id]');
+            if (title) {
+                region.setAttribute('aria-labelledby', title.id);
+            } else {
+                region.setAttribute('aria-label', 'Diagram. Scroll to view the complete diagram.');
+            }
         });
     };
 

@@ -151,3 +151,10 @@ Functions
 .. code:: cpp
 
     UINT64 Start = LmqGetTickCountNs();
+
+.. seealso::
+
+   * :doc:`../../guide/tutorial-files`
+     for measuring a file-processing operation with the time API.
+   * :doc:`../../guide/performance`
+     for measuring a representative messaging workload.

@@ -241,10 +241,10 @@ Run ``xdel -?`` for all options.
 Buffer Switch Command
 =====================
 
-``LmqSwitch.exe`` forwards opaque buffers from a console or an own-process
+``lwmq-switch.exe`` forwards opaque buffers from a console or an own-process
 Windows service. Use ``-in``, ``-out``, and ``-inout`` to define its ports.
 
-The runtime and SDK installers place ``LmqSwitch.exe`` and its
+The runtime and SDK installers place ``lwmq-switch.exe`` and its
 ``LmqSwitch.md`` guide together in ``%SystemRoot%\System32\LwMQ``. They
 register the Application Event Log source. Use the TransportSwitch example to
 create a switch service and its saved topology.
@@ -257,8 +257,13 @@ VMs do not need IP networking for the channel.
 Service Discovery
 =================
 
-``LmqLocator.exe`` hosts a replicated service directory in a console or as
+``lwmq-locator.exe`` hosts a replicated service directory in a console or as
 a Windows service. Its client commands register an instance, query services,
 and print route monikers. The runtime installs the executable and its
 ``LmqLocator.md`` guide in ``%SystemRoot%\System32\LwMQ``. See
 :doc:`locator` for mesh links, VMs, containers, access, and deployment.
+
+.. seealso::
+
+   * :doc:`performance`
+     for a repeatable measurement procedure and interpretation of results.

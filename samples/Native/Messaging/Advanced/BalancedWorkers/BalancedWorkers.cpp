@@ -17,7 +17,7 @@ Abstract:
 
 Prerequisites:
 
-    Install the LwMQ SDK and WIL headers. Start LmqLocator.exe in a console,
+    Install the LwMQ SDK and WIL headers. Start lwmq-locator.exe in a console,
     or a locator service configured through SCM. Start the workers, then
     the switch, then the producer:
 
@@ -486,7 +486,7 @@ wmain (
 
     if (FAILED(Result) && Worker)
     {
-        printf("BalancedWorkers failed (HRESULT 0x%08lx). Start LmqLocator.exe or your configured locator service.\n",
+        printf("BalancedWorkers failed (HRESULT 0x%08lx). Start lwmq-locator.exe or your configured locator service.\n",
                Result);
     }
     else if (FAILED(Result))

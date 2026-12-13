@@ -29,7 +29,7 @@ Dependencies in :doc:`../api/caching`, which also has the signatures and
 return codes of every function used here.
 
 :doc:`caching` describes the regular cache, its keys, its memory options, and
-how to size it. This tutorial does not repeat that page. Cache keys are
+how to size it. This tutorial links to that page. Cache keys are
 128-bit ``LMQ_KEY`` values. The program derives each key from a record name
 with ``LmqStringToKeyA()``. Hash-derived keys can collide:
 ``LmqMakeRfc4122Key()`` makes unique keys. See :doc:`../api/hashing` for the
@@ -855,8 +855,7 @@ the cache-miss callback fills the entry with a fresh copy, and the retrieval
 returns the fresh copy. The eviction callback runs for the stale value when
 the cache removes it, before or after the fill. A lookup that finds the entry
 expired returns ``HRESULT_FROM_WIN32(ERROR_NOT_FOUND)`` and does not fill it.
-The cache removes expired entries during cache operations, not at the moment
-of expiry.
+The cache removes expired entries during later cache operations.
 
 The TTL flags are valid only on a cache with ``LMQ_CACHEFLAGS_USE_TTL_EVICTION``.
 Without a TTL flag, ``TTLSec`` must be ``0.0f``. Other combinations return

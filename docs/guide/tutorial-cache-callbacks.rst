@@ -13,6 +13,14 @@ shows the same lifecycle without callbacks, and the ``ExpiringCache`` sample
 shows an entry with a time-to-live (TTL). See :doc:`samples` for build and
 run instructions.
 
+.. tip::
+
+   Run :ref:`the sample instructions <run-cache-callback-sample>` before working through the code.
+
+   Watch the first read miss and load a record. The next read of that key
+   hits the cache. Later, the example updates a record and verifies that an
+   eviction callback wrote the new value back.
+
 .. contents:: On this page
    :local:
    :depth: 1
@@ -475,6 +483,11 @@ work that needs the key currently being filled.
 Read Through the Cache
 ======================
 
+.. figure:: /diagrams/guide-tutorial-cache-callbacks-cache-fill.svg
+   :alt: Read-through caching tutorial. A hit supplies the cached record. On a miss, the cache callback reads the backing store and adds the value to the cache.
+   :width: 306px
+   :figclass: lwmq-diagram
+
 The rest of the program is a function that receives the cache handle and the
 store. The next sections fill it in, step by step. In the source file, place
 it before ``main()``, or declare it first. The first step reads every record
@@ -802,6 +815,8 @@ The complete sequence of calls is: ``LmqCreateCache()``,
 ``LmqLookupCacheEntry()``, ``LmqAddCacheEntry()``, ``LmqRemoveCacheEntry()``,
 ``LmqGetCacheMetrics()``, ``LmqClearCache()``, and ``LmqDestroyCache()``.
 
+.. _run-cache-callback-sample:
+
 Run the Sample
 ==============
 
@@ -905,3 +920,8 @@ destruction of the cache. A cached error leaves the cache like a value: the
 eviction callback runs for it, and ``LmqRetrieveCacheEntryFromCallback()``
 returns the cached error, so there is nothing to write back. The next
 retrieval of the key calls the cache-miss callback again.
+
+.. seealso::
+
+   * :doc:`tutorial-secure-cache`
+     for adding capacity and encryption settings to a cache.

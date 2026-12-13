@@ -63,21 +63,10 @@ A local client calls the locator DLL over authenticated Windows local RPC
 channels. Application channels carry work, results, and bulk data through
 separately configured endpoints.
 
-.. mermaid::
-
-   flowchart TB
-       subgraph A["Windows host A"]
-           AppA["Application A"]
-           LA["LmqLocator A"]
-           AppA -.->|"Local RPC: query and registration"| LA
-       end
-       subgraph B["Windows host B"]
-           AppB["Application B"]
-           LB["LmqLocator B"]
-           AppB -.->|"Local RPC: registration"| LB
-       end
-       LA <-.->|"LwMQ raw channel: directory replication"| LB
-       AppA <-->|"Application channel: messages or raw buffers"| AppB
+.. figure:: /diagrams/guide-distributed-systems-01.svg
+   :alt: Directory Links and Application Traffic. Applications use local RPC for locator queries and registration. Locators replicate directory data on a raw link. A separate channel carries application payloads.
+   :width: 820px
+   :figclass: lwmq-diagram
 
 The dashed links carry service and link advertisements. The solid link
 carries application payloads. Directory records describe the endpoints and
@@ -101,32 +90,10 @@ reload, or cancel. LmqSwitch can receive that feed through host IPC and copy
 it to each VM's HvSocket port. Private job channels keep each worker's work
 and results on its own connection.
 
-.. mermaid::
-
-   flowchart TB
-       subgraph Host["Windows Hyper-V host"]
-           O["Orchestrator"]
-           L["Host locator"]
-           S["LmqSwitch: shared commands"]
-           O -.->|"Local RPC: find workers"| L
-           O -->|"IPC: drain / reload / cancel"| S
-       end
-       subgraph A["VM A: no IP network"]
-           WA["Agent or renderer A"]
-           LA["Locator A"]
-           WA -.->|"Local RPC: register"| LA
-       end
-       subgraph B["VM B: no IP network"]
-           WB["Agent or renderer B"]
-           LB["Locator B"]
-           WB -.->|"Local RPC: register"| LB
-       end
-       L <-.->|"HvSocket: directory"| LA
-       L <-.->|"HvSocket: directory"| LB
-       O <-->|"Private HvSocket: jobs / results"| WA
-       O <-->|"Private HvSocket: jobs / results"| WB
-       S -->|"Send-only HvSocket: commands"| WA
-       S -->|"Send-only HvSocket: commands"| WB
+.. figure:: /diagrams/guide-distributed-systems-02.svg
+   :alt: Isolated AI Workers and Rendering Services. A Hyper-V host finds isolated workers through its locator. Shared commands use a switch and Hyper-V sockets, with private channels for worker exchanges.
+   :width: 1024px
+   :figclass: lwmq-diagram
 
 This layout supports AI agent workers, HTML or document renderers, and
 isolated risk engines. Windows and Hyper-V configuration provide the
@@ -147,14 +114,10 @@ each VM a duplex HvSocket port. A host observer uses a receive-only
 application connection to a send-only switch port. A separate host sender,
 or a duplex host connection, can inject shared commands.
 
-.. mermaid::
-
-   flowchart LR
-       A["VM service A"] <-->|"HvSocket"| S["Host LmqSwitch: n:m"]
-       B["VM service B"] <-->|"HvSocket"| S
-       C["VM service C"] <-->|"HvSocket"| S
-       H["Host controller"] <-->|"IPC"| S
-       S -->|"IPC: copy of each ingress"| Audit["Host audit collector"]
+.. figure:: /diagrams/guide-distributed-systems-03.svg
+   :alt: A Shared VM Bus with Host Observation. Three VM services share a host switch over Hyper-V sockets. The host controller joins over IPC, and an audit collector receives ingress copies over IPC.
+   :width: 927px
+   :figclass: lwmq-diagram
 
 A buffer from A reaches B, C, the host controller, and the audit collector.
 The switch excludes A's ingress port. With one duplex port for each of n
@@ -180,30 +143,10 @@ Windows instance. A VM locator can then join its host through HvSocket.
 Host locators can use network transports to connect physical machines.
 This gives each participating environment a local directory view.
 
-.. mermaid::
-
-   flowchart TB
-       subgraph A["Windows host A"]
-           direction TB
-           RA["Host application router"]
-           subgraph VA["VM A"]
-               RVA["VM application router"]
-               CA["Container: service A"]
-               CA <-->|"Mapped named pipe"| RVA
-           end
-           RVA <-->|"HvSocket"| RA
-       end
-       subgraph B["Windows host B"]
-           direction TB
-           RB["Host application router"]
-           subgraph VB["VM B"]
-               RVB["VM application router"]
-               CB["Container: service B"]
-               RVB <-->|"Mapped named pipe"| CB
-           end
-           RB <-->|"HvSocket"| RVB
-       end
-       RA <-->|"Configured network link"| RB
+.. figure:: /diagrams/guide-distributed-systems-04.svg
+   :alt: A Service Inside a Container Inside a VM. Application routers connect container endpoints to their VMs over mapped named pipes and to the hosts over Hyper-V sockets. A network link connects the hosts.
+   :width: 334px
+   :figclass: lwmq-diagram
 
 This diagram shows the application data path. Each router registers its
 directed links with the locator and maintains a link-GUID-to-egress mapping.
@@ -240,13 +183,10 @@ Across machines, RDMA uses registered transport buffers and supported
 NetworkDirect adapters. A switch can bridge the selected links with the same
 buffer capacity and copy each received block to its configured outputs.
 
-.. mermaid::
-
-   flowchart LR
-       A["Acquisition process"] -->|"IPC: raw blocks"| S["LmqSwitch: 1:n"]
-       S -->|"RDMA: raw blocks"| P["Analysis machine"]
-       S -->|"TCP: raw blocks"| R["Recorder"]
-       LA["Local locator"] -.->|"Advertised analysis instances"| A
+.. figure:: /diagrams/guide-distributed-systems-05.svg
+   :alt: Raw Data from Acquisition to Analysis. A local acquisition process sends raw blocks over IPC to a switch. The switch forwards copies over RDMA to analysis and over TCP to a recorder.
+   :width: 1220px
+   :figclass: lwmq-diagram
 
 A locator record can identify an analysis service and its endpoint.
 Applications choose direct acquisition-to-analysis links for a private
@@ -273,15 +213,10 @@ frames locally. MUDP supplies a lossy group feed; PGM provides packet repair
 within its configured window. Network multicast replicates the traffic to
 receivers, with practical scale determined by network and receiver capacity.
 
-.. mermaid::
-
-   flowchart LR
-       P["Feed publisher"] -->|"MUDP or PGM"| G["Multicast-enabled network"]
-       G --> T["Terminals"]
-       G --> A["Analytics"]
-       G --> R["Recorders"]
-       P -.->|"Register feed service"| L["Locator mesh"]
-       L -.->|"Query feed endpoint"| T
+.. figure:: /diagrams/guide-distributed-systems-06.svg
+   :alt: Market Feeds and Regional Distribution. A locator mesh advertises the feed endpoint. The publisher sends feed data over a multicast network to terminals, analytics, and recorders.
+   :width: 949px
+   :figclass: lwmq-diagram
 
 A local switch can feed several transport destinations at an application
 boundary. For large subscriber groups, use one multicast output transport
@@ -298,18 +233,10 @@ visualization walls, training systems, and wargaming participants. Tagged
 queues can replace pending absolute state per entity or topic. Ordered
 command queues retain operations that every receiver must process.
 
-.. mermaid::
-
-   flowchart TB
-       C["Scenario coordinator"] --> S0["Switch 0"]
-       S0 --> S1["Switch 1"]
-       S0 --> S2["Switch 2"]
-       S1 --> M1["Model / viewer A"]
-       S1 --> M2["Model / viewer B"]
-       S2 --> M3["Model / viewer C"]
-       M1 -.->|"Private completion reply"| C
-       M2 -.->|"Private completion reply"| C
-       M3 -.->|"Private completion reply"| C
+.. figure:: /diagrams/guide-distributed-systems-07.svg
+   :alt: Simulation, Displays, and Phased Operations. A tree of switches carries simulation and display updates. Participants return completion replies over private paths.
+   :width: 703px
+   :figclass: lwmq-diagram
 
 A barrier can signal a local coordinator and hold the next send phase on a
 local event. The coordinator collects application completion replies, then
@@ -344,3 +271,10 @@ The :doc:`samples` include switch, raw-buffer, queue, barrier, and service
 lookup examples. :doc:`sdk` explains how to run the shipped scenario tests.
 :doc:`locator-switch-scenarios` shows namespaces, gateways, nested realms,
 tenants, sites, and alternate paths with their configuration.
+
+.. seealso::
+
+   * :doc:`lmqgateway`
+     for exchanging messages with an external protocol through a signed
+     adapter.
+   * :doc:`reliability` for recovery and shutdown across deployment boundaries.

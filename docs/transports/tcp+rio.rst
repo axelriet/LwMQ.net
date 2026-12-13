@@ -5,6 +5,12 @@ LwMQ TCP+RIO Transport
 TCP+RIO uses Windows Registered I/O (RIO) for TCP connections. It can be a
 peer of :doc:`tcp`; either endpoint can use either adapter.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why TCP+RIO?
 ============
 
@@ -54,6 +60,9 @@ URI and Requirements
 
 Use ``tcp+rio://address:port``. Address syntax, channel roles, security,
 and one-peer behavior follow :doc:`tcp`.
+
+Examples: ``tcp+rio://127.0.0.1:5555``, ``tcp+rio://[::1]:5555``, and
+``tcp+rio://*:5555``.
 
 The Winsock provider must support Registered I/O. There is no fallback to
 the TCP adapter; select ``tcp://`` if RIO is unavailable. RIO support does
@@ -115,3 +124,7 @@ Performance Tips
   capacity, RSS, and interrupt moderation under the target load.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols` for the wire contract shared with TCP peers.

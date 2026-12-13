@@ -307,7 +307,7 @@ Messages & Frames
     LMQAPI
     LmqAppendExternalFrame (
         LMQ_MESSAGE Message,
-        PVOID Data, // Callback *may* change data
+        PCVOID Data,
         UINT64 DataSize,
         ULONG64 Timestamp,
         PLMQ_MESSAGECALLBACK Callback,
@@ -665,13 +665,14 @@ Functions
                                       13,
                                       LMQ_TIMESTAMP_USE_SYSTEMTIME);
 
-.. c:function:: LMQAPI LmqAppendExternalFrame(LMQ_MESSAGE Message, PVOID Data, UINT64 DataSize, ULONG64 Timestamp, PLMQ_MESSAGECALLBACK Callback, PVOID Context)
+.. c:function:: LMQAPI LmqAppendExternalFrame(LMQ_MESSAGE Message, PCVOID Data, UINT64 DataSize, ULONG64 Timestamp, PLMQ_MESSAGECALLBACK Callback, PVOID Context)
 
     :param Message: The message to append the frame to.
 
-    :param Data: Pointer to borrowed frame data. Keep it valid until
-       RELEASE_DATA. If the callback is null, follow the static-frame lifetime
-       rules.
+    :param Data: Pointer to borrowed frame data. The data is read-only: LwMQ
+       reads it and the callback releases it without changing it. Keep it
+       valid until RELEASE_DATA. If the callback is null, follow the
+       static-frame lifetime rules.
 
     :param DataSize: Size of the borrowed frame data in bytes.
 
@@ -680,6 +681,15 @@ Functions
     :param Callback: Optional callback for the borrowed data. LmqAppendExternalFrame() calls it with ACQUIRE_DATA during append and returns a failure if acquisition fails. After successful acquisition, LwMQ calls RELEASE_DATA when it no longer needs the data, including rollback if append later fails. Keep the data valid until release. If the callback is null, follow the data-lifetime rules of LmqAppendStaticFrame().
 
     :param Context: An optional user-defined context pointer or value that LwMQ passes to the callback function.
+
+    .. note::
+
+       ``LmqDestroyChannel()`` releases the channel's references to posted
+       messages before it returns. Application-held references from
+       ``LmqCreateMessageRef()`` can keep the frames alive after channel
+       destruction. Keep the callback code, context, and data valid until
+       ``RELEASE_DATA`` has run. The callback can run on an API caller's
+       thread or on a channel thread.
 
 .. code:: cpp
 
@@ -696,7 +706,7 @@ Functions
 
     typedef HRESULT(REENTRANT_CALLBACK* PLMQ_MESSAGECALLBACK) (
                     LQM_MESSAGECALLBACKREASON Reason,
-                    PVOID Data,
+                    PCVOID Data,
                     UINT64 DataSize,
                     PVOID Context) LMQ_NOEXCEPT;
 
@@ -815,8 +825,8 @@ Functions
     if (SUCCEEDED(hr))
     {
         //
-        // The message has been successfully created but
-        // an error occurred afterward such as you could
+        // Message creation succeeded. A later step can
+        // fail. For example, you could
         // not acquire the data to send, or you changed
         // your mind about sending the message.
         //
@@ -858,11 +868,15 @@ Types
         LMQ_CHANNELTYPE_ONE_TO_MANY,
         LMQ_CHANNELTYPE_MANY_TO_ONE,
         LMQ_CHANNELTYPE_MANY_TO_MANY,
+        LMQ_CHANNELTYPE_ROUND_ROBIN,
+        LMQ_CHANNELTYPE_BROADCAST,
 
         LMQ_CHANNELTYPE_RAW_ONE_TO_ONE   = 0x00008001,
         LMQ_CHANNELTYPE_RAW_ONE_TO_MANY,
         LMQ_CHANNELTYPE_RAW_MANY_TO_ONE,
         LMQ_CHANNELTYPE_RAW_MANY_TO_MANY,
+        LMQ_CHANNELTYPE_RAW_ROUND_ROBIN,
+        LMQ_CHANNELTYPE_RAW_BROADCAST,
 
         LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE = 0x00080001
     }
@@ -886,12 +900,43 @@ transport. They forward its buffers to every other send-capable port. A
 duplex ingress is valid. Every other port must be send-only.
 ``MANY_TO_MANY`` and ``RAW_MANY_TO_MANY`` forward every ingress to every
 other send-enabled port. All four forwarding types operate on opaque
-buffers. They have no application receive queue, and they do not decode or
-encode messages. ``MANY_TO_MANY`` also supports optional local message send
+buffers. They forward opaque buffers directly. ``MANY_TO_MANY`` also supports
+optional local message send
 queues. The raw names identify raw payloads. Both variants use the same
 forwarding path and do not check the payload format. See
 :doc:`../guide/switch` for configuration, backpressure, and examples. The
 enum names above omit the ``LMQ_CHANNELTYPE_`` prefix.
+
+``ROUND_ROBIN`` and ``BROADCAST`` are application endpoints with several
+peers. Each transport of the channel is one peer, and the channel accepts
+any number of sending and receiving transports. A received message records
+the peer it came from (``LmqGetMessagePeer()``).
+
+- ``ROUND_ROBIN`` sends each message to one peer: the peer that the message
+  is addressed to (``LmqSetMessagePeer()``), or, for ``LMQ_PEER_ANY``, the
+  next peer that has a free buffer. When no peer has a free buffer, an
+  ``LMQ_PEER_ANY`` message waits for the first peer that frees one, and the
+  messages posted after it wait too. The post of a message without a
+  destination fails. A message addressed to a peer that has no free buffer
+  waits for that peer, in order, and does not hold up the other peers.
+- ``BROADCAST`` sends each message to every peer. A peer that has no free
+  buffer misses the message, which is counted, unless the broadcast policy
+  is ``LMQ_BROADCASTPOLICY_BLOCK``.
+
+A peer is either a transport that the application adds, or a peer that
+connects to a listener transport of the channel
+(``LMQ_TRANSPORTCREATIONFLAGS_LISTENER``) and that the peer callback of the
+channel admits (``LMQ_CHANNELCONTROLCODE_PEERCALLBACK``).
+
+``RAW_ROUND_ROBIN`` and ``RAW_BROADCAST`` give the application the buffers of
+several peers. The application names each peer by its ``LMQ_PEER`` and moves
+its buffers with ``LmqRawChannelGetPeerBuffer()``,
+``LmqRawChannelSendPeerBuffer()``, ``LmqRawChannelReceivePeerBuffer()`` and
+``LmqRawChannelDisposePeerBuffer()`` (see "Raw Channels of Several Peers"
+below). ``RAW_ROUND_ROBIN`` adds the round-robin get (``LMQ_PEER_ANY``);
+``RAW_BROADCAST`` adds ``LmqRawChannelBroadcast()``. Both take listeners. See
+:doc:`../guide/channel-types` for listeners, topics, subscriptions, and
+complete programs.
 
 .. cpp:type:: LMQ_CHANNELROLE
 
@@ -936,9 +981,312 @@ enum names above omit the ``LMQ_CHANNELTYPE_`` prefix.
         LMQ_CHANNELCONTROLCODE_GETSTATISTICS,
         LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS,
         LMQ_CHANNELCONTROLCODE_GETFORWARDINGSTATISTICS,
-        LMQ_CHANNELCONTROLCODE_MAXRECEIVEFRAMECOUNT
+        LMQ_CHANNELCONTROLCODE_MAXRECEIVEFRAMECOUNT,
+        LMQ_CHANNELCONTROLCODE_ROUNDROBINPOLICY,
+        LMQ_CHANNELCONTROLCODE_BROADCASTPOLICY,
+        LMQ_CHANNELCONTROLCODE_MAXPEERS,
+        LMQ_CHANNELCONTROLCODE_PEERCALLBACK,
+        LMQ_CHANNELCONTROLCODE_ENUMERATEPEERS,
+        LMQ_CHANNELCONTROLCODE_GETPEERINFO,
+        LMQ_CHANNELCONTROLCODE_FINDPEER,
+        LMQ_CHANNELCONTROLCODE_DISCONNECTPEER,
+        LMQ_CHANNELCONTROLCODE_SETPEERGATE,
+        LMQ_CHANNELCONTROLCODE_GETTRANSPORTPEER,
+        LMQ_CHANNELCONTROLCODE_GETRECEIVEEVENT,
+        LMQ_CHANNELCONTROLCODE_ADDPEER,
+        LMQ_CHANNELCONTROLCODE_MAXPARKEDMESSAGES,
+        LMQ_CHANNELCONTROLCODE_PEERSTATEEVENTCAPACITY,
+        LMQ_CHANNELCONTROLCODE_GETPEERSTATEEVENT,
+        LMQ_CHANNELCONTROLCODE_READPEERSTATEEVENTS,
+        LMQ_CHANNELCONTROLCODE_GETPEERSTATES
     }
     LMQ_CHANNELCONTROLCODE;
+
+    #define LMQ_DEFAULT_MAX_PEERS 64
+    #define LMQ_MAX_PEERS 65536
+
+``MAXPEERS`` takes a ``ULONG`` input from 1 to ``LMQ_MAX_PEERS``, the largest
+number of peers of a round-robin or broadcast channel, its added transports
+included, and optionally returns the previous value. The default is
+``LMQ_DEFAULT_MAX_PEERS``. A listener refuses the peers that arrive when the
+channel has that many peers, and counts them in ``PeersRefused``.
+
+``PEERCALLBACK`` takes an ``LMQ_PEERCALLBACKREGISTRATION``. A round-robin or
+broadcast channel with a listener transport does not open without it. Set
+both codes before the channel is opened.
+
+``ENUMERATEPEERS``, ``GETPEERINFO`` and ``FINDPEER`` describe the peers of an
+open round-robin or broadcast channel:
+
+- ``ENUMERATEPEERS`` takes an optional ``LMQ_PEER`` input, the last peer that
+  the previous call returned; no input, or ``LMQ_PEER_NONE``, starts with the
+  first peer. The output is an array of ``LMQ_PEER`` with room for one peer
+  at least. The call writes the peers of the channel (its transports and the
+  peers that its listeners admitted) in the order of their index, and sets
+  ``BytesReturned``, which is required, to the size it wrote. It returns
+  ``S_FALSE`` when more peers follow: call it again with the last peer
+  returned. A peer that leaves between two calls is not returned again; a
+  peer that arrives meanwhile can be returned or not.
+- ``GETPEERINFO`` takes an ``LMQ_PEER`` input and returns an ``LMQ_PEERINFO``.
+  It fails with ``HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED)`` when the
+  peer left.
+- ``FINDPEER`` takes the address of a peer as input, as the peer callback
+  received it, from 1 to ``LMQ_MAX_PEER_ADDRESS_BYTES`` bytes, and returns
+  the ``LMQ_PEER`` of the admitted peer with that address. When several
+  admitted peers have the address (several connections of one VM to one
+  ``hvsocket://`` service), it returns the one with the lowest index. It
+  fails with ``HRESULT_FROM_WIN32(ERROR_NOT_FOUND)`` when no admitted peer
+  has the address, and with ``E_INVALIDARG`` on a channel without a listener.
+
+``DISCONNECTPEER``, ``SETPEERGATE`` and ``GETTRANSPORTPEER`` act on the
+peers of an open round-robin or broadcast channel, message or raw. Do not
+call ``DISCONNECTPEER`` or ``SETPEERGATE`` from the peer callback.
+
+- ``DISCONNECTPEER`` takes the ``LMQ_PEER`` of a peer that a listener
+  admitted, or that the application dialed. The peer leaves: its ``LMQ_PEER`` fails from the return of the
+  call, the messages that wait for it are dropped and counted in
+  ``MessagesDroppedPeerGone``, its connection is closed, and the peer
+  callback reports ``LMQ_PEEREVENT_LEAVE`` with
+  ``HRESULT_FROM_WIN32(ERROR_REQUEST_ABORTED)``. What was sent to the peer
+  before the call arrives or not. The call fails with
+  ``HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED)`` for a peer that left, and
+  with ``E_INVALIDARG`` for a transport that the application added. An LwMQ
+  client connects again after a lost connection: it arrives as a new peer,
+  which the peer callback decides on again. A dialed peer does not come back:
+  dial it again to add it again.
+- ``SETPEERGATE`` takes an ``LMQ_PEERGATE`` and opens or closes the gate of a
+  peer, admitted or added. A peer whose gate is closed takes no part in the
+  shared traffic of the channel: round-robin messages with ``LMQ_PEER_ANY``,
+  broadcast messages, the round-robin get of a raw channel, and
+  ``LmqRawChannelBroadcast()``. The traffic addressed to the peer, and the
+  traffic it sends, flow as usual. A peer that the peer callback admits with
+  ``LMQ_PEERADMISSION_ALLOW_GATED`` starts with its gate closed; every other
+  peer starts with its gate open. ``GETPEERINFO`` reports a closed gate
+  with ``LMQ_PEERINFO_FLAG_GATED``.
+- ``GETTRANSPORTPEER`` takes the ``LMQ_TRANSPORT`` of a transport that the
+  application added (not a listener) and returns its ``LMQ_PEER``.
+- ``GETRECEIVEEVENT`` takes no input and returns a ``HANDLE`` (output length
+  ``sizeof(HANDLE)``) on a raw round-robin or broadcast channel, or on a
+  message channel with a receive queue (not an IPC direct channel), once open:
+  an auto-reset event that the channel owns. Do not close it; it is valid
+  until ``LmqDestroyChannel()``, across a close and an open. See "Waiting on
+  Several Channels" below.
+- ``ADDPEER`` takes an ``LMQ_ADDPEER`` and returns the ``LMQ_PEER`` of a peer
+  that the channel dials, on a round-robin or broadcast channel, raw or
+  message, once open. See "Dialing Peers" below.
+- ``MAXPARKEDMESSAGES`` takes a ``ULONG`` input, 1 at least, before the channel
+  is opened: the largest number of messages that a round-robin message channel
+  parks for one peer. A message addressed to a peer that has no free buffer
+  waits for that peer, in order. When a peer has that many parked messages,
+  the channel drops each further message addressed to it and counts it in
+  ``MessagesDroppedNoBuffer``. The default is
+  ``LMQ_DEFAULT_MAX_PARKED_MESSAGES``. ``LMQ_PEERINFO`` reports
+  ``MessagesParked``.
+- ``PEERSTATEEVENTCAPACITY``, ``GETPEERSTATEEVENT``, ``READPEERSTATEEVENTS``
+  and ``GETPEERSTATES`` report the connection state of the peers. See
+  "Peer Connection State" below.
+
+.. code:: cpp
+
+    typedef struct _LMQ_PEERGATE
+    {
+        LMQ_PEER Peer;
+        BOOL Open;
+        ULONG Reserved;     // Zero
+    }
+    LMQ_PEERGATE, *PLMQ_PEERGATE;
+
+Dialing Peers
+^^^^^^^^^^^^^
+
+A round-robin or broadcast channel connects to peers that the application
+names while the channel runs (``LMQ_CHANNELCONTROLCODE_ADDPEER``), for
+example the instances of a service that a locator resolves. A listener lets
+peers connect to the channel; a dialed peer is the other direction.
+
+- The input names the peer as ``LmqAddTransport()`` does: a descriptor, a
+  buffer size, the send and receive buffer counts, and the creation flags
+  (``LMQ_TRANSPORTCREATIONFLAGS_SEND``, ``RECEIVE`` or ``SENDRECEIVE``, and
+  ``LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER``). ``Controls`` lists transport
+  control codes, applied in order to the new transport before it opens, such
+  as the server name that validates a TLS certificate
+  (``LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION``). A failed control
+  fails the call.
+- The channel creates a client transport, opens it and returns its
+  ``LMQ_PEER``. The peer connects, and connects again after a lost
+  connection; its ``LMQ_PEER`` stays valid across connections.
+- The peer takes a slot of the channel (``LMQ_CHANNELCONTROLCODE_MAXPEERS``):
+  the call fails with ``E_BOUNDS`` when none is free. It takes part in the
+  shared traffic unless ``LMQ_ADDPEER_FLAG_GATED`` starts it with its gate
+  closed. ``GETPEERINFO`` reports it with ``LMQ_PEERINFO_FLAG_DIALED``.
+- The peer callback does not report the arrival of a dialed peer. It reports
+  its departure: after ``DISCONNECTPEER``, with
+  ``HRESULT_FROM_WIN32(ERROR_REQUEST_ABORTED)``, and after a failure of its
+  transport for good, such as a server certificate that fails validation,
+  with that failure. ``Listener`` is null in these calls. A channel that only
+  dials needs no peer callback.
+- A raw round-robin or broadcast channel can open without a transport and
+  only dial. A message channel needs a transport or a listener, and a dialed
+  peer that sends needs a buffer of at least the largest message of the
+  channel.
+
+Peer Connection State
+^^^^^^^^^^^^^^^^^^^^^
+
+A round-robin or broadcast channel reports the connection of each of its peers
+as a state and as a stream of events.
+
+- A peer that a listener admitted is ``LMQ_PEERSTATE_CONNECTED`` when it is
+  admitted, and ``LMQ_PEERSTATE_REMOVED`` when it leaves. A peer that the
+  application dialed (``ADDPEER``), or added as a client transport, is
+  ``LMQ_PEERSTATE_DISCONNECTED`` until it connects, becomes connected again
+  after a lost connection, and is ``LMQ_PEERSTATE_REMOVED`` when it leaves the
+  channel (``DISCONNECTPEER``, a failure of its transport for good, or the
+  close of the channel).
+- ``ConnectionGeneration`` counts the connections of a peer: zero before the
+  first one, then one more for each connection.
+- ``Reason`` is ``S_OK`` for a connection, the reason for a disconnection, and
+  the reason of ``LMQ_PEEREVENT_LEAVE`` for a removal.
+- The channel can report the connection of a dialed peer before ``ADDPEER``
+  returns its ``LMQ_PEER``. The events are separate from the peer callback,
+  which keeps reporting admissions and departures only.
+
+``PEERSTATEEVENTCAPACITY`` takes a ``ULONG`` input from 0 to
+``LMQ_MAX_PEER_STATE_EVENTS``, before the channel is opened: the capacity of
+the event queue, and optionally returns the previous value. Zero, the default,
+queues no events; ``GETPEERSTATES`` works without them.
+
+``GETPEERSTATEEVENT`` takes no input and returns a ``HANDLE`` (output length
+``sizeof(HANDLE)``), once the channel is open: a manual-reset event that the
+channel owns and closes with the channel. It is set while the queue holds
+events and clear after a read that emptied the queue. Wait on it together with
+other handles, then read the events.
+
+``READPEERSTATEEVENTS`` takes no input. The output is an array of
+``LMQ_PEERSTATEEVENT`` with room for one event at least. The call removes the
+oldest events from the queue, writes as many as fit, and sets
+``BytesReturned``, which is required, to the size it wrote. It returns
+``S_FALSE`` when events remain. Events have consecutive ``Sequence`` numbers,
+starting at 1. When the queue is full, the channel drops its oldest event for
+each new one: the next event read carries
+``LMQ_PEERSTATEEVENT_FLAG_OVERFLOW``. After an overflow, read the states of all
+peers with ``GETPEERSTATES`` and apply the events with a greater ``Sequence``
+than the snapshot.
+
+``GETPEERSTATES`` takes an optional ``LMQ_PEER`` input, the last peer of the
+previous call, as ``ENUMERATEPEERS`` does. The output is an
+``LMQ_PEERSTATESNAPSHOT`` followed by an array of ``LMQ_PEERSTATEINFO`` with
+room for one element at least. It gives the state of the peers of the channel
+in the order of their index, as one view: ``Sequence`` is the ``Sequence`` of
+the last event that the states include. ``BytesReturned``, which is required,
+receives the size written. The call returns ``S_FALSE`` when more peers follow.
+
+.. code:: cpp
+
+    #define LMQ_MAX_PEER_STATE_EVENTS               65536
+
+    typedef enum _LMQ_PEERSTATE
+    {
+        LMQ_PEERSTATE_DISCONNECTED = 0,
+        LMQ_PEERSTATE_CONNECTED = 1,
+        LMQ_PEERSTATE_REMOVED = 2
+    }
+    LMQ_PEERSTATE;
+
+    #define LMQ_PEERSTATEEVENT_FLAG_OVERFLOW        0x00000001
+
+    typedef struct _LMQ_PEERSTATEEVENT
+    {
+        UINT64 Sequence;
+        LMQ_PEER Peer;
+        UINT64 ConnectionGeneration;
+        HRESULT Reason;
+        ULONG State;                // LMQ_PEERSTATE
+        ULONG Flags;                // LMQ_PEERSTATEEVENT_FLAG_*
+        ULONG Reserved;
+    }
+    LMQ_PEERSTATEEVENT, *PLMQ_PEERSTATEEVENT;
+
+    typedef struct _LMQ_PEERSTATEINFO
+    {
+        LMQ_PEER Peer;
+        UINT64 ConnectionGeneration;
+        ULONG State;                // LMQ_PEERSTATE
+        ULONG Reserved;
+    }
+    LMQ_PEERSTATEINFO, *PLMQ_PEERSTATEINFO;
+
+    typedef struct _LMQ_PEERSTATESNAPSHOT
+    {
+        UINT64 Sequence;
+        ULONG Count;                // The LMQ_PEERSTATEINFO elements that follow
+        ULONG Reserved;
+    }
+    LMQ_PEERSTATESNAPSHOT, *PLMQ_PEERSTATESNAPSHOT;
+
+.. code:: cpp
+
+    typedef struct _LMQ_PEERTRANSPORTCONTROL
+    {
+        ULONG ControlCode;
+        ULONG InputBufferLengthBytes;
+        PVOID InputBuffer;
+    }
+    LMQ_PEERTRANSPORTCONTROL, *PLMQ_PEERTRANSPORTCONTROL;
+
+    #define LMQ_ADDPEER_FLAG_GATED                  0x00000001
+
+    typedef struct _LMQ_ADDPEER
+    {
+        PCWSTR Descriptor;
+        SIZE_T BufferSizeBytes;
+        LONG SendBufferCount;
+        LONG ReceiveBufferCount;
+        UINT32 CreationFlags;
+        UINT32 Flags;
+        const LMQ_PEERTRANSPORTCONTROL* Controls;   // Optional
+        ULONG ControlCount;
+        ULONG Reserved;                             // Zero
+    }
+    LMQ_ADDPEER, *PLMQ_ADDPEER;
+
+``ROUNDROBINPOLICY`` and ``BROADCASTPOLICY`` take a ``ULONG`` input, an
+``LMQ_ROUNDROBINPOLICY`` or ``LMQ_BROADCASTPOLICY`` value, and optionally
+return the previous value. Set them before the channel is opened, on a
+channel of the matching type. ``BROADCASTPOLICY`` also applies to a
+forwarding channel with a listener: it decides for the peers that the
+listener admits (see :doc:`../guide/switch`).
+
+.. cpp:type:: LMQ_ROUNDROBINPOLICY
+
+.. code:: cpp
+
+    typedef enum _LMQ_ROUNDROBINPOLICY
+    {
+        LMQ_ROUNDROBINPOLICY_MESSAGE = 0,
+        LMQ_ROUNDROBINPOLICY_BUFFER = 1
+    }
+    LMQ_ROUNDROBINPOLICY;
+
+``MESSAGE``, the default, sends each round-robin message to the next ready
+peer. ``BUFFER`` fills the open buffer of one peer before it moves to the
+next peer: more messages share a buffer, and the balance between peers is
+coarser.
+
+.. cpp:type:: LMQ_BROADCASTPOLICY
+
+.. code:: cpp
+
+    typedef enum _LMQ_BROADCASTPOLICY
+    {
+        LMQ_BROADCASTPOLICY_DROP = 0,
+        LMQ_BROADCASTPOLICY_BLOCK = 1
+    }
+    LMQ_BROADCASTPOLICY;
+
+``DROP``, the default, skips a peer that has no free buffer for that
+message and counts it in ``MessagesDroppedNoBuffer``. ``BLOCK`` waits for a
+buffer of every peer: the slowest peer sets the pace of the channel.
 
 .. c:struct:: LMQ_CHANNELFORWARDINGSTATISTICS
 
@@ -989,6 +1337,39 @@ is 40 bytes and its alignment is 8 bytes.
         //
 
         UINT64 MessagesDiscardedTooLarge;
+
+        //
+        // Messages that a broadcast channel did not send to a peer that had
+        // no free buffer (LMQ_BROADCASTPOLICY_DROP).
+        //
+
+        UINT64 MessagesDroppedNoBuffer;
+
+        //
+        // Messages addressed to a peer that left after the post. They are
+        // never sent to another peer.
+        //
+
+        UINT64 MessagesDroppedPeerGone;
+
+        //
+        // Received messages that a channel with subscriptions skipped: their
+        // topic matches no subscription, or they have no topic.
+        //
+
+        UINT64 MessagesSkippedByFilter;
+        UINT64 MessagesSkippedNoTopic;
+
+        //
+        // Peers of the listeners: admitted by the peer callback, denied by
+        // it, refused because the channel had the largest number of peers,
+        // and admitted peers that left.
+        //
+
+        UINT64 PeersAdmitted;
+        UINT64 PeersDenied;
+        UINT64 PeersRefused;
+        UINT64 PeersLeft;
 
         UINT64 Reserved;
     }
@@ -1310,6 +1691,324 @@ transport state can change at the same time.
 
     HRESULT hr = LmqDestroyChannel(&Channel);
 
+Peers and Topics
+================
+
+Types
+-----
+
+.. c:type:: LMQ_PEER
+
+    A 64-bit peer identity: the index of the peer in the low 32 bits and a
+    generation in the high 32 bits. The identity of a peer never names
+    another peer. ``LMQ_PEER_NONE`` is zero. ``LMQ_PEER_ANY`` requests
+    round-robin delivery on a round-robin channel.
+
+.. c:type:: LMQ_TOPIC
+
+    The topic of a message, a 16-byte ``LMQ_KEY``. ``QWord0`` is the class of
+    the topic and ``QWord1`` its item. A message has at most one topic. The
+    all-zero topic is not valid.
+
+.. cpp:type:: LMQ_TOPICMATCH
+
+.. code:: cpp
+
+    typedef enum _LMQ_TOPICMATCH
+    {
+        LMQ_TOPICMATCH_EXACT = 0,
+        LMQ_TOPICMATCH_CLASS = 1
+    }
+    LMQ_TOPICMATCH;
+
+``EXACT`` matches the whole topic. ``CLASS`` matches every topic whose
+``QWord0`` is that of the subscription, whatever its ``QWord1``.
+
+.. cpp:type:: LMQ_PEERINFO
+
+.. code:: cpp
+
+    #define LMQ_MAX_PEER_ADDRESS_BYTES              128
+
+    #define LMQ_PEERINFO_FLAG_SENDS                 0x00000001
+    #define LMQ_PEERINFO_FLAG_RECEIVES              0x00000002
+    #define LMQ_PEERINFO_FLAG_ADMITTED              0x00000004
+    #define LMQ_PEERINFO_FLAG_GATED                 0x00000008
+    #define LMQ_PEERINFO_FLAG_DIALED                0x00000010
+
+    typedef struct _LMQ_PEERINFO
+    {
+        LMQ_PEER Peer;
+        ULONG Flags;
+        ULONG AddressSizeBytes;
+        BYTE Address[LMQ_MAX_PEER_ADDRESS_BYTES];
+        UINT64 MessagesParked;
+        LMQ_CHANNELSTATISTICS Statistics;
+    }
+    LMQ_PEERINFO, *PLMQ_PEERINFO;
+
+A peer as ``LMQ_CHANNELCONTROLCODE_GETPEERINFO`` describes it. ``Flags``
+says whether the channel sends to the peer (``SENDS``), receives from it
+(``RECEIVES``), whether a listener admitted it (``ADMITTED``), and whether
+its gate is closed (``GATED``).
+``Address`` holds ``AddressSizeBytes`` bytes: the address that the peer
+callback received, for an admitted peer. For a transport that the
+application added, ``AddressSizeBytes`` is zero. ``MessagesParked`` counts the
+messages of a round-robin channel that are addressed to the peer and wait for
+one of its buffers. ``Statistics`` is the share of the peer in the counters
+of the channel, as ``LMQ_CHANNELCONTROLCODE_GETSTATISTICS`` returns the share
+of a transport.
+
+.. cpp:type:: LMQ_PEEREVENT
+
+.. code:: cpp
+
+    typedef enum _LMQ_PEEREVENT
+    {
+        LMQ_PEEREVENT_ARRIVE = 0,
+        LMQ_PEEREVENT_LEAVE = 1
+    }
+    LMQ_PEEREVENT;
+
+.. cpp:type:: LMQ_PEERADMISSION
+
+.. code:: cpp
+
+    typedef enum _LMQ_PEERADMISSION
+    {
+        LMQ_PEERADMISSION_DENY = 0,
+        LMQ_PEERADMISSION_ALLOW = 1,
+        LMQ_PEERADMISSION_ALLOW_GATED = 2
+    }
+    LMQ_PEERADMISSION;
+
+.. c:type:: PLMQ_PEERCALLBACK
+
+.. code:: cpp
+
+    typedef LMQ_PEERADMISSION(CALLBACK* PLMQ_PEERCALLBACK) (
+        _In_ LMQ_CHANNEL Channel,
+        _In_ LMQ_PEEREVENT Event,
+        _In_ LMQ_PEER Peer,
+        _In_ LMQ_TRANSPORT Listener,
+        _In_ HRESULT Reason,
+        _In_reads_bytes_(PeerAddressSizeBytes) PCVOID PeerAddress,
+        _In_ ULONG PeerAddressSizeBytes,
+        _In_opt_ PVOID Context
+        );
+
+    typedef struct _LMQ_PEERCALLBACKREGISTRATION
+    {
+        PLMQ_PEERCALLBACK Callback;
+        PVOID Context;
+    }
+    LMQ_PEERCALLBACKREGISTRATION, *PLMQ_PEERCALLBACKREGISTRATION;
+
+The channel calls the peer callback with ``LMQ_PEEREVENT_ARRIVE`` for each
+connection to one of its listeners, after the transport handshake, with
+``Reason`` set to ``S_OK``. The peer joins the channel only when the callback
+returns ``LMQ_PEERADMISSION_ALLOW``, or ``LMQ_PEERADMISSION_ALLOW_GATED``,
+which admits it with its gate closed (see
+``LMQ_CHANNELCONTROLCODE_SETPEERGATE``). Admit with the gate closed a peer
+that the application authenticates after the admission, and open the gate
+once the peer confirmed who it is. Any other value denies the peer: the channel closes the connection, sends
+nothing to the peer, and counts it in ``PeersDenied``. A peer that arrives
+while the channel closes is denied. Each connection is decided once: a peer
+that connects again is a new peer, with a new ``LMQ_PEER`` value.
+
+``Listener`` is the listener that the peer connected to, as ``LmqAddTransport()``
+returned it, on arrival and on departure. A channel with several listeners
+applies a policy per listener with it, such as an address range per network
+interface.
+
+``PeerAddress`` is the address of the peer as the transport received it:
+
+- A ``SOCKADDR_IN`` or a ``SOCKADDR_IN6`` for ``tcp://``, ``tcp+rio://``,
+  ``tls://``, ``tls+rio://``, ``quic://`` and ``rdma://``. For ``rdma://``,
+  it is the address of the RDMA adapter of the client.
+- A ``SOCKADDR_HV`` (the VM id and the service id of the peer) for
+  ``hvsocket://``.
+- An ``LMQ_NPIPE_PEERADDRESS`` for ``npipe://``: the process id and the
+  session id of the client, as the pipe reports them (a client on another
+  machine reports its process and session on that machine), and the user SID
+  of the client, read while the listener impersonates the client. For a
+  remote client, the SID is that of its network logon. ``SidSizeBytes`` is
+  zero when the client allows no impersonation.
+- An ``LMQ_IPC_PEERADDRESS`` for ``ipc://``: the process id and the session
+  id of the client, and the user SID of the client process.
+  ``SidSizeBytes`` is zero when the process cannot be queried.
+
+.. code:: cpp
+
+    typedef struct _LMQ_NPIPE_PEERADDRESS
+    {
+        ULONG ProcessId;
+        ULONG SessionId;
+        ULONG SidSizeBytes;
+        BYTE Sid[SECURITY_MAX_SID_SIZE];
+    }
+    LMQ_NPIPE_PEERADDRESS, *PLMQ_NPIPE_PEERADDRESS;
+
+    typedef struct _LMQ_IPC_PEERADDRESS
+    {
+        ULONG ProcessId;
+        ULONG SessionId;
+        ULONG SidSizeBytes;
+        BYTE Sid[SECURITY_MAX_SID_SIZE];
+    }
+    LMQ_IPC_PEERADDRESS, *PLMQ_IPC_PEERADDRESS;
+
+The bytes of ``Sid`` after ``SidSizeBytes`` are zero, so the whole structure
+can be passed to ``LMQ_CHANNELCONTROLCODE_FINDPEER``. Windows reuses process
+ids: key a policy on the SID, not on the process id. An address identifies a
+network endpoint, a process or a user. Admit a peer from the address only
+where the path authenticates it; otherwise admit it with its gate closed and
+authenticate it at the application level.
+
+The channel calls the callback with ``LMQ_PEEREVENT_LEAVE`` after an admitted
+peer left, or when the channel closes, and ignores its return value.
+``Reason`` says why the peer left:
+
+- ``HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED)``: the connection was lost,
+  or the peer closed it.
+- ``HRESULT_FROM_WIN32(ERROR_REQUEST_ABORTED)``: the application
+  disconnected it (``LMQ_CHANNELCONTROLCODE_DISCONNECTPEER``).
+- ``HRESULT_FROM_WIN32(ERROR_OPERATION_ABORTED)``: the channel closed.
+- Another failure: the transport of the peer failed with it.
+
+The ``Peer`` value of a departed peer names no peer: the post of a message
+addressed to it fails with ``HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED)``.
+
+One thread of each listener calls the callback, one peer at a time; the
+next peers wait until it returns. Keep the callback short: look up what it
+needs in memory, without I/O or waits. The callback must not close or
+destroy the channel.
+
+Functions
+---------
+
+.. c:function:: LMQAPI LmqGetMessagePeer(LMQ_MESSAGE Message, PLMQ_PEER Peer)
+
+    :param Message: The message to query.
+
+    :param Peer: A pointer to a variable that receives the peer that the
+        message came from, or ``LMQ_PEER_NONE`` for a message that was not
+        received.
+
+.. c:function:: LMQAPI LmqSetMessagePeer(LMQ_MESSAGE Message, LMQ_PEER Peer)
+
+    :param Message: A message that was not posted.
+
+    :param Peer: A peer, from ``LmqGetMessagePeer()``, or ``LMQ_PEER_ANY``.
+        The function fails with ``E_INVALIDARG`` for ``LMQ_PEER_NONE`` and
+        for a value whose index is ``LMQ_MAX_PEERS`` or more.
+
+    A round-robin channel sends a message only to the peer that it is
+    addressed to, or, with ``LMQ_PEER_ANY``, to the next ready peer. The post
+    of a message without a destination on such a channel fails with
+    ``E_INVALIDARG``, and so does the post of a message with a destination on
+    any other channel. The peer that a received message came from is not a
+    destination. The post fails with
+    ``HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED)`` when the peer already
+    left. A message whose peer leaves after the post is dropped and counted
+    in ``MessagesDroppedPeerGone``, never sent to another peer.
+
+.. code:: cpp
+
+    LMQ_PEER Peer;
+
+    HRESULT hr = LmqGetMessagePeer(Request,
+                                   &Peer);
+
+    hr = LmqSetMessagePeer(Reply,
+                           Peer);
+
+.. c:function:: LMQAPI LmqSetMessageExcludedPeer(LMQ_MESSAGE Message, LMQ_PEER Peer)
+
+    :param Message: A message that was not posted.
+
+    :param Peer: The peer to leave out, or ``LMQ_PEER_NONE`` to leave out
+        nobody. The function fails with ``E_INVALIDARG`` for
+        ``LMQ_PEER_ANY``.
+
+    A broadcast channel sends the message to every peer except ``Peer``, for
+    example to every peer except the one that a relayed message came from.
+    The post of a message with an excluded peer fails with ``E_INVALIDARG``
+    on any other channel. A peer that left excludes nobody. The excluded peer
+    replaces a destination that ``LmqSetMessagePeer()`` set, and the
+    reverse.
+
+.. code:: cpp
+
+    LMQ_PEER Ingress;
+
+    HRESULT hr = LmqGetMessagePeer(Received,
+                                   &Ingress);
+
+    hr = LmqSetMessageExcludedPeer(Relayed,
+                                   Ingress);
+
+.. c:function:: LMQAPI LmqSetMessageTopic(LMQ_MESSAGE Message, PCLMQ_TOPIC Topic)
+
+    :param Message: A message that was not posted.
+
+    :param Topic: The topic, or ``nullptr`` to remove it.
+
+.. c:function:: LMQAPI LmqGetMessageTopic(LMQ_MESSAGE Message, PLMQ_TOPIC Topic)
+
+    :param Message: The message to query.
+
+    :param Topic: A pointer to a variable that receives the topic, or the
+        all-zero topic. The function returns ``S_FALSE`` for a message without
+        a topic.
+
+.. c:function:: LMQAPI LmqSubscribeTopic(LMQ_CHANNEL Channel, PCLMQ_TOPIC Topic, LMQ_TOPICMATCH Match)
+
+.. c:function:: LMQAPI LmqSubscribeTopics(LMQ_CHANNEL Channel, PCLMQ_TOPIC Topics, ULONG TopicCount, LMQ_TOPICMATCH Match)
+
+.. c:function:: LMQAPI LmqUnsubscribeTopic(LMQ_CHANNEL Channel, PCLMQ_TOPIC Topic, LMQ_TOPICMATCH Match)
+
+.. c:function:: LMQAPI LmqUnsubscribeTopics(LMQ_CHANNEL Channel, PCLMQ_TOPIC Topics, ULONG TopicCount, LMQ_TOPICMATCH Match)
+
+    :param Channel: A message channel that receives.
+
+    :param Topic: The topic.
+
+    :param Topics: An array of topics.
+
+    :param TopicCount: The number of topics, from 1 to
+        ``LMQ_MAX_TOPICS_PER_CALL`` (65536).
+
+    :param Match: ``LMQ_TOPICMATCH_EXACT`` or ``LMQ_TOPICMATCH_CLASS``, for
+        every topic of the call.
+
+    The subscriptions stay in the channel: the sender sends every message to
+    every peer, and the channel delivers only the messages whose topic
+    matches a subscription. A channel without a subscription delivers every
+    message. A channel with subscriptions skips the messages without a topic
+    and counts the skipped messages. The check happens before the message is
+    allocated. Subscriptions select messages for a cooperating application;
+    they do not control which peers receive the data.
+
+    The plural functions change all the topics or none. A function returns
+    ``S_FALSE`` when nothing changed: the subscription existed, or did not
+    exist. It fails with ``E_INVALIDARG`` for an all-zero topic, a class
+    subscription with a zero ``QWord0``, an unknown match, a zero count or a
+    count above ``LMQ_MAX_TOPICS_PER_CALL``, or a channel that does not
+    receive messages. The functions can be called from
+    any thread, before or after the channel is opened. A change applies from
+    the next received buffer.
+
+.. code:: cpp
+
+    LMQ_TOPIC Prices{};
+
+    Prices.QWord0 = PricesClass;
+
+    HRESULT hr = LmqSubscribeTopic(Channel,
+                                   &Prices,
+                                   LMQ_TOPICMATCH_CLASS);
+
 Send Queues
 ===========
 
@@ -1387,7 +2086,7 @@ Functions
 
     .. note::
 
-        A channel can have multiple send queues, but only one receive queue.
+        A channel supports multiple send queues and at most one receive queue.
 
         Transports are added to the channel, and messages are sent through a specific send queue on the channel.
 
@@ -1499,7 +2198,7 @@ Functions
 
     :param MaxPendingReceiveBuffers: The maximum number of receive buffers that can be pending for receiving through the transport at any given time. Set it to zero for a transport that cannot receive. Otherwise, use the transport-specific minimum and maximum reported by LmqQueryTransportBufferLimits(). For inproc, it must be zero.
 
-    :param CreationFlags: Select LMQ_TRANSPORTCREATIONFLAGS_SEND, LMQ_TRANSPORTCREATIONFLAGS_RECEIVE, or LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE. PGM, MUDP, and MUDP+RIO take exactly one direction. Optionally combine the direction with LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER under the trust conditions below.
+    :param CreationFlags: Select LMQ_TRANSPORTCREATIONFLAGS_SEND, LMQ_TRANSPORTCREATIONFLAGS_RECEIVE, or LMQ_TRANSPORTCREATIONFLAGS_SENDRECEIVE. PGM, MUDP, and MUDP+RIO take exactly one direction. Optionally combine the direction with LMQ_TRANSPORTCREATIONFLAGS_TRUSTED_PEER under the trust conditions below, or with LMQ_TRANSPORTCREATIONFLAGS_LISTENER on a round-robin or broadcast channel.
 
     :param Transport: An optional pointer to a variable that receives the created transport instance.
 
@@ -1518,6 +2217,20 @@ Functions
     access permissions accordingly. It supplies no peer authentication;
     authenticate and authorize peers as required by the selected transport
     and application. All adapters accept the flag with a direction.
+
+    ``LMQ_TRANSPORTCREATIONFLAGS_LISTENER`` makes the transport a listener
+    of a round-robin, broadcast or forwarding channel (the listener of a
+    one-to-many channel sends only). The listener binds to the
+    address of the descriptor and accepts any number of connections. Each
+    connection that passes the transport handshake becomes a peer of the
+    channel, with the buffer size, buffer counts and directions of the
+    listener, if the peer callback of the channel returns
+    ``LMQ_PEERADMISSION_ALLOW``. The channel requires the callback
+    (``LMQ_CHANNELCONTROLCODE_PEERCALLBACK``). ``tcp://``, ``tcp+rio://``,
+    ``tls://``, ``tls+rio://``, ``quic://``, ``npipe://``, ``ipc://``,
+    ``rdma://`` and ``hvsocket://`` support listeners; other transports return
+    ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, and other channel types
+    ``E_INVALIDARG``.
 
     .. note::
 
@@ -1722,6 +2435,79 @@ with equal nonzero buffer capacities. See :doc:`../guide/channel-types`.
                                      OutputBufferLengthBytes,
                                      &BytesReturned);
 
+The header names the control codes (``LMQ_TRANSPORTCONTROLCODE``), the modes
+of ``SETXDPMODE``, and the inputs of the certificate codes of the ``quic://``,
+``tls://``, ``tls+rio://`` and ``wss://`` transports:
+
+- ``LMQ_CERTIFICATEHASH`` (``SETSERVERCERTIFICATEHASH``): the SHA-1
+  thumbprint of a certificate in a system store, ``MY`` when ``StoreName`` is
+  empty, of the current user, or of the local machine with
+  ``LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE``.
+- ``LMQ_CERTIFICATEPKCS12`` (``SETSERVERCERTIFICATEPKCS12``): a PKCS#12 blob
+  with the certificate and its private key, and its optional password. The
+  transport copies both.
+- ``LMQ_CERTIFICATEVALIDATION`` (``SETCLIENTCERTIFICATEVALIDATION``): the name
+  that the certificate of the server is issued to, also sent as the SNI (empty
+  for the numeric address of the server), and flags.
+  ``LMQ_CERTIFICATEVALIDATION_FLAG_NO_VALIDATION`` accepts any certificate:
+  use it for tests only.
+
+.. code:: cpp
+
+    typedef enum _LMQ_TRANSPORTCONTROLCODE
+    {
+        LMQ_TRANSPORTCONTROL_GETSERVICETHREAD                   = 0x00216003,
+        LMQ_TRANSPORTCONTROL_SETCLIENTCONNECTIONRETRYINTERVALMS = 0x0021A007,
+        LMQ_TRANSPORTCONTROL_GETLOCALADDRESS                    = 0x00216013,
+        LMQ_TRANSPORTCONTROL_GETSTATISTICS                      = 0x00216017,
+        LMQ_TRANSPORTCONTROL_SETINTERFACE                       = 0x0021A01B,
+        LMQ_TRANSPORTCONTROL_SETSENDRATE                        = 0x0021A01F,
+        LMQ_TRANSPORTCONTROL_SETTTL                             = 0x0021A023,
+        LMQ_TRANSPORTCONTROL_SETLINGERMS                        = 0x0021A027,
+        LMQ_TRANSPORTCONTROL_SETHEARTBEATINTERVALMS             = 0x0021A033,
+        LMQ_TRANSPORTCONTROL_SETPEERTIMEOUTMS                   = 0x0021A037,
+        LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEHASH           = 0x0021A03B,
+        LMQ_TRANSPORTCONTROL_SETSERVERCERTIFICATEPKCS12         = 0x0021A03F,
+        LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEVALIDATION     = 0x0021A043,
+        LMQ_TRANSPORTCONTROL_SETMINIMUMTLSVERSION               = 0x0021A047,
+        LMQ_TRANSPORTCONTROL_SETMULTICASTLOOPBACK               = 0x0021A04B,
+        LMQ_TRANSPORTCONTROL_SETXDPMODE                         = 0x0021A04F
+    }
+    LMQ_TRANSPORTCONTROLCODE;
+
+    #define LMQ_XDPMODE_AUTO    0UL
+    #define LMQ_XDPMODE_GENERIC 1UL
+    #define LMQ_XDPMODE_NATIVE  2UL
+
+    #define LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE 0x00000001U
+
+    typedef struct _LMQ_CERTIFICATEHASH
+    {
+        UINT32 Flags;
+        BYTE ShaHash[20];
+        CHAR StoreName[128];                                            // Zero-terminated
+    }
+    LMQ_CERTIFICATEHASH, *PLMQ_CERTIFICATEHASH;
+
+    typedef struct _LMQ_CERTIFICATEPKCS12
+    {
+        const BYTE* Blob;
+        UINT32 BlobLengthBytes;
+        PCSTR Password;                                                 // Optional, zero-terminated
+    }
+    LMQ_CERTIFICATEPKCS12, *PLMQ_CERTIFICATEPKCS12;
+
+    #define LMQ_CERTIFICATEVALIDATION_FLAG_NO_VALIDATION             0x00000001U // Accept any certificate: tests only!
+    #define LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_END_CERT 0x00000002U
+    #define LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_CHAIN    0x00000004U
+
+    typedef struct _LMQ_CERTIFICATEVALIDATION
+    {
+        UINT32 Flags;
+        WCHAR ServerName[128];                                          // Zero-terminated, empty for the numeric address
+    }
+    LMQ_CERTIFICATEVALIDATION, *PLMQ_CERTIFICATEVALIDATION;
+
 Direct Buffer Access
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -1797,6 +2583,261 @@ Direct Buffer Access
     .. important:: S_FALSE invalidates the received data. Discard everything read from that buffer and do not act on it. This result can occur with IPC if the connection was lost before disposal. Test for S_FALSE explicitly: SUCCEEDED() also accepts it. Defer actions that depend on received IPC data until disposal returns S_OK.
 
     .. note:: The function returns E_UNEXPECTED if the channel is not open.
+
+Raw Channels of Several Peers
+-----------------------------
+
+A raw round-robin or raw broadcast channel moves the buffers of each of its
+peers, the transports that the application added and the peers that its
+listeners admitted. A peer is named by its ``LMQ_PEER``: from the peer
+callback, ``LMQ_CHANNELCONTROLCODE_ENUMERATEPEERS``, ``FINDPEER``,
+``GETTRANSPORTPEER``, or the functions below with ``LMQ_PEER_ANY``. The
+``LMQ_TRANSPORT`` functions above return
+``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)`` on these channels.
+
+- One thread at a time makes the sending calls of a channel (get, send,
+  disposal of a buffer obtained for sending, ``LmqRawChannelNotifyWhenReady()``,
+  ``LmqRawChannelBroadcast()``), and one thread at a time its receiving calls
+  (receive, disposal of a received buffer). The two can be the same thread.
+- A peer that a listener admitted can leave. Its ``LMQ_PEER`` then fails with
+  ``HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED)`` for new buffers. The
+  buffers that the application holds stay valid until it gives them back,
+  and the buffers that the peer delivered before it left are still received,
+  in order. Give back every buffer before ``LmqCloseChannel()``.
+- A transport that the application added is a peer for as long as the
+  channel is open. When its connection is lost, its calls wait for the
+  connection, as on a raw one-to-one channel.
+
+.. code:: cpp
+
+    typedef struct _LMQ_BROADCASTRESULT
+    {
+        ULONG PeersSent;
+        ULONG PeersDroppedNoBuffer;
+        ULONG PeersDroppedTooLarge;
+        ULONG Reserved;
+    }
+    LMQ_BROADCASTRESULT, *PLMQ_BROADCASTRESULT;
+
+.. c:function:: LMQAPI LmqRawChannelGetPeerBuffer(LMQ_CHANNEL Channel, LMQ_PEER Peer, UINT32 TimeoutMs, PLMQ_PEER SelectedPeer, PLMQ_TRANSPORTBUFFER* Buffer)
+
+    Obtains an empty buffer of a peer, to be filled and sent with
+    LmqRawChannelSendPeerBuffer(), or given back with
+    LmqRawChannelDisposePeerBuffer().
+
+    :param Channel: A raw round-robin or raw broadcast channel.
+
+    :param Peer: A sending peer, or, on a raw round-robin channel,
+        ``LMQ_PEER_ANY``: the next peer in round-robin order that has a free
+        buffer and whose gate is open.
+
+    :param TimeoutMs: The longest wait in milliseconds, zero to poll, or INFINITE.
+
+    :param SelectedPeer: Receives the peer of the buffer. Required with ``LMQ_PEER_ANY``.
+
+    :param Buffer: Receives the buffer. ``BufferSizeBytes`` is its capacity.
+
+    .. note:: The function returns HRESULT_FROM_WIN32(WAIT_TIMEOUT) when no buffer came within the timeout, HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED) when the peer left, HRESULT_FROM_WIN32(ERROR_ABANDONED_WAIT_0) when the channel closes, and E_INVALIDARG for a peer that does not send or for ``LMQ_PEER_ANY`` on a raw broadcast channel.
+
+.. c:function:: LMQAPI LmqRawChannelSendPeerBuffer(LMQ_CHANNEL Channel, LMQ_PEER Peer, PLMQ_TRANSPORTBUFFER* Buffer, BOOL EraseBufferAfterSending)
+
+    Sends a buffer of a peer, whose ``BufferSizeBytes`` was set to the number of bytes to send. The buffer is delivered whole, or lost.
+
+    :param Channel: The channel.
+
+    :param Peer: The peer of the buffer.
+
+    :param Buffer: The buffer. Nulled on success, and when the peer left: the buffer is then taken back, unsent, and the function returns HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED). On another failure the caller still owns the buffer.
+
+    :param EraseBufferAfterSending: If TRUE, requests erasure of the buffer content once sent.
+
+.. c:function:: LMQAPI LmqRawChannelReceivePeerBuffer(LMQ_CHANNEL Channel, LMQ_PEER Peer, UINT32 TimeoutMs, PLMQ_PEER SourcePeer, PLMQ_TRANSPORTBUFFER* Buffer)
+
+    Receives a buffer of a peer, or, with ``LMQ_PEER_ANY``, of any peer. The
+    peers that have buffers take turns, one buffer each, and the buffers of
+    each peer come in the order of reception.
+
+    :param Channel: The channel.
+
+    :param Peer: A receiving peer, or ``LMQ_PEER_ANY``.
+
+    :param TimeoutMs: The longest wait in milliseconds, zero to poll, or INFINITE.
+
+    :param SourcePeer: Receives the peer of the buffer, or of the ready report. Required with ``LMQ_PEER_ANY``.
+
+    :param Buffer: Receives the buffer: ``BufferSizeBytes`` valid bytes.
+
+    .. important:: With ``LMQ_PEER_ANY``, the function returns S_FALSE and no buffer for a ready report: ``SourcePeer`` was armed with LmqRawChannelNotifyWhenReady() and has room to send now. Test for S_FALSE explicitly: SUCCEEDED() also accepts it.
+
+    .. note:: The function returns HRESULT_FROM_WIN32(WAIT_TIMEOUT) when nothing came within the timeout, and HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED) when the peer left and none of its buffers is left.
+
+Waiting on Several Channels
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+One thread can serve several raw round-robin and broadcast channels, and wait
+on other handles of the application, such as a stop event or a timer, with
+the receive event of each channel (``LMQ_CHANNELCONTROLCODE_GETRECEIVEEVENT``):
+
+- After ``LmqRawChannelReceivePeerBuffer()`` with ``LMQ_PEER_ANY`` returned
+  ``HRESULT_FROM_WIN32(WAIT_TIMEOUT)``, the channel signals its receive event
+  when a buffer or a ready report arrives, when receiving fails for the whole
+  channel, and when the channel closes.
+- Wait on the events with ``WaitForMultipleObjects()`` or
+  ``NtWaitForMultipleObjects()``. For each signaled channel, call
+  ``LmqRawChannelReceivePeerBuffer()`` with ``LMQ_PEER_ANY`` and a zero timeout
+  until it returns ``HRESULT_FROM_WIN32(WAIT_TIMEOUT)``: that call arms the
+  event again. A buffer that arrives while the call arms the event signals
+  it.
+- A signal can come with nothing to take: the next receive returns
+  ``WAIT_TIMEOUT`` and arms the event.
+- The thread that waits on the event of a channel is the receiving thread of
+  that channel.
+
+A message channel with a receive queue has the same event, in the same way,
+with ``LmqReceiveMessage()`` in place of ``LmqRawChannelReceivePeerBuffer()``:
+
+- After ``LmqReceiveMessage()`` returned ``HRESULT_FROM_WIN32(WAIT_TIMEOUT)``,
+  the channel signals its receive event when a message is queued. The event
+  also signals when the control returns with messages queued already, so a
+  thread can wait before it received.
+- For each signaled channel, call ``LmqReceiveMessage()`` with a zero timeout
+  until it returns ``HRESULT_FROM_WIN32(WAIT_TIMEOUT)``: that call arms the
+  event again. A message that is queued while the call arms the event signals
+  it.
+- When the channel closes or receiving fails for the whole channel, the event
+  stays signaled each time ``LmqReceiveMessage()`` fails. The receive returns
+  the failure.
+- The event signals for every receive queue type. The receive order of one
+  channel is unchanged. The application chooses the order in which it serves
+  the signaled channels.
+
+.. code:: cpp
+
+    HANDLE Events[3]{ StopEvent };
+
+    for (ULONG Index = 0; Index < 2; Index++)
+    {
+        RETURN_IF_FAILED(LmqChannelControl(Channels[Index],
+                                           LMQ_CHANNELCONTROLCODE_GETRECEIVEEVENT,
+                                           nullptr,
+                                           0,
+                                           &Events[Index + 1],
+                                           sizeof(HANDLE),
+                                           nullptr));
+    }
+
+    for (;;)
+    {
+        //
+        // Drain every channel: the last receive of each arms its event.
+        //
+
+        for (ULONG Index = 0; Index < 2; Index++)
+        {
+            LMQ_PEER Source{};
+            PLMQ_TRANSPORTBUFFER Buffer{};
+
+            while (LmqRawChannelReceivePeerBuffer(Channels[Index],
+                                                  LMQ_PEER_ANY,
+                                                  0,
+                                                  &Source,
+                                                  &Buffer) == S_OK)
+            {
+                Process(Index,
+                        Source,
+                        Buffer);
+
+                RETURN_IF_FAILED(LmqRawChannelDisposePeerBuffer(Channels[Index],
+                                                                Source,
+                                                                &Buffer,
+                                                                FALSE));
+            }
+        }
+
+        if (WaitForMultipleObjects(ARRAYSIZE(Events),
+                                   &Events[0],
+                                   FALSE,
+                                   INFINITE) == WAIT_OBJECT_0)
+        {
+            break;
+        }
+    }
+
+The loop above treats any result other than ``S_OK`` as the end of the
+drain. Check for ``S_FALSE`` (a ready report) and for failures as the
+application needs.
+
+.. c:function:: LMQAPI LmqRawChannelDisposePeerBuffer(LMQ_CHANNEL Channel, LMQ_PEER Peer, PLMQ_TRANSPORTBUFFER* Buffer, BOOL EraseBufferBeforeDisposing)
+
+    Gives back a buffer of a peer: a received buffer once its data was consumed, or a buffer obtained for sending that will not be sent. It works when the peer left.
+
+    :param Channel: The channel.
+
+    :param Peer: The peer of the buffer.
+
+    :param Buffer: The buffer. Nulled on success.
+
+    :param EraseBufferBeforeDisposing: If TRUE, requests erasure of the buffer content first.
+
+    .. important:: S_FALSE invalidates the received data, as for LmqRawChannelDisposeBuffer().
+
+.. c:function:: LMQAPI LmqRawChannelNotifyWhenReady(LMQ_CHANNEL Channel, LMQ_PEER Peer)
+
+    Asks for a report when a sending peer that has no free buffer has one: LmqRawChannelReceivePeerBuffer() with ``LMQ_PEER_ANY`` returns S_FALSE with the peer, once. Use it to keep a buffer for a full peer without a wait on that peer. A peer that leaves meanwhile is not reported.
+
+    :param Channel: The channel.
+
+    :param Peer: The peer.
+
+    .. note:: The function returns S_OK when the report follows, S_FALSE when the peer has a free buffer now (no report follows), HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED) when the transport of the peer does not report free buffers (``ipc://``, and the transports without a listener: use a timed LmqRawChannelGetPeerBuffer() for that peer), and HRESULT_FROM_WIN32(ERROR_CONNECTION_ABORTED) when the peer left.
+
+.. c:function:: LMQAPI LmqRawChannelBroadcast(LMQ_CHANNEL Channel, PCVOID Data, SIZE_T DataSizeBytes, LMQ_PEER ExcludedPeer, UINT32 TimeoutMs, PLMQ_BROADCASTRESULT Result)
+
+    Sends a copy of the data in one buffer of every sending peer of a raw broadcast channel whose gate is open, except ``ExcludedPeer``. The function reads the caller's memory and copies it once per peer.
+
+    :param Channel: A raw broadcast channel.
+
+    :param Data: The data.
+
+    :param DataSizeBytes: Its size.
+
+    :param ExcludedPeer: The peer to leave out, or ``LMQ_PEER_NONE``. A peer that left leaves out nobody.
+
+    :param TimeoutMs: With ``LMQ_BROADCASTPOLICY_BLOCK``, the longest wait for the buffers of the peers, for the whole call. Ignored with ``LMQ_BROADCASTPOLICY_DROP``, the default.
+
+    :param Result: Receives the number of peers served, and of the peers missed: without a free buffer (``PeersDroppedNoBuffer``, also counted in ``MessagesDroppedNoBuffer``), or with buffers smaller than the data (``PeersDroppedTooLarge``). Optional.
+
+    .. note:: The function returns S_OK when it ran (see ``Result``), HRESULT_FROM_WIN32(ERROR_ABANDONED_WAIT_0) when the channel closes, and E_INVALIDARG on another channel type.
+
+.. code:: cpp
+
+    //
+    // One loop for every neighbor: buffers from any peer, and the reports of
+    // the peers that have room again.
+    //
+
+    LMQ_PEER From;
+    PLMQ_TRANSPORTBUFFER In;
+
+    HRESULT hr = LmqRawChannelReceivePeerBuffer(Channel,
+                                                LMQ_PEER_ANY,
+                                                1000,
+                                                &From,
+                                                &In);
+
+    if (hr == S_FALSE)
+    {
+        // From has room: send what waits for it.
+    }
+    else if (hr == S_OK)
+    {
+        // Process In, then give it back.
+
+        hr = LmqRawChannelDisposePeerBuffer(Channel,
+                                            From,
+                                            &In,
+                                            FALSE);
+    }
 
 Posting and Receiving
 =====================
@@ -1959,4 +3000,28 @@ Use these functions with :doc:`../transports/ipc-direct`.
     if the channel is closed or has no receiving transport. An
     incompatible channel type returns ``E_INVALIDARG``. Use the
     channel's one receiving thread for this function and
+    :c:func:`LmqReceiveMessage`.
+
+.. c:function:: LMQAPI LmqCopyOutIpcDirectMessage(LMQ_CHANNEL Channel, PVOID Buffer, UINT64 BufferSize, PUINT64 DataSize, PULONG64 Timestamp, UINT32 TimeoutMs)
+
+    Copies one message into the caller's buffer and returns its storage to
+    the sender before the call returns. It creates no message handle and
+    calls no callback.
+
+    :param Channel: The receiving IPC Direct channel.
+    :param Buffer: Receives the message data. It can be ``nullptr`` when ``BufferSize`` is zero.
+    :param BufferSize: The size of ``Buffer`` in bytes.
+    :param DataSize: Receives the size of the message data in bytes, also when the call fails with ``ERROR_INSUFFICIENT_BUFFER``.
+    :param Timestamp: Receives the timestamp of the message. Optional.
+    :param TimeoutMs: Wait for a message in milliseconds. Zero polls. ``INFINITE`` waits until a message arrives, the channel closes, or an error occurs.
+
+    Returns ``S_OK`` after the copy, and
+    ``HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)`` when the next message
+    is larger than ``BufferSize``: the call copies nothing, the message
+    stays for the next read, and ``DataSize`` receives its size. Returns
+    ``HRESULT_FROM_WIN32(WAIT_TIMEOUT)`` on timeout and ``E_UNEXPECTED`` if
+    the channel is closed or has no receiving transport. An incompatible
+    channel type, or a null ``Buffer`` with a nonzero ``BufferSize``,
+    returns ``E_INVALIDARG``. Use the channel's one receiving thread for
+    this function, :c:func:`LmqReadIpcDirectMessage` and
     :c:func:`LmqReceiveMessage`.

@@ -13,10 +13,16 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="barrier_checkpoint.py" />
+    <Compile Include="barrier_file_io.py" />
+    <Compile Include="barrier_gpu.py" />
+    <Compile Include="barrier_lab_common.py" />
+    <Compile Include="barrier_timer.py" />
     <Compile Include="cache.py" />
     <Compile Include="compression_example.py" />
     <Compile Include="directed_switch.py" />
     <Compile Include="files.py" />
+    <Compile Include="gateway_publish.py" />
     <Compile Include="hashing.py" />
     <Compile Include="ipc_direct.py" />
     <Compile Include="ipc_direct_one_sender.py" />

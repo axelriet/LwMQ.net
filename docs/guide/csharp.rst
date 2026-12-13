@@ -55,3 +55,8 @@ resource ownership, concurrency, data operations, and raw buffers.
 The projection README gives the developer test commands.
 A failure produces a nonzero exit code. The projection, examples, and tests use the MIT license;
 the native runtime and SDK retain their proprietary terms. See :doc:`licensing`.
+
+.. seealso::
+
+   * :doc:`installation` for deploying the native runtime on target machines.
+   * :doc:`messaging-lifecycle` for message ownership and channel shutdown.

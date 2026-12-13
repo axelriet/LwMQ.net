@@ -313,3 +313,9 @@ Functions
 .. code:: cpp
 
     HRESULT hr = LmqCloseKvStore(&KvStore);
+
+.. seealso::
+
+   * :doc:`../guide/tutorial-compressed-storage`
+     for opening a store, writing records, and reading them back.
+   * :doc:`common-types` for the key type used in storage and caching.

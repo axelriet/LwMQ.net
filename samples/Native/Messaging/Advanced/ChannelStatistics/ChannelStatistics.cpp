@@ -670,14 +670,14 @@ Return Value:
                      "The healthy server channel reports a failure.");
 
     //
-    // A permanent failure: the inproc transport hands each message over to
-    // the receive queue of its peer. A peer created without
-    // LMQ_TRANSPORTCREATIONFLAGS_RECEIVE has none. This configuration error
-    // does not go away: the first handover fails the sending transport for
-    // good, and the channel reports it. A lost peer is not a failure: the
-    // transport waits for the next peer. LmqOpenChannel() requires a send
-    // queue for a channel with a sending transport: the dead end never uses
-    // its queue.
+    // A peer that cannot receive: the inproc transport hands each message
+    // over to the receive queue of its peer. A peer created without
+    // LMQ_TRANSPORTCREATIONFLAGS_RECEIVE has none. The transport discards
+    // the message and the post succeeds, because the next peer can be one
+    // that receives. The channel stays healthy: the loss or the unsuitability
+    // of the present peer is not a failure of the channel. LmqOpenChannel()
+    // requires a send queue for a channel with a sending transport: the dead
+    // end never uses its queue.
     //
 
     LMQ_SENDQUEUE DeadEndQueue{};
@@ -729,8 +729,8 @@ Return Value:
 
     //
     // The first post succeeds: the message is queued. The send service thread
-    // fails to hand it over. The flush returns when the thread has taken every
-    // queued message, so the failure is recorded when it returns.
+    // hands it over to the peer, which discards it. The flush returns when
+    // the thread has taken every queued message.
     //
 
     RETURN_IF_FAILED(PostPayload(ProbeQueue,
@@ -746,19 +746,14 @@ Return Value:
                                         &Status));
 
     RETURN_HR_IF_MSG(E_UNEXPECTED,
-                     (Status.SendFailure != HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)) ||
-                     (Status.FailedSendingTransports != 1),
-                     "The probe channel does not report the permanent send failure.");
+                     (Status.SendFailure != S_OK) ||
+                     (Status.FailedSendingTransports != 0),
+                     "The probe channel reports a failure for a peer that cannot receive.");
 
-    const HRESULT Rejected{ PostPayload(ProbeQueue,
-                                        SMALL_PAYLOAD_BYTES) };
+    RETURN_IF_FAILED(PostPayload(ProbeQueue,
+                                 SMALL_PAYLOAD_BYTES));
 
-    RETURN_HR_IF_MSG(E_UNEXPECTED,
-                     Rejected != Status.SendFailure,
-                     "LmqPostMessage did not report the permanent failure.");
-
-    printf("LmqPostMessage now returns 0x%08lx (ERROR_NOT_SUPPORTED). The caller keeps the message and destroys it.\n",
-           Rejected);
+    printf("LmqPostMessage still succeeds: the message goes to the next peer that can receive.\n");
 
     printf("\nAll channel controls verified.\n");
 

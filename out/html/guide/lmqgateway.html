@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LmqGateway Command - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Read-Through and Write-Behind Caching" href="tutorial-cache-callbacks.html" /><link rel="prev" title="Buffer Limits, Frames and Channel Statistics" href="tutorial-buffers-and-frames.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="LmqGateway Command"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transports/inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wireshark.html">LwMQ Dissector for Wireshark</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#why-a-gateway">Why a Gateway?</a></li>
+<li><a class="reference internal" href="#command-line-options">Command-Line Options</a></li>
+<li><a class="reference internal" href="#service-configuration">Service Configuration</a></li>
+<li><a class="reference internal" href="#adapter-dll">Adapter DLL</a></li>
+<li><a class="reference internal" href="#message-outcomes">Message Outcomes</a></li>
+<li><a class="reference internal" href="#finding-a-gateway">Finding a Gateway</a></li>
+<li><a class="reference internal" href="#mqtt-publisher">MQTT Publisher</a></li>
+<li><a class="reference internal" href="#publish-to-an-mqtt-broker">Publish to an MQTT Broker</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ User Guide</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">LmqGateway Command</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="lmqgateway-command">
+<h1>LmqGateway Command<a class="headerlink" href="#lmqgateway-command" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">LmqGateway.exe</span></code> connects LwMQ channels to an external protocol. A signed
+adapter DLL carries the protocol. The program runs in a console or as an
+own-process Windows service. One process serves one route with one adapter
+instance. Run several processes for several routes.</p>
+<p>A route has one or two LwMQ ports. Each port uses a one-to-one channel.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-in</span></code> receives LwMQ messages and passes them to the adapter, which sends
+them to the external side.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-out</span></code> sends the messages that the adapter receives from the external
+side to LwMQ peers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-inout</span></code> serves both directions on one port.</p></li>
+</ul>
+<section id="why-a-gateway">
+<h2>Why a Gateway?<a class="headerlink" href="#why-a-gateway" title="Link to this heading">#</a></h2>
+<p>Use a gateway when an LwMQ application must exchange data with a system
+that uses an external protocol. For example, a Windows test application can
+publish measurements to an MQTT broker. The application uses its LwMQ
+channel. The adapter handles the broker connection and maps the message to a
+publication. A route adds one process to the message path.</p>
+</section>
+<section id="command-line-options">
+<h2>Command-Line Options<a class="headerlink" href="#command-line-options" title="Link to this heading">#</a></h2>
+<p>Use single-dash options. Quote a URI, a path, or a service name that contains
+spaces. Use braced GUIDs.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-plugin</span> <span class="pre">PATH</span></code></p></td>
+<td><p>Path of the adapter DLL. See <a class="reference internal" href="#adapter-dll">Adapter DLL</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-profile</span> <span class="pre">TEXT</span></code></p></td>
+<td><p>Text that describes the external side of the route. Each adapter
+defines its syntax.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-in</span> <span class="pre">URI</span></code></p></td>
+<td><p>LwMQ port whose messages go to the adapter (receive only). Listens by
+default.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-out</span> <span class="pre">URI</span></code></p></td>
+<td><p>LwMQ port that gets the messages from the adapter (send only). Listens
+by default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-inout</span> <span class="pre">URI</span></code></p></td>
+<td><p>One LwMQ port for both directions. Listens by default.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-listen</span></code> or <code class="docutils literal notranslate"><span class="pre">-connect</span></code></p></td>
+<td><p>Override the role of the next port only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-keep</span> <span class="pre">LIST</span></code></p></td>
+<td><p>Frames of a message that the adapter gets: frame indexes from zero,
+separated by commas, in the order that the adapter gets them. The
+default is every frame. The gateway drops and counts the message if
+any listed index is outside its frame range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-insert</span> <span class="pre">INDEX</span> <span class="pre">VALUE</span></code></p></td>
+<td><p>Frame that the route puts in a message from the adapter, in front of
+frame INDEX. An index equal to the frame count puts the frame last.
+VALUE is <code class="docutils literal notranslate"><span class="pre">text:CHARS</span></code> or <code class="docutils literal notranslate"><span class="pre">hex:DIGITS</span></code> with at most 256 bytes.
+Repeat up to 8 times.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-allow-peer</span> <span class="pre">VALUE</span></code></p></td>
+<td><p>External sender that the route accepts, as the adapter names it:
+<code class="docutils literal notranslate"><span class="pre">text:CHARS</span></code> or <code class="docutils literal notranslate"><span class="pre">hex:DIGITS</span></code> with 1 to 64 bytes. Repeat up to 16
+times. The route refuses a message from a sender that is not listed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-allow-any-peer</span></code></p></td>
+<td><p>Accept every external sender, also a message without a sender
+identity. A route with neither <code class="docutils literal notranslate"><span class="pre">-allow-peer</span></code> nor this option
+refuses every message from the adapter.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-allow-signer</span> <span class="pre">hex:SHA256</span></code></p></td>
+<td><p>Signing certificate that the adapter DLL may carry, as the SHA-256
+thumbprint (64 hexadecimal digits). Repeat up to 8 times. The
+signing certificate of <code class="docutils literal notranslate"><span class="pre">LmqGateway.exe</span></code> is allowed when the
+program is signed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-allow-any-signer</span></code></p></td>
+<td><p>Accept every trusted Authenticode signer of the adapter DLL.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-allow-offline-revocation</span></code></p></td>
+<td><p>Load the adapter DLL when the revocation status of the signing
+certificate chain cannot be determined. Without this option the
+gateway refuses the DLL.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-max-payload</span> <span class="pre">BYTES</span></code></p></td>
+<td><p>Largest payload of a message in either direction. The default is the
+size of one LwMQ transport buffer (see <code class="docutils literal notranslate"><span class="pre">-buffer-size</span></code>), reduced to
+what the transport of a port carries.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-max-frames</span> <span class="pre">COUNT</span></code></p></td>
+<td><p>Largest frame count of a message, 1 to 64. The default is 16.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-pending</span> <span class="pre">COUNT</span></code></p></td>
+<td><p>Messages that the adapter holds at a time, 1 to 64. The default is 1,
+which keeps the order strict.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-queue</span> <span class="pre">COUNT</span></code></p></td>
+<td><p>Capacity of the LwMQ queues of the route. The default is 1024.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-discard</span> <span class="pre">oldest|newest</span></code></p></td>
+<td><p>Message that a full receive queue of <code class="docutils literal notranslate"><span class="pre">-in</span></code> discards. The default is
+<code class="docutils literal notranslate"><span class="pre">oldest</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-buffer-size</span> <span class="pre">BYTES</span></code></p></td>
+<td><p>Capacity of an LwMQ transport buffer. The default is 65536 bytes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-buffer-count</span> <span class="pre">COUNT</span></code></p></td>
+<td><p>Buffers of an LwMQ transport. The default is 8.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-publish</span> <span class="pre">SERVICE-GUID</span></code></p></td>
+<td><p>Register the route with the locator as an instance of the service.
+See <a class="reference internal" href="#finding-a-gateway">Finding a Gateway</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-locator</span> <span class="pre">ENDPOINT</span></code></p></td>
+<td><p>Locator endpoint. The default is the installed locator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-namespace</span> <span class="pre">GUID</span></code></p></td>
+<td><p>Locator namespace. The default is the first namespace of the locator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-service</span> <span class="pre">NAME</span></code></p></td>
+<td><p>With route options: save them as the configuration of the service
+NAME. Alone: run the service NAME with its saved configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-help</span></code></p></td>
+<td><p>Show the option list.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use non-secret values in <code class="docutils literal notranslate"><span class="pre">-profile</span></code>. Console runs expose the profile on
+the command line. Service configuration stores the profile in the registry,
+where accounts with read access to the key can see it.</p>
+<p>A route needs <code class="docutils literal notranslate"><span class="pre">-plugin</span></code> and at least one of <code class="docutils literal notranslate"><span class="pre">-in</span></code>, <code class="docutils literal notranslate"><span class="pre">-out</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">-inout</span></code>. <code class="docutils literal notranslate"><span class="pre">-keep</span></code> applies to a route with <code class="docutils literal notranslate"><span class="pre">-in</span></code> or <code class="docutils literal notranslate"><span class="pre">-inout</span></code>.
+<code class="docutils literal notranslate"><span class="pre">-insert</span></code>, <code class="docutils literal notranslate"><span class="pre">-allow-peer</span></code>, and <code class="docutils literal notranslate"><span class="pre">-allow-any-peer</span></code> apply to a route with
+<code class="docutils literal notranslate"><span class="pre">-out</span></code> or <code class="docutils literal notranslate"><span class="pre">-inout</span></code>. A route that receives from the external side accepts a
+sender only when <code class="docutils literal notranslate"><span class="pre">-allow-peer</span></code> lists it or <code class="docutils literal notranslate"><span class="pre">-allow-any-peer</span></code> is present.</p>
+</section>
+<section id="service-configuration">
+<h2>Service Configuration<a class="headerlink" href="#service-configuration" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqGateway</span> <span class="pre">-service</span> <span class="pre">&quot;Name&quot;</span> <span class="pre">-plugin</span> <span class="pre">PATH</span> <span class="pre">-in</span> <span class="pre">URI</span></code> saves the route options in
+<code class="docutils literal notranslate"><span class="pre">HKLM\Software\ARSD\LwMQ\LmqGateway\Name</span></code>. Writing the key needs an
+elevated console (Run as administrator) or an account with write access to
+the key. This step saves only the route configuration.</p>
+<p>Register an own-process service with the Windows Service Control Manager.
+Set its command line to the full path of <code class="docutils literal notranslate"><span class="pre">LmqGateway.exe</span></code> followed by
+<code class="docutils literal notranslate"><span class="pre">-service</span> <span class="pre">&quot;Name&quot;</span></code>. Creating the service needs permission to create
+services in the Service Control Manager. Use Run as administrator if
+your account lacks delegated permission. The service account needs read
+access to the registry key and access to the executable and adapter files.</p>
+</section>
+<section id="adapter-dll">
+<h2>Adapter DLL<a class="headerlink" href="#adapter-dll" title="Link to this heading">#</a></h2>
+<p>The adapter DLL has these properties:</p>
+<ul class="simple">
+<li><p>The file name extension is <code class="docutils literal notranslate"><span class="pre">.lmq</span></code>.</p></li>
+<li><p>The file has an Authenticode signature with a trusted certificate chain.
+The gateway requires a revocation result by default. The option
+<code class="docutils literal notranslate"><span class="pre">-allow-offline-revocation</span></code> permits an unavailable revocation result.</p></li>
+<li><p>The gateway trusts the certificate of its own signed executable and the
+certificates listed with <code class="docutils literal notranslate"><span class="pre">-allow-signer</span></code>. The option <code class="docutils literal notranslate"><span class="pre">-allow-any-signer</span></code>
+accepts any signer that passes Authenticode trust checks.</p></li>
+<li><p>The DLL imports only system DLLs. The gateway loads imports from the
+System32 folder only and checks the signature of the image again when it
+maps it.</p></li>
+<li><p>The Comments string of the version resource is
+<code class="docutils literal notranslate"><span class="pre">LwMQ</span> <span class="pre">Gateway</span> <span class="pre">Plug-In</span> <span class="pre">Interface</span> <span class="pre">v1.0.0.0</span></code>.</p></li>
+<li><p>The DLL exports <code class="docutils literal notranslate"><span class="pre">LmqGatewayGetAdapterApi</span></code>.</p></li>
+</ul>
+<p>The gateway refuses a DLL that does not meet one of these conditions and
+reports the reason in the console. The header
+<code class="docutils literal notranslate"><span class="pre">api-lwmq-gateway-plugin.h</span></code> defines the adapter interface. It
+compiles as C and as C++. The sample <code class="docutils literal notranslate"><span class="pre">GatewayPlugin</span></code> in the samples
+repository writes a trace line for each call that the gateway makes and
+serves as a test adapter. The <code class="docutils literal notranslate"><span class="pre">-profile</span></code> text of the sample selects the
+trace file and the outcome that it reports.</p>
+</section>
+<section id="message-outcomes">
+<h2>Message Outcomes<a class="headerlink" href="#message-outcomes" title="Link to this heading">#</a></h2>
+<p>For a message that goes to the adapter, the adapter reports one outcome:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Outcome</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Local</p></td>
+<td><p>The adapter accepted the message into its own queue.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Protocol acknowledgement</p></td>
+<td><p>The remote protocol confirmed the transfer.</p></td>
+</tr>
+<tr class="row-even"><td><p>Application acknowledgement</p></td>
+<td><p>The remote application confirmed the message.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Retryable</p></td>
+<td><p>The attempt failed for a temporary reason. The route submits the
+message again.</p></td>
+</tr>
+<tr class="row-even"><td><p>Rejected</p></td>
+<td><p>The message cannot be sent. The route counts and logs it and does not
+submit it again.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unknown</p></td>
+<td><p>The adapter cannot tell the result. The route counts and logs it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The adapter reports its state to the route as ready, recovering, or failed.
+The route stops when the adapter reports failed. A failure inside an adapter
+call that raises a structured exception makes the process stop with the
+event <code class="docutils literal notranslate"><span class="pre">0xC0001004</span></code> of the source <code class="docutils literal notranslate"><span class="pre">LmqGateway</span></code>.</p>
+</section>
+<section id="finding-a-gateway">
+<h2>Finding a Gateway<a class="headerlink" href="#finding-a-gateway" title="Link to this heading">#</a></h2>
+<p>An application finds a gateway as it finds any LwMQ service. A route started
+with <code class="docutils literal notranslate"><span class="pre">-publish</span> <span class="pre">SERVICE-GUID</span></code> registers with the locator:</p>
+<ul class="simple">
+<li><p>The endpoint is the <code class="docutils literal notranslate"><span class="pre">-in</span></code> port, otherwise the <code class="docutils literal notranslate"><span class="pre">-out</span></code> port.</p></li>
+<li><p>Application flag bit 0 tells that the route accepts messages. Bit 1 tells
+that the route produces messages.</p></li>
+<li><p>The state is ready while the adapter is ready, draining while the adapter
+recovers, and stopped after a failure.</p></li>
+</ul>
+<p>An application that sends to a protocol queries the locator for the service
+GUID of that route, connects to the endpoint that the locator returns, and
+posts messages. Gateways that share a service GUID form a pool. Registration
+needs the publisher rights that the locator requires. See <a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a>.</p>
+</section>
+<section id="mqtt-publisher">
+<h2>MQTT Publisher<a class="headerlink" href="#mqtt-publisher" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LmqGatewayMqtt.lmq</span></code> publishes to an MQTT 3.1.1 broker over unencrypted
+TCP. It sends no credentials. Use a trusted network with a broker endpoint
+that accepts connections without credentials. Configure an <code class="docutils literal notranslate"><span class="pre">-in</span></code> port for
+this adapter.</p>
+<p>The adapter joins the bytes of the selected frames in order to form the
+MQTT payload. Use <code class="docutils literal notranslate"><span class="pre">-keep</span></code> to select or reorder the frames. Define the
+payload format with the subscriber.</p>
+<p>Set the profile with semicolon-separated options:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">broker=HOST:PORT</span></code></p></td>
+<td><p>Required. Put brackets around a literal IPv6 address.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">topic=NAME</span></code></p></td>
+<td><p>Required. Use one topic name without wildcard characters.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qos=0|1</span></code></p></td>
+<td><p>The default is 0. QoS 0 completes after the TCP write. QoS 1
+completes after the broker sends PUBACK. Use a separate application
+acknowledgement to confirm subscriber processing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">retain</span></code></p></td>
+<td><p>Set the MQTT retain flag.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client=ID</span></code></p></td>
+<td><p>Set a client identifier of 1 to 64 ASCII characters. By default the
+adapter generates an identifier for the route.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keepalive=SEC</span></code></p></td>
+<td><p>Set the interval from 1 to 3600 seconds. The default is 60 seconds.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The adapter reconnects after a connection loss. A QoS 1 publication
+awaiting PUBACK can complete with an unknown outcome if the connection ends.
+A process restart clears pending publications.</p>
+</section>
+<section id="publish-to-an-mqtt-broker">
+<h2>Publish to an MQTT Broker<a class="headerlink" href="#publish-to-an-mqtt-broker" title="Link to this heading">#</a></h2>
+<p>Send one test reading from an LwMQ application to a local MQTT subscriber.
+Obtain <code class="docutils literal notranslate"><span class="pre">LmqGateway.exe</span></code> and a signed <code class="docutils literal notranslate"><span class="pre">LmqGatewayMqtt.lmq</span></code> from a build
+or distribution that supplies both files. Check the signer against
+<a class="reference internal" href="#adapter-dll">Adapter DLL</a>.</p>
+<ol class="arabic">
+<li><p>Start an MQTT 3.1.1 test broker on <code class="docutils literal notranslate"><span class="pre">127.0.0.1:1883</span></code>. Allow connections
+without credentials on this loopback listener. Subscribe to
+<code class="docutils literal notranslate"><span class="pre">lab/readings</span></code>. For example, use <a class="reference external" href="https://mosquitto.org/man/mosquitto_sub-1.html">mosquitto_sub</a>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="go">mosquitto_sub -h 127.0.0.1 -p 1883 -V mqttv311 -t lab/readings -q 1</span>
+</span></pre></div>
+</div>
+</li>
+<li><p>From the directory with the gateway files, run this command in PowerShell.
+The example uses an available TCP port, <code class="docutils literal notranslate"><span class="pre">5555</span></code>, for the LwMQ connection.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">.\</span><span class="n">LmqGateway</span><span class="p">.</span><span class="n">exe</span> <span class="n">-plugin</span> <span class="p">.\</span><span class="n">LmqGatewayMqtt</span><span class="p">.</span><span class="n">lmq</span> <span class="n">-in</span> <span class="n">tcp</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">5555</span> <span class="n">-profile</span> <span class="s1">&#39;broker=127.0.0.1:1883;topic=lab/readings;qos=1&#39;</span>
+</span></pre></div>
+</div>
+<p>If the adapter uses a different trusted signing certificate from the
+gateway, add <code class="docutils literal notranslate"><span class="pre">-allow-signer</span> <span class="pre">hex:SHA256</span></code> with the adapter signer’s
+certificate thumbprint.</p>
+</li>
+<li><p>Use a send-only, one-to-one LwMQ client channel. Connect to
+<code class="docutils literal notranslate"><span class="pre">tcp://127.0.0.1:5555</span></code> with a 65536-byte transport buffer. Follow
+<a class="reference internal" href="tutorial-buffers-and-frames.html"><span class="doc">Buffer Limits, Frames and Channel Statistics</span></a> for the send sequence. Post a
+single frame that contains the UTF-8 bytes for <code class="docutils literal notranslate"><span class="pre">temperature=23.5</span></code>.</p></li>
+<li><p>Check that the subscriber prints <code class="docutils literal notranslate"><span class="pre">temperature=23.5</span></code>. Press Ctrl+C
+in the gateway and subscriber consoles when the test is complete.</p></li>
+</ol>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="tutorial-buffers-and-frames.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Buffer Limits, Frames and Channel Statistics</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="tutorial-cache-callbacks.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Read-Through and Write-Behind Caching</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

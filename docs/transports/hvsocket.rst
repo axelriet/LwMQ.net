@@ -6,14 +6,19 @@ The Hyper-V socket transport connects a Hyper-V host and its guests, or
 processes in the same partition through loopback. It supports message
 channels and raw buffer access.
 
-.. mermaid::
-
-   flowchart LR
-       H["Host process<br/>hvsocket://"] <-->|"VMBus"| G1["Process in guest VM 1"]
-       H <-->|"VMBus"| G2["Process in guest VM 2"]
+.. figure:: /diagrams/transports-hvsocket-01.svg
+   :alt: LwMQ Hyper-V Socket Transport. A host process exchanges data with processes inside guests over Hyper-V sockets carried by VMBus.
+   :width: 486px
+   :figclass: lwmq-diagram
 
 The host and each guest communicate through VMBus. The guest connects over
 VMBus.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
 
 Why Hyper-V Sockets?
 ====================
@@ -237,3 +242,8 @@ Performance Tips
   and application resources described here and in :doc:`performance`.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :ref:`switch-ipc-vm-control`
+     for sending host commands to isolated VM workers.

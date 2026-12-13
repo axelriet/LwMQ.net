@@ -10,6 +10,12 @@ WS does not encrypt traffic or authenticate the server. Use :doc:`wss`
 when those protections are needed. Application authorization remains a
 separate responsibility.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why WebSocket?
 ==============
 
@@ -131,7 +137,7 @@ Forwarding and Peer Loss
 A :doc:`forwarding channel <../guide/switch>` can copy raw buffers between
 WebSocket and other transports with the same buffer size. Both application
 endpoints must understand the payload.
-``LmqSwitch.exe`` can use WS ports. Its current options do not configure
+``lwmq-switch.exe`` can use WS ports. Its current options do not configure
 certificates for a WSS listener; use an application for that endpoint.
 
 The transport waits for a new peer after a connection is lost. A server
@@ -159,3 +165,8 @@ Performance Tips
   including DCTCP/ECN where the endpoints and network support that configuration.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :ref:`scenario-websocket-console`
+     for a browser client connected to a raw Windows endpoint.

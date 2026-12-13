@@ -18,6 +18,32 @@ policy. Select a transport to reach the intended processes or machines.
    :local:
    :depth: 1
 
+Why Queues and Priorities?
+==========================
+
+Different messages have different needs. A command must arrive in order. A
+status value is useful only while it is current, and a newer value replaces
+an older one. A diagnostic message can wait. If all of them share one line,
+a burst of diagnostics delays the commands.
+
+Send queues keep the traffic classes apart. Each queue has its own capacity,
+priority, and policy for a full queue: wait, discard, or replace a pending
+message about the same subject (a tag). The channel takes messages from the
+queues in priority order.
+
+**Use it when**
+
+- Urgent and background traffic share one channel.
+- A receiver is slower than the sender and only the latest state matters.
+- The sender must not block when the receiver falls behind.
+
+**Choose a policy**
+
+- Commands: a bounded queue that makes the sender wait, so that no command
+  is lost.
+- Current state: a tagged queue that replaces the pending update.
+- Diagnostics: a queue that discards the oldest message when it is full.
+
 IPC Direct Queues
 =================
 
@@ -181,7 +207,7 @@ a result, a full queue can time out even when a matching tag is pending. In
 a bounded **discarding** tagged queue, a matching pending tag is replaced
 even when the queue is full. If there is no match, the configured overflow
 policy applies. Give the queue capacity for the active tags and for the
-untagged entries. Tags do not create a slot for every possible topic.
+untagged entries. The queue holds entries for the tags that are pending.
 
 Use stable, nonzero identifiers that fit ``LONG_PTR``. Do not use a truncated
 hash as an identity unless the application resolves collisions. With
@@ -214,17 +240,18 @@ Use MUDP or PGM for multicast distribution as described in :doc:`pub-sub`.
        X["Application snapshot / recovery service"] -.-> A
        X -.-> C
 
-Coalescing reduces obsolete pending updates at the publisher. It does not
-provide a retained-topic store, a snapshot for late joiners, or per-topic
-replay. Keep trade and order events on an event-preserving path. Define
+Coalescing reduces obsolete pending updates at the publisher. Applications
+that need a topic store, a snapshot for late joiners, or per-topic replay
+provide them at the application level. Keep trade and order events on an
+event-preserving path. Define
 freshness checks and a snapshot/recovery protocol when a missed update
 would leave a subscriber with stale state. PGM packet repair does not
 recover an update deliberately replaced before it was transmitted.
 
-Receive queues do not have tagged variants. A subscriber that needs one
+Tags apply to send queues; each receive queue type is untagged. A subscriber
+that needs one
 current value per topic can maintain an application map or cache after
-filtering. Do not describe send-queue tags as a wire-level subscription or
-receive-side replacement service.
+filtering. A send-queue tag is a local replacement key.
 
 Queue Priorities
 ================

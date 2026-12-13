@@ -15,21 +15,10 @@ and how to measure the result on the target hardware. See
 Data Paths
 ==========
 
-.. mermaid::
-
-   flowchart LR
-       subgraph D["IPC Direct"]
-           S1["Sender thread"] -->|"one copy"| L["Shared-memory lane"]
-           L -->|"read in place"| R1["Receiver callback"]
-       end
-       subgraph B["Buffered transports"]
-           SQ["Send queue"] --> TB["Transport buffer<br/>messages share a buffer"]
-           TB --> RQ["Receive queue"]
-           RQ --> C["Consumer owns the message"]
-       end
-       subgraph M["RDMA"]
-           PA["Peer A registered buffers"] -->|"adapter transfer"| PB["Peer B registered buffers"]
-       end
+.. figure:: /diagrams/guide-performance-01.svg
+   :alt: Data Paths. IPC Direct shares a memory lane. Buffered channels carry encoded messages through transport and receive queues. RDMA transfers data between registered buffers.
+   :width: 313px
+   :figclass: lwmq-diagram
 
 * **IPC Direct** copies a single-frame message once into the lane of the
   sender thread. The receiver reads it in place, in a callback. Use it between
@@ -46,22 +35,10 @@ Data Paths
 Select a Path
 =============
 
-.. mermaid::
-
-   flowchart TD
-       Start["Where is the peer?"] --> Q1{"Same process?"}
-       Q1 -->|"Yes"| INP["inproc://"]
-       Q1 -->|"No"| Q2{"Same machine?"}
-       Q2 -->|"Yes"| Q3{"Need queue policies,<br/>priorities, or forwarding?"}
-       Q3 -->|"Yes"| IPC["ipc://"]
-       Q3 -->|"No"| DIR["ipc+direct://"]
-       Q2 -->|"No"| Q4{"Hyper-V guest?"}
-       Q4 -->|"Yes"| HV["hvsocket://"]
-       Q4 -->|"No"| Q5{"One feed to many receivers?"}
-       Q5 -->|"Yes"| MC["mudp:// or pgm://"]
-       Q5 -->|"No"| Q6{"RDMA adapters available?"}
-       Q6 -->|"Yes"| RD["rdma://"]
-       Q6 -->|"No"| NET["tcp://, tcp+rio://, tls://, quic://"]
+.. figure:: /diagrams/guide-performance-02.svg
+   :alt: Select a Path. Choose a transport based on process or host scope, queue policy, Hyper-V or multicast use, and RDMA hardware.
+   :width: 900px
+   :figclass: lwmq-diagram
 
 Model the Workload
 ==================
@@ -85,13 +62,10 @@ Measure in Release
 4. Change one setting. Run again.
 5. Compare throughput, latency distribution, CPU use, memory, errors, and loss.
 
-.. mermaid::
-
-   flowchart LR
-       A["Record configuration"] --> B["Measure in Release"]
-       B --> C["Change one setting"]
-       C --> D["Compare rate, latency tail,<br/>CPU, memory, loss"]
-       D --> B
+.. figure:: /diagrams/guide-performance-03.svg
+   :alt: Measure in Release. Record the configuration, measure in Release, change one setting, and compare rate, tail latency, CPU, memory, and loss.
+   :width: 989px
+   :figclass: lwmq-diagram
 
 The throughput tools ``server_thr`` and ``client_thr`` report the message rate
 for a payload size. The latency tools ``server_lat`` and ``client_lat`` report
@@ -134,3 +108,8 @@ Tuning Levers
    * - Network
      - Tune RSS, interrupt moderation, MTU, DCTCP and ECN, and DCB. See
        :doc:`../transports/performance`.
+
+.. seealso::
+
+   * :doc:`tutorial-buffers-and-frames`
+     for reading channel and transport counters while measuring load.

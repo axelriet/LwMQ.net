@@ -9,6 +9,12 @@ peers; :doc:`xdp` can also be a peer within its packet limits.
 Use :doc:`mudp` for multicast. Use :doc:`mudp`
 for IP multicast. UDP does not encrypt traffic or authenticate senders.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why UDP?
 ========
 
@@ -58,6 +64,9 @@ Use ``udp://address:port``. Address and port syntax follow :doc:`tcp`,
 including IPv4, bracketed IPv6, host names, and wildcard server addresses.
 A server binds the local endpoint and a client names its destination.
 The creation flags select send, receive, or both.
+
+Examples: ``udp://127.0.0.1:5555``, ``udp://[::1]:5555``, and
+``udp://*:5555``.
 
 Adding a UDP Transport
 ======================
@@ -142,3 +151,8 @@ Performance Tips
   :doc:`performance`. Include bursts and competing traffic.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the UDP session exchange, payload, and trailer.

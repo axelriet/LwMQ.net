@@ -64,3 +64,9 @@ Licensing
 The projection, examples, and tests use the MIT license. Both Rust crates
 include the license text. The native runtime and SDK remain proprietary
 and are installed separately. See :doc:`licensing`.
+
+.. seealso::
+
+   * :doc:`messaging-lifecycle`
+     for the native resource and lifetime contracts behind the ownership
+     wrappers.

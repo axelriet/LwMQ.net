@@ -2,53 +2,39 @@
 Message Barrier Workflows
 #########################
 
-Message barriers put local coordination operations in a message send queue.
-At a point in that queue, an application can signal a coordinator, pause
-channel sending on an event or a timer, and release another phase of work.
-Barriers can connect application events to command and control (C2),
-industrial sequences, simulation steps, and presentation updates.
-
-A barrier controls local message sending. Use it on a message channel with
-a local send queue. Peers receive the application messages before and after
-the barrier. Coordinate raw-buffer exchanges in the application.
+A message barrier queues a local action at a position in a message send
+queue. Post a batch, then post a signal barrier to mark its handoff to
+the local transports. Post a wait barrier before a batch to hold it
+until a Windows event or waitable timer is signaled. Combine both
+operations to announce a phase boundary and wait for release. Post an
+auto-increment barrier to count the positions that the queue reached.
 
 .. contents:: On this page
    :local:
    :depth: 1
 
-Why Barriers?
-=============
+Why Put the Operation in the Queue?
+===================================
 
-Some workflows have phases. The next phase must start only when the earlier
-messages have gone out, or when a partner confirms completion. A barrier is
-a marker in a send queue. When the channel reaches it, the channel signals
-your program, waits for a release or a timer, and then continues. The
-barrier keeps the order of the phases without extra threads in your code.
+A producer can prepare the next batch while the current batch is
+sending. The barrier carries the dependency with the queued work. The
+producer can return to preparing data while the channel waits for a
+timer, an I/O completion event, or a coordinator.
 
-**Use it when**
-
-- A step of a command sequence must complete before the next step starts.
-- A simulation or presentation advances in lock step.
-- The application waits for a reply from a peer before it sends the next
-  batch.
-
-**Limits**
-
-- A barrier controls local sending only. A peer confirms its completion with
-  an application message.
-- A barrier needs a message channel with a local send queue.
+Use a barrier to release a prepared batch on a schedule, mark a source
+batch as handed to the transport, or let an external operation release
+the next phase. A barrier is local to a message channel. Use application
+coordination for raw-buffer exchanges. Start with
+:doc:`barrier-tutorials` or choose a production pattern in
+:doc:`barrier-patterns`.
 
 Local Coordination and Remote Completion
 ========================================
 
-.. mermaid::
-
-   flowchart LR
-       A["Earlier messages<br/>One local send queue"] --> B["Signal-and-wait barrier"]
-       B --> C["Later messages<br/>Same queue"]
-       B -.->|"Signal: local position reached"| O["Application coordinator"]
-       O -.->|"Release event"| B
-       R["Peer completion replies<br/>Independent receive path"] --> O
+.. figure:: /diagrams/guide-barriers-01.svg
+   :alt: Local Coordination and Remote Completion. A send queue reaches a local barrier. The coordinator receives its signal, collects peer completion replies on a separate path, and releases later sends.
+   :width: 936px
+   :figclass: lwmq-diagram
 
 The channel processes a barrier according to its queue's order and priority.
 A wait pauses local message sending from all send queues on that channel
@@ -56,20 +42,17 @@ until the wait completes or times out. Other channels and incoming-buffer
 forwarding on an n:m channel continue independently. Use application
 coordination when several queues or channels must reach the same phase.
 
-Reaching a signal barrier means the channel has processed earlier entries
-from that queue. It confirms the local queue state. Use application
-acknowledgments to confirm delivery to every destination, remote processing,
-or durable storage. The channel hands the messages that
-it processed before the barrier, including the earlier entries of that
-queue, to its transports before the barrier executes.
+Before it executes a barrier, the channel hands the messages it has
+already processed to its transports. In the barrier's queue, this covers
+the earlier entries that the queue retained and the channel processed.
+The barrier signal marks this local boundary. It carries no per-message
+transport status. Collect application acknowledgments for remote receipt,
+processing, or durable storage.
 
-Use application replies when the next action depends on remote completion.
-Before a wait that depends on those replies, finish the required outgoing
-transfer with ``LmqFlushChannel()`` and check its result. Perform that
-operation before posting the wait barrier. A flush confirms local sending. Use
-an application acknowledgment to confirm remote receipt or processing. Collect
-replies through an independent control path
-that does not depend on further sends from the paused channel.
+When the next phase depends on peer replies, give replies and any
+additional requests an independent control path. Keep messages that require
+approval out of the send queue until the coordinator receives and validates
+the replies. See :doc:`barrier-patterns` for a complete phase design.
 
 Choose a Barrier Operation
 ==========================
@@ -88,15 +71,32 @@ Choose a Barrier Operation
      - Wait for an object or a timeout, then continue sending.
      - Gate a sending phase on an event or waitable timer.
    * - Signal and wait
-     - Set an event, then wait for another object or a timeout.
+     - Signal an object, then wait for another object or a timeout.
      - Announce a phase boundary and wait for local release.
+   * - Auto-increment
+     - Add one to a 64-bit counter and continue sending. Optionally wake
+       one waiter or all waiters on the address of the counter.
+     - Count batches handed to the transports. Count the channels that
+       reached a phase boundary.
 
 Create these with ``LmqCreateMessageBarrier()`` and post them with
 ``LmqPostMessageBarrier()``. Signal barriers require an event handle, no
 wait handle, and a zero wait timeout. Wait barriers require a wait handle
-and no signal handle. Signal-and-wait barriers require both handles.
+and no signal handle. Signal-and-wait barriers require both handles. Use
+an event for the signal in new phase gates. The API also accepts semaphore
+and mutex signal handles for this form, with the close behavior below.
 Waitable timers let the application release sending at a chosen time.
 Scheduling and delivery delay depend on the system and the network.
+
+An auto-increment barrier takes the address of a ``UINT64`` and flags from
+``LMQ_AUTOINCREMENT_FLAGS``. Create it with
+``LmqCreateAutoIncrementMessageBarrier()`` and post it like the other
+barriers. It adds one to the counter with a plain increment and a store
+fence, or with an interlocked increment. It can then wake one waiter or all
+waiters on the address of the counter. An event holds a state, so repeated
+signals merge. A counter keeps one count for each executed barrier, and
+several channels can add to the same counter. See
+:doc:`barrier-autoincrement`.
 
 Keep these rules in the application design:
 
@@ -119,7 +119,8 @@ Keep these rules in the application design:
 * Keep signal and wait handles valid until the barrier can no longer use
   them. The application owns these handles. Reset and reuse events only
   after coordinating with the previous operation; separate events per phase
-  can make this simpler.
+  can make this simpler. Use a distinct event when each batch needs its
+  own notification. An event holds a state, so several signals can merge.
 * A successful post transfers the barrier to LwMQ and clears the caller's
   handle. After a failed post, the caller still owns it and must retry or
   call ``LmqDestroyUnpostedMessageBarrier()``.
@@ -131,7 +132,8 @@ barrier that it replaces or discards without executing it: no signal, no
 wait, and no callback.
 
 The ``BarrierPhases`` sample runs a finite local phase gate with two send
-queues and verifies that both are paused. See :doc:`samples` and
+queues and verifies that both are paused. The ``AutoIncrementBarrier`` sample
+counts batches with every flag combination. See :doc:`samples` and
 :doc:`queues` for the related queue-policy examples.
 
 See :doc:`../api/messaging` for signatures, tagged posting, and callback forms.
@@ -147,21 +149,13 @@ installs the configuration, and authorizes the return to service. Use
 separate work and control channels, so that a paused work stream does not
 block diagnostic requests or completion replies.
 
-.. mermaid::
+.. figure:: /diagrams/guide-barriers-02.svg
+   :alt: C2 Maintenance and Configuration Changes. The host coordinator pauses the work channel while independent control channels carry diagnostics, configuration changes, and completion replies.
+   :width: 518px
+   :figclass: lwmq-diagram
 
-   flowchart TB
-       Q["Work channel<br/>Current jobs, then signal-and-wait barrier"]
-       C["Host coordinator<br/>Stop producers and collect completion replies"]
-       W["Windows service or isolated VM workers"]
-       D["Independent control channels<br/>Diagnostics, configuration, completion replies"]
-       Q -->|"Work messages; barrier stays local"| W
-       Q -.->|"Local phase reached"| C
-       C <-->|"Application commands and replies"| D
-       D <--> W
-       C -.->|"Approve new jobs, then release work channel"| Q
-
-1. Stop producers from adding work to the affected queues. Finish the
-   outgoing batch before posting a barrier if remote completion is needed.
+1. Stop producers from adding work to the affected queues. Give every
+   outstanding job a correlation identifier before posting the barrier.
 2. Use a signal-and-wait barrier to notify the local coordinator and pause
    further work-channel sending. Keep dependent jobs out of the queue.
 3. Collect worker completion replies, perform the maintenance protocol, and
@@ -184,15 +178,10 @@ An industrial application can separate device configuration, calibration,
 acquisition, analysis, and presentation. A barrier connects local queue
 progress to the coordinator. Telemetry continues on its own path.
 
-.. mermaid::
-
-   flowchart LR
-       C["Sequence coordinator"] --> Q["Command channel<br/>Configure, then local barrier"]
-       Q --> D["Device service<br/>Calibration and acquisition"]
-       D -->|"Status, calibration result, revision"| R["Independent result channel"]
-       R --> C
-       D -->|"Measurement data"| P["IPC or RDMA pipeline<br/>Analysis and display"]
-       C -.->|"Validate result; post capture commands; release"| Q
+.. figure:: /diagrams/guide-barriers-03.svg
+   :alt: Calibration Followed by Acquisition. A coordinator sends calibration commands and waits at a local barrier. An independent result channel reports the calibration revision, and a separate pipeline carries measurements.
+   :width: 1496px
+   :figclass: lwmq-diagram
 
 The device service reports calibration success and the active configuration
 revision. The coordinator checks these results before it posts acquisition
@@ -217,17 +206,10 @@ work channel. Each participant reports the completion of step K through an
 independent result path. The coordinator checks the required reports before
 it posts step K+1 and releases the relevant gates.
 
-.. mermaid::
-
-   flowchart LR
-       C["Step coordinator<br/>Collect step K reports; approve K+1"]
-       C --> A["Work channel A<br/>Local phase gate"]
-       C --> B["Work channel B<br/>Local phase gate"]
-       A --> P["Simulation participant A"]
-       B --> Q["Simulation participant B"]
-       P -->|"Step K result"| R["Independent result paths"]
-       Q -->|"Step K result"| R
-       R --> C
+.. figure:: /diagrams/guide-barriers-04.svg
+   :alt: Simulation Steps Across Several Participants. The coordinator collects step K results from both participants before releasing the local gates for step K plus one.
+   :width: 1098px
+   :figclass: lwmq-diagram
 
 This supports application-defined lockstep simulation, distributed test
 phases, and wargaming turns. The application defines the participant set,
@@ -250,18 +232,10 @@ from presentation. Send each viewer the content identifier and view state.
 Collect application replies that confirm the required revision is loaded.
 Only then post the presentation commands.
 
-.. mermaid::
-
-   sequenceDiagram
-       participant C as Presentation coordinator
-       participant Q as Local message channel
-       participant V as Viewer applications
-       C->>Q: Prepare content and view revision
-       Q->>V: Preparation messages
-       V->>C: Loaded revision replies on independent path
-       C->>Q: Post timer wait barrier, then approved presentation commands
-       Note over Q: Wait for local timer or timeout
-       Q->>V: Presentation commands with target time
+.. figure:: /diagrams/guide-barriers-05.svg
+   :alt: Prepare Content, Then Release Presentation. The coordinator sends preparation messages, collects viewer reports, and releases presentation after the viewers are ready.
+   :width: 1029px
+   :figclass: lwmq-diagram
 
 A waitable-timer barrier can defer local transmission. Set its wait timeout
 to match the application's policy for late release; expiration also resumes
@@ -281,18 +255,25 @@ to a designated thread and follows that thread's APC delivery requirements.
 A user-work-item barrier queues work to the process thread pool; sending can
 continue before that work finishes, and multiple work items can overlap.
 
-.. mermaid::
-
-   flowchart LR
-       Q["Channel reaches barrier"] --> D["Direct callback on sending thread"]
-       Q --> A["APC queued to designated thread"]
-       Q --> P["Work item queued to thread pool"]
-       A -.-> C["Application tracks completion"]
-       P -.-> C
+.. figure:: /diagrams/guide-barriers-06.svg
+   :alt: Callback-Based Follow-Up Work. At a barrier, the channel can call directly, queue an APC to a designated thread, or queue a thread pool item. The application tracks completion.
+   :width: 768px
+   :figclass: lwmq-diagram
 
 These forms can notify a local state machine or schedule bookkeeping at a
 queue position. Completion of queued APC or thread-pool work needs separate
 coordination. Keep the callback context alive until the execution is
-complete. A successful post is not sufficient. For a coordinator that needs
-no callback, use an event signal, and let an application thread do the
-follow-up.
+complete. Use a distinct completion event or another application-owned
+completion record. Keep callbacks independent of work that requires the
+channel to continue. Use an event signal when a coordinator already has a
+thread that can do the follow-up.
+
+.. seealso::
+
+   * :doc:`barrier-tutorials` for runnable event, timer, and callback exercises.
+   * :doc:`barrier-autoincrement` for the progress counter and its flags.
+   * :doc:`barrier-patterns` for external dependencies and failure tests.
+   * :doc:`messaging-lifecycle`
+     for queue ownership and shutdown when work is pending.
+   * :doc:`reliability`
+     for designing application replies and deadlines around local coordination.

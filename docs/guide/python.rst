@@ -47,6 +47,10 @@ right-click ``ipc_direct_one_sender.py`` or
 **Set as Startup Item** or **Set as Startup File**. Clear **Script
 Arguments** in the project debug settings and press F5.
 
+Run the in-process and two-process TCP examples in :doc:`getting-started`
+to verify the projection and runtime. The :doc:`lmqgateway` tutorial uses
+a separate send-only sample to publish one reading to a test MQTT broker.
+
 Examples include in-process messages, raw TCP buffers, caches, persistent
 values, compression, hashes, reusable or caller-owned CryptoAPI providers,
 and elapsed intervals. The peer example exchanges messages or raw buffers
@@ -56,3 +60,10 @@ The projection README gives the developer test commands for value layouts
 and native operations.
 The projection and its examples/tests use the MIT license. The native runtime
 and SDK retain their proprietary terms; see :doc:`licensing`.
+
+.. seealso::
+
+   * :doc:`installation`
+     for installing the Windows runtime used by the Python package.
+   * :doc:`tutorial-buffers-and-frames`
+     for the underlying message, frame, and buffer contracts.

@@ -105,13 +105,14 @@ Return Value:
                                                 &Message));
 
         //
-        // A full blocking tagged queue can time out even for a matching
-        // tag. A failed post retains ownership; destroy the sealed message.
+        // A full blocking tagged queue replaces a pending entry of the same
+        // tag. A tag that is not pending waits for room and times out. A
+        // failed post retains ownership; destroy the sealed message.
         //
 
         const HRESULT hr{ Tagged ? LmqPostMessageWithTag(Queue,
                                                          &Message,
-                                                         1,
+                                                         3,
                                                          0)
                           : LmqPostMessage(Queue,
                                            &Message,

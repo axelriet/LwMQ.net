@@ -2,7 +2,7 @@
 LmqSwitch Command
 ##################
 
-``LmqSwitch.exe`` connects LwMQ transport endpoints. Its mirroring mode forwards opaque
+``lwmq-switch.exe`` connects LwMQ transport endpoints. Its mirroring mode forwards opaque
 buffers. It runs in a console or as an own-process Windows service. It
 forwards buffers between its ports directly. Both LwMQ messages and raw
 payloads
@@ -41,7 +41,7 @@ Use single-dash options. Quote a URI or service name that contains spaces.
    * - ``-admit-any``
      - Make the next listening port a listener that admits every peer.
    * - ``-max-peers COUNT``
-     - Peers that listener ports admit together, 1 to 65,536 minus the number of ports. Default 8.
+     - Peers that each listener port admits, 1 to 65,536 minus the number of ports. Default 8.
    * - ``-peer-policy drop`` or ``block``
      - For an admitted peer without a free buffer: it misses the buffer (``drop``, the default), or the switch waits for one (``block``).
    * - ``-certificate CERT``
@@ -143,22 +143,10 @@ forwards each command buffer to each guest through ``hvsocket://``.
 This is a command and control (C2) channel for starting work, changing
 configuration, and cancelling work over the Hyper-V socket.
 
-.. mermaid::
-
-   flowchart TB
-       subgraph Host["Windows Hyper-V host"]
-           Controller["Controller / command sender"]
-           Commands["LmqSwitch: RAW_ONE_TO_MANY"]
-           Controller -->|"IPC shared memory"| Commands
-       end
-       subgraph GuestA["VM A: no virtual NIC"]
-           WorkerA["Worker A / command receiver"]
-       end
-       subgraph GuestB["VM B: no virtual NIC"]
-           WorkerB["Worker B / command receiver"]
-       end
-       Commands -->|"Hyper-V socket / VMBus"| WorkerA
-       Commands -->|"Hyper-V socket / VMBus"| WorkerB
+.. figure:: /diagrams/guide-lmqswitch-01.svg
+   :alt: IPC Commands for Isolated VMs. The host controller sends commands over IPC to a forwarder. Its send-only Hyper-V socket ports carry the commands to isolated VM workers.
+   :width: 565px
+   :figclass: lwmq-diagram
 
 **The channel runs over VMBus.** Hyper-V sockets connect the host and the VMs
 directly. The VMs can have any network configuration, including none.
@@ -198,7 +186,7 @@ On the host, set the VM names to those of your workloads and run:
 
 .. code:: powershell
 
-   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'
    $VmA = (Get-VM -Name 'WorkerA').Id.Guid
    $VmB = (Get-VM -Name 'WorkerB').Id.Guid
    $CommandService = '4276db9c-d3f0-4f22-92ba-d01f5542f216'
@@ -250,20 +238,10 @@ two directed switches and two service GUIDs. The first switch is the
 command fan-out above. The second receives reports from the VMs and
 forwards them to a separate host IPC endpoint.
 
-.. mermaid::
-
-   flowchart TB
-       Controller["Host controller"]
-       CommandRelay["Command switch: fan-out"]
-       ReportRelay["Report switch: fan-in"]
-       A["VM A worker"]
-       B["VM B worker"]
-       Controller -->|"IPC: Commands"| CommandRelay
-       CommandRelay -->|"hvsocket: command service"| A
-       CommandRelay -->|"hvsocket: command service"| B
-       A -->|"hvsocket: report service"| ReportRelay
-       B -->|"hvsocket: report service"| ReportRelay
-       ReportRelay -->|"IPC: Reports"| Controller
+.. figure:: /diagrams/guide-lmqswitch-02.svg
+   :alt: Separate Commands from Reports. One switch fans out commands to VM workers. A second switch collects the reports over a separate set of endpoints and sends them to the host controller.
+   :width: 560px
+   :figclass: lwmq-diagram
 
 In a second host terminal, set ``$Switch``, ``$VmA``, and ``$VmB`` as in the
 previous example, then start the report switch:
@@ -344,17 +322,10 @@ point of view, so it is the opposite of the application endpoint's direction:
 ``LMQ_TRANSPORTCREATIONFLAGS_*``. Connection roles remain independent of
 these directions. The diagram shows the receive-only audit variant:
 
-.. mermaid::
-
-   flowchart TB
-       subgraph Host["Windows Hyper-V host"]
-           Bus["LmqSwitch: RAW_MANY_TO_MANY"]
-           Audit["Host audit / logging application"]
-           Bus -->|"IPC: audit copies"| Audit
-       end
-       A["VM A: duplex"] <-->|"hvsocket / VMBus"| Bus
-       B["VM B: duplex"] <-->|"hvsocket / VMBus"| Bus
-       C["VM C: duplex"] <-->|"hvsocket / VMBus"| Bus
+.. figure:: /diagrams/guide-lmqswitch-03.svg
+   :alt: A Shared VM Bus. Duplex Hyper-V socket ports connect VM peers to a shared host bus. A separate IPC port delivers audit copies.
+   :width: 535px
+   :figclass: lwmq-diagram
 
 A buffer from VM A is forwarded toward VMs B and C and the audit application.
 A buffer from VM B is forwarded toward VMs A and C and the audit application. The
@@ -368,7 +339,7 @@ For three guest listeners, prepare a separate bus service GUID and endpoints:
 
 .. code:: powershell
 
-   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'
    $VmA = (Get-VM -Name 'WorkerA').Id.Guid
    $VmB = (Get-VM -Name 'WorkerB').Id.Guid
    $VmC = (Get-VM -Name 'WorkerC').Id.Guid
@@ -454,18 +425,10 @@ For independent request/reply channels, run a two-port switch for each VM.
 Use a separate IPC name per VM. This avoids guest-to-guest forwarding and
 lets each relay apply backpressure independently.
 
-.. mermaid::
-
-   flowchart TB
-       Controller["Host controller"]
-       RelayA["Switch process A"]
-       RelayB["Switch process B"]
-       A["VM A worker"]
-       B["VM B worker"]
-       Controller <-->|"IPC: ControlA"| RelayA
-       RelayA <-->|"hvsocket / VMBus"| A
-       Controller <-->|"IPC: ControlB"| RelayB
-       RelayB <-->|"hvsocket / VMBus"| B
+.. figure:: /diagrams/guide-lmqswitch-04.svg
+   :alt: Per-VM Duplex Control. The host controller uses a separate IPC endpoint and switch process for each VM, with a private Hyper-V socket connection on each path.
+   :width: 403px
+   :figclass: lwmq-diagram
 
 This is an alternative to the earlier command-only guest listeners. Use
 a separately registered service GUID and duplex guest endpoints, as below;
@@ -557,7 +520,7 @@ its ports and registers those links. It stops forwarding if its locator
 connection fails. Start it again when the locator is available. See
 :ref:`directed-switch-two-hosts` for the topology and sample.
 
-The runtime MSI installs ``LmqSwitch.exe`` and its ``LmqSwitch.md`` guide in
+The runtime MSI installs ``lwmq-switch.exe`` and its ``LmqSwitch.md`` guide in
 ``%SystemRoot%\System32\LwMQ``. It installs the core runtime DLLs in
 ``%SystemRoot%\System32``. Administrators save the topology and create each
 required SCM service. Stop configured services before replacing or removing
@@ -574,7 +537,7 @@ required HKLM write access, save a configuration:
 
 .. code:: powershell
 
-   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'
    & $Switch -service 'TCP Pipe Relay' -in tcp://127.0.0.1:5555 -out npipe://Sink -buffer-size 4096 -buffer-count 8
 
 With any port options, ``-service`` validates the topology, replaces the
@@ -587,7 +550,7 @@ Install and start an own-process service separately. For example:
 .. code:: powershell
 
    $PSNativeCommandArgumentPassing = 'Standard'
-   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'
    $Image = '"{0}" -service "TCP Pipe Relay"' -f $Switch
    sc.exe create 'TCP Pipe Relay' type= own start= demand displayName= 'LwMQ Network Switch Service' binPath= $Image
    sc.exe start 'TCP Pipe Relay'
@@ -638,8 +601,8 @@ A buffer from an admitted peer goes to every other writable port and to
 every other admitted peer, never back to its sender. With the ``drop``
 policy, an admitted peer that stops reading misses buffers and does not
 slow the other ports. Static ports wait for buffers as before. The 1 GiB
-budget counts ``-max-peers`` admitted peers on the listener port with the
-most buffer data, in addition to the static ports.
+budget counts ``-max-peers`` admitted peers on each listener port, in
+addition to the static ports.
 
 .. code:: text
 
@@ -789,24 +752,18 @@ directed routing envelope.
 
 A plug-in runs in the LmqSwitch process under the switch account. A
 screening plug-in can implement an antivirus inspection step or another
-real-time policy. The screen callback receives a read-only pointer and byte
-length for each buffer the switch accepts for forwarding. A plug-in can decode
-the bytes if it knows the buffer's wire format. Only ``LMQ_SWITCH_SCREENACTION_ALLOW``
-permits fan-out. A drop or any unrecognized result discards the entire
-buffer before ordinary egress and external tap delivery. The optional
-in-process tap callback runs before the screen callback and can observe
-buffers that the screener later drops. A directed switch validates the
-route and advances the hop index before these callbacks.
+real-time policy. It sees each buffer that the switch accepts for forwarding
+and returns allow or drop. Only an explicit allow permits fan-out. A drop or
+any unrecognized result discards the entire buffer before ordinary egress and
+external tap delivery. An optional in-process tap function runs before the
+screening function and can observe buffers that the screener later drops. A
+directed switch validates the route and advances the hop index before these
+functions.
 
-.. mermaid::
-
-   flowchart LR
-       I["Ingress buffer"] --> T["In-process tap callback (optional)"]
-       T --> S{"In-process screen callback (optional)"}
-       S -->|"Allow or no screener"| F["Fan-out"]
-       S -->|"Drop"| D["Discard entire buffer"]
-       F --> E["Forwarding destination(s)"]
-       F -->|"Send-only tap: encoded buffer"| L["Audit listener: decode and log messages"]
+.. figure:: /diagrams/guide-lmqswitch-05.svg
+   :alt: Tap Ports and Plug-Ins. The tap can observe ingress before screening. The screen can allow or drop the buffer. Allowed buffers reach forwarding ports and the configured send-only audit tap.
+   :width: 1597px
+   :figclass: lwmq-diagram
 
 Use the :ref:`LwMQ dissector for Wireshark <lwmq-wireshark>` to inspect a
 packet capture of a supported switch link, such as a TCP tap connection.
@@ -816,24 +773,20 @@ Plug-in Loading
 ---------------
 
 Specify one ``-plugin PATH``. Use an absolute path for a service. Relative
-paths resolve from the current directory. A plug-in can reside on a local
-drive or a share. The switch expands the path to its long form, which
-requires access to list the containing folders. The file name must end
-in ``.lmq``. The DLL needs a trusted Authenticode signature and a version
-resource with the exact ``Comments`` value
-``LwMQ Switch Plug-In Interface v1.0.0.0``.
+paths resolve from the current directory. The file name is
+``lwmq-switch-filter-1-0.dll``: it ends in ``.dll`` and carries the plug-in
+interface version. The DLL needs a signature of LwMQ, either its own or a
+counter-signature of LwMQ on the signature of the author. A production
+switch loads the plug-in from the ``LwMQ`` folder of the System32 folder
+only. The switch verifies the signature and the plug-in interface version
+before it runs plug-in code. Restrict write access to the plug-in and its
+dependencies to trusted administrators or deployment accounts.
 
-The switch verifies the signature and reads the interface marker from the
-verified file before running plug-in code. It holds the file open for
-read-only sharing through the load. Dependency search is limited to the
-plug-in folder and System32. Restrict write access to the plug-in and
-dependency folders to trusted administrators or deployment accounts.
-
-Windows checks revocation for the signing chain using available network
-or cached data. With the default Windows Authenticode policy, an otherwise
-trusted signature can be accepted when revocation data is unavailable.
-The check runs at startup and can wait for network responses. The distributed switch reports a generic startup failure for an invalid
-extension or interface marker.
+The distributed switch checks revocation for the whole signing chain, using
+available network or cached data, and refuses a plug-in whose revocation
+status it cannot determine. The check runs at startup and can wait for
+network responses. The distributed switch reports a generic startup failure
+for a rejected plug-in.
 
 The switch writes an information event that names the plug-in when the
 plug-in is loaded and initialized. When the plug-in does not load, the
@@ -841,41 +794,24 @@ switch does not start, and writes an error event that names the plug-in.
 A service writes these events to the Application event log with source
 **LmqSwitch**.
 
-Plug-In Callbacks
------------------
+Plug-in Behavior
+----------------
 
-The SDK header ``api-lwmq-switch-plugin.h`` declares these entry points.
+A plug-in implements an initialization and a termination function, and at
+least one of a tap function and a screening function. A plug-in can also
+receive peer arrival and departure events from a mirroring or balancing
+switch for peers that a port admitted with ``-admit`` or ``-admit-any``.
+Each buffer and peer function receives ``IngressPort``, the zero-based
+index of the port in configuration order, with the peer. A peer value is
+unique within a port: name a peer by the pair ``IngressPort`` and peer.
+``IngressPort`` has the same value as in the ``ScreenDecision`` event.
 
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - Entry point
-     - Description
-   * - ``LmqSwitchPluginInitialize``
-     - Required. Called once before the channel opens. The DLL writes its
-       opaque context pointer. Return failure to abort startup.
-   * - ``LmqSwitchPluginUninitialize``
-     - Required. Called once after the channel closes.
-   * - ``LmqSwitchPluginPeerEvent``
-     - Optional. Called by a mirroring or balancing switch when a peer
-       that a port admitted with ``-admit`` or ``-admit-any`` arrives or
-       leaves. The event is ``LMQ_PEEREVENT_ARRIVE`` or
-       ``LMQ_PEEREVENT_LEAVE``. A peer that is connected when the switch
-       stops gets no ``LEAVE`` event. The buffer entry points can name a
-       peer after its ``LEAVE`` event: the switch still delivers the
-       buffers that it received from the peer before the peer left.
-   * - ``LmqSwitchPluginTapBuffer``
-     - Observes each accepted buffer before screening, including buffers
-       that the screener later drops. The read-only pointer and byte
-       length are valid for the duration of the call.
-   * - ``LmqSwitchPluginScreenBuffer``
-     - Receives a read-only pointer and byte length. A plug-in can decode
-       the bytes using the applicable wire format. Called after ``TapBuffer``. Return
-       ``LMQ_SWITCH_SCREENACTION_ALLOW`` to forward the buffer or
-       ``LMQ_SWITCH_SCREENACTION_DROP`` to discard it. Any value
-       other than ``ALLOW`` discards the buffer (fail-closed). A
-       dropped buffer reaches no egress port and no tap port.
+The tap function observes each accepted buffer before screening, including
+buffers that the screener later drops. The screening function returns allow
+or drop. Any other value discards the buffer (fail-closed). A dropped buffer
+reaches no egress port and no tap port. Both functions receive a read-only
+pointer and byte length that stay valid for the duration of the call. A
+plug-in can decode the bytes using the applicable wire format.
 
 The switch emits one ``ScreenDecision`` ETW event for each screening
 decision through provider ``ARSD.LwMQ.Switch``
@@ -886,24 +822,20 @@ drop. The plug-in supplies integer ``RuleId`` and ``PolicyVersion``
 values, or zero if unavailable. The event includes
 no buffer payload. A dropped buffer produces a decision event when the
 provider is enabled. Capture it in an ETW session to retain decisions.
-ETW can lose events under load.
+ETW can lose events under load. A plug-in without a screening function
+produces no ``ScreenDecision`` events.
 
-A plug-in that exports only ``LmqSwitchPluginTapBuffer`` produces no
-``ScreenDecision`` events.
+Each port receives on its own thread and calls the buffer functions on that
+thread. The calls for different ports overlap: with N receiving ports, N calls
+can run at the same time, and they can overlap peer event calls. The calls for
+one port run one after another. The plug-in synchronizes the state that its
+functions share. A slow function delays only the port that called it.
 
-``LmqSwitchPluginInitialize``, ``LmqSwitchPluginUninitialize``, and at
-least one of ``LmqSwitchPluginTapBuffer`` and
-``LmqSwitchPluginScreenBuffer`` must be present. Buffer callbacks are
-called on the forwarding thread and must not block or propagate C++
-exceptions. For asynchronous logging, copy the bytes during the callback
-and process the copy on a separate thread.
-
-The switch calls each plug-in entry point, and loads and unloads the
-plug-in DLL, inside a structured exception handler. When an exception
+Buffer functions must not block or propagate C++ exceptions. For asynchronous logging, copy the bytes during
+the call and process the copy on a separate thread. When an exception
 escapes the plug-in, the switch writes an error event that names the
-plug-in, the entry point, and the exception code, and then stops the
-process with a fail-fast exit. The switch does not call the plug-in
-again.
+plug-in, the function, and the exception code, and then stops the process
+with a fail-fast exit. The switch does not call the plug-in again.
 
 Capture Screening Decisions
 ---------------------------
@@ -949,13 +881,13 @@ producer to TCP port 5555. Use 4,096-byte buffers at every endpoint.
 
 .. code-block:: powershell
 
-   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'
    & $Switch -in 'tcp://127.0.0.1:5555' -out 'npipe://Consumer' `
-       -tap 'npipe://Audit' -plugin 'C:\Program Files\Vendor\Screen.lmq' `
+       -tap 'npipe://Audit' -plugin 'C:\Program Files\Vendor\lwmq-switch-filter-1-0.dll' `
        -buffer-size 4096 -buffer-count 8
 
 See :ref:`sample-switch-tap` for a message producer, listening collector,
-plug-in build instructions, and a screening check.
+and a screening check.
 
 .. _lmqswitch-screened-vm:
 
@@ -972,37 +904,21 @@ listener on the host partition and restrict access to the registered
 endpoint and host configuration. Keep alternate guest communication paths
 disabled wherever policy requires this switch to mediate the traffic.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph VM["Hyper-V VM with no network adapter"]
-           A["Agent"]
-       end
-       subgraph HOST["Hyper-V host partition"]
-           S["LmqSwitch with in-process screener"]
-           L["Host audit listener"]
-           S -->|"Send-only tap"| L
-       end
-       subgraph REMOTE["Another node"]
-           R["LmqSwitch with its own screener (optional)"]
-           Q["Remote audit listener (optional)"]
-           E["Application or next hop"]
-           R -->|"Send-only tap"| Q
-           R <--> E
-       end
-       A <-->|"HvSocket over VMBus"| S
-       S <-->|"LwMQ RDMA or another supported transport"| R
+.. figure:: /diagrams/guide-lmqswitch-06.svg
+   :alt: Screen and Audit a VM Without Guest Networking. An agent in a VM exchanges data over VMBus through a host switch. Screening applies at the configured switches, and audit listeners receive copies.
+   :width: 1550px
+   :figclass: lwmq-diagram
 
 On the host, set the guest VM GUID and the registered service GUID:
 
 .. code-block:: powershell
 
-   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+   $Switch = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'
    $GuestVm = '<GUEST-VM-GUID>'
    $ServiceId = '<SERVICE-GUID>'
    $GuestEndpoint = 'hvsocket://{0}:{1}' -f $GuestVm, $ServiceId
    & $Switch -connect -inout $GuestEndpoint -connect -inout 'rdma://192.0.2.20:5555' `
-       -tap 'npipe://Audit' -plugin 'C:\Program Files\Vendor\Screen.lmq' `
+       -tap 'npipe://Audit' -plugin 'C:\Program Files\Vendor\lwmq-switch-filter-1-0.dll' `
        -buffer-size 4096 -buffer-count 8
 
 Replace the example RDMA address with the remote listener's address. Use
@@ -1178,7 +1094,7 @@ contents. Transport acceptance and peer delivery follow the selected protocol.
    * - ``Peers Denied``
      - Peers that listener ports refused because their address matched no admit value.
    * - ``Peers Refused``
-     - Peers that listener ports refused because the switch had ``-max-peers`` admitted peers.
+     - Peers that listener ports refused because the port had ``-max-peers`` admitted peers.
    * - ``Peers Left``
      - Admitted peers that left.
    * - ``Buffers Dropped``
@@ -1219,7 +1135,7 @@ Collect samples from PowerShell::
 
     Get-Counter '\LwMQ Switch(*)\Buffers Sent/sec' -SampleInterval 1 -MaxSamples 10
 
-For manual deployment, put ``LmqSwitchCounters.man`` beside ``LmqSwitch.exe``.
+For manual deployment, put ``LmqSwitchCounters.man`` beside ``lwmq-switch.exe``.
 Use elevated 64-bit PowerShell to register its counter descriptions::
 
     $Manifest = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitchCounters.man'
@@ -1233,3 +1149,9 @@ permissions. Before removing a manual deployment, unregister the manifest::
     & "$env:SystemRoot\System32\unlodctr.exe" "/m:$Manifest"
 
 The MSI manages registration and removal for its installed files.
+
+.. seealso::
+
+   * :doc:`lmqgateway`
+     for a route that uses a signed adapter to exchange messages with an
+     external protocol.

@@ -5,15 +5,19 @@ LwMQ RDMA Transport
 The RDMA transport connects LwMQ endpoints through NetworkDirect v2.
 It supports message channels and raw buffer access.
 
-.. mermaid::
-
-   flowchart LR
-       A["Process A<br/>registered buffers"] --> NA["RDMA adapter<br/>NetworkDirect v2"]
-       NA <-->|"InfiniBand, RoCEv2, or iWARP"| NB["RDMA adapter<br/>NetworkDirect v2"]
-       NB --> B["Process B<br/>registered buffers"]
+.. figure:: /diagrams/transports-rdma-01.svg
+   :alt: LwMQ RDMA Transport. RDMA adapters transfer data between registered buffers using the configured InfiniBand, RoCEv2, iWARP, or USB4 path.
+   :width: 1039px
+   :figclass: lwmq-diagram
 
 Each peer registers its transport buffers with its adapter. The adapters move
 the data between the registered buffers.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
 
 Why RDMA?
 =========
@@ -28,6 +32,8 @@ The LwMQ transport uses NetworkDirect v2, the RDMA interface of Windows.
 - Servers in a data center exchange large volumes of data or need low
   latency: acquisition pipelines, data distribution between hosts, and
   other server-to-server flows.
+- Windows PCs exchange data for distributed AI inference over a direct USB4
+  link.
 - The CPU time that the network stack would use is needed by the
   application.
 - Both hosts have RDMA-capable adapters on a fabric that supports RDMA.
@@ -35,7 +41,7 @@ The LwMQ transport uses NetworkDirect v2, the RDMA interface of Windows.
 **Strengths**
 
 - Reliable delivery between registered buffers.
-- InfiniBand, RoCEv2, and iWARP fabrics, through NetworkDirect v2.
+- InfiniBand, RoCEv2, iWARP, and USB4 links through NetworkDirect v2.
 - Ethernet RDMA can use existing Ethernet infrastructure that meets the
   adapter requirements.
 
@@ -82,6 +88,8 @@ can use:
 - **RoCEv2**: RDMA over UDP/IP on Ethernet. Check the adapter vendor's network,
   flow-control, and congestion-management requirements.
 - **iWARP**: RDMA over TCP/IP on Ethernet, using compatible RDMA adapters.
+- **USB4**: a direct peer-to-peer link between USB4-capable Windows PCs
+  using Microsoft's NetworkDirect v2 provider for RDMA over USB4.
 
 Ethernet RDMA can use existing Ethernet infrastructure where that
 infrastructure meets the selected technology and adapter requirements.
@@ -97,6 +105,45 @@ for the transport and provider requirements.
 .. _NVIDIA's Network Direct interface guide: https://networking-docs.nvidia.com/winof2driverum/240750000/network-direct-interface
 .. _Intel's RDMA guide: https://www.intel.com/content/www/us/en/support/articles/000031905.html
 
+.. _rdma-over-usb4:
+
+RDMA over USB4 for Local AI
+===========================
+
+   "Run models that don't fit on one PC."
+
+   — `Microsoft USB Blog: Introducing RDMA over USB4 on Windows`_
+
+A compatible inference framework can split a model across Windows PCs and
+use their combined memory and GPU compute. LwMQ can carry application
+messages or raw buffers over the same high-speed peer-to-peer USB4 link.
+Use the existing message queues and their priorities for traffic such as
+inference requests and control messages. Raw channels provide direct
+access to transport buffers for application-defined binary payloads such
+as tensor data.
+
+Microsoft provides RDMA over USB4 as a Windows developer preview. Use
+dedicated test PCs and follow Microsoft's setup instructions for the
+required Windows Insider build, test signing, Secure Boot, and matching
+drivers and provider versions. Run the preview setup as administrator
+because it modifies machine-wide driver and boot settings and registers
+the provider in the Windows catalog. Use direct USB4 cables, configure
+static IPv4 addresses on a separate subnet for each link, and verify the
+link with Microsoft's ``ndping`` before using LwMQ.
+
+After you configure Windows and install the provider, use the listener's
+USB4 interface address and application port in the existing
+``rdma://address:port`` descriptor. The same LwMQ APIs and channel options
+apply. Query the buffer limits for that descriptor and follow the
+provider's buffer alignment requirements. See :ref:`deploy-usb4-rdma`
+for a two-PC raw-buffer check.
+
+.. _`Microsoft USB Blog: Introducing RDMA over USB4 on Windows`: https://techcommunity.microsoft.com/blog/microsoftusbblog/introducing-rdma-over-usb4%C2%AE-on-windows-run-larger-local-ai-models-across-pcs/4574602
+.. _Microsoft NetworkDirect v2 provider for USB4: https://github.com/microsoft/windows-usb4-rdma
+
+See the `Microsoft NetworkDirect v2 provider for USB4`_ for provider
+installation and link configuration.
+
 URI and Roles
 =============
 
@@ -105,6 +152,9 @@ host name. A server uses the adapter that owns its address. A client uses
 an adapter that can reach the server. A loopback or wildcard address
 selects an address supplied by the provider; it need not be a loopback
 connection. Use explicit adapter addresses when testing a specific path.
+
+Examples: ``rdma://192.168.1.10:5555``, ``rdma://[2001:db8::10]:5555``, and
+``rdma://server.example.com:5555``.
 
 A transport has one peer at a time. The creation flags select send,
 receive, or both.
@@ -172,4 +222,10 @@ Trademark Attribution
 NVIDIA, Mellanox, and ConnectX are trademarks and/or registered trademarks
 of NVIDIA Corporation and/or its affiliates. Broadcom and Intel are
 trademarks of their respective owners. InfiniBand is a trademark of the
-InfiniBand Trade Association.
+InfiniBand Trade Association. USB4 is a trademark of USB Implementers Forum.
+
+.. seealso::
+
+   * :ref:`scenario-rdma-pipeline`
+     for an acquisition pipeline with an RDMA data path and a TLS results path.
+   * :doc:`transport-protocols` for the registered-buffer preamble and framing.

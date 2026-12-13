@@ -129,3 +129,8 @@ handles and :doc:`compression` for workspace and compressed-data lifetimes.
 .. c:type:: PLMQ_COMPRESSEDDATA
 
    Pointer to an ``LMQ_COMPRESSEDDATA`` handle variable.
+
+.. seealso::
+
+   * :doc:`../guide/tutorial-keys-and-authentication`
+     for generating keys and encoding them for exchange.

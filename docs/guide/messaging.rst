@@ -24,16 +24,16 @@ Select a transport for the required scope:
   ``wss://``.
 - Over UDP: ``udp://``, ``udp+rio://``, or ``xdp://`` (XDP for Windows).
 - To multicast receivers: ``mudp://``, ``mudp+rio://``, or ``pgm://``.
-- To a queue that keeps the messages until the receiver reads them: ``msmq://``.
+- To an MSMQ queue that can hold messages while the receiver is offline: ``msmq://``.
 - Within or between Hyper-V partitions: ``hvsocket://``.
+- Between two computers with paired Bluetooth radios: ``bth://``.
 - Over an RDMA network: ``rdma://``.
 - Across an Ethernet link, without IP: ``lldp://``.
 
 See :doc:`../transports/index` for descriptors, buffer limits, permissions,
-and dependencies. Some transport variants can communicate with each other:
-TCP with TCP+RIO, and UDP with UDP+RIO or XDP. Check the transport pages
-before combining variants. Compatibility needs the same LwMQ scheme on both
-endpoints.
+and dependencies. Use compatible transport protocols and framing at both
+endpoints. TCP and TCP+RIO can communicate. UDP, UDP+RIO, and XDP share the
+LwMQ UDP wire contract. Check the transport pages for supported combinations.
 
 Use :doc:`messaging-lifecycle` for receive limits, message ownership across
 close and destroy, concurrent shutdown, and raw-buffer lifetimes.
@@ -73,10 +73,8 @@ Switch Channels
 
 A switch forwards each received transport buffer to every other writable
 transport. A 1:n channel permits one receive-capable transport. An n:m
-channel permits multiple receiving and sending transports. The ingress is
-excluded from its own forwarding. Both types deliver buffers to the
-application directly. ``MANY_TO_MANY`` also accepts optional send queues for
-local message
+channel permits multiple receiving and sending transports. The switch excludes the ingress port from forwarding.
+``MANY_TO_MANY`` also accepts optional send queues for local message
 broadcasts. The one-to-many variants and ``RAW_MANY_TO_MANY`` have no local
 send queues.
 
@@ -170,3 +168,10 @@ limit their frame counts. Set both maximums to bound the memory that a peer
 can make the channel allocate for one message. Use ``LMQ_CHANNELCONTROLCODE_GETSTATISTICS`` to inspect
 channel or transport counters, including dropped data. See
 :doc:`../api/messaging` and :doc:`../transports/index` for details.
+
+.. seealso::
+
+   * :doc:`reliability`
+     for handling connection loss and confirming remote processing.
+   * :doc:`tutorial-buffers-and-frames`
+     for code that creates frames and checks transport limits.

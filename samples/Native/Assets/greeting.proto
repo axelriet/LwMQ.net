@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+//
+// Schema of the message that the LwMQ protobuf samples exchange.
+//
+// The samples use the C code that the nanopb generator made from this schema
+// and from greeting.options: nanopb\greeting.pb.h and nanopb\greeting.pb.c.
+// Messages made by protoc-generated code in any language, or by any other
+// conforming protobuf encoder, use the same bytes.
+//
+// To regenerate the nanopb files (nanopb 0.4.9.3):
+//
+//   nanopb_generator -I . -D nanopb greeting.proto
+//
+// To generate code for another language:
+//
+//   protoc --cpp_out=. greeting.proto
+//   protoc --python_out=. greeting.proto
+//   protoc --csharp_out=. greeting.proto
+//
+
+syntax = "proto3";
+
+package lwmq.samples;
+
+message Greeting {
+  string text = 1;          // UTF-8 text.
+  uint32 sequence = 2;      // Number of the greeting, starting at 1.
+  uint64 timestamp_ms = 3;  // Milliseconds since 1970-01-01 00:00:00 UTC.
+}

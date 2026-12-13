@@ -46,17 +46,19 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)bin\$(ProjectName)\$(Platform)\$(Configuration)\</OutDir>
-    <TargetExt>.lmq</TargetExt>
+    <TargetExt>.dll</TargetExt>
     <IntDir>$(SolutionDir).obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <IncludePath>C:\Program Files\LwMQ.SDK\inc;$(LMQ_SDK_INCLUDE);$(SolutionDir)Native\Assets;$(IncludePath)</IncludePath>
+    <LibraryPath>$(LMQ_SDK_LIB);$(LibraryPath)</LibraryPath>
     <RunCodeAnalysis>true</RunCodeAnalysis>
     <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)bin\$(ProjectName)\$(Platform)\$(Configuration)\</OutDir>
-    <TargetExt>.lmq</TargetExt>
+    <TargetExt>.dll</TargetExt>
     <IntDir>$(SolutionDir).obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
     <IncludePath>C:\Program Files\LwMQ.SDK\inc;$(LMQ_SDK_INCLUDE);$(SolutionDir)Native\Assets;$(IncludePath)</IncludePath>
+    <LibraryPath>$(LMQ_SDK_LIB);$(LibraryPath)</LibraryPath>
     <RunCodeAnalysis>true</RunCodeAnalysis>
     <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>

@@ -7,6 +7,12 @@ peer of :doc:`tls`; either endpoint can use either adapter. Both adapters
 use the LwMQ TLS transport framing. Use :doc:`wss` for WebSocket framing
 over TLS.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why TLS+RIO?
 ============
 
@@ -49,6 +55,9 @@ URI and Requirements
 Use ``tls+rio://address:port``. Address syntax and channel roles follow
 :doc:`tls`.
 
+Examples: ``tls+rio://127.0.0.1:5555``, ``tls+rio://[::1]:5555``, and
+``tls+rio://*:5555``.
+
 The OS and certificate requirements are the same as TLS. The Winsock
 provider must also support Registered I/O. There is no fallback to the
 TLS adapter; select ``tls://`` if RIO is unavailable.
@@ -60,7 +69,8 @@ Set a server certificate before opening. Clients validate the server
 certificate by default. Configure the expected server name when it differs
 from the numeric address. The certificate, minimum TLS version, retry,
 local-address, service-thread, and statistics controls are those of
-:doc:`tls`. Disabling certificate validation is for controlled tests only.
+:doc:`tls`, and so are the client certificate controls. Disabling certificate
+validation is for controlled tests only.
 
 Buffers and Peer Loss
 =====================
@@ -96,3 +106,8 @@ Performance Tips
   settings in :doc:`performance` on a configured data-center path.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :ref:`transport-certificates`
+     for selecting the server certificate and expected peer identity.

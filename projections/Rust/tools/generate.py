@@ -1,4 +1,4 @@
-"""Regenerate checked-in bindings using bindgen 0.72.x in an x64 MSVC developer shell."""
+"""Regenerate checked-in bindings using bindgen 0.73.x in an x64 MSVC developer shell."""
 import argparse
 import json
 import os
@@ -10,8 +10,8 @@ import tempfile
 from check_api import ROOT, inventory, check
 
 # Entry points that a plug-in DLL exports for LwMQ to call; no LwMQ DLL exports them.
-PLUGIN_ENTRY_POINTS = frozenset({"LmqGatewayGetAdapterApi"})
-BINDGEN_VERSIONS = ("0.72.0", "0.72.1")
+PLUGIN_ENTRY_POINTS = frozenset({"LmqGetGatewayAdapter"})
+BINDGEN_VERSIONS = ("0.73.2",)
 FEATURES = ("hash", "cache", "storage", "compression", "files", "time", "messaging", "locator")
 HEADER_FEATURES = {"api-lwmq-" + name + ".h": name for name in FEATURES if name != "compression"}
 HEADER_FEATURES["api-lwmq-segmented-cache.h"] = "cache"
@@ -33,6 +33,7 @@ pub const LMQ_ADDRESS_FORMAT_HYPERV: LMQ_ADDRESSFORMAT = 5;
 pub const LMQ_ADDRESS_FORMAT_NPIPE: LMQ_ADDRESSFORMAT = 6;
 pub const LMQ_ADDRESS_FORMAT_UNIX: LMQ_ADDRESSFORMAT = 7;
 pub const LMQ_ADDRESS_FORMAT_WEBSOCKET: LMQ_ADDRESSFORMAT = 8;
+pub const LMQ_ADDRESS_FORMAT_BLUETOOTH: LMQ_ADDRESSFORMAT = 9;
 pub const LMQ_ADDRESSINFO_FLAG_HOST_NAME: USHORT = 1;
 pub const LMQ_ADDRESSINFO_FLAG_UNRESOLVED: USHORT = 2;
 pub const LMQ_ADDRESSINFO_FLAG_NAME_NOT_KEPT: USHORT = 4;
@@ -60,7 +61,7 @@ def main():
             source = args.bindings_input.read_text()
         else:
             if not args.bindgen:
-                parser.error("Install bindgen-cli 0.72.0 or 0.72.1, or pass --bindgen")
+                parser.error("Install bindgen-cli 0.73.2, or pass --bindgen")
             version = subprocess.check_output([args.bindgen, "--version"], text=True).strip()
             if version.removeprefix("bindgen ") not in BINDGEN_VERSIONS:
                 parser.error("This generator requires bindgen " + " or ".join(BINDGEN_VERSIONS))

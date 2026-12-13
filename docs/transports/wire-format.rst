@@ -171,3 +171,8 @@ A buffer can concatenate these encodings. For example, ``20 00 41 00``
 contains two messages: one with an ``A`` frame, then one with an empty frame.
 For a TCP connection, add the connection preamble and the per-buffer frame
 header specified in :doc:`transport-protocols`.
+
+.. seealso::
+
+   * :doc:`../guide/tutorial-buffers-and-frames`
+     for composing and enumerating messages with the SDK.

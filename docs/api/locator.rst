@@ -4,7 +4,7 @@ Locator and Routing
 
 Include ``api-lwmq-locator.h`` and link ``api-lwmq-locator-1-0.lib``.
 ``api-lwmq-routing.h`` defines the shared route records. The client DLL uses
-local authenticated Windows RPC. A running ``LmqLocator.exe`` supplies the
+local authenticated Windows RPC. A running ``lwmq-locator.exe`` supplies the
 directory. See :doc:`../guide/locator` for deployment and
 :doc:`locator-wire` for the interoperable byte layouts.
 
@@ -295,3 +295,10 @@ An application router maps link GUIDs to data egress transports and forwards
 the envelope with its payload. Mesh peer options configure directory
 replication. See :doc:`../guide/locator` for router responsibilities and
 :doc:`locator-wire` for frame and raw-buffer encoding.
+
+.. seealso::
+
+   * :ref:`locator-operation-access`
+     for access to publish services and resolve routes.
+   * :ref:`directed-switch-two-hosts`
+     for a complete deployment with separate request and reply routes.

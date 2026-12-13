@@ -1,94 +1,162 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html lang="en" data-accent-color="violet" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LwMQ Transports &mdash; LwMQ 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
-
-  
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/js/diagrams.js?v=87dbf2bb"></script>
-      <script src="../_static/sc.js?v=51d7b002"></script>
-      <script src="https://www.statcounter.com/counter/counter.js"></script>
-      <script src="../_static/ga.js?v=3f0458de"></script>
-      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
-    <script src="../_static/js/theme.js"></script>
-    <link rel="author" title="About these documents" href="../about.html" />
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="LwMQ In-Process Transport" href="inproc.html" />
-    <link rel="prev" title="LwMQ File Functions" href="../api/utilities/files.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
-
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            LwMQ
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LwMQ Transports - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="LwMQ In-Process Transport" href="inproc.html" /><link rel="prev" title="LwMQ File Functions" href="../api/utilities/files.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="LwMQ Transports"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">LwMQ Transports</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#available-transports">Available Transports</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#delivery-and-interoperability">Delivery and Interoperability</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#buffer-configuration">Buffer Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#performance-tuning">Performance Tuning</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#access-and-deployment">Access and Deployment</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
-<li class="toctree-l3"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
-<li class="toctree-l3"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">LwMQ User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guide/concepts.html">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/tools.html">LwMQ SDK Tools</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wireshark.html">LwMQ Dissector for Wireshark</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
@@ -96,30 +164,57 @@
 
         </div>
       </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">LwMQ</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">LwMQ Transports</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/transports/index.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="lwmq-transports">
-<h1>LwMQ Transports<a class="headerlink" href="#lwmq-transports" title="Link to this heading"></a></h1>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#available-transports">Available Transports</a></li>
+<li><a class="reference internal" href="#choosing-a-transport">Choosing a Transport</a><ul>
+<li><a class="reference internal" href="#compare-the-properties">Compare the Properties</a></li>
+<li><a class="reference internal" href="#what-the-rio-variants-change">What the RIO Variants Change</a></li>
+<li><a class="reference internal" href="#reliable-fast-or-both">Reliable, Fast, or Both</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#delivery-and-interoperability">Delivery and Interoperability</a></li>
+<li><a class="reference internal" href="#buffer-configuration">Buffer Configuration</a></li>
+<li><a class="reference internal" href="#performance-tuning">Performance Tuning</a></li>
+<li><a class="reference internal" href="#access-and-deployment">Access and Deployment</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">LwMQ Transports</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="lwmq-transports">
+<h1>LwMQ Transports<a class="headerlink" href="#lwmq-transports" title="Link to this heading">#</a></h1>
 <p>A transport connects channel endpoints. The scheme in the descriptor that
 you give to <code class="docutils literal notranslate"><span class="pre">LmqAddTransport()</span></code> selects the transport. Transport direction
 and channel role are separate choices. The creation flags select send,
@@ -133,7 +228,8 @@ policy.</p>
 <p>For host names, address changes, certificate names, and reconnection limits,
 see <a class="reference internal" href="addressing.html"><span class="doc">Network Names and Connection Recovery</span></a>.</p>
 <section id="available-transports">
-<h2>Available Transports<a class="headerlink" href="#available-transports" title="Link to this heading"></a></h2>
+<h2>Available Transports<a class="headerlink" href="#available-transports" title="Link to this heading">#</a></h2>
+<div class="table-wrapper colwidths-given docutils container">
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 20.0%" />
@@ -201,25 +297,192 @@ see <a class="reference internal" href="addressing.html"><span class="doc">Netwo
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pgm://</span></code></p></td>
 <td><p>IPv4 multicast network</p></td>
-<td><p>Windows Reliable Multicast feature; sender access rights</p></td>
+<td><p>MSMQ Multicasting Support Windows feature; elevated sender</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msmq://</span></code></p></td>
+<td><p>Queues of this computer or another computer</p></td>
+<td><p>Message Queuing (MSMQ) Windows feature</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hvsocket://</span></code></p></td>
 <td><p>Within or between Hyper-V partitions</p></td>
 <td><p>Hyper-V sockets. Cross-partition access can require host service registration.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rdma://</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rdma://</span></code></p></td>
 <td><p>RDMA-capable network</p></td>
 <td><p>NetworkDirect v2 hardware, driver, and provider</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lldp://</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lldp://</span></code></p></td>
 <td><p>Layer 2 link</p></td>
 <td><p>Separately installed LwMQ LLDP driver and device access rights</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+</section>
+<section id="choosing-a-transport">
+<h2>Choosing a Transport<a class="headerlink" href="#choosing-a-transport" title="Link to this heading">#</a></h2>
+<p>Start with two questions: where are the peers, and what must the link
+guarantee? The pages of the individual transports have a “Why” section with
+strengths, limits, and alternatives. New to these terms? Read
+<a class="reference internal" href="../guide/concepts.html"><span class="doc">LwMQ Concepts: Start Here</span></a> first.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>The peers are</p></th>
+<th class="head"><p>Start with</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>In the same process</p></td>
+<td><p><a class="reference internal" href="inproc.html"><span class="doc">LwMQ In-Process Transport</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>On one machine, same account</p></td>
+<td><p><a class="reference internal" href="ipc.html"><span class="doc">LwMQ IPC Transport</span></a>, or <a class="reference internal" href="ipc-direct.html"><span class="doc">LwMQ IPC Direct Transport</span></a> for single-frame messages between
+trusted peers in one session</p></td>
+</tr>
+<tr class="row-even"><td><p>On one machine, different accounts</p></td>
+<td><p><a class="reference internal" href="alpc.html"><span class="doc">LwMQ ALPC Transport</span></a>, <a class="reference internal" href="npipe.html"><span class="doc">LwMQ Named Pipe Transport</span></a>, or <a class="reference internal" href="unix.html"><span class="doc">LwMQ Unix Domain Socket Transport</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>A Hyper-V host and its virtual machines</p></td>
+<td><p><a class="reference internal" href="hvsocket.html"><span class="doc">LwMQ Hyper-V Socket Transport</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>On one Ethernet link, with no IP configuration</p></td>
+<td><p><a class="reference internal" href="lldp.html"><span class="doc">LwMQ LLDP Transport</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>On an IP network and the data must arrive in order</p></td>
+<td><p><a class="reference internal" href="tcp.html"><span class="doc">LwMQ TCP Transport</span></a>; add <a class="reference internal" href="tls.html"><span class="doc">LwMQ TLS Transport</span></a> or <a class="reference internal" href="quic.html"><span class="doc">LwMQ QUIC Transport</span></a> for encryption</p></td>
+</tr>
+<tr class="row-even"><td><p>On an IP network and fresh data matters more than complete data</p></td>
+<td><p><a class="reference internal" href="udp.html"><span class="doc">LwMQ UDP Transport</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>One sender and many receivers</p></td>
+<td><p><a class="reference internal" href="mudp.html"><span class="doc">LwMQ UDP Multicast Transport</span></a>, or <a class="reference internal" href="pgm.html"><span class="doc">LwMQ PGM Transport</span></a> when lost packets need repair</p></td>
+</tr>
+<tr class="row-even"><td><p>The receiver can be offline, and messages must wait for it</p></td>
+<td><p><a class="reference internal" href="msmq.html"><span class="doc">LwMQ MSMQ Transport</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Servers with RDMA adapters</p></td>
+<td><p><a class="reference internal" href="rdma.html"><span class="doc">LwMQ RDMA Transport</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>A browser or a WebSocket gateway</p></td>
+<td><p><a class="reference internal" href="ws.html"><span class="doc">LwMQ WebSocket Transport</span></a>, or <a class="reference internal" href="wss.html"><span class="doc">LwMQ Secure WebSocket Transport</span></a> with encryption</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="compare-the-properties">
+<h3>Compare the Properties<a class="headerlink" href="#compare-the-properties" title="Link to this heading">#</a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 24.0%" />
+<col style="width: 18.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Transport</p></th>
+<th class="head"><p>Loss handling</p></th>
+<th class="head"><p>Encryption</p></th>
+<th class="head"><p>Reach</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inproc</span></code>, <code class="docutils literal notranslate"><span class="pre">ipc</span></code>, <code class="docutils literal notranslate"><span class="pre">ipc+direct</span></code>, <code class="docutils literal notranslate"><span class="pre">alpc</span></code>, <code class="docutils literal notranslate"><span class="pre">unix</span></code></p></td>
+<td><p>Reliable while the peer exists</p></td>
+<td><p>Access control by the OS</p></td>
+<td><p>One machine</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">npipe</span></code></p></td>
+<td><p>Reliable while the peer exists</p></td>
+<td><p>Windows security</p></td>
+<td><p>One machine or Windows peers over SMB</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">tcp+rio</span></code></p></td>
+<td><p>Retransmission by TCP</p></td>
+<td><p>No</p></td>
+<td><p>Any IP network</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tls</span></code>, <code class="docutils literal notranslate"><span class="pre">tls+rio</span></code>, <code class="docutils literal notranslate"><span class="pre">wss</span></code></p></td>
+<td><p>Retransmission by TCP</p></td>
+<td><p>TLS</p></td>
+<td><p>Any IP network</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quic</span></code></p></td>
+<td><p>Retransmission by QUIC</p></td>
+<td><p>TLS 1.3</p></td>
+<td><p>Any IP network that passes UDP</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ws</span></code></p></td>
+<td><p>Retransmission by TCP</p></td>
+<td><p>No</p></td>
+<td><p>Any IP network</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">udp</span></code>, <code class="docutils literal notranslate"><span class="pre">udp+rio</span></code>, <code class="docutils literal notranslate"><span class="pre">xdp</span></code></p></td>
+<td><p>None</p></td>
+<td><p>No</p></td>
+<td><p>IP network</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mudp</span></code>, <code class="docutils literal notranslate"><span class="pre">mudp+rio</span></code></p></td>
+<td><p>None</p></td>
+<td><p>No</p></td>
+<td><p>Multicast network</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pgm</span></code></p></td>
+<td><p>Repair within a window</p></td>
+<td><p>No</p></td>
+<td><p>IPv4 multicast network</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msmq</span></code></p></td>
+<td><p>Stored in a queue, on disk or in memory</p></td>
+<td><p>Windows access control</p></td>
+<td><p>Queues of this computer or another computer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hvsocket</span></code></p></td>
+<td><p>Reliable while the peer exists</p></td>
+<td><p>No</p></td>
+<td><p>Host and guests</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rdma</span></code></p></td>
+<td><p>Reliable connection</p></td>
+<td><p>No</p></td>
+<td><p>RDMA fabric</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lldp</span></code></p></td>
+<td><p>None</p></td>
+<td><p>No</p></td>
+<td><p>One Layer 2 link</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-the-rio-variants-change">
+<h3>What the RIO Variants Change<a class="headerlink" href="#what-the-rio-variants-change" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">+rio</span></code> variants use the same wire protocol as their base transports.
+They change how the application talks to Windows, not what travels on the
+network. A <code class="docutils literal notranslate"><span class="pre">tcp+rio://</span></code> endpoint and a <code class="docutils literal notranslate"><span class="pre">tcp://</span></code> endpoint are peers. The
+RIO variants help when the message rate is high and the cost of each
+operation limits the application. Measure before you choose. See
+<a class="reference internal" href="tcp%2Brio.html"><span class="doc">LwMQ TCP+RIO Transport</span></a>.</p>
+</section>
+<section id="reliable-fast-or-both">
+<h3>Reliable, Fast, or Both<a class="headerlink" href="#reliable-fast-or-both" title="Link to this heading">#</a></h3>
+<p>Reliable delivery needs acknowledgments and retransmission, which add delay
+after a loss. Fast delivery with no repair keeps the delay constant and
+loses the packets that the network drops. TCP, TLS, and QUIC retransmit. UDP,
+UDP multicast, XDP, and LLDP do not. PGM repairs within a window. When
+the application needs both speed and completeness, add its own sequence
+numbers and acknowledgments to a transport that does not repair. See
+<a class="reference internal" href="../guide/reliability.html"><span class="doc">Reliability and Long-Running</span></a>.</p>
+</section>
 </section>
 <section id="delivery-and-interoperability">
-<h2>Delivery and Interoperability<a class="headerlink" href="#delivery-and-interoperability" title="Link to this heading"></a></h2>
+<h2>Delivery and Interoperability<a class="headerlink" href="#delivery-and-interoperability" title="Link to this heading">#</a></h2>
 <p>A successful local post or send accepts work for the selected path.
 Connection loss, process exit, resource exhaustion, or network loss can
 affect delivery. Check operation results and transport statistics. Include
@@ -236,10 +499,11 @@ independent client implementation. Raw channels use application-defined
 buffer contents; the endpoints must agree on that payload format.</p>
 </section>
 <section id="buffer-configuration">
-<h2>Buffer Configuration<a class="headerlink" href="#buffer-configuration" title="Link to this heading"></a></h2>
+<h2>Buffer Configuration<a class="headerlink" href="#buffer-configuration" title="Link to this heading">#</a></h2>
 <p>Query <code class="docutils literal notranslate"><span class="pre">LmqQueryTransportBufferLimits()</span></code> for each descriptor. Limits can
 depend on the OS, driver, adapter, provider, or PGM configuration. A reported
-maximum is a configuration bound; it does not reserve the required resources.</p>
+maximum is a configuration bound. The application reserves the required
+resources through its buffer settings.</p>
 <p>For buffered message transports, the complete encoded message must fit in
 a send buffer. Keep space for message metadata in addition to the payload.
 When a channel has several sending transports, its messages must fit all
@@ -254,18 +518,19 @@ Holding received raw buffers reduces the buffers available for later input.
 Dispose of buffers as required by the raw-channel API, including on errors.</p>
 </section>
 <section id="performance-tuning">
-<h2>Performance Tuning<a class="headerlink" href="#performance-tuning" title="Link to this heading"></a></h2>
+<h2>Performance Tuning<a class="headerlink" href="#performance-tuning" title="Link to this heading">#</a></h2>
 <p>Each transport page includes performance tips for its path. See
 <a class="reference internal" href="performance.html"><span class="doc">Transport Performance Tuning</span></a> for assessment methods, buffer and queue settings,
 TCP DCTCP/ECN configuration, adapter tuning, and DCB/RDMA fabric guidance.</p>
 </section>
 <section id="access-and-deployment">
-<h2>Access and Deployment<a class="headerlink" href="#access-and-deployment" title="Link to this heading"></a></h2>
+<h2>Access and Deployment<a class="headerlink" href="#access-and-deployment" title="Link to this heading">#</a></h2>
 <p>Requirements differ by operation. Installing a driver, registering a
 Hyper-V service, changing firewall policy, and opening a protected
 device can require different rights. See <a class="reference internal" href="../guide/permissions.html"><span class="doc">Permissions and Elevation</span></a> and
-the transport’s requirements. Elevation does not supply missing hardware,
-drivers, certificates, or network connectivity.</p>
+the transport’s requirements. Elevation supplies the privilege only. Install
+the required hardware, drivers, certificates, and network connectivity
+separately.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="inproc.html">LwMQ In-Process Transport</a></li>
@@ -287,6 +552,7 @@ drivers, certificates, or network connectivity.</p>
 <li class="toctree-l1"><a class="reference internal" href="mudp.html">LwMQ UDP Multicast Transport</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l1"><a class="reference internal" href="msmq.html">LwMQ MSMQ Transport</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rdma.html">LwMQ RDMA Transport</a></li>
 <li class="toctree-l1"><a class="reference internal" href="lldp.html">LwMQ LLDP Transport</a></li>
@@ -294,37 +560,61 @@ drivers, certificates, or network connectivity.</p>
 <li class="toctree-l1"><a class="reference internal" href="performance.html">Transport Performance Tuning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wire-format.html">LwMQ Wire Format</a></li>
 <li class="toctree-l1"><a class="reference internal" href="transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wireshark.html">LwMQ Dissector for Wireshark</a></li>
 </ul>
 </div>
 </section>
 </section>
 
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../api/utilities/files.html" class="btn btn-neutral float-left" title="LwMQ File Functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="inproc.html" class="btn btn-neutral float-right" title="LwMQ In-Process Transport" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861.</p>
-  </div>
-
-   
-
-</footer>
-        </div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../api/utilities/files.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">LwMQ File Functions</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="inproc.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">LwMQ In-Process Transport</div>
       </div>
-    </section>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
-</body>
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
 </html>

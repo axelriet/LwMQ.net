@@ -92,7 +92,7 @@ projections have their own licenses.
 Running Tests
 =============
 
-The SDK's ``tools`` directory includes ``LmqLocator.ScenarioHost.exe`` for
+The SDK's ``tools`` directory includes ``lwmq-locator-scenariohost.exe`` for
 multi-node locator scenarios. It simulates isolated test realms on one
 Windows instance. The production locator serves one Windows realm; its
 singleton scenario requires an idle realm and the matching runtime.
@@ -254,3 +254,8 @@ See :doc:`rust`, :doc:`python`, and :doc:`csharp` for the language projections,
 examples, ownership rules, and tests. Their source and the first-party
 samples use the MIT license. The native runtime and SDK retain their
 proprietary terms. See :doc:`licensing`.
+
+.. seealso::
+
+   * :doc:`getting-started` for compiling and running a first native program.
+   * :doc:`cpp` for the C++20 wrappers that use the native SDK.

@@ -34,7 +34,7 @@ constexpr ULONG SAMPLE_GUID_CCH{ 39 };
 //
 // The namespaces of the locator samples. Start one locator that serves both:
 //
-//   LmqLocator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d
+//   lwmq-locator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d
 //                  -namespace 5d0c2f5e-93a4-4c0b-8a55-0c6f1f3f7a21
 //
 

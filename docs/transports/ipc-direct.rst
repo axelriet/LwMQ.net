@@ -9,15 +9,10 @@ memory. The receiver can read the payload in place.
 Regular shared-memory IPC (:doc:`ipc`) supplies the full channel feature
 set. Use this chart to select one of the two transports:
 
-.. mermaid::
-
-   flowchart LR
-       Q1{"Barriers, priorities,<br/>tags, discard policies,<br/>or forwarding?"} -->|"No"| Q2{"Several frames,<br/>raw buffers, or<br/>several sessions?"}
-       Q2 -->|"No"| Q3{"Every process that<br/>can open the endpoint<br/>is trusted?"}
-       Q3 -->|"Yes"| Direct["IPC Direct<br/>ipc+direct://"]
-       Q1 -->|"Yes"| IPC["Regular shared-memory IPC<br/>ipc://"]
-       Q2 -->|"Yes"| IPC
-       Q3 -->|"No"| IPC
+.. figure:: /diagrams/transports-ipc-direct-01.svg
+   :alt: LwMQ IPC Direct Transport. Choose regular IPC when the application needs advanced queue or forwarding features. Choose an IPC Direct form based on the frame and buffer needs and the trust boundary.
+   :width: 1188px
+   :figclass: lwmq-diagram
 
 .. list-table::
    :header-rows: 1
@@ -51,6 +46,12 @@ set. Use this chart to select one of the two transports:
    * - Maximum payload
      - Transport buffer size
      - 524,288 bytes
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
 
 Why IPC Direct?
 ===============
@@ -177,13 +178,10 @@ Press F5. The sender starts the receiver in a separate process on a new
 endpoint. Both peers report the message total. Use the two-terminal
 commands below to start a specific peer on an endpoint you choose.
 
-.. mermaid::
-
-   flowchart LR
-       Select["Select a profile or startup item"] --> Start["Press F5"]
-       Start --> Sender["Start sender under the debugger"]
-       Sender --> Receiver["Start receiver on a new endpoint"]
-       Receiver --> Check["Validate and acknowledge the message total"]
+.. figure:: /diagrams/transports-ipc-direct-02.svg
+   :alt: Run from Visual Studio. Start the sender under the debugger, start the matching receiver, and verify the message total and reply.
+   :width: 1224px
+   :figclass: lwmq-diagram
 
 Run from Two Terminals
 ----------------------
@@ -233,17 +231,10 @@ timestamp. When the message is larger than the buffer, it fails with
 ``HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)``, leaves the message for
 the next read, and returns the size that the buffer needs.
 
-.. mermaid::
-
-   sequenceDiagram
-       participant P as Producer thread
-       participant M as Shared memory
-       participant R as Receiver thread
-       P->>M: Copy and publish one message
-       M-->>P: Write returns S_OK
-       R->>M: Read next message
-       M-->>R: LwMQ passes a read-only view to the callback
-       R->>M: Callback returns and releases the payload
+.. figure:: /diagrams/transports-ipc-direct-03.svg
+   :alt: One Producer and a Borrowed Read. The producer copies and publishes to the shared memory lane. The receiver borrows the data for the read and then releases the lane.
+   :width: 859px
+   :figclass: lwmq-diagram
 
 A send waits for both a peer and free storage. A receive waits for a message.
 For both operations, zero polls and ``INFINITE`` waits until completion,
@@ -263,16 +254,10 @@ each retained message with :c:func:`LmqDisposeReceivedMessage`. You can
 dispose of messages on another thread and in any order. Each message
 holds shared storage until its last reference is released.
 
-.. mermaid::
-
-   flowchart LR
-       P1["Producer A"] --> Q1["Send queue A"]
-       P2["Producer B"] --> Q2["Send queue B"]
-       Q1 --> M["Shared messages"]
-       Q2 --> M
-       M --> R["One receiving thread"]
-       R --> H["Retained message"]
-       H --> D["Dispose after use"]
+.. figure:: /diagrams/transports-ipc-direct-04.svg
+   :alt: Several Producers and a Retained Read. Two producers use separate send queues. One receiver takes a retained message from the shared data and disposes of it after use.
+   :width: 1282px
+   :figclass: lwmq-diagram
 
 You can also build a single-frame ``LMQ_MESSAGE`` and use
 :c:func:`LmqPostMessage`. The call copies and publishes the payload before
@@ -297,18 +282,10 @@ close, and channel destruction. Release each retained message after use.
 Holding messages through repeated restarts can exhaust the storage available
 for new connections.
 
-.. mermaid::
-
-   sequenceDiagram
-       participant A as Original sender
-       participant R as Surviving receiver
-       participant B as Replacement sender
-       A->>R: Publish a message
-       R->>R: Retain the received message
-       Note over A,R: Original sender exits
-       B->>R: Open the same endpoint and publish
-       R->>R: Read the new message
-       R->>R: Dispose of the retained message
+.. figure:: /diagrams/transports-ipc-direct-05.svg
+   :alt: Peer Restart with a Retained Message. The receiver retains a message while the original sender exits and a replacement sender connects.
+   :width: 723px
+   :figclass: lwmq-diagram
 
 A successful write confirms local publication. For delivery confirmation,
 send a reply in the application protocol. If an acknowledgment is missing
@@ -355,3 +332,8 @@ Performance Tips
 * Measure with your own payload sizes and thread placement.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`../guide/messaging-lifecycle`
+     for raw buffer disposal and received-message ownership.

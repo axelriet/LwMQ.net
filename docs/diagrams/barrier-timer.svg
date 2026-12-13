@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 244" role="img" aria-labelledby="barrier-timer-title barrier-timer-desc">
+  <title id="barrier-timer-title">Release batches with a waitable timer</title>
+  <desc id="barrier-timer-desc">The message send queue processes Ready, then alternates wait barriers and batches. Each wait consumes a signal from the same synchronization timer.</desc>
+  <defs>
+    <marker id="barrier-timer-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#355572"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="242" rx="12" fill="#f7fafc" stroke="#bdcbd7"/>
+  <g fill="none" stroke="#355572" stroke-width="2" marker-end="url(#barrier-timer-arrow)">
+    <path d="M128 173H150"/>
+    <path d="M280 173H302"/>
+    <path d="M426 173H448"/>
+    <path d="M578 173H600"/>
+    <path d="M310 86V110H217V138"/>
+    <path d="M425 86V110H515V138"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#123351" text-anchor="middle">
+    <rect x="18" y="142" width="110" height="62" rx="8" fill="#ffffff" stroke="#466787" stroke-width="1.5"/>
+    <text x="73" y="168" font-weight="600">Ready</text>
+    <text x="73" y="189" font-size="14">Send first</text>
+    <rect x="154" y="142" width="126" height="62" rx="8" fill="#dcedff" stroke="#466787" stroke-width="1.5"/>
+    <text x="217" y="168" font-weight="600">Wait</text>
+    <text x="217" y="189" font-size="14">Use first signal</text>
+    <rect x="306" y="142" width="120" height="62" rx="8" fill="#ffffff" stroke="#466787" stroke-width="1.5"/>
+    <text x="366" y="168" font-weight="600">Batch 1</text>
+    <text x="366" y="189" font-size="14">Send batch</text>
+    <rect x="452" y="142" width="126" height="62" rx="8" fill="#dcedff" stroke="#466787" stroke-width="1.5"/>
+    <text x="515" y="168" font-weight="600">Wait</text>
+    <text x="515" y="189" font-size="14">Use next signal</text>
+    <rect x="604" y="142" width="138" height="62" rx="8" fill="#ffffff" stroke="#466787" stroke-width="1.5"/>
+    <text x="673" y="168" font-weight="600">Batch 2</text>
+    <text x="673" y="189" font-size="14">Send batch</text>
+    <rect x="241" y="24" width="250" height="62" rx="8" fill="#dcedff" stroke="#466787" stroke-width="1.5"/>
+    <text x="366" y="50" font-weight="600">Synchronization timer</text>
+    <text x="366" y="71" font-size="14">Signals once per period</text>
+  </g>
+</svg>

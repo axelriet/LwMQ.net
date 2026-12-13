@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="transports-mudp-01" width="746" class="flowchart" height="196" viewBox="-10 -10 745.375 195.1999969482422" role="img" aria-roledescription="flowchart-v2" aria-labelledby="transports-mudp-01-title" aria-describedby="transports-mudp-01-description">
+  <title id="transports-mudp-01-title">LwMQ UDP Multicast Transport</title>
+  <desc id="transports-mudp-01-description">Standard and RIO UDP multicast senders and receivers can use the same multicast group.</desc>
+  <style>#transports-mudp-01{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#transports-mudp-01 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#transports-mudp-01 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#transports-mudp-01 .error-icon{fill:#f5f8fa;}
+#transports-mudp-01 .error-text{fill:#0a0705;stroke:#0a0705;}
+#transports-mudp-01 .edge-thickness-normal{stroke-width:1px;}
+#transports-mudp-01 .edge-thickness-thick{stroke-width:3.5px;}
+#transports-mudp-01 .edge-pattern-solid{stroke-dasharray:0;}
+#transports-mudp-01 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#transports-mudp-01 .edge-pattern-dashed{stroke-dasharray:3;}
+#transports-mudp-01 .edge-pattern-dotted{stroke-dasharray:2;}
+#transports-mudp-01 .marker{fill:#476681;stroke:#476681;}
+#transports-mudp-01 .marker.cross{stroke:#476681;}
+#transports-mudp-01 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#transports-mudp-01 p{margin:0;}
+#transports-mudp-01 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#transports-mudp-01 .cluster-label text{fill:#0a0705;}
+#transports-mudp-01 .cluster-label span{color:#0a0705;}
+#transports-mudp-01 .cluster-label span p{background-color:transparent;}
+#transports-mudp-01 .label text,#transports-mudp-01 span{fill:#152f44;color:#152f44;}
+#transports-mudp-01 .node rect,#transports-mudp-01 .node circle,#transports-mudp-01 .node ellipse,#transports-mudp-01 .node polygon,#transports-mudp-01 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#transports-mudp-01 .rough-node .label text,#transports-mudp-01 .node .label text,#transports-mudp-01 .image-shape .label,#transports-mudp-01 .icon-shape .label{text-anchor:middle;}
+#transports-mudp-01 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#transports-mudp-01 .rough-node .label,#transports-mudp-01 .node .label,#transports-mudp-01 .image-shape .label,#transports-mudp-01 .icon-shape .label{text-align:center;}
+#transports-mudp-01 .node.clickable{cursor:pointer;}
+#transports-mudp-01 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#transports-mudp-01 .arrowheadPath{fill:#0b0b0b;}
+#transports-mudp-01 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#transports-mudp-01 .flowchart-link{stroke:#476681;fill:none;}
+#transports-mudp-01 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#transports-mudp-01 .edgeLabel p{background-color:#f5f8fa;}
+#transports-mudp-01 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-mudp-01 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#transports-mudp-01 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#transports-mudp-01 .cluster text{fill:#0a0705;}
+#transports-mudp-01 .cluster span{color:#0a0705;}
+#transports-mudp-01 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#transports-mudp-01 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#transports-mudp-01 rect.text{fill:none;stroke-width:0;}
+#transports-mudp-01 .icon-shape,#transports-mudp-01 .image-shape{background-color:#f5f8fa;text-align:center;}
+#transports-mudp-01 .icon-shape p,#transports-mudp-01 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#transports-mudp-01 .icon-shape rect,#transports-mudp-01 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#transports-mudp-01 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#transports-mudp-01 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#transports-mudp-01 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="transports-mudp-01_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-mudp-01_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-mudp-01_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-mudp-01_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-mudp-01_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="transports-mudp-01_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M206.953,39.3L213.766,39.3C220.578,39.3,234.203,39.3,249.826,43.323C265.449,47.346,283.069,55.392,291.879,59.415L300.69,63.438" id="L_S1_G_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S1_G_0" data-points="W3sieCI6MjA2Ljk1MzEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9LHsieCI6MjQ3LjgyODEyNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9LHsieCI6MzA0LjMyODIyMTI3MTM3NTI0LCJ5Ijo2NS4wOTk5OTg0NzQxMjExfV0=" marker-end="url(#transports-mudp-01_flowchart-v2-pointEnd)" />
+        <path d="M221.828,135.9L226.161,135.9C230.495,135.9,239.161,135.9,252.305,131.877C265.449,127.854,283.069,119.808,291.879,115.785L300.69,111.762" id="L_S2_G_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S2_G_0" data-points="W3sieCI6MjIxLjgyODEyNSwieSI6MTM1Ljg5OTk5NzcxMTE4MTY0fSx7IngiOjI0Ny44MjgxMjUsInkiOjEzNS44OTk5OTc3MTExODE2NH0seyJ4IjozMDQuMzI4MjIxMjcxMzc1MjQsInkiOjExMC4wOTk5OTg0NzQxMjExfV0=" marker-end="url(#transports-mudp-01_flowchart-v2-pointEnd)" />
+        <path d="M402.875,65.1L412.292,60.8C421.708,56.5,440.542,47.9,456.104,43.6C471.667,39.3,483.958,39.3,490.104,39.3L496.25,39.3" id="L_G_R1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_G_R1_0" data-points="W3sieCI6NDAyLjg3NDkwMzcyODYyNDc2LCJ5Ijo2NS4wOTk5OTg0NzQxMjExfSx7IngiOjQ1OS4zNzUsInkiOjM5LjI5OTk5OTIzNzA2MDU1fSx7IngiOjUwMC4yNSwieSI6MzkuMjk5OTk5MjM3MDYwNTV9XQ==" marker-end="url(#transports-mudp-01_flowchart-v2-pointEnd)" />
+        <path d="M402.875,110.1L412.292,114.4C421.708,118.7,440.542,127.3,453.625,131.6C466.708,135.9,474.042,135.9,477.708,135.9L481.375,135.9" id="L_G_R2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_G_R2_0" data-points="W3sieCI6NDAyLjg3NDkwMzcyODYyNDc2LCJ5IjoxMTAuMDk5OTk4NDc0MTIxMX0seyJ4Ijo0NTkuMzc1LCJ5IjoxMzUuODk5OTk3NzExMTgxNjR9LHsieCI6NDg1LjM3NSwieSI6MTM1Ljg5OTk5NzcxMTE4MTY0fV0=" marker-end="url(#transports-mudp-01_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_S1_G_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_S2_G_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_G_R1_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_G_R2_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-S1-0" transform="translate(114.9140625, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-92.0390625" y="-31.299999237060547" width="184.078125" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Sender</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">mudp://</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> with</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SEND</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-G-1" transform="translate(353.6015625, 87.5999984741211)">
+          <rect class="basic label-container" style="" x="-79.7734375" y="-22.5" width="159.546875" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Multicast</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> group</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-S2-2" transform="translate(114.9140625, 135.89999771118164)">
+          <rect class="basic label-container" style="" x="-106.9140625" y="-31.299999237060547" width="213.828125" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Sender</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">mudp+rio://</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> with</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SEND</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-R1-5" transform="translate(601.375, 39.29999923706055)">
+          <rect class="basic label-container" style="" x="-101.125" y="-31.299999237060547" width="202.25" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Receiver</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">mudp://</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> with</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> RECEIVE</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-R2-7" transform="translate(601.375, 135.89999771118164)">
+          <rect class="basic label-container" style="" x="-116" y="-31.299999237060547" width="232" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Receiver</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">mudp+rio://</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> with</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> RECEIVE</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

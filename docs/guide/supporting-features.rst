@@ -20,3 +20,12 @@ their own.
 These features are explicit API operations. Adding a checksum, HMAC, or
 compressed frame to a message is an application protocol decision; selecting
 a transport does not apply them automatically.
+
+.. seealso::
+
+   * :doc:`tutorial-keys-and-authentication`
+     for verifying an authentication value with the expected key.
+   * :doc:`tutorial-compressed-storage`
+     for compressing, restoring, and storing data.
+   * :doc:`tutorial-files`
+     for practical file cleanup, hashing, and duration measurement.

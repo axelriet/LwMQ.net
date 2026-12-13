@@ -806,3 +806,10 @@ Functions
 
     HRESULT hr = LmqAdvAddCacheExtent(Cache,
                                       65535); // Add 65,535 entries.
+
+.. seealso::
+
+   * :doc:`../guide/tutorial-cache-callbacks`
+     for a complete lookup, fill, and eviction example.
+   * :doc:`../guide/tutorial-secure-cache`
+     for capacity limits, compression, and encrypted entries.

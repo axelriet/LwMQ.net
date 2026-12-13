@@ -5,7 +5,7 @@ Linux Interoperability Samples
 The ``Native/Messaging/Interop/Posix`` sample provides a minimal C peer for message
 exchange with LwMQ on Windows. ``lwmq-posix-peer`` implements the published
 transport framing and message encoding. It decodes multipart messages and
-sends replies. Use it as a proof of concept and as a starting point for an
+sends replies. Use it as a sample and as a starting point for an
 application-specific Linux bridge.
 
 The sample has one peer, blocking sockets, and a finite request/reply exchange.

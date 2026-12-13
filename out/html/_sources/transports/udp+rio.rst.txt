@@ -6,6 +6,40 @@ UDP+RIO uses Windows Registered I/O (RIO) for UDP unicast. It can be a peer
 of :doc:`udp` or :doc:`xdp` within their configuration limits. Message
 channels and raw buffer access are supported.
 
+Why UDP+RIO?
+============
+
+UDP+RIO sends and receives the same UDP datagrams as :doc:`udp`, through
+Registered I/O. The application registers its buffers once and submits
+requests in batches, as :doc:`tcp+rio` describes. A ``udp+rio://`` endpoint
+and a ``udp://`` endpoint are peers.
+
+**Use it when**
+
+- The datagram rate is high enough that the cost of each operation limits
+  the application.
+- The Winsock provider supports RIO, and the application can accept the
+  loss behavior of UDP.
+
+**Strengths**
+
+- The datagram semantics of UDP, with a lower cost for each operation.
+- Peers need no change. Each side selects its adapter independently.
+
+**Limits**
+
+- The Winsock provider must support RIO. There is no fallback to ``udp://``.
+- The loss, ordering, and security limits of :doc:`udp` apply.
+- Size the registered receive buffers for bursts, and check the loss
+  counters.
+
+**Compare**
+
+- :doc:`udp`: no provider requirement.
+- :doc:`xdp`: a path close to the adapter driver, for the highest packet
+  rates. It needs a driver and elevation.
+- :doc:`mudp+rio`: the same I/O path for multicast.
+
 URI and Requirements
 ====================
 
@@ -56,7 +90,7 @@ UDP does not provide flow control or retransmission. Input can be lost when
 the network drops it or receive resources are unavailable. Complete buffers
 already received can remain queued. Delivery follows receive-queue order;
 late or duplicate datagrams are not reordered or suppressed. Loss counters
-are estimates, not proof that all other data arrived. Reconnection does not
+are estimates, not confirmation that all other data arrived. Reconnection does not
 replay lost data.
 
 See :doc:`addressing` for host-name retries, address changes, certificate

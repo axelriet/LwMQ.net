@@ -26,3 +26,10 @@ that the caller must handle explicitly.
 Independent clients can implement the public :doc:`message encoding
 <../transports/wire-format>` and :doc:`transport wire protocols
 <../transports/transport-protocols>` without using the Windows DLLs.
+
+.. seealso::
+
+   * :doc:`messaging-lifecycle`
+     for the ownership and close rules that apply when calling the messaging
+     API.
+   * :doc:`sdk` for headers, import libraries, and toolchain setup.

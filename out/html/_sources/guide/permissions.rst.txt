@@ -3,13 +3,14 @@ Permissions and Elevation
 #########################
 
 Most LwMQ applications can run from a normal terminal. The required rights
-come from the selected operation, transport, and resource. Installing the
-runtime does not give an application administrator rights.
+come from the selected operation, transport, and resource. An application
+keeps its own rights after the runtime installs.
 
 An administrator account can still run with a filtered, non-elevated token.
 When a step below requires elevation, open the terminal with **Run as
 administrator**, then run the command there. A UAC prompt can ask for
-administrator credentials. Tools do not silently elevate themselves.
+administrator credentials. Tools run with the rights of the terminal that
+starts them.
 
 Use an elevated terminal only for the steps that need it. A service uses
 its configured service account; it does not inherit the account or token
@@ -74,7 +75,8 @@ LLDP or XDP driver normally requires an elevated terminal. Querying service
 status with ``sc.exe query LwMqLldp`` or ``sc.exe query xdp`` normally does
 not. The driver must be installed and running as well as accessible.
 
-Hyper-V socket applications do not need guest networking. Host service
+Hyper-V socket applications run over VMBus, and guest networking is optional.
+Host service
 registration and HCS lookup permissions still apply when the guest has no
 network adapter. See :doc:`../transports/hvsocket`.
 
@@ -145,7 +147,7 @@ check the certificate chain, expected server name, and trust settings.
 
 Likewise, a named pipe, Unix socket path, file, or registry key can deny an
 account even when it is elevated. Check the denied resource and its ACL.
-Do not treat every ``E_ACCESSDENIED`` or ``WSAEACCES`` as proof that a UAC
+Do not treat every ``E_ACCESSDENIED`` or ``WSAEACCES`` as confirmation that a UAC
 restart will solve it.
 
 Tests, Drivers, and VM Labs
@@ -165,7 +167,7 @@ the transport table; parser, frame-builder, and simulated tests can have
 fewer requirements.
 
 A test that prints *INCONCLUSIVE*, *unavailable*, or a similar environment
-notice has not proved that hardware-dependent path, even if the framework
+notice has not confirmed that hardware-dependent path, even if the framework
 reports a pass. Check both the test summary and the notices. Missing
 hardware, a missing driver, a stopped service, access denial, and a product
 failure are different results. Record the unavailable path and its reason.

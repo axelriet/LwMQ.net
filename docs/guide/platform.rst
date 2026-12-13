@@ -11,3 +11,8 @@ adapters. The ``unix://`` scheme uses Windows Unix domain sockets.
 
 See :doc:`requirements` for operating system and hardware requirements,
 and :doc:`../transports/index` for transport-specific prerequisites.
+
+.. seealso::
+
+   * :doc:`installation` for deploying the runtime on a supported system.
+   * :doc:`permissions` for choosing the rights needed by a transport.

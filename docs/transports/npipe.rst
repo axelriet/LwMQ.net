@@ -6,6 +6,12 @@ The named pipe transport connects Windows processes locally or through
 Windows remote named pipe access. It supports message channels and raw
 buffer access.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why Named Pipes?
 ================
 
@@ -134,3 +140,8 @@ Performance Tips
   performance assessment.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :ref:`scenario-service-desktop`
+     for connecting a service in Session 0 to applications in desktop sessions.

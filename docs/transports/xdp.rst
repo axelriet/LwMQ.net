@@ -10,15 +10,23 @@ be a peer of :doc:`udp` or :doc:`udp+rio` within its packet limits.
 XDP does not add retransmission, ordering, encryption, or authentication
 to UDP.
 
-.. mermaid::
-
-   flowchart LR
-       A["Process<br/>xdp://"] --> X["XDP for Windows"]
-       X --> NIC["Ethernet adapter"]
-       NIC <-->|"UDP packets"| P["Peer<br/>udp://, udp+rio://, or xdp://"]
+.. figure:: /diagrams/transports-xdp-01.svg
+   :alt: LwMQ XDP Transport. An XDP-enabled adapter sends UDP packets to a peer using UDP, UDP+RIO, or XDP.
+   :width: 970px
+   :figclass: lwmq-diagram
 
 XDP for Windows sends and receives the UDP packets at the adapter. The peer
 can use UDP, UDP+RIO, or XDP.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - External transport adapter (:ref:`external-transport-adapters`)
+   * - Adapter file
+     - ``lwmq-transport-adapter-1-0-XDP.dll``
+   * - Location
+     - ``%SystemRoot%\System32\LwMQ``
 
 Why XDP?
 ========
@@ -105,6 +113,9 @@ A server uses a local unicast address. A wildcard server must select an
 interface with ``LMQ_TRANSPORTCONTROL_SETINTERFACE``. A client uses routing
 to reach the peer; the interface control can constrain that choice.
 
+Examples: ``xdp://192.168.1.10:5555``, ``xdp://[2001:db8::10]:5555``, and
+``xdp://*:5555``.
+
 Use explicit local addresses when checking a particular adapter. Ordinary
 same-machine loopback tests use ``udp://``. Each endpoint needs a port not used by another application on that
 interface.
@@ -175,11 +186,23 @@ late or duplicate datagrams are not reordered or suppressed. Loss counters
 are estimates. Use application sequence checks to detect gaps. Reconnection does not
 replay lost data.
 
-The transport can retry a temporarily unavailable interface. Removal from
-the system can fail it with ``HRESULT_FROM_WIN32(ERROR_DEV_NOT_EXIST)``.
-Recreate the transport with the new address or interface if the replacement
-adapter is different. Test device removal and power transitions on the
-intended deployment hardware.
+When the interface goes away (a driver update, an adapter that is unplugged,
+or removal from the system), the transport ends the session and waits for
+the interface, with no time limit. It looks the interface up by the local
+address of the transport each second, and opens the datapath again when the
+address is back, on the same or another interface index. The peer is found
+again through the handshake. Test device removal and power transitions on
+the intended deployment hardware.
+
+A transport also opens when its interface is not there yet: a server whose
+local address no interface has, a client with no route to its peer, or an
+adapter that the driver has not brought up. The open succeeds, and the
+transport waits for the interface in the same way, with no time limit. Until
+the interface is there, the transport reports no peer, and the port is held
+on the wildcard address. The transport sizes its frames for an MTU of 1500
+bytes (the largest MTU when the buffers do not fit in 1500 bytes). When the
+interface is there, its MTU must allow the buffers of the transport;
+otherwise the transport keeps waiting.
 
 See :doc:`addressing` for host-name retries, address changes, certificate
 names, and the listener or adapter limits that apply during recovery.
@@ -195,3 +218,8 @@ Performance Tips
   receive-capacity drops, errors, and application sequence gaps under bursts.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the UDP session and trailer format shared with UDP peers.

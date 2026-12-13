@@ -52,6 +52,44 @@ set. Use this chart to select one of the two transports:
      - Transport buffer size
      - 524,288 bytes
 
+Why IPC Direct?
+===============
+
+IPC Direct serves two trusted processes in one Windows session that
+exchange single-frame messages at a high rate or with low latency. Each
+sending thread publishes directly into shared memory, and the receiver can
+read the payload in place. The feature set is smaller than that of regular
+IPC; the table above lists the differences.
+
+**Use it when**
+
+- Both processes run under the same account in the same Windows session, and
+  every process that can open the endpoint is trusted.
+- Each message is one frame of at most 524,288 bytes.
+- The application needs none of barriers, priorities, tags, discard policies,
+  or forwarding.
+- Latency or per-message overhead matters: for example image tiles, input
+  events, or sensor samples handed from one process to another.
+
+**Strengths**
+
+- Short path between the sender and the receiver.
+- The receiver reads the payload in place in a callback, or retains the
+  message.
+- Up to eight producer threads, each with its own queue.
+
+**Limits**
+
+- One channel type: ``LMQ_CHANNELTYPE_IPC_DIRECT_ONE_TO_ONE``.
+- No raw buffers, no forwarding, and no ``LmqSwitch``.
+- A peer that does not follow the protocol can disturb the shared memory, so
+  use it only between trusted processes.
+
+**Compare**
+
+- :doc:`ipc`: the full feature set, several sessions, larger messages, and
+  forwarding.
+
 Endpoint Configuration
 ======================
 
@@ -188,6 +226,13 @@ callback once with read-only data. Use those bytes before the callback
 returns. Copy them in the callback if they must outlive it. The callback
 must return normally and must not call into the same channel.
 
+To receive the bytes in a buffer of your own, call
+:c:func:`LmqCopyOutIpcDirectMessage`. It copies the next message into the
+buffer, returns its storage to the sender, and returns the size and the
+timestamp. When the message is larger than the buffer, it fails with
+``HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)``, leaves the message for
+the next read, and returns the size that the buffer needs.
+
 .. mermaid::
 
    sequenceDiagram
@@ -233,6 +278,14 @@ You can also build a single-frame ``LMQ_MESSAGE`` and use
 :c:func:`LmqPostMessage`. The call copies and publishes the payload before
 consuming the handle on success. On failure, the caller still owns the
 handle.
+
+The frame can be copied (:c:func:`LmqAppendFrame`), static
+(:c:func:`LmqAppendStaticFrame`) or external
+(:c:func:`LmqAppendExternalFrame`). Because the post copies the payload, the
+callback of an external frame receives ``RELEASE_DATA`` on the posting thread
+before :c:func:`LmqPostMessage` returns. The application can then reuse or free
+the data. A message with more than one frame fails with
+``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, and the caller still owns it.
 
 Peer Restart with a Retained Message
 ====================================

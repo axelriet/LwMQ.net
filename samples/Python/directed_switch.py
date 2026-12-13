@@ -279,12 +279,12 @@ def main():
     if options.runtime:
         directory = options.runtime.resolve(strict=True)
         library = raw.NativeLibrary(directory)
-        locator_exe = directory / "LmqLocator.ScenarioHost.exe"
-        switch_exe = directory / "LmqSwitch.exe"
+        locator_exe = directory / "lwmq-locator-scenariohost.exe"
+        switch_exe = directory / "lwmq-switch.exe"
     else:
         library = raw.NativeLibrary()
-        locator_exe = Path(os.environ["ProgramFiles"]) / "LwMQ.SDK/tools/LmqLocator.ScenarioHost.exe"
-        switch_exe = Path(os.environ["SystemRoot"]) / "System32/LwMQ/LmqSwitch.exe"
+        locator_exe = Path(os.environ["ProgramFiles"]) / "LwMQ.SDK/tools/lwmq-locator-scenariohost.exe"
+        switch_exe = Path(os.environ["SystemRoot"]) / "System32/LwMQ/lwmq-switch.exe"
     for executable in (locator_exe, switch_exe):
         if not executable.is_file():
             raise FileNotFoundError(executable)

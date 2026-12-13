@@ -18,6 +18,18 @@ Rust, Python, and C# projections provide bindings and ownership wrappers.
 - [API symbol inventory](https://www.lwmq.net/docs/objects.inv): Sphinx inventory of documented symbols and URL targets for programmatic lookup.
 - [Public RST sources](https://github.com/axelriet/LwMQ.net/tree/main/docs): Source form of the user guide and API reference.
 
+## Website guides
+
+- [Platform overview](https://www.lwmq.net/platform.html): Messaging, discovery, forwarding, caching, storage, compression, hashing, files, and time, and how they combine.
+- [Messaging](https://www.lwmq.net/messaging.html): Channel types, queues, priorities, discard policies, barriers, and message formats.
+- [Transports](https://www.lwmq.net/transports.html): The 22 transport schemes, delivery behavior, and selection by workload.
+- [Performance](https://www.lwmq.net/performance.html): Shared-memory, kernel-bypass, and network paths, and how to measure them.
+- [Reliability](https://www.lwmq.net/reliability.html): Delivery contract, peer loss and recovery, bounded resources, and long-running operation.
+- [Discovery and forwarding](https://www.lwmq.net/discovery.html): LmqLocator namespaces, leases, directed routes, and LmqSwitch.
+- [Solutions](https://www.lwmq.net/solutions.html): Practical compositions for AI workers, defense and C2, robotics, finance, research, and industrial systems.
+- [Developers](https://www.lwmq.net/developers.html): C API, language projections, samples, tools, and coding assistant resources.
+- [Licensing](https://www.lwmq.net/licensing.html): License tiers.
+
 ## Messaging contracts
 
 - [Messaging API](https://www.lwmq.net/docs/api/messaging.html): Channels, queues, messages, frames, raw buffers, barriers, controls, and ownership.
@@ -27,26 +39,29 @@ Rust, Python, and C# projections provide bindings and ownership wrappers.
 - [Buffer and frame tutorial](https://www.lwmq.net/docs/guide/tutorial-buffers-and-frames.html): Sizing, multipart messages, external frames, and counters.
 - [Message lifetime and shutdown](https://www.lwmq.net/docs/guide/messaging-lifecycle.html): Ownership across close/destroy, bounded receive payload and frame count, callbacks, and cancellation.
 - [Network names and recovery](https://www.lwmq.net/docs/transports/addressing.html): Name re-resolution, certificate identity, listener and adapter constraints.
+- [IPC Direct](https://www.lwmq.net/docs/transports/ipc-direct.html): Point-to-point shared-memory channel with read-in-place delivery and one lane per sender thread.
 - [Barrier workflows](https://www.lwmq.net/docs/guide/barriers.html): Local send-phase coordination and callback lifetimes.
 - [Transport catalog](https://www.lwmq.net/docs/transports/index.html): Descriptors, delivery behavior, setup, and limits for each transport.
+- [Reliability](https://www.lwmq.net/docs/guide/reliability.html): Delivery contract, peer-loss recovery, bounded resources, observation, and shutdown order.
+- [Performance](https://www.lwmq.net/docs/guide/performance.html): Transport choice, queue and buffer tuning, and measurement practice.
 - [Permissions](https://www.lwmq.net/docs/guide/permissions.html): Privileges, elevation, and endpoint access.
 - [Transport wire contracts](https://www.lwmq.net/docs/transports/transport-protocols.html): Interoperable framing and protocol limits.
-- [Linux interoperability proof of concept](https://www.lwmq.net/docs/guide/linux-interop.html): Minimal C peer, multipart decoding and replies over TCP/UDP; Hyper-V VSOCK mapping and platform limits.
+- [Linux interoperability sample](https://www.lwmq.net/docs/guide/linux-interop.html): Minimal C peer, multipart decoding and replies over TCP/UDP; Hyper-V VSOCK mapping and platform limits.
 
 ## Discovery, routing, and forwarding
 
 - [Advanced application patterns](https://www.lwmq.net/docs/guide/scenario-patterns.html): Isolated fleets, IPC/RDMA pipelines, multicast snapshots, coordinated phases, rolling replacement, and artifact collection.
 - [Distributed architectures](https://www.lwmq.net/docs/guide/distributed-systems.html): Isolated workers, private channels, locator meshes, and switch buses.
 - [Locator and switch scenarios](https://www.lwmq.net/docs/guide/locator-switch-scenarios.html): Namespaces, gateways, nested VM and container routes through a host switch, tenants, sites, and alternate paths.
-- [Two-host directed request/reply](https://www.lwmq.net/docs/guide/locator-switch-scenarios.html#directed-switch-two-hosts): Separate directory and data graphs, switch egress selection, and a complete local sample.
 - [Topology brief for coding assistants](https://www.lwmq.net/docs/guide/coding-assistants.html#program-and-plan-a-routed-deployment): Inputs, deployment tables, application code, and verification.
+- [Two-host directed request/reply](https://www.lwmq.net/docs/guide/locator-switch-scenarios.html#directed-switch-two-hosts): Separate directory and data graphs, switch egress selection, and a complete local sample.
 - [Buffer switch guide](https://www.lwmq.net/docs/guide/switch.html): Equal-capacity buffers, mixed protocols, ingress exclusion, and pressure.
 - [Switch graphs](https://www.lwmq.net/docs/guide/switch-graphs.html): Connected cycle-free topologies and operator responsibility.
 - [LmqSwitch tool](https://www.lwmq.net/docs/guide/lmqswitch.html): Console/service configuration and deployment.
 - [Service locator](https://www.lwmq.net/docs/guide/locator.html): Registration, local queries, peer links, and routes.
 - [Locator and route API](https://www.lwmq.net/docs/api/locator.html): Service instances, forward/reply routes, and message/raw envelopes.
 - [Locator wire contract](https://www.lwmq.net/docs/api/locator-wire.html): Independently implemented peers and routing envelopes.
-- [Multicast pub/sub](https://www.lwmq.net/docs/guide/pub-sub.html): MUDP/PGM feeds, topic frames, and receiver filtering.
+- [Multicast pub/sub](https://www.lwmq.net/docs/guide/pub-sub.html): MUDP/PGM feeds, topic selection with exact and class subscriptions, and the MulticastFeed sample.
 
 ## Other API families
 

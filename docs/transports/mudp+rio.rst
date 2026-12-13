@@ -6,6 +6,12 @@ MUDP+RIO is UDP multicast with Windows Registered I/O (RIO). A sender of
 this kind can send to :doc:`mudp` receivers, and conversely. This group
 traffic is not compatible with the unicast UDP adapters.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why MUDP+RIO?
 =============
 
@@ -88,3 +94,8 @@ Performance Tips
   receiver lag and competing traffic in the assessment.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`../guide/pub-sub`
+     for configuring topics and subscription filters on a multicast feed.

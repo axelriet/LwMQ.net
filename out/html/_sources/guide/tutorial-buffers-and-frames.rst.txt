@@ -292,7 +292,7 @@ message owns the data: do not change or free it, and do not use the pointer
 after the message is posted, destroyed, or disposed of. To read the frames
 in order, initialize an enumeration hint once with
 ``LmqInitFrameEnumHint()`` and pass it to every call. Each call then
-continues from the previous frame instead of starting from the first one.
+continues from the previous frame.
 The hint stays valid for the same message until the message goes away or
 the hint is initialized again. Initialize it again before you use it with
 another message.
@@ -439,7 +439,7 @@ callback records the release in an event:
    REENTRANT_CALLBACK
    FrameCallback (
        LQM_MESSAGECALLBACKREASON Reason,
-       PVOID Data,
+       PCVOID Data,
        UINT64 DataSize,
        PVOID Context
        ) LMQ_NOEXCEPT
@@ -524,8 +524,8 @@ connected, the message waits in the send queue, and the buffer stays lent.
    // The buffer is free again: Pattern can be changed, reused, or freed.
    //
 
-A larger application keeps a pool of buffers in flight instead of waiting
-for each release. The sample also refuses one ``ACQUIRE_DATA`` on purpose,
+A larger application keeps a pool of buffers in flight. The sample also
+refuses one ``ACQUIRE_DATA`` on purpose,
 checks that the message still has no frame, and counts every callback:
 one ``ACQUIRE_DATA`` and one ``RELEASE_DATA`` for each message sent.
 
@@ -561,7 +561,7 @@ gaps.
 * A rejected open changes nothing. The channel stays closed and opens with
   valid arguments.
 
-The capacity counts messages, not bytes. The ``BoundedReceiveQueues``
+The capacity counts messages. The ``BoundedReceiveQueues``
 sample posts a burst of 12 sequence numbers over ``inproc://`` into a
 receive queue of capacity 4, flushes the sender, and checks which messages
 the consumer gets: 9 to 12 with discard oldest, 1 to 4 with discard newest,
@@ -719,10 +719,10 @@ The structure has these counters:
 
 Only the counters of the channel count the messages that
 ``LmqReceiveMessage()`` discards, those queued before a maximum was
-lowered. The ``ChannelStatistics`` sample posts one message that fits the
-client buffers but not the server buffers, two messages above the receive
-limit, and three small messages, then checks the counters of both channels
-and the share of the server transport.
+lowered. The ``ChannelStatistics`` sample posts one message larger than the server transport buffer and within the
+client buffer capacity. It also posts two messages above the receive limit
+and three small messages. It checks both channels' counters and the server
+transport's share.
 
 Read the Failure Status
 -----------------------

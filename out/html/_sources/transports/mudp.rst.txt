@@ -20,11 +20,57 @@ senders. A receiver that joins later does not receive earlier traffic.
 Each transport has one direction. The network copies each packet to the
 receivers in the group. A lost packet is not sent again.
 
+Why UDP Multicast?
+==================
+
+Multicast sends one packet to a group address, and the network copies it to
+every receiver that joined the group. The cost for the sender does not grow
+with the number of receivers. Receivers join and leave at any time, and the
+sender does not track them.
+
+**Use it when**
+
+- Many receivers need the same data: price updates, status announcements,
+  state that keeps viewers in sync.
+- The network is a LAN or a managed network that supports multicast.
+- Missing a packet is acceptable, because the next update replaces it or
+  the application detects gaps.
+
+**Strengths**
+
+- One send for each message, whatever the number of receivers.
+- No connection for each receiver.
+- IPv4 and IPv6 groups. No optional Windows feature.
+
+**Limits**
+
+- A transport is send-only or receive-only.
+- No retransmission. A receiver that joins later does not receive earlier
+  traffic.
+- Switches, routers, and firewalls must allow multicast. The TTL or hop
+  limit sets the reach.
+- No encryption and no authentication of senders.
+- A receiver keeps the state of up to 256 senders.
+
+**Compare**
+
+- :doc:`pgm`: multicast with repair of lost packets, IPv4 only, and an
+  optional Windows feature.
+- :doc:`udp`: one receiver for each transport.
+- :doc:`tcp` with a switch: each receiver has its own connection, delivery
+  is reliable, and the sender work grows with the receiver count. See
+  :doc:`../guide/switch`.
+- :doc:`mudp+rio`: the same traffic through Registered I/O.
+
+Network multicast is a transport capability. Channel broadcast is a channel
+policy that copies each message to each peer. See
+:doc:`../guide/channel-types`.
+
 Requirements
 ============
 
-The interface and network must support multicast. No optional Windows
-feature or general administrator privilege is required for transport use.
+The interface and network must support multicast. Transport use runs without
+an optional Windows feature or general administrator privilege.
 Firewall policy can block incoming multicast; configure access for the
 application or selected port. Changing protected firewall or network
 configuration can require administrative rights.
@@ -120,7 +166,7 @@ Receive operations honor the caller's timeout.
 
 Received traffic is ordered per sender, with duplicate and stale input
 discarded. There is no ordering across senders. Loss estimates do not
-repair gaps or prove complete delivery. Data can be lost when receivers
+repair gaps or confirm complete delivery. Data can be lost when receivers
 cannot keep up, hold all their raw buffers, or lose network connectivity.
 Dispose of received raw buffers promptly and size the receive capacity for
 the expected bursts.

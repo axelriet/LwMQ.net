@@ -63,6 +63,7 @@ inline constexpr detail::StatusCall<&::LmqCreateMessageBarrier> CreateMessageBar
 inline constexpr detail::StatusCall<&::LmqCreateCallbackMessageBarrier> CreateCallbackMessageBarrier{};
 inline constexpr detail::StatusCall<&::LmqCreateApcMessageBarrier> CreateApcMessageBarrier{};
 inline constexpr detail::StatusCall<&::LmqCreateUserWorkItemMessageBarrier> CreateUserWorkItemMessageBarrier{};
+inline constexpr detail::StatusCall<&::LmqCreateAutoIncrementMessageBarrier> CreateAutoIncrementMessageBarrier{};
 inline constexpr detail::StatusCall<&::LmqPostMessage> PostMessage{};
 inline constexpr detail::StatusCall<&::LmqPostMessageWithTag> PostMessageWithTag{};
 inline constexpr detail::StatusCall<&::LmqDestroyUnpostedMessage> DestroyUnpostedMessage{};

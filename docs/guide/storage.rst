@@ -30,6 +30,11 @@ indexes, and cached data that must survive a restart.
 Using the Store
 ===============
 
+.. figure:: /diagrams/guide-storage-store-lifecycle.svg
+   :alt: Open, update, and reopen a store. Open the backing file, write a value under its key, and close the handle. A later run can reopen the file and read that value by key.
+   :width: 232px
+   :figclass: lwmq-diagram
+
 Open or create a store with ``LmqOpenKvStore()``. Use the returned handle to
 add, look up, retrieve, or delete entries. Close it with
 ``LmqCloseKvStore()``. ``MaximumSizeBytes`` is the maximum size of the memory
@@ -52,3 +57,10 @@ with the selected storage options.
 
 See :doc:`../api/storage` for signatures, size queries, and return codes,
 and :doc:`../api/compression` for the standalone compression functions.
+
+.. seealso::
+
+   * :doc:`tutorial-compressed-storage`
+     for writing and reading compressed and uncompressed values.
+   * :ref:`scenario-local-data-service`
+     for combining the store with messaging and an in-memory cache.

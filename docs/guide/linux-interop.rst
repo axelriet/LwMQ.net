@@ -105,14 +105,10 @@ produces an error and a nonzero process exit code.
 the POSIX peer's exchange count; keep 100 when using the unmodified Windows
 ``SwitchMessages`` sample.
 
-.. mermaid::
-
-   sequenceDiagram
-       participant L as Linux POSIX peer
-       participant W as Windows SwitchMessages
-       L->>W: Request: sequence frame + text frame
-       W-->>L: Reply: matching frames and timestamps
-       Note over L,W: TCP or UDP, with LwMQ transport and message framing
+.. figure:: /diagrams/guide-linux-interop-01.svg
+   :alt: Build and exchange messages. The Linux peer exchanges a two-frame request and reply with the Windows sample over the LwMQ TCP or UDP wire format.
+   :width: 558px
+   :figclass: lwmq-diagram
 
 WSL networking and permissions
 ==============================
@@ -187,16 +183,10 @@ the Windows host connects to ``hvsocket://<vm-guid>:5000``. Use the GUID of
 that Hyper-V VM. TCP/UDP through the virtual network is another option for
 the same guest.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph H[Windows Hyper-V host]
-           W[Windows application / LwMQ]
-           subgraph G[Linux guest]
-               L[POSIX peer / AF_VSOCK]
-           end
-           W <-->|HvSocket / VMBus| L
-       end
+.. figure:: /diagrams/guide-linux-interop-02.svg
+   :alt: Linux guest over Hyper-V sockets. A Windows host application exchanges LwMQ data with an AF_VSOCK peer in a Linux guest through VMBus.
+   :width: 348px
+   :figclass: lwmq-diagram
 
 Connect a Linux peer through a Windows switch
 =============================================
@@ -213,7 +203,7 @@ same account, beginning with ``SwitchMessages``:
 .. code:: text
 
    SwitchMessages.exe server ipc://PosixInterop
-   LmqSwitch.exe -listen -inout tcp://*:5555 -connect -inout ipc://PosixInterop -buffer-size 256 -buffer-count 8
+   lwmq-switch.exe -listen -inout tcp://*:5555 -connect -inout ipc://PosixInterop -buffer-size 256 -buffer-count 8
 
 Then run the Linux client:
 
@@ -221,11 +211,10 @@ Then run the Linux client:
 
    ./lwmq-posix-peer client tcp://192.168.1.10:5555
 
-.. mermaid::
-
-   flowchart LR
-       L[Linux POSIX peer] <-->|TCP| S[Windows LmqSwitch]
-       S <-->|IPC / same Windows account| W[Windows SwitchMessages]
+.. figure:: /diagrams/guide-linux-interop-03.svg
+   :alt: Connect a Linux peer through a Windows switch. A Linux POSIX peer connects to a Windows switch over TCP. The Windows sample connects to the same switch over IPC under the same Windows account.
+   :width: 917px
+   :figclass: lwmq-diagram
 
 The Linux endpoint uses its explicit server address. Locator queries and
 service registration can be handled by a Windows application gateway when
@@ -263,3 +252,8 @@ and :doc:`../transports/transport-protocols` as the interoperability contracts.
 .. _Sample MIT license: https://github.com/axelriet/LwMQ.net/blob/main/samples/LICENSE
 .. _Microsoft's Hyper-V socket guide: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/make-integration-service
 .. _Microsoft's WSL networking guide: https://learn.microsoft.com/en-us/windows/wsl/networking
+
+.. seealso::
+
+   * :doc:`../transports/wireshark`
+     for inspecting the supported packet formats during interoperability tests.

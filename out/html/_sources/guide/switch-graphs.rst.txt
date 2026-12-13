@@ -5,8 +5,8 @@ Graphs of Switches
 Several switches can form a chain or a branched bus. Each switch forwards a
 received buffer to every writable port except its ingress. This rule applies
 at each hop. Forwarding stays at the raw buffer level: switches copy opaque
-buffers without decoding and re-encoding messages. Switches do not add
-routing information.
+buffers without decoding and re-encoding messages. Switches forward the
+buffers unchanged.
 
 .. mermaid::
 
@@ -33,8 +33,8 @@ Check both the deployment description and the running connections.
 
 Excluding the ingress prevents a buffer from being sent straight back on
 that same port. It does **not** prevent a buffer from returning through
-another connection. There is no automatic loop prevention between
-switches. An accidental forwarding cycle can repeat
+another connection. The operator prevents loops between switches. An
+accidental forwarding cycle can repeat
 traffic, consume buffers and CPU time, and prevent normal traffic from
 making progress. It can also repeat commands at an application endpoint.
 
@@ -71,8 +71,7 @@ In a duplex tree, each destination has one route for a forwarded buffer.
 Account for transport loss, reconnection, and application retries when
 designing delivery and duplicate handling. Endpoints must not retransmit
 received traffic back into the tree as new traffic unless the application
-intends that behavior. Hyper-V socket connections need no networking inside
-the VMs.
+intends that behavior. Hyper-V socket connections run over VMBus.
 
 Do not connect two ports of the same switch to each other. Do not add a
 second duplex connection between the same two switches. Do not close a
@@ -87,7 +86,7 @@ connection a distinct name in the deployment description.
 Invalid Graph Examples
 ======================
 
-**A ring of three duplex switches is connected but unsafe.** A buffer can
+**A ring of three duplex switches can circulate buffers indefinitely.** A buffer can
 leave Switch 0 through Switch 1, go through Switch 2, and come back to a
 different port of Switch 0. That port is a new ingress, so forwarding
 continues.
@@ -148,7 +147,11 @@ Connectivity and Forwarding Cycles
 ==================================
 
 Check connectivity and forwarding cycles in the logical graph. For a duplex
-bus, use a connected tree. A ring contains a forwarding cycle even when its
+bus, use a connected tree. A listener port adds an edge for each peer that
+it admits, while the switch runs. A peer that is another switch, or that
+relays traffic, can close a ring or add a parallel link without any change
+to the configuration. Limit the admit list of each listener port to the
+peers that belong to the intended graph. A ring contains a forwarding cycle even when its
 diagram has no crossing lines.
 
 Directions and Reachability
@@ -156,8 +159,9 @@ Directions and Reachability
 
 A connected graph can still block intended traffic. An ``-out`` port cannot
 receive a reply; an ``-in`` port cannot send one. For host-to-VM commands,
-check that the host can reach every intended VM. That topology does not need
-a return path. For a duplex bus, check reachability in both directions.
+check that the host can reach every intended VM. That topology carries
+commands in one direction. For a duplex bus, check reachability in both
+directions.
 
 .. mermaid::
 
@@ -174,10 +178,11 @@ a return path. For a duplex bus, check reachability in both directions.
        classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
        classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
 
-This valid three-switch command tree has no return path. Each switch listens
+This valid three-switch command tree carries commands in one direction. Each
+switch listens
 on its receive-only ingress and connects through its send-only egress ports.
-All VMs receive commands; none sends a reply through this channel. The VMs
-need no networking when their leaves use Hyper-V sockets.
+All VMs receive commands; none sends a reply through this channel. The leaves
+connect over Hyper-V sockets.
 
 The tree rule is a conservative default. A more complex directed layout can
 be safe even when its underlying graph contains a cycle, provided the port

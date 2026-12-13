@@ -8,14 +8,19 @@ channels, raw buffer access, all send queue types, barriers, and
 forwarding. For single-frame messages between trusted processes in the same
 Windows session, see :doc:`ipc-direct`.
 
-.. mermaid::
-
-   flowchart LR
-       A["Process A<br/>channel and send queues"] <-->|"transport buffers"| W["Shared memory<br/>of the endpoint"]
-       W <-->|"transport buffers"| B["Process B<br/>channel and receive queue"]
+.. figure:: /diagrams/transports-ipc-01.svg
+   :alt: LwMQ IPC Transport. Two processes exchange buffers through endpoint shared memory. The sending application posts to its queue and the receiving application reads from its queue.
+   :width: 1010px
+   :figclass: lwmq-diagram
 
 Each peer maps the same shared memory. Message channels encode messages
 into the transport buffers. Raw channels use the buffers directly.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
 
 Why Shared-Memory IPC?
 ======================
@@ -164,3 +169,9 @@ Performance Tips
   idle-to-first-buffer latency as well as sustained traffic.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :ref:`scenario-local-pipeline`
+     for exchanging acquisition data, analysis results, and settings on a
+     single host.

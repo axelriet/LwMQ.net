@@ -36,10 +36,10 @@ the following preamble and frame layout, with different magic strings:
      - ``LwUP``
      - ``LwUF``
      - Unix domain socket stream
-   * - ``tcp://``, ``tcp+rio://``
+   * - ``tcp://``, ``tcp+rio://``, ``bth://``
      - ``LwTP``
      - ``LwTF``
-     - TCP stream
+     - TCP stream, or Bluetooth RFCOMM stream
    * - ``tls://``, ``tls+rio://``
      - ``LwSP``
      - ``LwSF``
@@ -497,3 +497,10 @@ multiple messages in one buffer, and sizes near the configured limits.
 Exercise stream splits and coalesced reads, malformed lengths, reconnects,
 and peer loss. Use matching payload interpretation and security settings at
 both endpoints. Verify the received payloads and operation results.
+
+.. seealso::
+
+   * :doc:`../guide/linux-interop`
+     for a runnable independent implementation of the supported sample
+     protocols.
+   * :doc:`wireshark` for checking packet framing with the dissector.

@@ -13,3 +13,8 @@ failure. Do not attempt to recover from a fail-fast error by continuing to
 use the affected handles.
 
 See :doc:`debugging` and :doc:`tracelogging` for symbols and diagnostics.
+
+.. seealso::
+
+   * :doc:`tools`
+     for command-line tools that help diagnose the failing deployment.

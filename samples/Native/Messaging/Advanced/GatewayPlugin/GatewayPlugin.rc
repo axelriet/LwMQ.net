@@ -24,7 +24,7 @@ BEGIN
             VALUE "FileDescription", "LwMQ Gateway Plug-In Sample"
             VALUE "FileVersion", "1.0.0.0"
             VALUE "InternalName", "GatewayPlugin"
-            VALUE "OriginalFilename", "GatewayPlugin.lmq"
+            VALUE "OriginalFilename", "GatewayPlugin.dll"
             VALUE "ProductName", "LwMQ Samples"
             VALUE "ProductVersion", "1.0.0.0"
         END

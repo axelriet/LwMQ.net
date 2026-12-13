@@ -22,6 +22,29 @@ also prevents another account from starting a host on the occupied endpoint.
 See :doc:`../api/locator` for the API and :doc:`../api/locator-wire` for the
 interoperability contracts.
 
+Why a Locator?
+==============
+
+A client program must know the address of the service that it calls. A
+fixed address in each client breaks when the service moves to another
+computer, runs in several copies, or restarts on another port. A locator
+keeps a directory of the running instances. A service registers when it
+starts. A client asks for the service by its GUID and gets the addresses of
+the instances that run now.
+
+**Use it when**
+
+- Several instances of a service run, and clients must pick one.
+- Services move between computers or virtual machines.
+- Clients must not hold addresses in their configuration.
+
+**Limits**
+
+- The locator reports what services register. The application still
+  connects, authenticates, and handles failure.
+- A fixed address is simpler when one instance runs at a known place. Use
+  the transport descriptor directly in that case.
+
 Communication Paths
 ===================
 
@@ -67,8 +90,11 @@ registrations. A proxy publisher can advertise a service hosted on another
 node. The proxy owns the registration lifetime and reports its service state.
 Host liveness also affects that service's eligibility.
 
-Locators exchange compact heartbeats and complete owner updates. A peer that
-joins receives the directory's advertised state. Owner leases control when
+Each locator keeps a replica of the directory. A registration, an update,
+or an unregistration sends that one record to the other locators. An update
+that changes no field of the record sends nothing. Locators exchange compact
+heartbeats, which carry the node load. A peer that joins receives the
+directory's advertised state. Owner leases control when
 silent-node records become ineligible. Relayed records retain the owner's
 silence age. A directory mesh can include cycles and alternate paths. Each
 resolved data path lists distinct nodes.
@@ -91,8 +117,26 @@ resolved data path lists distinct nodes.
 
 The links can use the same protocol or different protocols. Use MUDP discovery
 on a multicast-enabled LAN, and configured peer links across network or guest
-boundaries. Each configured listener accepts one peer; use distinct listener
-endpoints for additional peers.
+boundaries. A listener accepts up to 64 peers with ``tcp://``,
+``tcp+rio://``, ``tls://``, ``tls+rio://``, ``quic://``, ``npipe://``,
+``ipc://``, ``hvsocket://`` and ``rdma://``, and one peer with other
+transports.
+
+A peer gets HELLO packets only until it sends an authentic packet with the
+mesh key. A listener disconnects a peer that sends no authentic packet for 10
+seconds. When that peer never sent one, the listener refuses its address for
+60 seconds: the IP address without the port, the VM GUID of a Hyper-V socket,
+or the user SID of a named pipe or IPC client. The listener also refuses, for
+60 seconds, an address whose connections left three times within 60 seconds
+before they sent an authentic packet. Locators behind one NAT address share
+that refusal.
+
+A listener holds at most 16 connections that have not sent an authentic
+packet, 4 from one address, and refuses the others until one sends an
+authentic packet or leaves. An address that sent an authentic packet to the
+listener before has 8 more: connections without the key do not keep a known
+node out. A listener remembers the 64 addresses that sent an authentic packet
+last, until the locator stops.
 
 Namespaces
 ==========
@@ -107,8 +151,9 @@ One locator serves one namespace by default. ``-namespace GUID`` selects the
 namespace; a locator without the option uses the default namespace GUID
 ``28bb018f-761c-47ce-a44d-b8441cd392b1``. Repeat ``-namespace`` to serve up to
 16 namespaces from the same host. ``-keyfile``, ``-peer``, ``-listen``,
-``-discover``, and ``-interface`` apply to the most recent ``-namespace``. Give
-each namespace that has links its own ``-keyfile`` option. The node GUID,
+``-discover``, ``-interface``, ``-advertise``, ``-autolink``, and
+``-autolink-allow`` apply to the most recent ``-namespace``. Give each
+namespace that has links its own ``-keyfile`` option. The node GUID,
 epoch, lease, local endpoint, and state file are common to the namespaces of
 the host.
 
@@ -145,6 +190,58 @@ Create and protect the shared key file before starting the mesh. Select the
 local interface and permit the chosen transport and port through the firewall.
 ``-discover`` also accepts ``mudp+rio://``. Local client RPC uses its configured
 endpoint name. See :ref:`locator-operation-access` for access and key settings.
+
+Automatic links
+===============
+
+Multicast discovery reaches the locators of one network. Across routed
+networks, a locator can make more links by itself to locators that advertise
+a link URI. Automatic links are off by default.
+
+- ``-advertise URI`` publishes the URI of a ``-listen`` link of the locator.
+  The URI is a scheme, a numeric IPv4 address or a bracketed IPv6 address,
+  and a port, with nothing after the port, for example
+  ``tcp://192.168.1.10:21057``. It must be an address that other locators can
+  connect to. The directory carries it to every locator of the namespace as
+  an instance of the service ``4573233f-85b3-442d-8b22-c1fb021d369e``, with
+  the node GUID of the locator as the instance GUID. The service is reserved
+  for the locator: ``LmqLocatorRegisterService()`` refuses it with
+  ``E_ACCESSDENIED``.
+- ``-autolink COUNT`` keeps up to ``COUNT`` (1 to 8) automatic links.
+- ``-autolink-allow ENTRY`` gives the URIs that automatic links can connect
+  to, case ignored. An entry that ends with ``.``, ``:``, ``/`` or ``]`` is a
+  prefix, such as ``tcp://10.1.0.``; any other entry is one complete URI
+  with a numeric address and a port, such as ``tcp://10.1.0.10:21057``. The
+  locator does not start with an entry that is neither. Repeat it up to 8
+  times. ``-autolink`` needs at least one entry.
+
+``-advertise`` and ``-autolink`` need ``-keyfile``. Every 5 seconds, a
+locator with a free automatic link connects to one advertised URI that an
+entry admits, of a locator that is not already its neighbor. Each scan starts
+after the locator that the last scan took. A locator connects only to URIs
+with a numeric address and a port, and not to ``mudp://`` or ``mudp+rio://``
+URIs.
+
+An automatic link carries the packets of the locator that advertised the URI
+only. The locator closes an automatic link when:
+
+- the link closes;
+- a packet of another locator arrives on it;
+- the advertising locator does not confirm the mesh key within 10 seconds of
+  the connection, or within 30 seconds of its last confirmation.
+
+The locator then waits 30 seconds before it connects to that locator again,
+twice as long after each failure, up to 10 minutes.
+
+Give the narrowest entries that cover the locators of the mesh, such as the
+address of each remote site.
+
+.. code-block:: powershell
+
+   LmqLocator.exe -keyfile C:\LwMQ\mesh.key `
+       -listen tcp://10.1.0.10:21057 -advertise tcp://10.1.0.10:21057 `
+       -peer tcp://10.2.0.10:21057 `
+       -autolink 2 -autolink-allow tcp://10.1.0. -autolink-allow tcp://10.2.0.
 
 Nested VMs and containers
 =========================
@@ -383,7 +480,7 @@ protection, use protected network segments or encrypted tunnels. Give
 separate trust domains different keys.
 
 A ``-listen`` or ``-peer`` link carries directory records when its peer
-proves the mesh key. The locator sends its hello packet on the link. It
+confirms the mesh key. The locator sends its hello packet on the link. It
 sends directory records after an authentic packet arrives from the peer,
 and stops after five seconds without one. A ``-listen`` endpoint closes a
 connection that supplies no authentic packet for ten seconds, and accepts
@@ -391,6 +488,13 @@ again. A host without the key that can reach a listener can hold its
 connection for that interval and connect again. Use ``tls://`` peer links
 or a protected network segment when other hosts can reach the port. TLS
 authenticates the listener to the connecting side.
+
+A ``-peer`` link accepts authentic packets that another host forwards. A
+host without the key that answers at the address of a ``-peer`` link, and
+that can reach a listener of the mesh, can forward the packets between the
+two and read the directory records that both send. Use a ``tls://`` peer
+link with the server name of the listener when another host can answer at
+that address.
 
 Use configured TCP peer links for bulk directory replication on networks
 with packet loss. A fragmented MUDP snapshot needs every fragment before
@@ -418,7 +522,22 @@ Capacity and timing
 
 The default owner lease is 10,000 ms. ``-lease`` accepts 3,000 through 3,600,000
 ms. Include heartbeat intervals, network delays, and expected burst queueing
-when selecting the lease.
+when selecting the lease. A locator sends the heartbeat of its node every
+second. In a mesh of more than about 1,200 nodes it sends it less often, up
+to once in a quarter of the lease, so that the heartbeats of all nodes stay
+within 64 KiB per second on each mesh link.
+
+Each locator measures the load factor of its node about once a second and
+publishes it with its heartbeats: the weighted mean of processor use (all
+processors), memory use (the larger of the physical memory in use and the
+commit charge against the commit limit), and disk use (the busiest physical
+disk), in hundredths of a percent from 0 to 10,000. Each sample is averaged
+with the previous value, so a change reaches about 90 percent within four
+seconds. ``-load-weights PROCESSOR,MEMORY,DISK`` sets the three weights, each
+from 0 to 1,000 and not all zero; the default is ``1,1,1``. A node whose
+disks cannot be read leaves the disk weight out. Reading the disk counters
+needs no elevation. ``LmqSwitch -balance`` gives each buffer to the service
+instance on the least loaded node (see :doc:`lmqswitch`).
 
 One running locator accepts up to 64 configured peer links across its
 namespaces. Each namespace accepts 4,096 distinct node identities and 32,768
@@ -452,7 +571,9 @@ with x64 TAEF:
 
 The loopback locator scenarios use ordinary user access. The SDK supplies
 ``LmqLocator.ScenarioHost.exe`` beside the scenario DLL to simulate several
-isolated realms. Set ``LWMQ_TESTS_LOCATOR_EXE`` to select a matching scenario
+isolated realms. The scenario host also takes ``-fixed-load LOAD``, 0 to
+10,000: it publishes that load factor in place of the measured one, for
+tests that order nodes by load. Set ``LWMQ_TESTS_LOCATOR_EXE`` to select a matching scenario
 host. The production-singleton scenario uses the matching installed ``LmqLocator.exe``
 and needs a realm with no active production locator. See :doc:`sdk`
 for TAEF installation and execution. The complete scenario suite requires
@@ -469,7 +590,8 @@ successive samples. Values can have small collection-time skews.
 Registered Services counts service instances across all served namespaces.
 Local Services counts instances owned by this node across those namespaces.
 Known Peers counts active remote node entries across the namespaces; a node
-present in two namespaces contributes to both. Heartbeat totals include relayed packets. Service queries
+present in two namespaces contributes to both. Heartbeat totals count owner heartbeats, relayed ones
+included; a heartbeat packet carries up to 21 of them. Service queries
 and route-resolution requests have separate totals and rates.
 
 .. list-table::
@@ -485,9 +607,9 @@ and route-resolution requests have separate totals and rates.
    * - ``Known Peers``
      - Active remote owner nodes in the replicated directory.
    * - ``Heartbeats Sent``
-     - Authenticated heartbeat packets submitted to mesh transports, including relayed copies.
+     - Owner heartbeats in authenticated heartbeat packets submitted to mesh transports, including relayed ones.
    * - ``Heartbeats Received``
-     - Authenticated and structurally valid heartbeat packets received, including duplicate or expired records.
+     - Owner heartbeats in authenticated and structurally valid heartbeat packets received, including duplicate or expired ones.
    * - ``Queries``
      - Service-directory queries processed by the local RPC server.
    * - ``Queries/sec``

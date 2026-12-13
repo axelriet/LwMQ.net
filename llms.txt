@@ -11,7 +11,12 @@ Rust, Python, and C# projections provide bindings and ownership wrappers.
 - [Coding assistant task map](https://www.lwmq.net/docs/guide/coding-assistants.html): Task-to-guide-and-sample index, ownership, error handling, and application brief.
 - [Runtime requirements](https://www.lwmq.net/docs/guide/requirements.html): Windows x64, AVX2, and component prerequisites.
 - [SDK and scenario tests](https://www.lwmq.net/docs/guide/sdk.html): Installation, headers, import libraries, WinMD metadata, and validation.
-- [Getting started](https://www.lwmq.net/docs/guide/getting-started.html): Initial application setup.
+- [Getting started](https://www.lwmq.net/docs/guide/getting-started.html): Run a first in-process message and verify 16 TCP request/reply exchanges. Includes a native multipart sample.
+- [Concepts](https://www.lwmq.net/docs/guide/concepts.html): Messages, frames, queues, transports, discovery, and storage explained with examples.
+- [Compatibility, upgrades, and rollback](https://www.lwmq.net/docs/guide/compatibility.html): SDK and runtime baseline, projection requirements, mixed-version checks, and recovery.
+- [Deployment tutorials](https://www.lwmq.net/docs/guide/deployment-labs.html): Verify a Windows relay service, an isolated Hyper-V worker, and an MQTT publication.
+- [Troubleshooting](https://www.lwmq.net/docs/guide/troubleshooting.html): Start from the first failed operation and collect evidence across the transport, channel, and application.
+- [Tutorial verification](https://www.lwmq.net/docs/guide/verify-examples.html): Executable workstation and loopback checks, plus deployment acceptance evidence.
 - [API conventions](https://www.lwmq.net/docs/api/index.html): HRESULTs, C/C++ declarations, and function families.
 - [Common types and pointer aliases](https://www.lwmq.net/docs/api/common-types.html): Keys, hashes, handles, const/mutable pointers, and ownership interpretation.
 
@@ -22,7 +27,7 @@ Rust, Python, and C# projections provide bindings and ownership wrappers.
 
 - [Platform overview](https://www.lwmq.net/platform.html): Messaging, discovery, forwarding, caching, storage, compression, hashing, files, and time, and how they combine.
 - [Messaging](https://www.lwmq.net/messaging.html): Channel types, queues, priorities, discard policies, barriers, and message formats.
-- [Transports](https://www.lwmq.net/transports.html): The 22 transport schemes, delivery behavior, and selection by workload.
+- [Transports](https://www.lwmq.net/transports.html): Transport selection, setup, and delivery behavior.
 - [Performance](https://www.lwmq.net/performance.html): Shared-memory, kernel-bypass, and network paths, and how to measure them.
 - [Reliability](https://www.lwmq.net/reliability.html): Delivery contract, peer loss and recovery, bounded resources, and long-running operation.
 - [Discovery and forwarding](https://www.lwmq.net/discovery.html): LmqLocator namespaces, leases, directed routes, and LmqSwitch.
@@ -37,10 +42,16 @@ Rust, Python, and C# projections provide bindings and ownership wrappers.
 - [Channel cardinalities](https://www.lwmq.net/docs/guide/channel-types.html): 1:1, 1:n, n:1, and n:m, with message and raw forms.
 - [Queues, tags, and priorities](https://www.lwmq.net/docs/guide/queues.html): Producer/consumer contracts, bounds, discard policies, current-value topics, and scheduling choices.
 - [Buffer and frame tutorial](https://www.lwmq.net/docs/guide/tutorial-buffers-and-frames.html): Sizing, multipart messages, external frames, and counters.
+- [Protocol Buffers payloads](https://www.lwmq.net/docs/guide/protobuf.html): Protobuf messages in message frames and raw buffers, message sizing, type identification, schema evolution, and peers that do not use LwMQ.
+- [Peer recovery exercise](https://www.lwmq.net/docs/guide/reliability.html#peer-recovery-exercise): Observe a disconnect, resumed delivery, and which posts reach the restarted receiver.
 - [Message lifetime and shutdown](https://www.lwmq.net/docs/guide/messaging-lifecycle.html): Ownership across close/destroy, bounded receive payload and frame count, callbacks, and cancellation.
 - [Network names and recovery](https://www.lwmq.net/docs/transports/addressing.html): Name re-resolution, certificate identity, listener and adapter constraints.
 - [IPC Direct](https://www.lwmq.net/docs/transports/ipc-direct.html): Point-to-point shared-memory channel with read-in-place delivery and one lane per sender thread.
 - [Barrier workflows](https://www.lwmq.net/docs/guide/barriers.html): Local send-phase coordination and callback lifetimes.
+- [Barrier tutorials](https://www.lwmq.net/docs/guide/barrier-tutorials.html): One-shot and periodic timers, local handoff, callbacks, two-queue release, and a progress counter.
+- [Auto-increment barrier](https://www.lwmq.net/docs/guide/barrier-autoincrement.html): Count queue progress in a 64-bit counter with a plain or interlocked increment and an optional wake of waiters.
+- [Advanced barrier labs](https://www.lwmq.net/docs/guide/barrier-labs.html): Run a GPU fence, overlapped file write, and two-worker checkpoint.
+- [External coordination patterns](https://www.lwmq.net/docs/guide/barrier-patterns.html): GPU fence events, capture windows, batch bookkeeping, and distributed epochs.
 - [Transport catalog](https://www.lwmq.net/docs/transports/index.html): Descriptors, delivery behavior, setup, and limits for each transport.
 - [Reliability](https://www.lwmq.net/docs/guide/reliability.html): Delivery contract, peer-loss recovery, bounded resources, observation, and shutdown order.
 - [Performance](https://www.lwmq.net/docs/guide/performance.html): Transport choice, queue and buffer tuning, and measurement practice.
@@ -58,6 +69,7 @@ Rust, Python, and C# projections provide bindings and ownership wrappers.
 - [Buffer switch guide](https://www.lwmq.net/docs/guide/switch.html): Equal-capacity buffers, mixed protocols, ingress exclusion, and pressure.
 - [Switch graphs](https://www.lwmq.net/docs/guide/switch-graphs.html): Connected cycle-free topologies and operator responsibility.
 - [LmqSwitch tool](https://www.lwmq.net/docs/guide/lmqswitch.html): Console/service configuration and deployment.
+- [MQTT gateway tutorial](https://www.lwmq.net/docs/guide/lmqgateway.html#publish-to-an-mqtt-broker): Use a signed adapter and a loopback broker to verify receipt of a reading.
 - [Service locator](https://www.lwmq.net/docs/guide/locator.html): Registration, local queries, peer links, and routes.
 - [Locator and route API](https://www.lwmq.net/docs/api/locator.html): Service instances, forward/reply routes, and message/raw envelopes.
 - [Locator wire contract](https://www.lwmq.net/docs/api/locator-wire.html): Independently implemented peers and routing envelopes.

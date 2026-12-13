@@ -27,11 +27,11 @@ Reading the diagrams
    * - Solid line
      - Application traffic: messages or raw buffers on application channels.
    * - Locator
-     - One ``LmqLocator.exe`` host. It is one node of each namespace that it
+     - One ``lwmq-locator.exe`` host. It is one node of each namespace that it
        serves. A Windows realm (a machine, a VM, or a container with its own
        object namespace) has one locator host.
    * - Switch
-     - One ``LmqSwitch.exe`` instance. It copies complete buffers between its
+     - One ``lwmq-switch.exe`` instance. It copies complete buffers between its
        ports and has no directory identity.
    * - Router
      - An application that registers directed links with its locator and
@@ -52,39 +52,26 @@ Two namespaces on one network
 Two groups of machines share one LAN and one multicast discovery group. Each
 group has its own directory. Machine B takes part in both.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph A["Machine A"]
-           AppA["Plant application"] -.->|"Local RPC"| LA["Locator: plant"]
-       end
-       subgraph B["Machine B"]
-           AppB["Application in both namespaces"]
-           LB["Locator: plant and office"]
-           AppB -.->|"Connection 1: plant"| LB
-           AppB -.->|"Connection 2: office"| LB
-       end
-       subgraph C["Machine C"]
-           AppC["Office application"] -.->|"Local RPC"| LC["Locator: office"]
-       end
-       LA <-.->|"MUDP group, plant namespace and key"| LB
-       LB <-.->|"MUDP group, office namespace and key"| LC
+.. figure:: /diagrams/guide-locator-switch-scenarios-01.svg
+   :alt: Two namespaces on one network. Plant and office locators share the network. The middle application uses a distinct local RPC connection and directory mesh for each namespace.
+   :width: 1427px
+   :figclass: lwmq-diagram
 
 .. code-block:: powershell
 
    # Machine A
-   LmqLocator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d `
+   lwmq-locator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d `
        -keyfile C:\LwMQ\plant.key -discover mudp://239.255.76.77:21057
 
    # Machine B
-   LmqLocator.exe `
+   lwmq-locator.exe `
        -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d `
        -keyfile C:\LwMQ\plant.key -discover mudp://239.255.76.77:21057 `
        -namespace 5d0c2f5e-93a4-4c0b-8a55-0c6f1f3f7a21 `
        -keyfile C:\LwMQ\office.key -discover mudp://239.255.76.77:21057
 
    # Machine C
-   LmqLocator.exe -namespace 5d0c2f5e-93a4-4c0b-8a55-0c6f1f3f7a21 `
+   lwmq-locator.exe -namespace 5d0c2f5e-93a4-4c0b-8a55-0c6f1f3f7a21 `
        -keyfile C:\LwMQ\office.key -discover mudp://239.255.76.77:21057
 
 - Each locator accepts the packets of its own namespaces. Machine A has no
@@ -107,23 +94,10 @@ Clients use a front namespace. Backend services use a back namespace. A
 gateway application takes part in both and is the one component that has a
 record of each side.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph Front["Front namespace"]
-           Client["Client"]
-       end
-       subgraph G["Gateway host"]
-           Gateway["Gateway application"]
-           LG["Locator: front and back"]
-           Gateway -.->|"Connection: front, registers the gateway service"| LG
-           Gateway -.->|"Connection: back, finds the backend service"| LG
-       end
-       subgraph Back["Back namespace"]
-           Backend["Backend service"]
-       end
-       Client -->|"Routed message, front route"| Gateway
-       Gateway -->|"Routed message, back route"| Backend
+.. figure:: /diagrams/guide-locator-switch-scenarios-02.svg
+   :alt: A gateway between two namespaces. A gateway application registers a front service and finds a backend service through separate namespace connections. It sends messages on the selected routes.
+   :width: 1130px
+   :figclass: lwmq-diagram
 
 - A route belongs to one namespace. ``LMQ_ROUTE_INFO.MeshId`` holds its
   namespace GUID. The gateway resolves a new route in the back namespace for
@@ -150,57 +124,19 @@ locator of its VM through a mapped named pipe. Each VM locator joins the host
 locator through a Hyper-V socket. The host locator relays the records between
 the two VMs.
 
-.. mermaid::
-
-   flowchart TB
-       subgraph Host["Windows Hyper-V host"]
-           LH["Host locator"]
-           subgraph VA["VM A"]
-               LVA["VM A locator"]
-               subgraph CA["Container A"]
-                   Client["Client"] -.->|"Local RPC"| LCA["Container A locator"]
-               end
-               RA["Router A"] -.->|"Local RPC"| LVA
-               LCA <-.->|"Mapped named pipe"| LVA
-           end
-           subgraph VB["VM B"]
-               LVB["VM B locator"]
-               subgraph CB["Container B"]
-                   Service["Service"] -.->|"Local RPC"| LCB["Container B locator"]
-               end
-               RB["Router B"] -.->|"Local RPC"| LVB
-               LCB <-.->|"Mapped named pipe"| LVB
-           end
-           LVA <-.->|"Hyper-V socket"| LH
-           LVB <-.->|"Hyper-V socket"| LH
-       end
+.. figure:: /diagrams/guide-locator-switch-scenarios-03.svg
+   :alt: Nested directory topology. Host, VM, and container locators exchange directory data along the configured boundary links. Each application uses local RPC with its locator.
+   :width: 1397px
+   :figclass: lwmq-diagram
 
 The application data uses its own endpoints. The route has four nodes:
 container A, VM A, VM B, and container B. The switch is between two route
 nodes and forwards the complete buffers.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph VA["VM A"]
-           subgraph CA["Container A"]
-               Client["Client"]
-           end
-           RA["Router A"]
-       end
-       subgraph Host["Hyper-V host"]
-           S["LmqSwitch: 1:1 forwarder"]
-       end
-       subgraph VB["VM B"]
-           RB["Router B"]
-           subgraph CB["Container B"]
-               Service["Service"]
-           end
-       end
-       Client -->|"Link 1: mapped named pipe"| RA
-       RA -->|"Link 2: Hyper-V socket"| S
-       S -->|"Link 2: Hyper-V socket"| RB
-       RB -->|"Link 3: mapped named pipe"| Service
+.. figure:: /diagrams/guide-locator-switch-scenarios-04.svg
+   :alt: Nested data topology. The client reaches the service through two VM routers and the host switch. Named pipes cross the container boundaries, and Hyper-V sockets cross the VM boundaries.
+   :width: 1862px
+   :figclass: lwmq-diagram
 
 Each node except the destination registers the directed link to the next
 node with ``LmqLocatorRegisterLink()``:
@@ -246,34 +182,34 @@ destination node. All locators use the same namespace and key file.
 .. code-block:: powershell
 
    # Host: the locator relays the directory; the switch forwards the data.
-   LmqLocator.exe -node $HostNode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
+   lwmq-locator.exe -node $HostNode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
        -peer "hvsocket://${VmA}:$DirectoryService" -peer "hvsocket://${VmB}:$DirectoryService"
 
-   LmqSwitch.exe -connect -in "hvsocket://${VmA}:$DataService" `
+   lwmq-switch.exe -connect -in "hvsocket://${VmA}:$DataService" `
        -out "hvsocket://${VmB}:$DataService" -buffer-size 4096 -buffer-count 8
 
    # VM A: one listener for its container, one for the host.
-   LmqLocator.exe -node $VmANode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
+   lwmq-locator.exe -node $VmANode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
        -listen npipe://lwmq-directory -listen "hvsocket://*:$DirectoryService"
 
    NestedRealmRouting.exe router -ingress npipe://lwmq-data `
        -listen -egress "hvsocket://*:$DataService" -next $VmBNode
 
    # VM B
-   LmqLocator.exe -node $VmBNode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
+   lwmq-locator.exe -node $VmBNode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
        -listen npipe://lwmq-directory -listen "hvsocket://*:$DirectoryService"
 
    NestedRealmRouting.exe router -ingress "hvsocket://*:$DataService" `
        -listen -egress npipe://lwmq-data -next $ContainerBNode
 
    # Container B: the mapped pipes connect to the listeners of VM B.
-   LmqLocator.exe -node $ContainerBNode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
+   lwmq-locator.exe -node $ContainerBNode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
        -peer npipe://lwmq-directory
 
    NestedRealmRouting.exe service -connect -ingress npipe://lwmq-data
 
    # Container A
-   LmqLocator.exe -node $ContainerANode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
+   lwmq-locator.exe -node $ContainerANode -state C:\LwMQ\node.state -keyfile C:\LwMQ\mesh.key `
        -peer npipe://lwmq-directory
 
    NestedRealmRouting.exe client -egress npipe://lwmq-data -next $VmANode
@@ -309,26 +245,14 @@ A reply uses its own directed path. Add the reverse links and make the host
 switch duplex. The client registers a reply service on its own node and asks
 for a reply path when it resolves the route.
 
-.. mermaid::
-
-   flowchart LR
-       Client["Client and reply service: container A"]
-       RA["Router A: VM A"]
-       S["LmqSwitch: duplex ports"]
-       RB["Router B: VM B"]
-       Service["Service: container B"]
-       Client -->|"Forward link 1"| RA
-       RA -->|"Forward link 2"| S
-       S --> RB
-       RB -->|"Forward link 3"| Service
-       Service -->|"Reply link 1"| RB
-       RB -->|"Reply link 2"| S
-       S --> RA
-       RA -->|"Reply link 3"| Client
+.. figure:: /diagrams/guide-locator-switch-scenarios-05.svg
+   :alt: Request and reply across nested realms. The client and service use separate directed request and reply paths across the VM routers and the host switch.
+   :width: 1573px
+   :figclass: lwmq-diagram
 
 .. code-block:: powershell
 
-   LmqSwitch.exe -connect -inout "hvsocket://${VmA}:$DataService" `
+   lwmq-switch.exe -connect -inout "hvsocket://${VmA}:$DataService" `
        -connect -inout "hvsocket://${VmB}:$DataService" -buffer-size 4096
 
 - Each router registers two links: one toward the service and one toward the
@@ -362,16 +286,10 @@ a unique GUID and state file. Configure each mesh connection with one
 listener and one connector. Use separate endpoints for directory and
 application traffic.
 
-.. mermaid::
-
-   flowchart LR
-       A["A"] -.->|"Local RPC: resolve risk service"| CA["Container A locator"]
-       CA <-->|"HvSocket"| VA["VM A locator"]
-       VA <-->|"HvSocket"| HA["Host A locator"]
-       HA <-->|"RDMA"| HB["Host B locator"]
-       HB <-->|"HvSocket"| VB["VM B locator"]
-       VB <-->|"HvSocket"| CB["Container B locator"]
-       B["B"] -.->|"Local RPC: publish READY"| CB
+.. figure:: /diagrams/guide-locator-switch-scenarios-06.svg
+   :alt: Directory and route selection. The source resolves the risk service through its local locator. The directory spans container, VM, and host locators. The destination publishes a ready instance.
+   :width: 1968px
+   :figclass: lwmq-diagram
 
 B opens its data endpoint, then registers its service and instance as
 READY. A opens its reply endpoint and registers a READY reply service on
@@ -397,25 +315,10 @@ publish their own links. See :doc:`lmqswitch` for service configuration.
 Use compatible buffer settings on both sides of each connection. Include
 the complete route envelope in the maximum buffer size.
 
-.. mermaid::
-
-   sequenceDiagram
-       participant A as Container A
-       participant VA as VM A switch
-       participant HA as Host A switch
-       participant HB as Host B switch
-       participant VB as VM B switch
-       participant B as Container B
-       A->>VA: HvSocket, request, index 1
-       VA->>HA: HvSocket, index 2
-       HA->>HB: RDMA, index 3
-       HB->>VB: HvSocket, index 4
-       VB->>B: HvSocket, index 5
-       B->>VB: HvSocket, reply, index 1
-       VB->>HB: HvSocket, index 2
-       HB->>HA: RDMA, index 3
-       HA->>VA: HvSocket, index 4
-       VA->>A: HvSocket, index 5
+.. figure:: /diagrams/guide-locator-switch-scenarios-07.svg
+   :alt: Data forwarding. The request crosses the VM and host switches. Each step advances the route index, with RDMA on the link between hosts.
+   :width: 1321px
+   :figclass: lwmq-diagram
 
 The request carries one :ref:`routing envelope <directed-switch-envelope>`
 and the application bytes. The hop index names the receiving node. A switch checks its position, ingress,
@@ -446,15 +349,10 @@ Windows and transport setup
   Parallel or cyclic mirroring paths can repeat delivery. See
   :doc:`switch-graphs`.
 
-.. mermaid::
-
-   flowchart LR
-       A["Ingress A"] --> D["Directed switch"]
-       D -->|"Selected port"| B["B"]
-       D -.- C["Unselected port"]
-       M["Ingress A"] --> S["Mirroring switch"]
-       S --> P["B"]
-       S --> Q["Other writable port"]
+.. figure:: /diagrams/guide-locator-switch-scenarios-08.svg
+   :alt: Windows and transport setup. A directed switch sends a buffer only to its selected port. The mirroring comparison shows how an ordinary switch can send to other eligible ports.
+   :width: 700px
+   :figclass: lwmq-diagram
 
 .. _directed-switch-local-sample:
 
@@ -469,7 +367,7 @@ the correlated reply, and verifies that an extra switch port receives no data.
 The local sample uses named pipes for the directory and data connections. The two-host arrangement
 above uses the configured HvSocket and RDMA connections.
 
-Install the LwMQ SDK and use an ``LmqSwitch.exe`` build whose help lists
+Install the LwMQ SDK and use an ``lwmq-switch.exe`` build whose help lists
 ``-directed``. Install the :doc:`python` projection and run this command from
 the sample checkout:
 
@@ -478,18 +376,14 @@ the sample checkout:
    python samples/Python/directed_switch.py
 
 For a local native build, use ``-runtime PATH`` with the directory that
-contains its DLLs, ``LmqLocator.ScenarioHost.exe``, and ``LmqSwitch.exe``.
+contains its DLLs, ``lwmq-locator-scenariohost.exe``, and ``lwmq-switch.exe``.
 The sample uses temporary endpoints and keeps the directory records active
 until the reply arrives. It stops the processes it starts.
 
-.. mermaid::
-
-   flowchart LR
-       Start["Start six locators"] --> Register["Register directed links"]
-       Register --> StartData["Start four switches and open raw peers"]
-       StartData --> Resolve["Register both services and resolve both paths"]
-       Resolve --> Exchange["Check request, reply, and extra port"]
-       Exchange --> Close["Close handles and stop the lab processes"]
+.. figure:: /diagrams/guide-locator-switch-scenarios-09.svg
+   :alt: Putting it all together. Start the locators, register the links, start the switches, publish the services, and verify request, reply, and extra-port behavior before cleanup.
+   :width: 1569px
+   :figclass: lwmq-diagram
 
 Tenant namespaces on one Hyper-V host
 =====================================
@@ -499,47 +393,22 @@ each tenant. Each VM locator serves the namespace of its tenant. Each tenant
 has its own switch, so the buffers of one tenant go to the VMs of that tenant
 only.
 
-.. mermaid::
-
-   flowchart TB
-       subgraph Host["Windows Hyper-V host"]
-           LH["Host locator: red and blue namespaces"]
-           SR["LmqSwitch: red bus"]
-           SB["LmqSwitch: blue bus"]
-           Admin["Host management application"]
-           Admin -.->|"Connection: red"| LH
-           Admin -.->|"Connection: blue"| LH
-       end
-       subgraph R1["Red VM 1"]
-           LR1["Locator: red"]
-           AR1["Red service"]
-       end
-       subgraph R2["Red VM 2"]
-           LR2["Locator: red"]
-           AR2["Red service"]
-       end
-       subgraph B1["Blue VM 1"]
-           LB1["Locator: blue"]
-           AB1["Blue service"]
-       end
-       LR1 <-.->|"Hyper-V socket, red key"| LH
-       LR2 <-.->|"Hyper-V socket, red key"| LH
-       LB1 <-.->|"Hyper-V socket, blue key"| LH
-       AR1 <-->|"Hyper-V socket"| SR
-       AR2 <-->|"Hyper-V socket"| SR
-       AB1 <-->|"Hyper-V socket"| SB
+.. figure:: /diagrams/guide-locator-switch-scenarios-10.svg
+   :alt: Tenant namespaces on one Hyper-V host. A host locator serves red and blue namespaces. Each tenant has separate VM services and a separate data bus on the same host.
+   :width: 2544px
+   :figclass: lwmq-diagram
 
 .. code-block:: powershell
 
    # Host locator: one namespace, key, and set of links for each tenant.
-   LmqLocator.exe -state C:\LwMQ\node.state `
+   lwmq-locator.exe -state C:\LwMQ\node.state `
        -namespace $Red -keyfile C:\LwMQ\red.key `
        -peer "hvsocket://${RedVm1}:$RedDirectory" -peer "hvsocket://${RedVm2}:$RedDirectory" `
        -namespace $Blue -keyfile C:\LwMQ\blue.key `
        -peer "hvsocket://${BlueVm1}:$BlueDirectory"
 
    # A red VM
-   LmqLocator.exe -namespace $Red -state C:\LwMQ\node.state -keyfile C:\LwMQ\red.key `
+   lwmq-locator.exe -namespace $Red -state C:\LwMQ\node.state -keyfile C:\LwMQ\red.key `
        -listen "hvsocket://*:$RedDirectory"
 
 - A red VM has the red key only. It has no record of a blue service and
@@ -557,38 +426,23 @@ Each site has a host switch that connects local services. One TCP link joins
 the two switches. The locators of the two sites share one namespace, so a
 service at either site is found by its service GUID.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph SiteA["Site A"]
-           LA["Locator A"]
-           SA["LmqSwitch A: n:m"]
-           A1["Service A1"] <-->|"IPC"| SA
-           A2["VM service A2"] <-->|"Hyper-V socket"| SA
-           A1 -.-> LA
-       end
-       subgraph SiteB["Site B"]
-           LB["Locator B"]
-           SB["LmqSwitch B: n:m"]
-           B1["Service B1"] <-->|"IPC"| SB
-           B2["VM service B2"] <-->|"Hyper-V socket"| SB
-           B1 -.-> LB
-       end
-       SA <-->|"TCP: one inter-site link"| SB
-       LA <-.->|"TCP 21057: directory"| LB
+.. figure:: /diagrams/guide-locator-switch-scenarios-11.svg
+   :alt: Two sites, two switch buses, one directory. Two sites share directory information over TCP. A separate inter-site link connects the switch buses that carry application traffic.
+   :width: 1015px
+   :figclass: lwmq-diagram
 
 .. code-block:: powershell
 
    # Site A
-   LmqLocator.exe -namespace $Namespace -keyfile C:\LwMQ\mesh.key -listen tcp://10.1.0.10:21057
+   lwmq-locator.exe -namespace $Namespace -keyfile C:\LwMQ\mesh.key -listen tcp://10.1.0.10:21057
 
-   LmqSwitch.exe -inout ipc://BusA -connect -inout "hvsocket://${VmA2}:$BusService" `
+   lwmq-switch.exe -inout ipc://BusA -connect -inout "hvsocket://${VmA2}:$BusService" `
        -inout tcp://10.1.0.10:5555 -buffer-size 4096
 
    # Site B
-   LmqLocator.exe -namespace $Namespace -keyfile C:\LwMQ\mesh.key -peer tcp://10.1.0.10:21057
+   lwmq-locator.exe -namespace $Namespace -keyfile C:\LwMQ\mesh.key -peer tcp://10.1.0.10:21057
 
-   LmqSwitch.exe -inout ipc://BusB -connect -inout "hvsocket://${VmB2}:$BusService" `
+   lwmq-switch.exe -inout ipc://BusB -connect -inout "hvsocket://${VmB2}:$BusService" `
        -connect -inout tcp://10.1.0.10:5555 -buffer-size 4096
 
 - A buffer from one participant reaches every other participant of both
@@ -611,14 +465,10 @@ Two routers have a preferred link through the host switch and a second link
 over the network. Each link has a cost. The locator selects the path with the
 lower total cost.
 
-.. mermaid::
-
-   flowchart LR
-       Client["Client"] -->|"Link: cost 1"| RA["Router A: VM A"]
-       RA -->|"Preferred link: cost 1"| S["Host LmqSwitch"]
-       S --> RB["Router B: VM B"]
-       RA -->|"Second link over TCP: cost 10"| RB
-       RB -->|"Link: cost 1"| Service["Service"]
+.. figure:: /diagrams/guide-locator-switch-scenarios-12.svg
+   :alt: Alternate paths and link cost. A directed route can use a lower-cost path through the host switch or a higher-cost TCP link between routers.
+   :width: 1244px
+   :figclass: lwmq-diagram
 
 - Router A registers two links to the node of VM B, each with its own link
   GUID, cost, payload limit, and egress transport.
@@ -653,3 +503,9 @@ Checklist
 
 See :doc:`samples` for ``NamespaceDiscovery``, ``NamespaceGateway``, and
 ``NestedRealmRouting``, and :doc:`../api/locator` for the API contracts.
+
+.. seealso::
+
+   * :doc:`coding-assistants`
+     for turning a topology into a deployment brief with endpoint and link
+     requirements.

@@ -49,3 +49,8 @@ the declarations, annotations, types, and flags for the installed SDK.
 
    Declares an exported C-linkage function that returns ``VOID`` and uses
    the Windows calling convention.
+
+.. seealso::
+
+   * :doc:`../guide/getting-started`
+     for the SDK and linker setup that the examples use.

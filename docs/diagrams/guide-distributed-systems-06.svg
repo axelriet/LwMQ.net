@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="guide-distributed-systems-06" width="949" class="flowchart" height="239" viewBox="-10 -10 948.5703125 239" role="img" aria-roledescription="flowchart-v2" aria-labelledby="guide-distributed-systems-06-title" aria-describedby="guide-distributed-systems-06-description">
+  <title id="guide-distributed-systems-06-title">Market Feeds and Regional Distribution</title>
+  <desc id="guide-distributed-systems-06-description">A locator mesh advertises the feed endpoint. The publisher sends feed data over a multicast network to terminals, analytics, and recorders.</desc>
+  <style>#guide-distributed-systems-06{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#guide-distributed-systems-06 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#guide-distributed-systems-06 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#guide-distributed-systems-06 .error-icon{fill:#f5f8fa;}
+#guide-distributed-systems-06 .error-text{fill:#0a0705;stroke:#0a0705;}
+#guide-distributed-systems-06 .edge-thickness-normal{stroke-width:1px;}
+#guide-distributed-systems-06 .edge-thickness-thick{stroke-width:3.5px;}
+#guide-distributed-systems-06 .edge-pattern-solid{stroke-dasharray:0;}
+#guide-distributed-systems-06 .edge-thickness-invisible{stroke-width:0;fill:none;}
+#guide-distributed-systems-06 .edge-pattern-dashed{stroke-dasharray:3;}
+#guide-distributed-systems-06 .edge-pattern-dotted{stroke-dasharray:2;}
+#guide-distributed-systems-06 .marker{fill:#476681;stroke:#476681;}
+#guide-distributed-systems-06 .marker.cross{stroke:#476681;}
+#guide-distributed-systems-06 svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#guide-distributed-systems-06 p{margin:0;}
+#guide-distributed-systems-06 .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#guide-distributed-systems-06 .cluster-label text{fill:#0a0705;}
+#guide-distributed-systems-06 .cluster-label span{color:#0a0705;}
+#guide-distributed-systems-06 .cluster-label span p{background-color:transparent;}
+#guide-distributed-systems-06 .label text,#guide-distributed-systems-06 span{fill:#152f44;color:#152f44;}
+#guide-distributed-systems-06 .node rect,#guide-distributed-systems-06 .node circle,#guide-distributed-systems-06 .node ellipse,#guide-distributed-systems-06 .node polygon,#guide-distributed-systems-06 .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#guide-distributed-systems-06 .rough-node .label text,#guide-distributed-systems-06 .node .label text,#guide-distributed-systems-06 .image-shape .label,#guide-distributed-systems-06 .icon-shape .label{text-anchor:middle;}
+#guide-distributed-systems-06 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#guide-distributed-systems-06 .rough-node .label,#guide-distributed-systems-06 .node .label,#guide-distributed-systems-06 .image-shape .label,#guide-distributed-systems-06 .icon-shape .label{text-align:center;}
+#guide-distributed-systems-06 .node.clickable{cursor:pointer;}
+#guide-distributed-systems-06 .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#guide-distributed-systems-06 .arrowheadPath{fill:#0b0b0b;}
+#guide-distributed-systems-06 .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#guide-distributed-systems-06 .flowchart-link{stroke:#476681;fill:none;}
+#guide-distributed-systems-06 .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#guide-distributed-systems-06 .edgeLabel p{background-color:#f5f8fa;}
+#guide-distributed-systems-06 .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-distributed-systems-06 .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#guide-distributed-systems-06 .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#guide-distributed-systems-06 .cluster text{fill:#0a0705;}
+#guide-distributed-systems-06 .cluster span{color:#0a0705;}
+#guide-distributed-systems-06 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#guide-distributed-systems-06 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#guide-distributed-systems-06 rect.text{fill:none;stroke-width:0;}
+#guide-distributed-systems-06 .icon-shape,#guide-distributed-systems-06 .image-shape{background-color:#f5f8fa;text-align:center;}
+#guide-distributed-systems-06 .icon-shape p,#guide-distributed-systems-06 .image-shape p{background-color:#f5f8fa;padding:2px;}
+#guide-distributed-systems-06 .icon-shape rect,#guide-distributed-systems-06 .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-distributed-systems-06 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#guide-distributed-systems-06 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#guide-distributed-systems-06 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="guide-distributed-systems-06_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-distributed-systems-06_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-distributed-systems-06_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-distributed-systems-06_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-distributed-systems-06_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-distributed-systems-06_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M160.18,87.027L176.918,90.772C193.656,94.518,227.133,102.009,259.943,105.754C292.753,109.5,324.896,109.5,340.967,109.5L357.039,109.5" id="L_P_G_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_G_0" data-points="W3sieCI6MTYwLjE3OTY4NzUsInkiOjg3LjAyNjcyMTEwNDY5MzYyfSx7IngiOjI2MC42MDkzNzUsInkiOjEwOS41fSx7IngiOjM2MS4wMzkwNjI1LCJ5IjoxMDkuNX1d" marker-end="url(#guide-distributed-systems-06_flowchart-v2-pointEnd)" />
+        <path d="M524.624,87L553.984,72.167C583.343,57.333,642.062,27.667,688.014,16.189C733.967,4.711,767.152,11.422,783.745,14.777L800.337,18.132" id="L_G_T_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_G_T_0" data-points="W3sieCI6NTI0LjYyMzk4NDAyNDY2MzYsInkiOjg3fSx7IngiOjcwMC43ODEyNSwieSI6LTJ9LHsieCI6ODA0LjI1NzgxMjUsInkiOjE4LjkyNTE4Nzc1OTc2NDcyNX1d" marker-end="url(#guide-distributed-systems-06_flowchart-v2-pointEnd)" />
+        <path d="M599.141,109.5L616.081,109.5C633.021,109.5,666.901,109.5,700.642,109.5C734.383,109.5,767.984,109.5,784.785,109.5L801.586,109.5" id="L_G_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_G_A_0" data-points="W3sieCI6NTk5LjE0MDYyNSwieSI6MTA5LjV9LHsieCI6NzAwLjc4MTI1LCJ5IjoxMDkuNX0seyJ4Ijo4MDUuNTg1OTM3NSwieSI6MTA5LjV9XQ==" marker-end="url(#guide-distributed-systems-06_flowchart-v2-pointEnd)" />
+        <path d="M542.945,132L569.251,141.417C595.557,150.833,648.169,169.667,690.749,179.083C733.328,188.5,765.875,188.5,782.148,188.5L798.422,188.5" id="L_G_R_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_G_R_0" data-points="W3sieCI6NTQyLjk0NDk5MTA5OTY4MzUsInkiOjEzMn0seyJ4Ijo3MDAuNzgxMjUsInkiOjE4OC41fSx7IngiOjgwMi40MjE4NzUsInkiOjE4OC41fV0=" marker-end="url(#guide-distributed-systems-06_flowchart-v2-pointEnd)" />
+        <path d="M160.18,52.973L176.918,49.228C193.656,45.482,227.133,37.991,267.854,34.246C308.574,30.5,356.539,30.5,380.521,30.5L404.504,30.5" id="L_P_L_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_L_0" data-points="W3sieCI6MTYwLjE3OTY4NzUsInkiOjUyLjk3MzI3ODg5NTMwNjM4fSx7IngiOjI2MC42MDkzNzUsInkiOjMwLjV9LHsieCI6NDA4LjUwMzkwNjI1LCJ5IjozMC41fV0=" marker-end="url(#guide-distributed-systems-06_flowchart-v2-pointEnd)" />
+        <path d="M551.676,30.5L576.527,30.5C601.378,30.5,651.079,30.5,692.51,30.5C733.94,30.5,767.099,30.5,783.678,30.5L800.258,30.5" id="L_L_T_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_L_T_0" data-points="W3sieCI6NTUxLjY3NTc4MTI1LCJ5IjozMC41fSx7IngiOjcwMC43ODEyNSwieSI6MzAuNX0seyJ4Ijo4MDQuMjU3ODEyNSwieSI6MzAuNX1d" marker-end="url(#guide-distributed-systems-06_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel" transform="translate(260.609375, 109.5)">
+          <g class="label" data-id="L_P_G_0" transform="translate(-53.78125, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="107.5625" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">MUDP</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> or</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> PGM</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_G_T_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_G_A_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_G_R_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(260.609375, 30.5)">
+          <g class="label" data-id="L_P_L_0" transform="translate(-74.4296875, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="148.859375" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Register</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> feed</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> service</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="edgeLabel" transform="translate(700.78125, 30.5)">
+          <g class="label" data-id="L_L_T_0" transform="translate(-75.640625, -12.5)">
+            <g>
+              <rect class="background" style="" x="-2" y="-3" width="151.28125" height="25" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Query</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> feed</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> endpoint</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-P-0" transform="translate(84.08984375, 70)">
+          <rect class="basic label-container" style="" x="-76.08984375" y="-22.5" width="152.1796875" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Feed</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> publisher</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-G-1" transform="translate(480.08984375, 109.5)">
+          <rect class="basic label-container" style="" x="-119.05078125" y="-22.5" width="238.1015625" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Multicast-enabled</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> network</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-T-3" transform="translate(861.49609375, 30.5)">
+          <rect class="basic label-container" style="" x="-57.23828125" y="-22.5" width="114.4765625" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Terminals</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-A-5" transform="translate(861.49609375, 109.5)">
+          <rect class="basic label-container" style="" x="-55.91015625" y="-22.5" width="111.8203125" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Analytics</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-R-7" transform="translate(861.49609375, 188.5)">
+          <rect class="basic label-container" style="" x="-59.07421875" y="-22.5" width="118.1484375" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Recorders</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-L-9" transform="translate(480.08984375, 30.5)">
+          <rect class="basic label-container" style="" x="-71.5859375" y="-22.5" width="143.171875" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Locator</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> mesh</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

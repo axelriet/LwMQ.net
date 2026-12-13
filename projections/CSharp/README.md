@@ -163,7 +163,7 @@ message ownership, concurrency, and raw buffer return. It exits nonzero on failu
 ```powershell
 & $MSBuild64 .\tests\LwMQ.Tests\LwMQ.Tests.csproj -restore -p:Configuration=Release -p:Platform=x64 -p:PreferredToolArchitecture=x64
 $env:LWMQ_DLL_DIR = 'C:\path\to\trusted\LwMQ\bin'
-& .\tests\LwMQ.Tests\bin\Release\net8.0-windows\LwMQ.Tests.exe
+& .\tests\LwMQ.Tests\bin\x64\Release\net8.0-windows\LwMQ.Tests.exe
 ```
 
 The test runner uses `LWMQ_DLL_DIR` to select the exact native build to test.

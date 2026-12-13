@@ -16,6 +16,28 @@ the barrier. Coordinate raw-buffer exchanges in the application.
    :local:
    :depth: 1
 
+Why Barriers?
+=============
+
+Some workflows have phases. The next phase must start only when the earlier
+messages have gone out, or when a partner confirms completion. A barrier is
+a marker in a send queue. When the channel reaches it, the channel signals
+your program, waits for a release or a timer, and then continues. The
+barrier keeps the order of the phases without extra threads in your code.
+
+**Use it when**
+
+- A step of a command sequence must complete before the next step starts.
+- A simulation or presentation advances in lock step.
+- The application waits for a reply from a peer before it sends the next
+  batch.
+
+**Limits**
+
+- A barrier controls local sending only. A peer confirms its completion with
+  an application message.
+- A barrier needs a message channel with a local send queue.
+
 Local Coordination and Remote Completion
 ========================================
 
@@ -35,16 +57,18 @@ forwarding on an n:m channel continue independently. Use application
 coordination when several queues or channels must reach the same phase.
 
 Reaching a signal barrier means the channel has processed earlier entries
-from that queue. It does not prove successful delivery to every destination,
-remote processing, or durable storage. The channel hands the messages that
+from that queue. It confirms the local queue state. Use application
+acknowledgments to confirm delivery to every destination, remote processing,
+or durable storage. The channel hands the messages that
 it processed before the barrier, including the earlier entries of that
 queue, to its transports before the barrier executes.
 
 Use application replies when the next action depends on remote completion.
 Before a wait that depends on those replies, finish the required outgoing
 transfer with ``LmqFlushChannel()`` and check its result. Perform that
-operation before posting the wait barrier. A flush still does not confirm remote
-receipt or processing. Collect replies through an independent control path
+operation before posting the wait barrier. A flush confirms local sending. Use
+an application acknowledgment to confirm remote receipt or processing. Collect
+replies through an independent control path
 that does not depend on further sends from the paused channel.
 
 Choose a Barrier Operation
@@ -72,7 +96,7 @@ Create these with ``LmqCreateMessageBarrier()`` and post them with
 wait handle, and a zero wait timeout. Wait barriers require a wait handle
 and no signal handle. Signal-and-wait barriers require both handles.
 Waitable timers let the application release sending at a chosen time.
-They do not establish an upper bound on scheduling or delivery delay.
+Scheduling and delivery delay depend on the system and the network.
 
 Keep these rules in the application design:
 
@@ -173,7 +197,8 @@ progress to the coordinator. Telemetry continues on its own path.
 The device service reports calibration success and the active configuration
 revision. The coordinator checks these results before it posts acquisition
 commands. A gate can hold channel sending during the local phase change;
-it does not stop the physical device or replace its control logic.
+it coordinates sending only. The physical device and its control logic act
+independently.
 
 Keep bulk measurements and status on paths that remain usable during the
 gate. Correlate commands and results with a run identifier and revision.
@@ -242,7 +267,8 @@ A waitable-timer barrier can defer local transmission. Set its wait timeout
 to match the application's policy for late release; expiration also resumes
 sending. Use a separate channel for traffic that must continue during the
 wait. Display refresh synchronization still requires suitable application,
-clock, and display support. Command arrival alone does not synchronize pixels.
+clock, and display support. Use a barrier together with a shared clock to
+synchronize pixels.
 See :ref:`scenario-image-viewers`.
 
 Callback-Based Follow-Up Work

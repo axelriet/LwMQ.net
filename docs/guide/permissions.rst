@@ -19,6 +19,11 @@ of the terminal that ran ``sc.exe start``.
 Transport Access
 ================
 
+.. figure:: /diagrams/guide-permissions-endpoint-access.svg
+   :alt: Check transport access. Identify the Windows resource and its required access rights before opening it. A normal or delegated account can proceed if it has access. Some operations require elevation.
+   :width: 542px
+   :figclass: lwmq-diagram
+
 .. list-table::
    :header-rows: 1
    :widths: 25 40 35
@@ -54,6 +59,11 @@ Transport Access
      - Writing ``GuestCommunicationServices`` changes protected HKLM data.
      - Register the service once from an elevated host terminal, or use
        an account with explicit write access to that key.
+   * - ``bth://``
+     - The radios must be paired in Windows. The transport opens an
+       authenticated and encrypted RFCOMM link and does not start a pairing.
+     - No LwMQ elevation requirement. Pair the radios in Windows settings
+       before the connection.
    * - ``rdma://``
      - A suitable adapter, NetworkDirect v2 provider, and RDMA-enabled path
        must exist. Provider policy can add access requirements.
@@ -200,3 +210,8 @@ elevation, affinity, or job can change the measurement.
 
 See :doc:`tracelogging` for LwMQ tracing. Measure performance only in Release
 builds.
+
+.. seealso::
+
+   * :doc:`installation`
+     for installing the runtime and registering optional components.

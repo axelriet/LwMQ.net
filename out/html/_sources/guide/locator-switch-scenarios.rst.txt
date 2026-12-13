@@ -417,11 +417,13 @@ the complete route envelope in the maximum buffer size.
        HA->>VA: HvSocket, index 4
        VA->>A: HvSocket, index 5
 
-The request carries one :ref:`version 2 envelope <directed-switch-envelope>`
+The request carries one :ref:`routing envelope <directed-switch-envelope>`
 and the application bytes. The hop index names the receiving node. A switch checks its position, ingress,
 and outgoing link generation. It advances the index and sends the buffer
-to the selected port. A repeated node or a hop that fails validation causes
-a drop. The index and path length bound one traversal. A deadline and
+to the selected port. When that port has no free send buffer, the buffer
+waits for one, in order; up to eight buffers wait per port, and a further
+buffer for that port is dropped. A repeated node or a hop that fails
+validation causes a drop. The index and path length bound one traversal. A deadline and
 request-ID policy govern application retries and duplicate processing.
 
 B reads the request at the final index. It sets the reply flag, starts at
@@ -639,7 +641,8 @@ Checklist
 
 1. Give each realm one locator and one persistent state file.
 2. Choose the namespaces, and give each namespace its own key.
-3. Connect the directory mesh. Each ``-listen`` endpoint accepts one peer.
+3. Connect the directory mesh. A ``-listen`` endpoint accepts up to 64
+   peers on the transports that have listeners, and one peer on the others.
 4. Open the application endpoints, then register READY service instances.
 5. For directed routes, register one link for each hop and direction, and
    keep a link GUID to egress mapping in each router.

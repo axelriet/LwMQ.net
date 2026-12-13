@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="guide-getting-started-first-message" width="267" class="flowchart" height="408" viewBox="-10 -10 266.625 407.1999816894531" role="img" aria-roledescription="flowchart-v2" aria-labelledby="guide-getting-started-first-message-title" aria-describedby="guide-getting-started-first-message-description">
+  <title id="guide-getting-started-first-message-title">From SDK setup to a first message</title>
+  <desc id="guide-getting-started-first-message-description">Install the SDK, link the messaging component, configure both endpoints, then open the channels and exchange a test message.</desc>
+  <style>#guide-getting-started-first-message{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#152f44;}
+@keyframes edge-animation-frame{from{stroke-dashoffset:0;}
+}
+@keyframes dash{to{stroke-dashoffset:0;}
+}
+#guide-getting-started-first-message .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}
+#guide-getting-started-first-message .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}
+#guide-getting-started-first-message .error-icon{fill:#f5f8fa;}
+#guide-getting-started-first-message .error-text{fill:#0a0705;stroke:#0a0705;}
+#guide-getting-started-first-message .edge-thickness-normal{stroke-width:1px;}
+#guide-getting-started-first-message .edge-thickness-thick{stroke-width:3.5px;}
+#guide-getting-started-first-message .edge-pattern-solid{stroke-dasharray:0;}
+#guide-getting-started-first-message .edge-thickness-invisible{stroke-width:0;fill:none;}
+#guide-getting-started-first-message .edge-pattern-dashed{stroke-dasharray:3;}
+#guide-getting-started-first-message .edge-pattern-dotted{stroke-dasharray:2;}
+#guide-getting-started-first-message .marker{fill:#476681;stroke:#476681;}
+#guide-getting-started-first-message .marker.cross{stroke:#476681;}
+#guide-getting-started-first-message svg{font-family:Segoe UI,Arial,sans-serif;font-size:16px;}
+#guide-getting-started-first-message p{margin:0;}
+#guide-getting-started-first-message .label{font-family:Segoe UI,Arial,sans-serif;color:#152f44;}
+#guide-getting-started-first-message .cluster-label text{fill:#0a0705;}
+#guide-getting-started-first-message .cluster-label span{color:#0a0705;}
+#guide-getting-started-first-message .cluster-label span p{background-color:transparent;}
+#guide-getting-started-first-message .label text,#guide-getting-started-first-message span{fill:#152f44;color:#152f44;}
+#guide-getting-started-first-message .node rect,#guide-getting-started-first-message .node circle,#guide-getting-started-first-message .node ellipse,#guide-getting-started-first-message .node polygon,#guide-getting-started-first-message .node path{fill:#edf5fa;stroke:#4a718b;stroke-width:1px;}
+#guide-getting-started-first-message .rough-node .label text,#guide-getting-started-first-message .node .label text,#guide-getting-started-first-message .image-shape .label,#guide-getting-started-first-message .icon-shape .label{text-anchor:middle;}
+#guide-getting-started-first-message .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}
+#guide-getting-started-first-message .rough-node .label,#guide-getting-started-first-message .node .label,#guide-getting-started-first-message .image-shape .label,#guide-getting-started-first-message .icon-shape .label{text-align:center;}
+#guide-getting-started-first-message .node.clickable{cursor:pointer;}
+#guide-getting-started-first-message .root .anchor path{fill:#476681!important;stroke-width:0;stroke:#476681;}
+#guide-getting-started-first-message .arrowheadPath{fill:#0b0b0b;}
+#guide-getting-started-first-message .edgePath .path{stroke:#476681;stroke-width:2.0px;}
+#guide-getting-started-first-message .flowchart-link{stroke:#476681;fill:none;}
+#guide-getting-started-first-message .edgeLabel{background-color:#f5f8fa;text-align:center;}
+#guide-getting-started-first-message .edgeLabel p{background-color:#f5f8fa;}
+#guide-getting-started-first-message .edgeLabel rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-getting-started-first-message .labelBkg{background-color:rgba(245, 248, 250, 0.5);}
+#guide-getting-started-first-message .cluster rect{fill:#f8fbfd;stroke:#7c99aa;stroke-width:1px;}
+#guide-getting-started-first-message .cluster text{fill:#0a0705;}
+#guide-getting-started-first-message .cluster span{color:#0a0705;}
+#guide-getting-started-first-message div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#f5f8fa;border:1px solid hsl(204, 0%, 87.0588235294%);border-radius:2px;pointer-events:none;z-index:100;}
+#guide-getting-started-first-message .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#152f44;}
+#guide-getting-started-first-message rect.text{fill:none;stroke-width:0;}
+#guide-getting-started-first-message .icon-shape,#guide-getting-started-first-message .image-shape{background-color:#f5f8fa;text-align:center;}
+#guide-getting-started-first-message .icon-shape p,#guide-getting-started-first-message .image-shape p{background-color:#f5f8fa;padding:2px;}
+#guide-getting-started-first-message .icon-shape rect,#guide-getting-started-first-message .image-shape rect{opacity:0.5;background-color:#f5f8fa;fill:#f5f8fa;}
+#guide-getting-started-first-message .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}
+#guide-getting-started-first-message .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}
+#guide-getting-started-first-message :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+    <marker id="guide-getting-started-first-message_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-getting-started-first-message_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-getting-started-first-message_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-getting-started-first-message_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-getting-started-first-message_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <marker id="guide-getting-started-first-message_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;" />
+    </marker>
+    <g class="root">
+      <g class="clusters" />
+      <g class="edgePaths">
+        <path d="M123.313,53L123.313,57.333C123.313,61.667,123.313,70.333,123.313,78.333C123.313,86.333,123.313,93.667,123.313,97.333L123.313,101" id="L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTIzLjMxMjUsInkiOjUzfSx7IngiOjEyMy4zMTI1LCJ5Ijo3OX0seyJ4IjoxMjMuMzEyNSwieSI6MTA1fV0=" marker-end="url(#guide-getting-started-first-message_flowchart-v2-pointEnd)" />
+        <path d="M123.313,167.6L123.313,171.933C123.313,176.267,123.313,184.933,123.313,192.933C123.313,200.933,123.313,208.267,123.313,211.933L123.313,215.6" id="L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MTIzLjMxMjUsInkiOjE2Ny41OTk5OTg0NzQxMjExfSx7IngiOjEyMy4zMTI1LCJ5IjoxOTMuNTk5OTk4NDc0MTIxMX0seyJ4IjoxMjMuMzEyNSwieSI6MjE5LjU5OTk5ODQ3NDEyMTF9XQ==" marker-end="url(#guide-getting-started-first-message_flowchart-v2-pointEnd)" />
+        <path d="M123.313,264.6L123.313,268.933C123.313,273.267,123.313,281.933,123.313,289.933C123.313,297.933,123.313,305.267,123.313,308.933L123.313,312.6" id="L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6MTIzLjMxMjUsInkiOjI2NC41OTk5OTg0NzQxMjExfSx7IngiOjEyMy4zMTI1LCJ5IjoyOTAuNTk5OTk4NDc0MTIxMX0seyJ4IjoxMjMuMzEyNSwieSI6MzE2LjU5OTk5ODQ3NDEyMTF9XQ==" marker-end="url(#guide-getting-started-first-message_flowchart-v2-pointEnd)" />
+      </g>
+      <g class="edgeLabels">
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g>
+          <rect class="background" style="stroke: none" />
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_A_B_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_B_C_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+        <g class="edgeLabel">
+          <g class="label" data-id="L_C_D_0" transform="translate(0, 0)">
+            <text y="-10.1"><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em" /></text>
+          </g>
+        </g>
+      </g>
+      <g class="nodes">
+        <g class="node default" id="flowchart-A-0" transform="translate(123.3125, 30.5)">
+          <rect class="basic label-container" style="" x="-75.37890625" y="-22.5" width="150.7578125" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Install</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SDK</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-B-1" transform="translate(123.3125, 136.29999923706055)">
+          <rect class="basic label-container" style="" x="-106.953125" y="-31.299999237060547" width="213.90625" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Include</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> header</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> link</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">library</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-C-3" transform="translate(123.3125, 242.0999984741211)">
+          <rect class="basic label-container" style="" x="-115.3125" y="-22.5" width="230.625" height="45" />
+          <g class="label" style="" transform="translate(0, -10.5)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Configure</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> both</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> endpoints</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+        <g class="node default" id="flowchart-D-5" transform="translate(123.3125, 347.89999771118164)">
+          <rect class="basic label-container" style="" x="-96.859375" y="-31.299999237060547" width="193.71875" height="62.599998474121094" />
+          <g class="label" style="" transform="translate(0, -19.299999237060547)">
+            <rect />
+            <g>
+              <rect class="background" style="stroke: none" />
+              <text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Open</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> channels</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">exchange</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> a</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> message</tspan></tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

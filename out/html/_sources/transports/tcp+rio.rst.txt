@@ -5,6 +5,50 @@ LwMQ TCP+RIO Transport
 TCP+RIO uses Windows Registered I/O (RIO) for TCP connections. It can be a
 peer of :doc:`tcp`; either endpoint can use either adapter.
 
+Why TCP+RIO?
+============
+
+Registered I/O (RIO) is a Winsock extension for applications that send and
+receive many buffers at a high rate. With classic Winsock I/O, each call
+hands a buffer to the kernel, which must prepare it for the operation. With
+RIO, the application registers its buffers once. It then submits send and
+receive requests to request queues, and it reads the results from
+completion queues, several at a time. The design aims to reduce the cost of
+each operation, which lowers CPU use at high message rates. Microsoft
+documents RIO in the Winsock reference.
+
+The protocol on the wire is TCP. A ``tcp+rio://`` endpoint talks to a
+``tcp://`` endpoint, and each side selects its adapter independently.
+Adopting RIO on one host needs no change on its peers.
+
+**Use it when**
+
+- The link carries many messages each second, and the CPU cost of each
+  message limits the application.
+- The Winsock provider on the host supports RIO.
+- A measurement with the real payloads shows a benefit. See
+  :doc:`performance`.
+
+**Strengths**
+
+- All the properties of TCP: reliable, ordered, flow controlled.
+- Buffer registration happens once, when the transport opens.
+
+**Limits**
+
+- The Winsock provider must support RIO. There is no fallback to
+  ``tcp://``; select ``tcp://`` where RIO is unavailable.
+- Registered buffers use system resources.
+- At low message rates the two adapters behave alike. RIO support does not
+  determine which adapter suits a workload; measure the intended use.
+
+**Compare**
+
+- :doc:`tcp`: the same protocol, with no provider requirement.
+- :doc:`tls+rio`: the same I/O path with encryption.
+- :doc:`rdma`: the adapter moves the data between registered buffers on both
+  machines. It needs RDMA hardware.
+
 URI and Requirements
 ====================
 

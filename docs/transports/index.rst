@@ -75,20 +75,72 @@ Available Transports
    * - ``hvsocket://``
      - Within or between Hyper-V partitions
      - Hyper-V sockets. Cross-partition access can require host service registration.
+   * - ``bth://``
+     - Two computers with paired Bluetooth radios
+     - Bluetooth radios with RFCOMM support in Windows Sockets, paired in Windows
    * - ``rdma://``
-     - RDMA-capable network
-     - NetworkDirect v2 hardware, driver, and provider
+     - InfiniBand, RoCEv2, iWARP, or a direct USB4 link
+     - Compatible adapters, Windows drivers, and NetworkDirect v2 providers
    * - ``lldp://``
      - Layer 2 link
      - Separately installed LwMQ LLDP driver and device access rights
 
+.. _external-transport-adapters:
+
+External Transport Adapters
+===========================
+
+Most transports are part of ``api-lwmq-messaging-1-0.dll``. A transport that
+needs a component that Windows does not include is a separate DLL, a
+transport adapter. The adapter and the component that it needs install
+together with the LwMQ runtime.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 40 46
+
+   * - Scheme
+     - Adapter file
+     - Needs
+   * - ``quic://``
+     - ``lwmq-transport-adapter-1-0-QUIC.dll``
+     - ``msquic.dll``, installed next to the adapter
+   * - ``xdp://``
+     - ``lwmq-transport-adapter-1-0-XDP.dll``
+     - XDP for Windows runtime and driver
+   * - ``lldp://``
+     - ``lwmq-transport-adapter-1-0-LLDP.dll``
+     - LwMQ LLDP driver
+
+The adapters are in ``%SystemRoot%\System32\LwMQ``. The name of an adapter
+carries the version of the adapter interface (``1-0``) and the transport
+(``QUIC``, ``XDP``, ``LLDP``).
+
+The messaging library loads an adapter the first time that an application
+uses its scheme, for example in ``LmqAddTransport()``. An application does
+not call the adapter and does not link to it. The adapter is the same for
+every channel and every process on the machine. An application that does
+not use the scheme never loads the adapter, so a missing adapter or a
+missing component affects only the transports that need it.
+
+Only a DLL that LwMQ signs loads as an adapter. If the adapter or its
+component is not installed, or the library does not accept the DLL, the
+call that names the scheme fails. For example, ``LmqAddTransport()`` returns
+an error and the other transports are not affected. After the setup program
+installs the runtime, check that the adapter file for the scheme is in
+``%SystemRoot%\System32\LwMQ``.
+
+A transport page lists its adapter file, or states that the transport is
+internal, in the table at the start of the page.
+
 Choosing a Transport
 ====================
 
-Start with two questions: where are the peers, and what must the link
-guarantee? The pages of the individual transports have a "Why" section with
-strengths, limits, and alternatives. New to these terms? Read
-:doc:`../guide/concepts` first.
+First identify where the peers run. Then decide how the application handles
+loss, reconnects, and slow consumers. Check the selected transport's
+permissions, buffer limits, and security requirements. Use
+:doc:`../guide/getting-started` to verify a loopback exchange before moving
+to a deployment transport.
 
 .. list-table::
    :header-rows: 1
@@ -107,8 +159,10 @@ strengths, limits, and alternatives. New to these terms? Read
      - :doc:`hvsocket`
    * - On one Ethernet link, with no IP configuration
      - :doc:`lldp`
-   * - On an IP network and the data must arrive in order
-     - :doc:`tcp`; add :doc:`tls` or :doc:`quic` for encryption
+   * - Two computers that have paired Bluetooth radios and no shared network
+     - :doc:`bth`
+   * - On an IP network and the connection must preserve order
+     - :doc:`tcp`, or :doc:`tls` or :doc:`quic` for encrypted transport
    * - On an IP network and fresh data matters more than complete data
      - :doc:`udp`
    * - One sender and many receivers
@@ -175,6 +229,10 @@ Compare the Properties
      - Reliable while the peer exists
      - No
      - Host and guests
+   * - ``bth``
+     - Reliable while the link exists
+     - Bluetooth link encryption
+     - Two paired radios in range
    * - ``rdma``
      - Reliable connection
      - No
@@ -290,6 +348,7 @@ separately.
    pgm
    msmq
    hvsocket
+   bth
    rdma
    lldp
    addressing

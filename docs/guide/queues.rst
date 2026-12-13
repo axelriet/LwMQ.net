@@ -55,18 +55,10 @@ producer thread, up to eight queues. Use normal priority and
 Several Inputs, One Channel
 ===========================
 
-.. mermaid::
-
-   flowchart LR
-       C["Control thread"] --> Q1["Send queue: commands<br/>Single producer / bounded blocking"]
-       W1["Worker A"] --> Q2["Send queue: current state<br/>Multiple producers / tagged"]
-       W2["Worker B"] --> Q2
-       D["Diagnostic producers"] --> Q3["Send queue: diagnostics<br/>Bounded / discard oldest / lower priority"]
-       Q1 --> CH["Message channel"]
-       Q2 --> CH
-       Q3 --> CH
-       CH --> T["Writable transport or transports<br/>Subject to channel cardinality"]
-       T --> P["Peers"]
+.. figure:: /diagrams/guide-queues-01.svg
+   :alt: Several Inputs, One Channel. Commands, tagged current state, and diagnostics use different send queues on one channel. Each queue keeps its own producer, capacity, and priority policy.
+   :width: 1142px
+   :figclass: lwmq-diagram
 
 Create queues with ``LmqAddSendQueue()`` before ``LmqOpenChannel()``.
 The message 1:1 and n:1 endpoint types accept send queues. A message n:m
@@ -158,12 +150,10 @@ releases the discarded message (the oldest one, or the one posted) inside
 the posting call. The release callbacks of its external frames run on the
 posting thread before the post returns.
 
-.. mermaid::
-
-   flowchart TB
-       A["Full queue: A, B<br/>Incoming: C"] --> B["Blocking<br/>Wait for room or return timeout"]
-       A --> C["Discard oldest<br/>Keep B, C"]
-       A --> D["Discard newest<br/>Keep A, B"]
+.. figure:: /diagrams/guide-queues-02.svg
+   :alt: Choose Capacity and Overflow Behavior. When C arrives at a full queue containing A and B, blocking waits or times out. Discard-oldest keeps B and C. Discard-newest keeps A and B.
+   :width: 622px
+   :figclass: lwmq-diagram
 
 The ``QueuePolicies`` sample holds sending at a local barrier so the
 backlog is controlled. It verifies blocking timeouts and both discard
@@ -187,14 +177,10 @@ peer's state. Tags from different queues do not interact. The tag is not
 transmitted; put the topic or object identifier in the message if peers
 need it.
 
-.. mermaid::
-
-   flowchart LR
-       P["Posts<br/>Topic A: revision 1<br/>Topic B: revision 1<br/>Topic A: revision 2"]
-       Q["Pending tagged queue<br/>Topic B: revision 1<br/>Topic A: revision 2"]
-       R["Peer<br/>Topic ID and revision are message data"]
-       P -->|"Tag A replaces pending Tag A"| Q
-       Q -->|"Send when serviced"| R
+.. figure:: /diagrams/guide-queues-03.svg
+   :alt: Tags: Last Pending Value per Key. Posting topic A revision 2 replaces its pending revision 1 in the tagged queue. Topic B keeps its own pending value.
+   :width: 1087px
+   :figclass: lwmq-diagram
 
 Replacement is appropriate for absolute current state: a price, a viewer
 position, a target setpoint, or a worker's current status. It is generally
@@ -202,11 +188,10 @@ inappropriate for trades, relative movements, increments, audit records,
 or commands that must each execute. Removing an intermediate update must
 leave the remaining update meaningful on its own.
 
-In the bounded **blocking** tagged variant, a post must first get room. As
-a result, a full queue can time out even when a matching tag is pending. In
-a bounded **discarding** tagged queue, a matching pending tag is replaced
-even when the queue is full. If there is no match, the configured overflow
-policy applies. Give the queue capacity for the active tags and for the
+In a bounded tagged queue, a matching pending tag is replaced even when the
+queue is full. If there is no match, the configured overflow policy applies:
+a **blocking** queue waits for room and can time out, and a **discarding**
+queue discards an entry. Give the queue capacity for the active tags and for the
 untagged entries. The queue holds entries for the tags that are pending.
 
 Use stable, nonzero identifiers that fit ``LONG_PTR``. Do not use a truncated
@@ -229,16 +214,10 @@ the topic in frame 0 and an absolute value plus revision in later frames.
 Subscribers filter frame 0 and retain the newest applicable revision.
 Use MUDP or PGM for multicast distribution as described in :doc:`pub-sub`.
 
-.. mermaid::
-
-   flowchart LR
-       S["Price sources"] --> Q["Publisher's tagged send queue<br/>Pending current value per instrument"]
-       Q --> M["MUDP or PGM feed<br/>Topic frame + value + revision"]
-       M --> A["Terminal A<br/>Filter topics; keep current revision"]
-       M --> B["Terminal B<br/>Filter topics; keep current revision"]
-       M --> C["Risk engine<br/>Filter topics; check freshness"]
-       X["Application snapshot / recovery service"] -.-> A
-       X -.-> C
+.. figure:: /diagrams/guide-queues-04.svg
+   :alt: Current Prices over Pub/Sub. A tagged queue retains the current pending value for each instrument. Subscribers filter the multicast feed and keep the current revision.
+   :width: 1019px
+   :figclass: lwmq-diagram
 
 Coalescing reduces obsolete pending updates at the publisher. Applications
 that need a topic store, a snapshot for late joiners, or per-topic replay
@@ -314,13 +293,10 @@ ordered stop markers. The work split can vary between runs. See :doc:`samples`.
 Unbounded receive queues require zero capacity. Bounded receive queues use
 one of the discard policies listed above.
 
-.. mermaid::
-
-   flowchart LR
-       T1["Receiving transport A"] --> Q["One application receive queue"]
-       T2["Receiving transport B<br/>n:1 endpoint"] --> Q
-       Q --> W1["Consumer A"]
-       Q --> W2["Consumer B<br/>Multiple-consumer policy"]
+.. figure:: /diagrams/guide-queues-05.svg
+   :alt: One Receive Queue, One or Several Consumers. Two receive transports feed one application receive queue. Its consumer policy determines which threads can read from it.
+   :width: 782px
+   :figclass: lwmq-diagram
 
 Pass ``NA`` and zero capacity when the channel has no application receive
 queue. Forwarding and raw channel rules are in :doc:`channel-types`.
@@ -402,3 +378,10 @@ authentication, compression, caches, and storage. They are explicit
 application choices. See
 :doc:`supporting-features`, :doc:`scenarios`, and the runnable
 :doc:`samples` for examples across those API areas.
+
+.. seealso::
+
+   * :doc:`messaging-lifecycle`
+     for ownership when a queue discards or replaces a message.
+   * :doc:`tutorial-buffers-and-frames`
+     for measuring receive-queue drops and checking channel statistics.

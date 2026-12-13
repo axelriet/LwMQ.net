@@ -165,6 +165,11 @@ fn every_enabled_export_links_to_the_native_runtime() {
             .is_null()
     );
     #[cfg(feature = "messaging")]
+    assert!(
+        !std::hint::black_box(lwmq::sys::LmqCreateAutoIncrementMessageBarrier as *const ())
+            .is_null()
+    );
+    #[cfg(feature = "messaging")]
     assert!(!std::hint::black_box(lwmq::sys::LmqPostMessage as *const ()).is_null());
     #[cfg(feature = "messaging")]
     assert!(!std::hint::black_box(lwmq::sys::LmqPostMessageWithTag as *const ()).is_null());

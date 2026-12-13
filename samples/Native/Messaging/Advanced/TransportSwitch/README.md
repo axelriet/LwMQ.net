@@ -5,7 +5,7 @@ complete buffers between its transports. The peers verify the received data.
 
 ## Run a network switch service
 
-`LmqSwitch.exe` hosts a switch in a separate process. The runtime and SDK
+`lwmq-switch.exe` hosts a switch in a separate process. The runtime and SDK
 installers place the executable and `LmqSwitch.md` in
 `%SystemRoot%\System32\LwMQ`.
 
@@ -16,7 +16,7 @@ service requires SCM configuration access. Use **Run as administrator**.
 
 ```powershell
 $PSNativeCommandArgumentPassing = 'Standard'
-$Switch = Join-Path $env:SystemRoot 'System32\LwMQ\LmqSwitch.exe'
+$Switch = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-switch.exe'
 $Name = 'LmqSwitch'
 
 & $Switch -service $Name -in 'npipe://WorkInput' -out 'npipe://WorkerOutput' -buffer-size 4096 -buffer-count 8

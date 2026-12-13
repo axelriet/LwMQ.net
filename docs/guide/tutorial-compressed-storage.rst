@@ -4,6 +4,14 @@ Compressed Data and the Key-Value Store
 
 This tutorial builds a program in two parts:
 
+.. tip::
+
+   Run :ref:`the sample instructions <run-compression-storage-samples>` before working through the code.
+
+   Start with ``CompressionRoundTrip``. It restores 4096 bytes with each format
+   and compares the restored bytes with the original. Run ``KeyValueStore``
+   next to check lookup and retrieval by key.
+
 - The first part uses the compression functions of the storage component as
   a library. It compresses application buffers with a reusable workspace,
   serializes a compressed BLOB, and reads the BLOB back with the checks that
@@ -53,6 +61,11 @@ with your error handling and your allocator.
 
 Compress and Restore a Buffer
 =============================
+
+.. figure:: /diagrams/guide-tutorial-compressed-storage-compress-restore.svg
+   :alt: Compress and restore a buffer. Compress the input into a caller-provided encoded buffer. Use the same compression format to restore the input in a separate output buffer.
+   :width: 306px
+   :figclass: lwmq-diagram
 
 The buffer functions write into buffers that you supply.
 ``LmqCompressBuffer()`` compresses ``Count`` bytes into an output buffer and
@@ -640,6 +653,8 @@ a buffer of the original size:
 
     CHECK(LmqCloseKvStore(&Store));
 
+.. _run-compression-storage-samples:
+
 Run the Samples
 ===============
 
@@ -666,3 +681,8 @@ Where to Go Next
   and have compression options of their own.
 - :doc:`supporting-features` for checksums and HMACs that protect stored or
   transmitted data.
+
+.. seealso::
+
+   * :doc:`tutorial-secure-cache`
+     for keeping compressed values in a bounded in-memory cache.

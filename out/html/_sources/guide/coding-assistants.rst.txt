@@ -59,12 +59,21 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Send multipart requests through a switch
      - :doc:`switch`
      - `SwitchMessages <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/SwitchMessages/SwitchMessages.cpp>`_
-   * - Exchange messages with a Linux or POSIX peer (proof of concept)
+   * - Exchange messages with a Linux or POSIX peer (sample)
      - :doc:`linux-interop`
      - `lwmq-posix-peer <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Interop/Posix/lwmq-posix-peer.c>`_
    * - Merge several message producers
      - :doc:`channel-types`
      - `FanInMessages <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/FanInMessages/FanInMessages.cpp>`_
+   * - Hand work to several peers and select broadcast messages by topic
+     - :doc:`channel-types`
+     - `MultiPeerChannels <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/MultiPeerChannels/MultiPeerChannels.cpp>`_
+   * - Admit the peers of a TCP listener with a peer callback
+     - :doc:`channel-types`
+     - `PeerAdmission <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/PeerAdmission/PeerAdmission.cpp>`_
+   * - Relay raw buffers between the peers of a listener, with peer gates
+     - :doc:`channel-types`
+     - `PeerRelay <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/PeerRelay/PeerRelay.cpp>`_
    * - Receive from several raw inputs
      - :doc:`channel-types`
      - `FanInBuffers <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/FanInBuffers/FanInBuffers.cpp>`_
@@ -80,6 +89,12 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Keep the latest pending value per topic
      - :doc:`pub-sub`
      - `TaggedTopics <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/TaggedTopics/TaggedTopics.cpp>`_
+   * - Resume the flow after a peer restarts
+     - :doc:`reliability`
+     - `PeerRecovery <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/PeerRecovery/PeerRecovery.cpp>`_
+   * - Publish one multicast feed and select by topic in each subscriber
+     - :doc:`pub-sub`
+     - `MulticastFeed <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/MulticastFeed/MulticastFeed.cpp>`_
    * - Bound received-message backlog
      - :doc:`queues`
      - `BoundedReceiveQueues <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BoundedReceiveQueues/BoundedReceiveQueues.cpp>`_
@@ -95,6 +110,15 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Register a service and resolve a route
      - :doc:`locator`
      - `ServiceDiscovery <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ServiceDiscovery/ServiceDiscovery.cpp>`_
+   * - Update, withdraw, and watch a service record
+     - :doc:`locator`
+     - `ServiceLifecycle <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/ServiceLifecycle/ServiceLifecycle.cpp>`_
+   * - Read the services, nodes, and node load of a namespace
+     - :doc:`locator`
+     - `DirectoryInspector <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/DirectoryInspector/DirectoryInspector.cpp>`_
+   * - Balance work across the instances of a service with a switch
+     - :doc:`lmqswitch`
+     - `BalancedWorkers <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BalancedWorkers/BalancedWorkers.cpp>`_
    * - Take part in several locator namespaces
      - :doc:`locator`
      - `NamespaceDiscovery <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/NamespaceDiscovery/NamespaceDiscovery.cpp>`_

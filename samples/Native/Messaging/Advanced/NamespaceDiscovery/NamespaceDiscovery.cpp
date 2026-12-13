@@ -18,7 +18,7 @@ Prerequisites:
     Install the LwMQ SDK and WIL headers. Start one locator that serves the
     namespaces of this sample:
 
-        LmqLocator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d
+        lwmq-locator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d
                        -namespace 5d0c2f5e-93a4-4c0b-8a55-0c6f1f3f7a21
 
 Author:
@@ -546,7 +546,7 @@ wmain (
         printf("Usage: NamespaceDiscovery [-locator LOCAL-ENDPOINT] [-namespace GUID]...\n"
                "Repeat -namespace for each namespace to join, up to 16. Without the option,\n"
                "the sample joins its two default namespaces. Start the locator first:\n\n"
-               "  LmqLocator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d\n"
+               "  lwmq-locator.exe -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d\n"
                "                 -namespace 5d0c2f5e-93a4-4c0b-8a55-0c6f1f3f7a21\n");
 
         return 1;
@@ -563,7 +563,7 @@ wmain (
 
     if (FAILED(Result))
     {
-        printf("The namespace demo failed (HRESULT 0x%08lx). Start LmqLocator.exe with a -namespace option for each namespace.\n",
+        printf("The namespace demo failed (HRESULT 0x%08lx). Start lwmq-locator.exe with a -namespace option for each namespace.\n",
                Result);
     }
 

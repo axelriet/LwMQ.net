@@ -502,6 +502,10 @@ public static unsafe partial class NativeMethods
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqCreateUserWorkItemMessageBarrier(delegate* unmanaged[Stdcall]<nuint, void> Callback, nuint Context, uint Flags, nint* MessageBarrier);
 
+    [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqCreateAutoIncrementMessageBarrier")]
+    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
+    public static partial int LmqCreateAutoIncrementMessageBarrier(ulong* Counter, uint Flags, nint* MessageBarrier);
+
     [LibraryImport("api-lwmq-messaging-1-0", EntryPoint = "LmqPostMessage")]
     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvStdcall) })]
     public static partial int LmqPostMessage(nint SendQueue, nint* Message, uint TimeoutMs);

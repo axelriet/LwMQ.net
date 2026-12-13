@@ -106,7 +106,8 @@ positions, actuator targets, and other absolute state. Put the topic or object
 ID in a frame when the receiver needs it; queue tags are local metadata.
 See [queues, tags, and priorities](docs/guide/queues.rst).
 
-**Message barriers** signal local queue progress or pause a channel's local
+**Message barriers** signal local queue progress, count it in a 64-bit
+counter, or pause a channel's local
 message sending on an event or timer. Combine them with application replies for
 phased C2, industrial operations, simulation, and coordinated presentation.
 Remote completion is established through the application's reply protocol.
@@ -146,6 +147,7 @@ See [pub/sub](docs/guide/pub-sub.rst) and
 | Threads in one process | `inproc://` | Message exchange within the process |
 | Processes on one Windows machine | `ipc://`, `alpc://`, `npipe://`, `unix://` | Shared-memory IPC, ALPC, named pipes, or Unix domain sockets; each has its own endpoint and access rules |
 | Hyper-V host/guest boundary | `hvsocket://` | Host service registration and endpoint permissions; communication over VMBus |
+| Bluetooth link between two computers | `bth://` | Paired Bluetooth radios; RFCOMM stream with an authenticated, encrypted link |
 | Network streams | `tcp://`, `tcp+rio://` | TCP, with an optional Registered I/O adapter |
 | Encrypted network streams | `tls://`, `tls+rio://` | Certificate identity and trust configuration |
 | Datagram links | `udp://`, `udp+rio://`, `xdp://` | Datagram delivery behavior, path MTU, and provider/driver requirements |
@@ -174,7 +176,7 @@ locator and query for matching instances, endpoints, and routes. Locators
 maintain replicated directories, exchange heartbeats, and expire records from
 unheard peers. Namespaces organize separate service directories.
 
-The client API lives in `api-lwmq-locator-1-0.dll`. `LmqLocator.exe` runs in console
+The client API lives in `api-lwmq-locator-1-0.dll`. `lwmq-locator.exe` runs in console
 or Windows service mode, with one production locator per Windows realm. Local
 clients use authenticated Windows local RPC. Locator peers exchange directory
 traffic through LwMQ raw channels, including links across host/guest boundaries.
@@ -191,7 +193,7 @@ Read the [locator guide](docs/guide/locator.rst),
 
 ## Forward buffers with LmqSwitch
 
-`LmqSwitch.exe` configures a raw n:m channel from `-in`, `-out`, and `-inout`
+`lwmq-switch.exe` configures a raw n:m channel from `-in`, `-out`, and `-inout`
 descriptors. It forwards each received buffer to the other writable ports,
 excluding its ingress. Forwarding preserves the encoded message bytes and works
 with application-defined raw data. All ports have the same configured capacity.

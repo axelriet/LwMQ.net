@@ -31,31 +31,53 @@ the life of that connection. When a later lookup fails, the client can try
 the last address that resolved. A DNS change has an effect on the next
 connection attempts. A live session keeps its address.
 
-.. mermaid::
-
-   flowchart LR
-       C["Configure client: worker.example:5555"] --> W["Wait for address and peer"]
-       W --> A["Connected session at address A"]
-       A -->|"Connection lost"| R["Resolve name for retry"]
-       R --> B["Connect at current address B"]
-       R -->|"Lookup fails; prior address exists"| P["Retry prior address"]
+.. figure:: /diagrams/transports-addressing-01.svg
+   :alt: Names That Follow Address Changes. A connection uses the resolved address until loss. A retry resolves the name again and can use the last address if lookup fails.
+   :width: 1623px
+   :figclass: lwmq-diagram
 
 Listener and Adapter Constraints
 ================================
 
-A listener needs a usable local address when its channel opens. An unavailable
-local address, a port already in use, or a missing credential can make open
-fail. A wildcard bind can serve several local interfaces where the transport
-supports it. A host-name change does not rebind an open listener.
+A transport waits for its local address, interface, or adapter, however long
+that takes. This holds for a one-to-one server and for a multi-peer listener on
+TCP, TCP+RIO, TLS, TLS+RIO, WS, WSS, QUIC, Hyper-V sockets, or Bluetooth, and
+for a server or receiver on UDP, UDP+RIO, multicast UDP, XDP, PGM, RDMA, or
+LLDP. When the address is not there as the channel opens, because there is no
+network adapter, the network is down, no adapter has the local address, the
+adapter driver is being updated, or the Bluetooth radio is missing or turned
+off, the open succeeds and the transport listens, binds, or opens its adapter
+when the address appears. A PGM sender waits for its interface in the same way.
+A client waits for the network and connects when it is there.
 
-RDMA selects its adapter when the transport opens. A new destination address
-must remain reachable through that selected adapter and provider. Configure
-the intended fabric and use explicit addresses when adapter selection matters.
+A transport also recovers when the adapter goes away and comes back while the
+channel is open: the server listens again, the datagram transports bind a new
+socket (and join the multicast group again), XDP opens its data path again on
+the interface that has the address, and a PGM transport creates its socket
+again. An RDMA transport whose adapter or NetworkDirect provider is lost, for
+example when a driver update stops the provider, releases its queue pair,
+completion queue, memory registrations, and adapter, waits for an adapter that
+serves its address, and connects again. The RDMA transport releases its
+NetworkDirect objects as soon as the system announces the removal or the
+disabling of its adapter. A datagram that the datagram transports (UDP, UDP+RIO, MUDP,
+MUDP+RIO) or a PGM sender send while their socket is being replaced is
+discarded. A call that waits for the connection
+keeps waiting, and the buffers that were in flight on the lost connection are
+discarded. A transport that a listener created for a connection ends with that
+connection. A new destination address must remain reachable through the adapter
+and provider that the transport selects. Configure the intended fabric and use
+explicit addresses when adapter selection matters.
 
-XDP needs a resolved destination and a usable route and interface at the first
-open. Later retries keep that selected interface. Choose an address whose
-changes remain reachable through it. XDP and UDP retain their datagram loss
-behavior. See :doc:`rdma` and :doc:`xdp` for their provider and interface limits.
+A port already in use, a missing credential, a missing PGM multicast feature,
+or a PGM sender without elevation makes the open fail. A host-name change does
+not rebind an open listener. A wildcard bind can serve several local
+interfaces where the transport supports it.
+
+XDP sizes its frames for an MTU of 1500 bytes when the interface is not there
+at open, and keeps waiting if the MTU of the interface that appears cannot
+carry the buffers of the transport. XDP and UDP retain their datagram loss
+behavior. See :doc:`rdma` and :doc:`xdp` for their provider and interface
+limits.
 
 Certificate Names
 =================
@@ -88,3 +110,8 @@ A locator query or resolved route is a snapshot. Refresh it when the directory
 changes, a send fails, or an application reply times out. An immutable route
 keeps the path selected when it was resolved. See :doc:`../guide/locator` and
 :doc:`../guide/locator-switch-scenarios` for service and alternate-path use.
+
+.. seealso::
+
+   * :doc:`../guide/reliability`
+     for handling an unknown result after a connection ends.

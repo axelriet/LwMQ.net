@@ -2,10 +2,9 @@
 Reliability and Long-Running
 ############################
 
-LwMQ keeps channels, queues, and buffers bounded and observable. This guide
-describes how a channel behaves when a peer leaves, how each resource is
-limited, how to observe a running system, and how to shut it down in order.
-Use it to design services that run for months.
+Set limits for queued work, observe the result of each exchange, and decide
+what the application does after a peer disconnects. Use the recovery
+exercise below to see what happens to messages posted during a disconnect.
 
 .. contents:: On this page
    :local:
@@ -14,11 +13,11 @@ Use it to design services that run for months.
 Delivery Contract
 =================
 
-LwMQ delivers whole messages on a best-effort basis. A message travels in one
-transport buffer that the underlying protocol transfers atomically. The
-receiver gets the complete message. Several small messages can share one
-buffer. The complete encoded message, with all its frames, fits in one send
-buffer; query the limit with ``LmqQueryTransportBufferLimits()``.
+LwMQ delivers complete messages on a best-effort basis. On a buffered path,
+each encoded message must fit in one transport buffer. Several small messages
+can share a buffer. A stream transport can carry a buffer in parts. LwMQ
+assembles the buffer before it delivers its messages. Query the configured
+transport's limits with :c:func:`LmqQueryTransportBufferLimits`.
 
 A successful post accepts the message for the selected path. Connection loss,
 process exit, resource exhaustion, or network loss can affect delivery after
@@ -31,11 +30,12 @@ that point. Complete messages already in a channel queue stay intact.
    * - Situation
      - Result
    * - Message in flight on a stream transport
-     - Delivered by the network stack, or lost when the connection closes.
+     - The peer can receive the message while the connection works.
+       A disconnect can leave delivery unknown.
    * - Message in flight on UDP, MUDP, XDP, or LLDP
      - Delivered or lost. The application handles recovery.
    * - Message in flight on PGM
-     - Repaired within the sender's repair window.
+     - The receiver can request repair within the sender's repair window.
    * - Message in a send or receive queue
      - Kept until sent, received, discarded by queue policy, or released by
        close and destroy.
@@ -43,39 +43,88 @@ that point. Complete messages already in a channel queue stay intact.
      - Owned by the application until it calls
        ``LmqDisposeReceivedMessage()``. It stays valid after channel close.
 
-The application protocol closes the loop. Use sequence numbers,
-acknowledgments, and idempotent handlers for the messages that must arrive.
-See :doc:`../transports/addressing` for recovery details.
+Use an application acknowledgment when the sender needs to confirm
+processing. Include a request identifier. If a reply times out, the
+receiver may already have acted. On retry, use the same identifier so the
+receiver can detect a duplicate and return its earlier result. If a
+duplicate command would cause damage, record the identifier and outcome
+with the operation. See :doc:`../transports/addressing` for reconnection.
+
+What Each Result Confirms
+=========================
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Result
+     - What you can conclude
+   * - :c:func:`LmqPostMessage` succeeds
+     - The channel accepted the supplied message reference. Queue policy
+       can still discard or replace pending work.
+   * - :c:func:`LmqFlushChannel` succeeds
+     - Queued messages reached the sending transports.
+   * - :c:func:`LmqReceiveMessage` returns the request
+     - The receiving application has the complete request and owns the
+       message it received.
+   * - A matching application reply arrives
+     - The sender can confirm the result that its application protocol
+       defines for that reply.
+
+When you test a path, decide which result is the acceptance criterion.
+Use a reply that carries the request identifier if the test must verify
+that the peer processed a particular request.
 
 Peer Loss and Recovery
 ======================
 
-A transport waits for a new peer after a connection is lost. A server accepts
-another client. A client retries its connection. Message flow resumes on the
-same channel handle, in either role, any number of times. Permanent failures,
-such as access errors, are reported to the application.
+A connection-based transport can resume communication on the same channel
+after a disconnect. A listener can accept a new client. A connector can
+retry. The transport and channel configuration determine the wait,
+reconnect, and failure behavior.
 
-.. mermaid::
-
-   stateDiagram-v2
-       [*] --> Waiting: Open channel
-       Waiting --> Opened: Peer connects
-       Opened --> Waiting: Peer lost
-       Opened --> [*]: Close channel
-       Waiting --> [*]: Close channel
+.. figure:: /diagrams/guide-reliability-01.svg
+   :alt: Peer Loss and Recovery. Opening the channel starts the wait for a peer. A connection opens the data path, peer loss returns it to waiting, and closing ends either state.
+   :width: 305px
+   :figclass: lwmq-diagram
 
 Each transport page lists its peer-loss behavior:
 
-* Stream transports (TCP, TLS, QUIC, named pipes, Hyper-V sockets, RDMA)
-  re-listen or reconnect. In-flight data can be lost.
+* TCP, TLS, QUIC, named pipes, Hyper-V sockets, and RDMA use peer
+  connections. Review each transport's reconnect behavior. A disconnect
+  can lose in-flight data.
 * Shared-memory IPC discards the shared window when the peer closes or exits.
   A restarted peer starts from a clean state. The application resends lost
   data.
-* Host names are resolved again on reconnection. A service that moves to a
-  new address is found again.
+* Transports that retain the host name can resolve it again on a retry.
+  See :doc:`../transports/addressing` for the affected transports.
 
-Blocking calls wait for reconnection until their timeout ends. The sample ``PeerRecovery`` restarts a receiver
-while a sender keeps posting numbered messages. See :doc:`samples`.
+.. _peer-recovery-exercise:
+
+Observe a Disconnect and Recovery
+=================================
+
+Build ``PeerRecovery`` as described in :doc:`samples`. Run it from the
+repository root. It uses TCP loopback port 5601. Use a machine where
+that port is free.
+
+.. code-block:: powershell
+
+   .\samples\bin\PeerRecovery\x64\Release\PeerRecovery.exe
+
+1. Check that the initial receiver reads 20 numbered messages in order.
+2. In phase 2, the sample destroys the receiver channel. The sender keeps
+   its channel open and posts 20 more messages. The post count reports
+   local acceptance.
+3. In phase 3, a new receiver opens on the same descriptor. Find the line
+   that reports how long it took for traffic to resume.
+4. In phase 4, check that the new receiver reads another 20 messages in
+   order. The program also checks the sender's failure status.
+
+The sample reports the number of messages from phase 2 that reach the new
+receiver. That count and the resume time can vary. The sender can
+successfully post a message while the receiver is absent. Use a reply to
+verify remote processing for a message that must be accounted for.
 
 Bounded Resources
 =================
@@ -83,15 +132,10 @@ Bounded Resources
 Each layer limits one resource. Choose each limit from the application
 protocol.
 
-.. mermaid::
-
-   flowchart TD
-       P["Producer threads"] --> Q["Send queues<br/>capacity, discard policy, tags, priority"]
-       Q --> C["Channel<br/>backpressure to producers"]
-       C --> T["Transport buffers<br/>count and size"]
-       T --> R["Receiver limits<br/>payload bytes, frame count"]
-       R --> RQ["Receive queue<br/>capacity, discard policy"]
-       RQ --> A["Application<br/>acknowledge, retry, recover"]
+.. figure:: /diagrams/guide-reliability-02.svg
+   :alt: Bounded Resources. Queue capacities, transport buffer limits, receiver limits, and application acknowledgments each bound a different step in delivery.
+   :width: 279px
+   :figclass: lwmq-diagram
 
 .. list-table::
    :header-rows: 1
@@ -197,3 +241,11 @@ Long-Running Checklist
 * Test a peer restart under load before production.
 * Apply the runtime update with a full repair when the processor changes. See
   :doc:`installation`.
+
+.. seealso::
+
+   * :doc:`troubleshooting` for starting from an observed failure or timeout.
+
+   * :ref:`msmq-queue-tutorial`
+     for a queued path that keeps accepted messages while a receiver is
+     offline.

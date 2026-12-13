@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LwMQ Concepts: Start Here - LwMQ 1.0 documentation</title><link rel="author" title="About these documents" href="../about.html" /><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Why LwMQ?" href="why-lwmq.html" /><link rel="prev" title="LwMQ User Guide" href="index.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4b7d4279" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="LwMQ Concepts: Start Here"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>LwMQ</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">LwMQ User Guide</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LwMQ Concepts: Start Here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why-lwmq.html">Why LwMQ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Application Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenario-patterns.html">Advanced Application Architecture Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed-systems.html">Service Discovery and System Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging.html">Process-to-Process Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="messaging-lifecycle.html">Message Ownership, Limits, and Close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reliability.html">Reliability and Long-Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance: Data Paths and Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="queues.html">Queues, Tags, and Priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="barriers.html">Message Barrier Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pub-sub.html">Pub/Sub with Network Multicast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="channel-types.html">Channel Types and Topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch.html">Buffer Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switch-graphs.html">Graphs of Switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqswitch.html">LmqSwitch Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator.html">Service Discovery and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locator-switch-scenarios.html">Locator and Switch Scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caching.html">In-Memory LRU Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="storage.html">Persistent Key-Value Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supporting-features.html">Supporting Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="philosophy.html">Philosophy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bugcheck.html">BugChecks (Fail Fast)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tracelogging.html">Tracing and Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">Debug Symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="telemetry.html">Telemetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licensing.html">Licensing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform.html">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="permissions.html">Permissions and Elevation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-buffers-and-frames.html">Buffer Limits, Frames and Channel Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lmqgateway.html">LmqGateway Command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-cache-callbacks.html">Read-Through and Write-Behind Caching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-secure-cache.html">Encrypted, Compressed and Bounded Cache Entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-compressed-storage.html">Compressed Data and the Key-Value Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-keys-and-authentication.html">Keys, Message Authentication and Encodings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial-files.html">Cleaning Up and Hashing Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sdk.html">LwMQ SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding-assistants.html">Coding with LwMQ and an AI Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linux-interop.html">Linux Interoperability Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">LwMQ for C++20</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">LwMQ from Rust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">LwMQ from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">LwMQ from C#</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">LwMQ SDK Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">LwMQ SDK Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">LwMQ API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/common-types.html">Common Types and Pointer Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/messaging.html">LwMQ Messaging API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator.html">Locator and Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/locator-wire.html">Locator Wire Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/caching.html">LwMQ Caching API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/segmented-cache.html">LwMQ Segmented Cache API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/hashing.html">LwMQ Hashing and Auxiliary API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/storage.html">LwMQ Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/compression.html">LwMQ Compression API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utilities/index.html">LwMQ Utility APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/time.html">LwMQ Time Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/utilities/files.html">LwMQ File Functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../transports/index.html">LwMQ Transports</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transports/inproc.html">LwMQ In-Process Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc.html">LwMQ IPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ipc-direct.html">LwMQ IPC Direct Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/alpc.html">LwMQ ALPC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/npipe.html">LwMQ Named Pipe Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/unix.html">LwMQ Unix Domain Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp.html">LwMQ TCP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tcp%2Brio.html">LwMQ TCP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls.html">LwMQ TLS Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/tls%2Brio.html">LwMQ TLS+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/quic.html">LwMQ QUIC Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/ws.html">LwMQ WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wss.html">LwMQ Secure WebSocket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp.html">LwMQ UDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/udp%2Brio.html">LwMQ UDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/xdp.html">LwMQ XDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp.html">LwMQ UDP Multicast Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/mudp%2Brio.html">LwMQ MUDP+RIO Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/pgm.html">LwMQ PGM Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/msmq.html">LwMQ MSMQ Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/hvsocket.html">LwMQ Hyper-V Socket Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/rdma.html">LwMQ RDMA Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/lldp.html">LwMQ LLDP Transport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/addressing.html">Network Names and Connection Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/performance.html">Transport Performance Tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wire-format.html">LwMQ Wire Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/transport-protocols.html">Transport Wire Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transports/wireshark.html">LwMQ Dissector for Wireshark</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About LwMQ</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#what-lwmq-is">What LwMQ Is</a></li>
+<li><a class="reference internal" href="#messaging">Messaging</a><ul>
+<li><a class="reference internal" href="#messages-and-frames">Messages and Frames</a></li>
+<li><a class="reference internal" href="#channels-peers-and-ports">Channels, Peers, and Ports</a></li>
+<li><a class="reference internal" href="#channel-types-and-topologies">Channel Types and Topologies</a></li>
+<li><a class="reference internal" href="#transports-and-raw-buffers">Transports and Raw Buffers</a></li>
+<li><a class="reference internal" href="#queues-and-backpressure">Queues and Backpressure</a></li>
+<li><a class="reference internal" href="#topics-and-subscriptions">Topics and Subscriptions</a></li>
+<li><a class="reference internal" href="#barriers-and-local-coordination">Barriers and Local Coordination</a></li>
+<li><a class="reference internal" href="#ownership-and-shutdown">Ownership and Shutdown</a></li>
+<li><a class="reference internal" href="#delivery-and-recovery">Delivery and Recovery</a></li>
+<li><a class="reference internal" href="#access-and-security">Access and Security</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#connecting-systems">Connecting Systems</a><ul>
+<li><a class="reference internal" href="#finding-services-lmqlocator">Finding Services: LmqLocator</a></li>
+<li><a class="reference internal" href="#forwarding-lmqswitch">Forwarding: LmqSwitch</a></li>
+<li><a class="reference internal" href="#bridging-protocols-lmqgateway">Bridging Protocols: LmqGateway</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#keeping-and-preparing-data">Keeping and Preparing Data</a><ul>
+<li><a class="reference internal" href="#caching">Caching</a></li>
+<li><a class="reference internal" href="#persistent-storage">Persistent Storage</a></li>
+<li><a class="reference internal" href="#hashes-keys-and-authentication">Hashes, Keys, and Authentication</a></li>
+<li><a class="reference internal" href="#compression">Compression</a></li>
+<li><a class="reference internal" href="#file-and-time-utilities">File and Time Utilities</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#operating-an-application">Operating an Application</a><ul>
+<li><a class="reference internal" href="#diagnostics">Diagnostics</a></li>
+<li><a class="reference internal" href="#performance-and-capacity">Performance and Capacity</a></li>
+<li><a class="reference internal" href="#how-the-parts-fit">How the Parts Fit</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#glossary">Glossary</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">LwMQ</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">LwMQ User Guide</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">LwMQ Concepts: Start Here</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="lwmq-concepts-start-here">
+<h1>LwMQ Concepts: Start Here<a class="headerlink" href="#lwmq-concepts-start-here" title="Link to this heading">#</a></h1>
+<p>LwMQ gives Windows applications APIs for messaging, in-memory caching, and
+persistent key-value storage. This page follows a measurement from a sender
+to a receiver, then shows how to find peers, connect systems, and keep data.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#what-lwmq-is" id="id2">What LwMQ Is</a></p></li>
+<li><p><a class="reference internal" href="#messaging" id="id3">Messaging</a></p></li>
+<li><p><a class="reference internal" href="#connecting-systems" id="id4">Connecting Systems</a></p></li>
+<li><p><a class="reference internal" href="#keeping-and-preparing-data" id="id5">Keeping and Preparing Data</a></p></li>
+<li><p><a class="reference internal" href="#operating-an-application" id="id6">Operating an Application</a></p></li>
+<li><p><a class="reference internal" href="#glossary" id="id7">Glossary</a></p></li>
+</ul>
+</nav>
+<section id="what-lwmq-is">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">What LwMQ Is</a><a class="headerlink" href="#what-lwmq-is" title="Link to this heading">#</a></h2>
+<p>Messaging moves commands, results, and data between parts of an application
+or between applications. A cache keeps values available in memory for reuse.
+A key-value store keeps values on disk for later runs. Applications choose
+the components that match their needs. See <a class="reference internal" href="why-lwmq.html"><span class="doc">Why LwMQ?</span></a> and <a class="reference internal" href="platform.html"><span class="doc">Platform</span></a>.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: LwMQ components
+    accDescr: An application sends and receives messages, reuses values in a cache, and keeps values on disk.
+    App[&quot;Windows application&quot;]
+    App --&gt; Msg[&quot;Messaging&quot;]
+    App --&gt; Cache[&quot;Memory cache&quot;]
+    App --&gt; Disk[&quot;Disk store&quot;]
+    </pre><p>Applications use C APIs or language bindings. The <a class="reference internal" href="sdk.html"><span class="doc">LwMQ SDK</span></a> includes the
+headers and import libraries for native development. Install the
+<a class="reference internal" href="installation.html"><span class="doc">runtime</span></a> on target machines. See <a class="reference internal" href="requirements.html"><span class="doc">Runtime Requirements</span></a>
+for Windows and hardware prerequisites.</p>
+</section>
+<section id="messaging">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Messaging</a><a class="headerlink" href="#messaging" title="Link to this heading">#</a></h2>
+<section id="messages-and-frames">
+<h3>Messages and Frames<a class="headerlink" href="#messages-and-frames" title="Link to this heading">#</a></h3>
+<p>A message is one unit of application data. It contains zero or more <a class="reference internal" href="#term-Frame"><span class="xref std std-term">frames</span></a>.
+Each frame holds application-defined bytes and can have a timestamp. For
+example, one frame can carry a sensor identifier and the next its reading.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Frames in one message
+    accDescr: The first frame holds the sensor identifier. The second holds the reading.
+    M[&quot;Measurement message&quot;]
+    M --&gt; A[&quot;Frame 0&lt;br/&gt;Sensor ID&quot;]
+    M --&gt; B[&quot;Frame 1&lt;br/&gt;Reading&quot;]
+    </pre><p>The receiver gets a complete message. A complete encoded message, including
+its headers, must fit in one transport buffer. Several small messages can
+share a buffer. See <a class="reference internal" href="tutorial-buffers-and-frames.html"><span class="doc">Buffer Limits, Frames and Channel Statistics</span></a> for the size rules and
+examples.</p>
+</section>
+<section id="channels-peers-and-ports">
+<h3>Channels, Peers, and Ports<a class="headerlink" href="#channels-peers-and-ports" title="Link to this heading">#</a></h3>
+<p>Your application creates and opens a <a class="reference internal" href="#term-Channel"><span class="xref std std-term">channel</span></a>. A <a class="reference internal" href="#term-Peer"><span class="xref std std-term">peer</span></a> is another
+endpoint that exchanges data with it. A <a class="reference internal" href="#term-Port"><span class="xref std std-term">port</span></a> is a transport instance on a channel.
+Each port has send and receive directions. A port that does both is duplex.
+A listener waits for connections. A connector initiates them. Either role
+can send or receive when the transport supports that direction.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Connection role and data direction
+    accDescr: The sensor connects and sends. The collector listens and receives.
+    S[&quot;Sensor channel&lt;br/&gt;Connects and sends&quot;]
+    S --&gt;|TCP| C[&quot;Collector channel&lt;br/&gt;Listens and receives&quot;]
+    </pre></section>
+<section id="channel-types-and-topologies">
+<h3>Channel Types and Topologies<a class="headerlink" href="#channel-types-and-topologies" title="Link to this heading">#</a></h3>
+<p>Channel types describe local ports and how the channel uses them. A 1:1
+channel allows one send-capable port and one receive-capable port. One duplex
+port counts in both directions. A 1:n forwarder sends one input to several
+outputs. An n:1 endpoint receives from several inputs. An n:m forwarder
+connects multiple inputs and outputs. Round-robin channels distribute work.
+Broadcast channels send the same data to several peers.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Fan-out through a forwarder
+    accDescr: A forwarder takes a sensor feed through one input and sends copies to two output ports.
+    S[&quot;Sensor feed&quot;] --&gt; F[&quot;1:n forwarder&quot;]
+    F --&gt; R[&quot;Recorder&quot;]
+    F --&gt; D[&quot;Display&quot;]
+    </pre><p>Fan-in brings data from several senders to one receiver. Cardinality counts
+local transport instances. One multicast port can serve many remote
+receivers. See <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> for valid port layouts and peer selection.</p>
+</section>
+<section id="transports-and-raw-buffers">
+<h3>Transports and Raw Buffers<a class="headerlink" href="#transports-and-raw-buffers" title="Link to this heading">#</a></h3>
+<p>A transport carries data within a process, between processes, across a
+Hyper-V boundary, or over a network. A <a class="reference internal" href="#term-Descriptor"><span class="xref std std-term">descriptor</span></a> names the transport
+and its endpoint. In <code class="docutils literal notranslate"><span class="pre">tcp://127.0.0.1:5555</span></code>, <code class="docutils literal notranslate"><span class="pre">tcp</span></code> selects TCP and the rest
+identifies the address and port. See <a class="reference internal" href="../transports/index.html"><span class="doc">LwMQ Transports</span></a> to choose
+a path by scope, permissions, and delivery behavior.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Message and raw buffer paths
+    accDescr: A message channel encodes frames. A raw channel gives the application direct access to a transport buffer.
+    M[&quot;Message frames&quot;] --&gt; E[&quot;LwMQ encoding&quot;] --&gt; B[&quot;Transport buffer&quot;]
+    R[&quot;Application bytes&quot;] --&gt; A[&quot;Raw buffer access&quot;] --&gt; B
+    </pre><p>Transports that carry bytes use buffers. Their size limits the data in one
+transfer. Their count bounds buffer memory and the number of pending
+transfers. A raw channel lets the application define the buffer format and
+work with transport-owned memory. Follow the transport’s acquire, send,
+and dispose rules. In-process message channels exchange messages within
+one process. See <a class="reference internal" href="tutorial-buffers-and-frames.html"><span class="doc">Buffer Limits, Frames and Channel Statistics</span></a>.</p>
+</section>
+<section id="queues-and-backpressure">
+<h3>Queues and Backpressure<a class="headerlink" href="#queues-and-backpressure" title="Link to this heading">#</a></h3>
+<p>A send queue holds messages until the channel can send them. A receive queue
+holds arrived messages until the application reads them. Set queue limits
+and choose how to handle a full queue. Depending on the queue type, the
+options include waiting and discarding. A tagged queue can replace a
+pending update with a later update for the same object. Priorities let the
+channel serve urgent work before background work.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Queues absorb bursts
+    accDescr: A sender posts to a send queue. The transport carries the data. The receiver reads it from a receive queue.
+    S[&quot;Producer&quot;] --&gt; Q[&quot;Send queue&quot;]
+    Q --&gt; T[&quot;Transport&quot;]
+    T --&gt; R[&quot;Receive queue&quot;] --&gt; C[&quot;Consumer&quot;]
+    </pre><p>Backpressure occurs when the next stage has less capacity than the current
+stage needs. See <a class="reference internal" href="queues.html"><span class="doc">Queues, Tags, and Priorities</span></a> for capacities, producer rules, and policies.</p>
+</section>
+<section id="topics-and-subscriptions">
+<h3>Topics and Subscriptions<a class="headerlink" href="#topics-and-subscriptions" title="Link to this heading">#</a></h3>
+<p>A topic identifies a class of messages, such as readings or alarms.
+A subscription selects the topics that a receiver wants. A native LwMQ topic
+is a 16-byte value. An application can also use an agreed frame as its own
+topic field. With network multicast, each subscriber can filter the shared
+feed locally.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Topic selection on a shared feed
+    accDescr: A feed carries readings and alarms. Each subscriber accepts its selected topic.
+    P[&quot;Readings and alarms&quot;] --&gt; F[&quot;Shared feed&quot;]
+    F --&gt; R[&quot;Readings subscriber&quot;]
+    F --&gt; A[&quot;Alarms subscriber&quot;]
+    </pre><p>See <a class="reference internal" href="pub-sub.html"><span class="doc">Pub/Sub with Network Multicast</span></a> for multicast and <a class="reference internal" href="channel-types.html"><span class="doc">Channel Types and Topology</span></a> for native topics
+and multi-peer channels.</p>
+</section>
+<section id="barriers-and-local-coordination">
+<h3>Barriers and Local Coordination<a class="headerlink" href="#barriers-and-local-coordination" title="Link to this heading">#</a></h3>
+<p>A message barrier controls a point in a local send queue. A barrier can
+signal the application, wait for an event or time limit, and let sending
+continue. Use it to coordinate phases. To confirm work at a peer, use an
+application reply and release the barrier when your application receives it.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Phase control in a send queue
+    accDescr: The channel reaches a barrier after processing earlier queue entries. A release lets it continue with phase two.
+    A[&quot;Phase 1 queue entries&quot;] --&gt; B[&quot;Signal and wait&quot;]
+    B --&gt;|Release| C[&quot;Phase 2 queue entries&quot;]
+    </pre><p>A wait pauses local message sending on that channel. See <a class="reference internal" href="barriers.html"><span class="doc">Message Barrier Workflows</span></a>
+for ordering and timeout behavior.</p>
+</section>
+<section id="ownership-and-shutdown">
+<h3>Ownership and Shutdown<a class="headerlink" href="#ownership-and-shutdown" title="Link to this heading">#</a></h3>
+<p>An application creates and opens its channel, exchanges data, then closes
+and destroys it. A successful post transfers the supplied message reference
+to the channel. A failed post leaves it with the application. The application
+disposes of a received message after use. If a frame borrows application
+memory, keep the bytes valid and unchanged for the documented lifetime.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Ownership of an outgoing message
+    accDescr: The channel takes the supplied message reference after a successful post. The caller keeps it after a failed post.
+    A[&quot;Application owns reference&quot;]
+    A --&gt;|Post succeeds| C[&quot;Channel owns reference&quot;]
+    A --&gt;|Post fails| R[&quot;Application keeps reference&quot;]
+    </pre><p>Check every API result. Some operations use <code class="docutils literal notranslate"><span class="pre">S_FALSE</span></code> for a distinct
+result. Check the function contract before taking action on copied raw
+data or releasing resources. See <a class="reference internal" href="messaging-lifecycle.html"><span class="doc">Message Ownership, Limits, and Close</span></a> and
+<a class="reference internal" href="../api/index.html"><span class="doc">LwMQ API Reference</span></a>.</p>
+</section>
+<section id="delivery-and-recovery">
+<h3>Delivery and Recovery<a class="headerlink" href="#delivery-and-recovery" title="Link to this heading">#</a></h3>
+<p>LwMQ delivers whole messages on a best-effort basis. A successful post
+accepts the message for sending. Connection loss, process exit, and queue
+policy can affect delivery. A transport can reconnect and carry new traffic
+after a peer returns. Set deadlines and use an application reply when the
+sender needs to know that the receiver processed a message.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    accTitle: Application acknowledgment
+    accDescr: The sender includes a request ID. The receiver processes the request and returns that ID in a reply.
+    participant S as Sender
+    participant R as Receiver
+    S-&gt;&gt;R: Request 17
+    Note right of R: Process request
+    R--&gt;&gt;S: Processed 17
+    </pre><p>If a reply times out, the result can be unknown. Make retries safe by
+recognizing repeated request IDs or by designing operations that can run
+more than once. MSMQ can keep accepted data in a queue while the receiver
+is offline. See <a class="reference internal" href="reliability.html"><span class="doc">Reliability and Long-Running</span></a> and <a class="reference internal" href="../transports/msmq.html"><span class="doc">LwMQ MSMQ Transport</span></a>.</p>
+</section>
+<section id="access-and-security">
+<h3>Access and Security<a class="headerlink" href="#access-and-security" title="Link to this heading">#</a></h3>
+<p>Choose access controls for the transport and authorize each operation in the
+application. Local transports can use Windows permissions. Secure network
+transports such as TLS require credentials and peer validation. Confirm the
+identity that the application expects before exchanging sensitive data.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Endpoint identity and request permission
+    accDescr: The client validates the endpoint identity. The service checks permission for the operation before it processes the request.
+    C[&quot;Client verifies endpoint&quot;]
+    C --&gt; Q[&quot;Service checks permission&quot;]
+    Q --&gt;|Allowed| R[&quot;Process request&quot;]
+    </pre><p>See <a class="reference internal" href="permissions.html"><span class="doc">Permissions and Elevation</span></a>, <a class="reference internal" href="../transports/tls.html"><span class="doc">LwMQ TLS Transport</span></a>, and
+<a class="reference internal" href="tutorial-keys-and-authentication.html"><span class="doc">Keys, Message Authentication and Encodings</span></a>.</p>
+</section>
+</section>
+<section id="connecting-systems">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Connecting Systems</a><a class="headerlink" href="#connecting-systems" title="Link to this heading">#</a></h2>
+<section id="finding-services-lmqlocator">
+<h3>Finding Services: LmqLocator<a class="headerlink" href="#finding-services-lmqlocator" title="Link to this heading">#</a></h3>
+<p>LmqLocator keeps a directory of service instances. A service registers its
+endpoint under an identifier, called a service GUID. The client queries a
+locator for that GUID and opens a channel to an eligible instance. A
+namespace scopes the lookup. For deployments with configured links, the
+locator can also resolve directed routes.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    accTitle: Discover a service instance
+    accDescr: The service registers its endpoint. The client queries by service GUID, gets an endpoint, and connects to the service.
+    participant C as Client
+    participant L as Locator
+    participant S as Service
+    S-&gt;&gt;L: Register endpoint
+    C-&gt;&gt;L: Look up service GUID
+    L--&gt;&gt;C: Return endpoint
+    C-&gt;&gt;S: Open channel
+    </pre><p>Discovery tells the client where to connect. The client and service exchange
+their payload on a data path. See <a class="reference internal" href="locator.html"><span class="doc">Service Discovery and Routing</span></a> and
+<a class="reference internal" href="locator-switch-scenarios.html"><span class="doc">Locator and Switch Scenarios</span></a>.</p>
+</section>
+<section id="forwarding-lmqswitch">
+<h3>Forwarding: LmqSwitch<a class="headerlink" href="#forwarding-lmqswitch" title="Link to this heading">#</a></h3>
+<p>LmqSwitch forwards received buffers to eligible send-enabled ports. It can
+connect ports that use different LwMQ transports. For example, a host can
+receive over shared memory IPC and send over Hyper-V sockets to virtual
+machines. The applications on both sides use the same payload format.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Forward a buffer between transports
+    accDescr: A host sends buffers over IPC. LmqSwitch forwards their payload bytes to a VM worker over Hyper-V sockets.
+    H[&quot;Host application&quot;] --&gt;|IPC| S[&quot;LmqSwitch&quot;]
+    S --&gt;|&quot;Hyper-V sockets&quot;| V[&quot;VM worker&quot;]
+    </pre><p>See <a class="reference internal" href="switch.html"><span class="doc">Buffer Switches</span></a> for fan-out, shared buses, and directed forwarding.
+See <a class="reference internal" href="switch-graphs.html"><span class="doc">Graphs of Switches</span></a> for safe layouts and <a class="reference internal" href="lmqswitch.html"><span class="doc">LmqSwitch Command</span></a> for commands.</p>
+</section>
+<section id="bridging-protocols-lmqgateway">
+<h3>Bridging Protocols: LmqGateway<a class="headerlink" href="#bridging-protocols-lmqgateway" title="Link to this heading">#</a></h3>
+<p>LmqGateway uses a signed adapter to map LwMQ messages to an external
+protocol. Each gateway process serves one route with one adapter. The
+adapter determines the directions and delivery outcomes available to that
+route. The MQTT publisher sends selected frame bytes to a configured
+broker topic over TCP. Use that publisher with an isolated test broker.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: MQTT publication through LmqGateway
+    accDescr: An LwMQ channel sends frames to the gateway. Its MQTT adapter joins the selected frame bytes and publishes them to the broker.
+    A[&quot;LwMQ application&quot;] --&gt;|Frames| G[&quot;LmqGateway&lt;br/&gt;MQTT adapter&quot;]
+    G --&gt;|&quot;MQTT 3.1.1&quot;| B[&quot;Test broker&quot;]
+    </pre><p>See <a class="reference internal" href="lmqgateway.html"><span class="doc">LmqGateway Command</span></a> for signing, configuration, and the MQTT tutorial.</p>
+</section>
+</section>
+<section id="keeping-and-preparing-data">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Keeping and Preparing Data</a><a class="headerlink" href="#keeping-and-preparing-data" title="Link to this heading">#</a></h2>
+<section id="caching">
+<h3>Caching<a class="headerlink" href="#caching" title="Link to this heading">#</a></h3>
+<p>A cache stores values in memory under 128-bit keys. A hit returns a stored
+value. A miss can call an application function to fetch or calculate the
+value. Time-to-live (TTL) can expire an entry. Cache replacement can remove
+entries to free capacity. Keep a way to recreate any value.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Cache lookup and refill
+    accDescr: A cache hit returns a value. A miss can fetch the value from its source and refill the cache.
+    K[&quot;Look up key&quot;] --&gt; C{&quot;Value in cache?&quot;}
+    C --&gt;|Hit| R[&quot;Return cached value&quot;]
+    C --&gt;|Miss| L[&quot;Load and cache value&quot;]
+    </pre><p>A segmented cache divides capacity among segments using key bits. Choose
+bits that spread keys across segments. Cache options include compression
+and encryption. Read the security limits before using cache encryption.
+See <a class="reference internal" href="caching.html"><span class="doc">In-Memory LRU Caching</span></a>, <a class="reference internal" href="../api/segmented-cache.html"><span class="doc">LwMQ Segmented Cache API</span></a>, and
+<a class="reference internal" href="tutorial-cache-callbacks.html"><span class="doc">Read-Through and Write-Behind Caching</span></a>.</p>
+</section>
+<section id="persistent-storage">
+<h3>Persistent Storage<a class="headerlink" href="#persistent-storage" title="Link to this heading">#</a></h3>
+<p>A key-value store keeps byte values on disk under 128-bit keys. Open the
+same file after restarting the application to read a stored value by key.
+Threads in the owning process can share one open handle for a backing file.
+See <a class="reference internal" href="storage.html"><span class="doc">Persistent Key-Value Storage</span></a> and <a class="reference internal" href="tutorial-compressed-storage.html"><span class="doc">Compressed Data and the Key-Value Store</span></a>.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: A value survives application restart
+    accDescr: One run writes a value to a file. A later run opens that file and looks up the same key.
+    W[&quot;Write value by key&quot;] --&gt; F[(&quot;Store file&quot;)]
+    F --&gt; R[&quot;Reopen and read by key&quot;]
+    </pre></section>
+<section id="hashes-keys-and-authentication">
+<h3>Hashes, Keys, and Authentication<a class="headerlink" href="#hashes-keys-and-authentication" title="Link to this heading">#</a></h3>
+<p>A hash produces a compact value from bytes. A checksum can detect accidental
+changes. A keyed authentication code can verify data from a sender that
+holds the expected secret. Generate or derive 128-bit keys as the application
+requires. Derived keys can collide, so plan for that risk.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Verify a keyed authentication tag
+    accDescr: The sender computes a tag using a secret. The receiver verifies the data and tag with the expected secret.
+    S[&quot;Data and secret&quot;] --&gt; T[&quot;Compute tag&quot;]
+    T --&gt; V[&quot;Verify data and tag&lt;br/&gt;with expected secret&quot;]
+    </pre><p>Use the matching LwMQ format at both endpoints. See <a class="reference internal" href="../api/hashing.html"><span class="doc">LwMQ Hashing and Auxiliary API</span></a>
+and <a class="reference internal" href="tutorial-keys-and-authentication.html"><span class="doc">Keys, Message Authentication and Encodings</span></a>.</p>
+</section>
+<section id="compression">
+<h3>Compression<a class="headerlink" href="#compression" title="Link to this heading">#</a></h3>
+<p>Compression can reduce the size of data that repeats. It uses CPU time.
+Compress and decompress bytes with matching settings. When you add compressed
+data to a message, define the format and decompressed-size limit in your
+application protocol. See <a class="reference internal" href="../api/compression.html"><span class="doc">LwMQ Compression API</span></a> and
+<a class="reference internal" href="tutorial-compressed-storage.html"><span class="doc">Compressed Data and the Key-Value Store</span></a>.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Compression and decompression
+    accDescr: The application compresses bytes for transfer or storage, then decompresses them for use.
+    A[&quot;Original bytes&quot;] --&gt; C[&quot;Compress&quot;]
+    C --&gt; V[&quot;Transfer or store&quot;]
+    V --&gt; D[&quot;Decompress&quot;]
+    </pre></section>
+<section id="file-and-time-utilities">
+<h3>File and Time Utilities<a class="headerlink" href="#file-and-time-utilities" title="Link to this heading">#</a></h3>
+<p>File utilities find files, calculate file hashes, and clean up files that
+match configured rules. Consider the files, age, and directory scope when
+you set a cleanup policy. Time functions calculate elapsed time between two
+specified times. See <a class="reference internal" href="tutorial-files.html"><span class="doc">Cleaning Up and Hashing Files</span></a> and <a class="reference internal" href="../api/utilities/time.html"><span class="doc">LwMQ Time Functions</span></a>.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: File selection and elapsed time
+    accDescr: File rules select files for a utility operation. A start and end time give an elapsed duration.
+    F[&quot;File rules&quot;] --&gt; M[&quot;Matching files&quot;]
+    T[&quot;Start and end times&quot;] --&gt; D[&quot;Elapsed duration&quot;]
+    </pre></section>
+</section>
+<section id="operating-an-application">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Operating an Application</a><a class="headerlink" href="#operating-an-application" title="Link to this heading">#</a></h2>
+<section id="diagnostics">
+<h3>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading">#</a></h3>
+<p>Use statistics to check queue and transport behavior. Use status codes to
+find the result of a particular operation. Use TraceLogging to investigate
+events over time. See <a class="reference internal" href="telemetry.html"><span class="doc">Telemetry</span></a>, <a class="reference internal" href="tracelogging.html"><span class="doc">Tracing and Logging</span></a>, and
+<a class="reference internal" href="debugging.html"><span class="doc">Debug Symbols</span></a>.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Sources of diagnostic evidence
+    accDescr: Return codes describe each operation. Statistics describe activity. Trace events describe behavior over time.
+    A[&quot;Running application&quot;]
+    A --&gt; R[&quot;Operation results&quot;]
+    A --&gt; S[&quot;Statistics&quot;]
+    A --&gt; T[&quot;Trace events&quot;]
+    </pre></section>
+<section id="performance-and-capacity">
+<h3>Performance and Capacity<a class="headerlink" href="#performance-and-capacity" title="Link to this heading">#</a></h3>
+<p>Latency measures how long a transfer takes. Throughput measures work per unit
+of time, such as messages per second. Measure both in Release builds with
+representative payloads and traffic. Include bursts and slow receivers.
+Check how queue depth and discard counts change under load.</p>
+<pre  class="mermaid">
+        flowchart TB
+    accTitle: Measure delivery time and rate
+    accDescr: Time a message from post to receive for latency. Count received messages over an interval for throughput.
+    P[&quot;Post timestamp&quot;] --&gt; R[&quot;Receive timestamp&quot;]
+    R --&gt; L[&quot;Elapsed time&lt;br/&gt;Latency&quot;]
+    R --&gt; C[&quot;Messages per second&lt;br/&gt;Throughput&quot;]
+    </pre><p>See <a class="reference internal" href="performance.html"><span class="doc">Performance: Data Paths and Measurement</span></a> for measurement guidance and <a class="reference internal" href="tools.html"><span class="doc">LwMQ SDK Tools</span></a> for
+diagnostic and test commands.</p>
+</section>
+<section id="how-the-parts-fit">
+<h3>How the Parts Fit<a class="headerlink" href="#how-the-parts-fit" title="Link to this heading">#</a></h3>
+<p>A collector can look up a running service, connect to it, and read its
+measurements. It can keep recent results in a cache and save selected
+records to a disk store. Add a switch when buffers must cross LwMQ
+transport boundaries. Use a gateway when a supported adapter can carry
+the data to an external protocol.</p>
+<figure class="align-default" id="id1">
+<pre data-zoom-id="id-81ca9cf3-1043-4323-9dc8-f3d63a6d20e2" class="mermaid">
+        flowchart TB
+    accTitle: A collector finds, receives, and stores data
+    accDescr: The collector gets an address from the locator, receives data from a service, caches recent values, and saves selected records on disk.
+    C[&quot;Collector&quot;]
+    C --&gt;|Query| L[&quot;Locator&quot;]
+    L --&gt;|Endpoint| C
+    S[&quot;Sensor service&quot;] --&gt;|Measurements| C
+    C --&gt; M[&quot;Cache&quot;]
+    C --&gt; D[(&quot;Disk store&quot;)]
+    </pre><figcaption>
+<p><span class="caption-text">The locator provides the address. The service channel carries the measurements.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>See <a class="reference internal" href="distributed-systems.html"><span class="doc">Service Discovery and System Design</span></a> for combinations of these components.
+Follow <a class="reference internal" href="getting-started.html"><span class="doc">Getting Started</span></a> to build a first program. Use <a class="reference internal" href="samples.html"><span class="doc">LwMQ SDK Samples</span></a>
+and <a class="reference internal" href="coding-assistants.html"><span class="doc">Coding with LwMQ and an AI Assistant</span></a> to find complete examples by task.</p>
+</section>
+</section>
+<section id="glossary">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Glossary</a><a class="headerlink" href="#glossary" title="Link to this heading">#</a></h2>
+<dl class="simple glossary">
+<dt id="term-Barrier">Barrier<a class="headerlink" href="#term-Barrier" title="Link to this term">#</a></dt><dd><p>A local send-queue entry that can signal or pause sending.</p>
+</dd>
+<dt id="term-Buffer">Buffer<a class="headerlink" href="#term-Buffer" title="Link to this term">#</a></dt><dd><p>Transport memory for one transfer. It can hold one or more encoded
+messages or application-defined raw bytes.</p>
+</dd>
+<dt id="term-Cache">Cache<a class="headerlink" href="#term-Cache" title="Link to this term">#</a></dt><dd><p>Memory that keeps values for reuse.</p>
+</dd>
+<dt id="term-Channel">Channel<a class="headerlink" href="#term-Channel" title="Link to this term">#</a></dt><dd><p>The application-owned communication endpoint.</p>
+</dd>
+<dt id="term-Descriptor">Descriptor<a class="headerlink" href="#term-Descriptor" title="Link to this term">#</a></dt><dd><p>The text that selects a transport and identifies its endpoint.</p>
+</dd>
+<dt id="term-Fan-in">Fan-in<a class="headerlink" href="#term-Fan-in" title="Link to this term">#</a></dt><dd><p>Several senders reach one receiver.</p>
+</dd>
+<dt id="term-Fan-out">Fan-out<a class="headerlink" href="#term-Fan-out" title="Link to this term">#</a></dt><dd><p>One input reaches several destinations.</p>
+</dd>
+<dt id="term-Frame">Frame<a class="headerlink" href="#term-Frame" title="Link to this term">#</a></dt><dd><p>An application-defined block of bytes in a message.</p>
+</dd>
+<dt id="term-Gateway">Gateway<a class="headerlink" href="#term-Gateway" title="Link to this term">#</a></dt><dd><p>A process that maps LwMQ messages to an external protocol through an
+adapter.</p>
+</dd>
+<dt id="term-Key-value-store">Key-value store<a class="headerlink" href="#term-Key-value-store" title="Link to this term">#</a></dt><dd><p>Persistent storage that retrieves values by key.</p>
+</dd>
+<dt id="term-Locator">Locator<a class="headerlink" href="#term-Locator" title="Link to this term">#</a></dt><dd><p>A directory of service instances and their endpoints.</p>
+</dd>
+<dt id="term-Message">Message<a class="headerlink" href="#term-Message" title="Link to this term">#</a></dt><dd><p>One unit of application data, with zero or more frames.</p>
+</dd>
+<dt id="term-Peer">Peer<a class="headerlink" href="#term-Peer" title="Link to this term">#</a></dt><dd><p>An endpoint that exchanges data with a channel.</p>
+</dd>
+<dt id="term-Port">Port<a class="headerlink" href="#term-Port" title="Link to this term">#</a></dt><dd><p>A transport instance attached to a channel.</p>
+</dd>
+<dt id="term-Raw-channel">Raw channel<a class="headerlink" href="#term-Raw-channel" title="Link to this term">#</a></dt><dd><p>A channel that gives the application direct access to transport buffers.</p>
+</dd>
+<dt id="term-Receive-queue">Receive queue<a class="headerlink" href="#term-Receive-queue" title="Link to this term">#</a></dt><dd><p>A queue of arrived messages that the application can read.</p>
+</dd>
+<dt id="term-Send-queue">Send queue<a class="headerlink" href="#term-Send-queue" title="Link to this term">#</a></dt><dd><p>A queue of messages waiting for the channel to send.</p>
+</dd>
+<dt id="term-Switch">Switch<a class="headerlink" href="#term-Switch" title="Link to this term">#</a></dt><dd><p>A process that forwards buffers between eligible ports.</p>
+</dd>
+<dt id="term-Topic">Topic<a class="headerlink" href="#term-Topic" title="Link to this term">#</a></dt><dd><p>A label that classifies a message for subscription.</p>
+</dd>
+<dt id="term-Transport">Transport<a class="headerlink" href="#term-Transport" title="Link to this term">#</a></dt><dd><p>The path that carries data, such as TCP or shared memory.</p>
+</dd>
+<dt id="term-TTL">TTL<a class="headerlink" href="#term-TTL" title="Link to this term">#</a></dt><dd><p>Time-to-live. The time limit for retaining a value.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="index.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">LwMQ User Guide</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="why-lwmq.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Why LwMQ?</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>Axel Rietschin Software Development, LLC, a Washington State registered company. UBI: 605 199 861</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/js/diagrams.js?v=e41c332e"></script>
+      <script src="../_static/sc.js?v=51d7b002"></script>
+      <script src="https://www.statcounter.com/counter/counter.js"></script>
+      <script src="../_static/ga.js?v=3f0458de"></script>
+      <script src="https://www.googletagmanager.com/gtag/js?id=G-VW7BZSSV48"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (true) {
+                                        addZoomToSvgs(d3.selectAll(".mermaid[data-zoom-id=id-81ca9cf3-1043-4323-9dc8-f3d63a6d20e2]").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (true) {
+        const mermaids_to_add_zoom = 1 === -1 ? mermaids_active.length : 1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll(".mermaid[data-zoom-id=id-81ca9cf3-1043-4323-9dc8-f3d63a6d20e2]").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (true) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script></body>
+</html>

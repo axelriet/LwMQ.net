@@ -13,7 +13,7 @@ Abstract:
 
 Prerequisites:
 
-    Install the LwMQ SDK and WIL headers. Start LmqLocator.exe in a console,
+    Install the LwMQ SDK and WIL headers. Start lwmq-locator.exe in a console,
     or start a locator service configured through SCM. An optional argument
     selects a local locator endpoint name.
 
@@ -306,7 +306,7 @@ wmain (
 
     if (FAILED(Result))
     {
-        printf("Service discovery failed (HRESULT 0x%08lx). Start LmqLocator.exe or your configured locator service.\n",
+        printf("Service discovery failed (HRESULT 0x%08lx). Start lwmq-locator.exe or your configured locator service.\n",
                Result);
     }
 

@@ -8,12 +8,10 @@ at each hop. Forwarding stays at the raw buffer level: switches copy opaque
 buffers without decoding and re-encoding messages. Switches forward the
 buffers unchanged.
 
-.. mermaid::
-
-   flowchart LR
-       A["Peer A"] <--> S0["Switch 0"]
-       S0 <--> S1["Switch 1"]
-       S1 <--> B["Peer B"]
+.. figure:: /diagrams/guide-switch-graphs-01.svg
+   :alt: Graphs of Switches. Two switches connect peers A and B in a chain.
+   :width: 592px
+   :figclass: lwmq-diagram
 
 This valid two-switch chain carries buffers from A to B and from B to A.
 Configure the inter-switch connection as a bidirectional port at both ends. One end listens
@@ -46,20 +44,10 @@ has a path to the others. Each pair of nodes has exactly one undirected
 path between them. Chains and branches are valid. A branch can forward to
 several VMs, each through a different Hyper-V socket connection.
 
-.. mermaid::
-
-   flowchart LR
-       Host["Host controller / audit"] <--> S0["Switch 0"]
-       S0 <-->|"bidirectional link"| S1["Switch 1"]
-       S0 <-->|"bidirectional link"| S2["Switch 2"]
-       S1 <-->|"Hyper-V socket"| VM1["VM 1<br/>no guest networking"]
-       S1 <-->|"Hyper-V socket"| VM2["VM 2<br/>no guest networking"]
-       S2 <-->|"Hyper-V socket"| VM3["VM 3<br/>no guest networking"]
-       class S0,S1,S2 switch
-       class Host,VM1,VM2,VM3 peer
-       classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
-       classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
-       classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+.. figure:: /diagrams/guide-switch-graphs-02.svg
+   :alt: Use a Connected Tree for a Duplex Bus. A connected tree of duplex switches connects the host controller and its VM peers without a cycle.
+   :width: 1040px
+   :figclass: lwmq-diagram
 
 This valid three-switch tree can host all three switches on the Hyper-V
 host. Inter-switch links can use IPC, named pipes, or TCP. The host
@@ -91,57 +79,29 @@ leave Switch 0 through Switch 1, go through Switch 2, and come back to a
 different port of Switch 0. That port is a new ingress, so forwarding
 continues.
 
-.. mermaid::
-
-   flowchart LR
-       A["Peer A"] <--> S0["Switch 0"]
-       S0 <-->|"cycle"| S1["Switch 1"]
-       S1 <-->|"cycle"| S2["Switch 2"]
-       S2 <-->|"cycle: returns by another port"| S0
-       S2 <--> B["Peer B"]
-       class S0,S1,S2 bad
-       class A,B peer
-       linkStyle 1,2,3 stroke:#b91c1c,stroke-width:3px
-       classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
-       classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
-       classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+.. figure:: /diagrams/guide-switch-graphs-03.svg
+   :alt: A switch ring forms a forwarding loop. A ring of three switches lets the buffer return to the first switch through a different ingress port.
+   :width: 900px
+   :figclass: lwmq-diagram
 
 **Two parallel duplex links also form a cycle.** A buffer that enters
 Switch 1 on connection 1 can leave through connection 2. Switch 0 can send
 it through connection 1 again. The ingress rule applies to a port, not to
 the identity of the remote switch. Two nodes are enough to create this loop.
 
-.. mermaid::
-
-   flowchart LR
-       A["Peer A"] <--> S0["Switch 0"]
-       S0 <-->|"connection 1: ports a to a"| S1["Switch 1"]
-       S0 <-->|"connection 2: ports b to b"| S1
-       S1 <--> B["Peer B"]
-       class S0,S1 bad
-       class A,B peer
-       linkStyle 1,2 stroke:#b91c1c,stroke-width:3px
-       classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
-       classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
-       classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+.. figure:: /diagrams/guide-switch-graphs-04.svg
+   :alt: Parallel links form a forwarding loop. Two duplex links between the same switches create a loop that a buffer can follow through different ports.
+   :width: 779px
+   :figclass: lwmq-diagram
 
 **A disconnected graph has no cycle, and it fails connectivity.** Both
 switches can have correct local port configurations, and the command sender
 has no route to VM 2. A successful local check does not find this split.
 
-.. mermaid::
-
-   flowchart LR
-       A["Command sender"] --> S0["Switch 0"]
-       S0 --> B["VM 1"]
-       C["Separate sender"] --> S1["Switch 1"]
-       S1 --> D["VM 2: unreachable from command sender"]
-       class S0,S1 switch
-       class A,B,C peer
-       class D bad
-       classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
-       classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
-       classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+.. figure:: /diagrams/guide-switch-graphs-05.svg
+   :alt: Disconnected switches leave part of the graph unreachable. Two disconnected switches form separate paths. The command sender on switch 0 cannot reach the VM on switch 1.
+   :width: 640px
+   :figclass: lwmq-diagram
 
 Connectivity and Forwarding Cycles
 ==================================
@@ -163,20 +123,10 @@ check that the host can reach every intended VM. That topology carries
 commands in one direction. For a duplex bus, check reachability in both
 directions.
 
-.. mermaid::
-
-   flowchart LR
-       Host["Host command sender"] --> S0["Switch 0"]
-       S0 -->|"send only"| S1["Switch 1"]
-       S1 -->|"send only"| S2["Switch 2"]
-       S1 -->|"Hyper-V socket"| VM1["VM 1<br/>receive only"]
-       S2 -->|"Hyper-V socket"| VM2["VM 2<br/>receive only"]
-       S2 -->|"Hyper-V socket"| VM3["VM 3<br/>receive only"]
-       class S0,S1,S2 switch
-       class Host,VM1,VM2,VM3 peer
-       classDef switch fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
-       classDef peer fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
-       classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+.. figure:: /diagrams/guide-switch-graphs-06.svg
+   :alt: Directions and Reachability. A send-only command path passes through a tree to receive-only VM ports.
+   :width: 1230px
+   :figclass: lwmq-diagram
 
 This valid three-switch command tree carries commands in one direction. Each
 switch listens
@@ -221,3 +171,8 @@ not keep an active backup duplex link outside the validated graph.
 
 See :doc:`switch` for channel behavior, :doc:`lmqswitch` for commands, and
 :doc:`permissions` for endpoint and setup rights.
+
+.. seealso::
+
+   * :doc:`locator-switch-scenarios`
+     for directory and data paths across VM, container, and host boundaries.

@@ -7,17 +7,19 @@ to an IPv4 multicast group. It supports message channels and raw buffer
 access. PGM can repair packet loss within the sender's repair window;
 use an application reply when processing by a receiver must be confirmed.
 
-.. mermaid::
-
-   flowchart LR
-       S["Sender<br/>pgm:// with SEND"] --> N["IPv4 multicast network"]
-       N --> R1["Receiver 1"]
-       N --> R2["Receiver 2"]
-       N --> R3["Receiver N"]
-       R2 -.->|"repair request"| S
+.. figure:: /diagrams/transports-pgm-01.svg
+   :alt: LwMQ PGM Transport. The IPv4 multicast network distributes PGM data to several receivers. Receivers can request repair within the configured window.
+   :width: 647px
+   :figclass: lwmq-diagram
 
 The network copies each packet to the receivers in the group. A receiver that
 misses a packet asks the sender for a repair, within the repair window.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
 
 Why PGM?
 ========
@@ -226,3 +228,8 @@ Performance Tips
   multicast network and test the expected receiver population.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the PGM application record and payload limits.

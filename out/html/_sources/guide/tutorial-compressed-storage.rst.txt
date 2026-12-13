@@ -218,7 +218,7 @@ block as it is, and restore it without other information. The optional
 ``LmqGetCompressedDataSize()`` reads both sizes from the handle. The block
 has space for the compressed form of data that does not get smaller, which
 is larger than the input. Only data that does not compress, and whose size
-is within a few MB of ``LMQ_MAX_UNCOMPRESSED_DATA_SIZE``, does not fit. The
+is within a few MB of ``LMQ_MAX_COMPRESSION_DATA_SIZE``, does not fit. The
 function then returns ``E_NOT_SUFFICIENT_BUFFER``. Free the block with
 ``LmqFreeCompressedData()``, which sets the handle to null.
 
@@ -353,8 +353,8 @@ The sample calls this function twice: with the bytes read from the file, and
 with the same bytes and a ``ReceivedSize`` one byte smaller. The second call
 fails with ``ERROR_INVALID_DATA`` from the size comparison, before any
 decompression. These checks reject truncation and data that does not decode.
-They are not authentication: to detect deliberate changes, add an HMAC as
-described in :doc:`supporting-features`.
+To detect deliberate changes, add an HMAC as described in
+:doc:`supporting-features`.
 
 Open a Store
 ============
@@ -377,8 +377,9 @@ sparse-file flag and a maximum size of 1 GB:
 ``MaximumSizeBytes`` is the maximum size of the memory map of the store, and
 the limit of the backing file. The store rounds it up to a multiple of the
 page size. The minimum is two pages. The ``LMQ_KVSTORE_1MB_MAX_SIZE`` to
-``LMQ_KVSTORE_64GB_MAX_SIZE`` macros give powers of two. The store does not
-reserve this size on disk. The backing file grows as entries are written,
+``LMQ_KVSTORE_64GB_MAX_SIZE`` macros give powers of two. The store allocates
+disk space as entries are written. The backing file grows as entries are
+written,
 with or without the sparse-file flag. Select a maximum with space for the
 data of the store. When an entry does not fit in the memory map,
 ``LmqAddKvStoreEntry()`` returns an error. When the sample closes its store,
@@ -411,7 +412,7 @@ already compressed data and for tiny values. The store then keeps the
 original data, flagged as uncompressed, and ``LmqRetrieveKvStoreEntry()``
 returns it as it is. In both cases, the size reported for the entry is the
 size of the original data. With compression, a value can have up to
-``LMQ_MAX_UNCOMPRESSED_DATA_SIZE`` bytes. Without compression, it can have
+``LMQ_MAX_COMPRESSION_DATA_SIZE`` bytes. Without compression, it can have
 up to ``ULONG_MAX`` bytes, subject to the capacity of the store. A larger
 value returns ``E_INVALIDARG`` and stores nothing. An empty value is stored
 without compression.
@@ -591,7 +592,7 @@ Reopen in Read-Only Mode
 ``ReadOnly`` set to ``TRUE`` opens an existing store for reading. The
 backing file must exist. A read-only open of a missing file returns
 ``HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)`` and does not create the file.
-``MaximumSizeBytes`` is ignored, but it must be greater than zero. The
+Set ``MaximumSizeBytes`` to a positive value. A read-only open ignores it. The
 sparse-file flag has no effect. ``LmqAddKvStoreEntry()`` and
 ``LmqDeleteKvStoreEntry()`` return ``E_ACCESSDENIED`` on a read-only store.
 The ``KeyValueStore`` sample stores one value with LZ4 selected, and closes

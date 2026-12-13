@@ -41,7 +41,13 @@ permissions, or network configuration.
      - Hyper-V socket support and, for host/VM communication, service
        registration on the host.
    * - PGM
-     - MSMQ Multicasting Support; elevation for senders.
+     - MSMQ Multicasting Support Windows feature, which an elevated
+       ``Enable-WindowsOptionalFeature`` command installs; elevation for
+       senders. See :doc:`../transports/pgm`.
+   * - MSMQ
+     - Message Queuing (MSMQ) Windows feature, which an elevated
+       ``Enable-WindowsOptionalFeature`` command installs, and its running
+       service. See :doc:`../transports/msmq`.
    * - UDP multicast
      - A multicast-capable interface and network path.
    * - RDMA

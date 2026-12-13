@@ -7,7 +7,7 @@ an application service. Each running instance has its own instance GUID.
 Applications query a local locator to obtain the advertised instances, their
 hosting nodes, states, reported loads, payload limits, and endpoint strings.
 
-``LmqLocator.exe`` runs in a console or as a Windows service.
+``lwmq-locator.exe`` runs in a console or as a Windows service.
 ``api-lwmq-locator-1-0.dll`` supplies the C API. The SDK includes the public
 headers, import library, and ``api-lwmq-locator-1-0.winmd`` metadata.
 
@@ -64,7 +64,7 @@ The locator uses two communication paths:
      - LwMQ raw channels over configured transports
      - Replicate service and link records, exchange heartbeats, and refresh state.
 
-The client DLL creates its local RPC connection to ``LmqLocator.exe``.
+The client DLL creates its local RPC connection to ``lwmq-locator.exe``.
 Windows RPC authenticates the local caller and supports automatic cleanup
 when that connection is lost. Each configured mesh peer has its own LwMQ
 raw channel. A multicast discovery group uses separate send and receive
@@ -99,21 +99,10 @@ silent-node records become ineligible. Relayed records retain the owner's
 silence age. A directory mesh can include cycles and alternate paths. Each
 resolved data path lists distinct nodes.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph A[Windows machine A]
-           AppA[Services and applications] --> LA[Local locator A]
-       end
-       subgraph B[Windows machine B]
-           AppB[Services and applications] --> LB[Local locator B]
-       end
-       subgraph C[Windows machine C]
-           AppC[Services and applications] --> LC[Local locator C]
-       end
-       LA <-->|TCP peer link| LB
-       LB <-->|TCP peer link| LC
-       LC <-->|Alternate peer link| LA
+.. figure:: /diagrams/guide-locator-01.svg
+   :alt: Directory mesh. Each Windows machine runs a local locator for its applications. The locators exchange directory information over mesh links.
+   :width: 1369px
+   :figclass: lwmq-diagram
 
 The links can use the same protocol or different protocols. Use MUDP discovery
 on a multicast-enabled LAN, and configured peer links across network or guest
@@ -159,7 +148,7 @@ the host.
 
 .. code-block:: powershell
 
-   LmqLocator.exe -state C:\LwMQ\node.state `
+   lwmq-locator.exe -state C:\LwMQ\node.state `
        -namespace 0a793b6e-1480-42fd-a28b-d9dd3db46e6d `
        -keyfile C:\LwMQ\plant.key -discover mudp://239.255.76.77:21057 `
        -namespace 5d0c2f5e-93a4-4c0b-8a55-0c6f1f3f7a21 `
@@ -183,7 +172,7 @@ peer can use ``tcp://192.168.1.10:21057``. For multicast discovery:
 
 .. code-block:: powershell
 
-   LmqLocator.exe -keyfile C:\LwMQ\mesh.key `
+   lwmq-locator.exe -keyfile C:\LwMQ\mesh.key `
        -discover mudp://239.255.76.77:21057 -interface 192.168.1.10
 
 Create and protect the shared key file before starting the mesh. Select the
@@ -238,7 +227,7 @@ address of each remote site.
 
 .. code-block:: powershell
 
-   LmqLocator.exe -keyfile C:\LwMQ\mesh.key `
+   lwmq-locator.exe -keyfile C:\LwMQ\mesh.key `
        -listen tcp://10.1.0.10:21057 -advertise tcp://10.1.0.10:21057 `
        -peer tcp://10.2.0.10:21057 `
        -autolink 2 -autolink-allow tcp://10.1.0. -autolink-allow tcp://10.2.0.
@@ -252,32 +241,10 @@ absent. For a process-isolated container, configure a mapped named pipe to its
 containing Windows instance. See :doc:`../transports/hvsocket` for endpoint
 registration and :doc:`../transports/npipe` for named pipes.
 
-.. mermaid::
-
-   flowchart LR
-       subgraph MA[Physical Windows host A]
-           HA[Host locator A]
-           subgraph VMA[VM A]
-               VA[VM locator A]
-               subgraph CA[Process-isolated container A]
-                   SA[Service A] --> LA[Container locator A]
-               end
-               LA <-->|Mapped named pipe| VA
-           end
-           VA <-->|HvSocket parent link| HA
-       end
-       subgraph MB[Physical Windows host B]
-           HB[Host locator B]
-           subgraph VMB[VM B]
-               VB[VM locator B]
-               subgraph CB[Process-isolated container B]
-                   SB[Service B] --> LB[Container locator B]
-               end
-               LB <-->|Mapped named pipe| VB
-           end
-           VB <-->|HvSocket parent link| HB
-       end
-       HA <-->|TCP or another network protocol| HB
+.. figure:: /diagrams/guide-locator-02.svg
+   :alt: Nested VMs and containers. Container locators reach VM locators over mapped named pipes. VM locators reach host locators, which exchange directory data across the network.
+   :width: 1812px
+   :figclass: lwmq-diagram
 
 Each locator uses its own node GUID and persistent state file. Keep the state
 file across restarts. Create a fresh identity file for each clone. Node GUIDs
@@ -320,13 +287,10 @@ reliability apply during selection. A required reply path is resolved
 independently to a READY reply service on the source node. The combined path
 cost, reported load, and GUIDs determine instance selection.
 
-.. mermaid::
-
-   flowchart LR
-       A[Service A / source node] -->|Forward: IPC| H[Host router]
-       H -->|Forward: HvSocket| B[Service B / destination node]
-       B -->|Reply: a separate link| R[Reply router]
-       R -->|Reply: TCP| A
+.. figure:: /diagrams/guide-locator-03.svg
+   :alt: Directed routes and reply paths. Service A reaches service B over IPC and a Hyper-V socket. The reply uses a different router and TCP link.
+   :width: 1298px
+   :figclass: lwmq-diagram
 
 Each hop records its node GUID, incarnation, epoch, outgoing link GUID, and
 link generation. A router finds its own entry with ``LmqRouteGetNextHop()``.
@@ -367,7 +331,7 @@ message batches as opaque buffers.
 Operation and access
 ====================
 
-The runtime and SDK installers place ``LmqLocator.exe`` and its
+The runtime and SDK installers place ``lwmq-locator.exe`` and its
 ``LmqLocator.md`` guide in ``%SystemRoot%\System32\LwMQ``. Administrators
 create and configure each service through Service Control Manager (SCM).
 
@@ -381,7 +345,7 @@ For a local directory, use elevated PowerShell 7.3 or later:
 .. code-block:: powershell
 
    $PSNativeCommandArgumentPassing = 'Standard'
-   $Locator = Join-Path $env:SystemRoot 'System32\LwMQ\LmqLocator.exe'
+   $Locator = Join-Path $env:SystemRoot 'System32\LwMQ\lwmq-locator.exe'
    $Name = 'LmqLocator'
    $Data = Join-Path $env:ProgramData 'LwMQ\Locator'
    New-Item -ItemType Directory -Path $Data -Force | Out-Null
@@ -570,11 +534,11 @@ with x64 TAEF:
    te.exe LwMQ.ScenarioTests.dll /select:"@Name='LocatorScenarios::*'"
 
 The loopback locator scenarios use ordinary user access. The SDK supplies
-``LmqLocator.ScenarioHost.exe`` beside the scenario DLL to simulate several
+``lwmq-locator-scenariohost.exe`` beside the scenario DLL to simulate several
 isolated realms. The scenario host also takes ``-fixed-load LOAD``, 0 to
 10,000: it publishes that load factor in place of the measured one, for
 tests that order nodes by load. Set ``LWMQ_TESTS_LOCATOR_EXE`` to select a matching scenario
-host. The production-singleton scenario uses the matching installed ``LmqLocator.exe``
+host. The production-singleton scenario uses the matching installed ``lwmq-locator.exe``
 and needs a realm with no active production locator. See :doc:`sdk`
 for TAEF installation and execution. The complete scenario suite requires
 elevation and each tested transport's prerequisites.
@@ -649,7 +613,7 @@ Collect samples from PowerShell::
 
     Get-Counter '\LwMQ Locator(*)\Queries/sec' -SampleInterval 1 -MaxSamples 10
 
-For manual deployment, put ``LmqLocatorCounters.man`` beside ``LmqLocator.exe``.
+For manual deployment, put ``LmqLocatorCounters.man`` beside ``lwmq-locator.exe``.
 Use elevated 64-bit PowerShell to register its counter descriptions::
 
     $Manifest = Join-Path $env:SystemRoot 'System32\LwMQ\LmqLocatorCounters.man'
@@ -685,3 +649,7 @@ For a manual deployment, register the source with ``EventMessageFile`` set to th
 full executable path and ``TypesSupported`` set to 7 under
 ``HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\LmqLocator``.
 This changes protected Event Log settings and requires **Run as administrator**.
+
+.. seealso::
+
+   * :doc:`lmqgateway` for registering a gateway route with the directory.

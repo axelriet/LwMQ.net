@@ -34,6 +34,14 @@ capture includes the LwMQ preamble. Apply the ``lwmq`` display filter. On
 a known LwMQ TCP or UDP port, use **Analyze**, **Decode As** to select the
 corresponding LwMQ dissector when needed.
 
+For a ``bth://`` service, capture the Bluetooth link with an HCI capture that
+includes the connection setup. In **Analyze**, **Decode As**, select the
+``BT RFCOMM Directed Channel`` table with the RFCOMM channel (DLCI), or the
+``Bluetooth Service UUID`` table with the service identifier of the service,
+and choose **LwMQ over Bluetooth RFCOMM**. The dissector joins the
+payloads of the RFCOMM frames of each endpoint, and shows the preamble and the
+buffers across frames.
+
 For encrypted traffic, configure Wireshark to decrypt the transport before
 inspecting LwMQ fields. For raw channels with an application-defined
 payload, use the transport fields to inspect the buffer and the
@@ -59,3 +67,8 @@ For a local example, follow the walkthrough in the
 `LwMQ sample README <https://github.com/axelriet/LwMQ.net/tree/main/samples#screen-and-audit-messages-through-lmqswitch>`_.
 See :doc:`../guide/lmqswitch` for tap delivery limits and the in-process
 screening hook.
+
+.. seealso::
+
+   * :doc:`../guide/linux-interop`
+     for generating sample interoperation traffic that you can capture.

@@ -22,6 +22,19 @@ public unsafe partial struct FILETIME
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 16)]
+public unsafe partial struct m128i
+{
+    [FieldOffset(0)] public fixed sbyte m128i_i8[16];
+    [FieldOffset(0)] public fixed short m128i_i16[8];
+    [FieldOffset(0)] public fixed int m128i_i32[4];
+    [FieldOffset(0)] public fixed long m128i_i64[2];
+    [FieldOffset(0)] public fixed byte m128i_u8[16];
+    [FieldOffset(0)] public fixed ushort m128i_u16[8];
+    [FieldOffset(0)] public fixed uint m128i_u32[4];
+    [FieldOffset(0)] public fixed ulong m128i_u64[2];
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 16)]
 public unsafe partial struct LMQ_KEY
 {
     [FieldOffset(0)] public LMQ_KEY__bindgen_ty_1 __bindgen_anon_1;
@@ -32,7 +45,7 @@ public unsafe partial struct LMQ_KEY__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public NativeArray0 As128i;
+    [FieldOffset(0)] public m128i As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -104,7 +117,7 @@ public unsafe partial struct LMQ_HASH__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public NativeArray0 As128i;
+    [FieldOffset(0)] public m128i As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -176,7 +189,7 @@ public unsafe partial struct LMQ_ENTROPY__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public NativeArray0 As128i;
+    [FieldOffset(0)] public m128i As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -248,7 +261,7 @@ public unsafe partial struct LMQ_HMAC__bindgen_ty_1
 {
     [FieldOffset(0)] public GUID AsGuid;
     [FieldOffset(0)] public GUID AsUuid;
-    [FieldOffset(0)] public NativeArray0 As128i;
+    [FieldOffset(0)] public m128i As128i;
     [FieldOffset(0)] public fixed byte AsByteArray[16];
     [FieldOffset(0)] public fixed ushort AsWordArray[8];
     [FieldOffset(0)] public fixed uint AsDWordArray[4];
@@ -566,32 +579,32 @@ public unsafe partial struct LMQ_BROADCASTRESULT
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 16)]
-public unsafe partial struct LMQ_ALI_BYTES
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_BYTES
 {
     [FieldOffset(0)] public nint Data;
     [FieldOffset(8)] public ulong SizeBytes;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 24)]
-public unsafe partial struct LMQ_ALI_FRAME
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_FRAME
 {
-    [FieldOffset(0)] public LMQ_ALI_BYTES Bytes;
+    [FieldOffset(0)] public LMQ_GATEWAY_ADAPTER_BYTES Bytes;
     [FieldOffset(16)] public ulong Timestamp;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct LMQ_ALI_FRAME_LIST
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_FRAME_LIST
 {
     [FieldOffset(0)] public uint FrameCount;
     [FieldOffset(4)] public uint Reserved;
-    [FieldOffset(8)] public LMQ_ALI_FRAME* Frames;
+    [FieldOffset(8)] public LMQ_GATEWAY_ADAPTER_FRAME* Frames;
     [FieldOffset(16)] public nint StorageContext;
     [FieldOffset(24)] public delegate* unmanaged[Stdcall]<nint, int> Retain;
     [FieldOffset(32)] public delegate* unmanaged[Stdcall]<nint, void> Release;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 48)]
-public unsafe partial struct LMQ_ALI_ROUTE_CONFIG
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_ROUTE_CONFIG
 {
     [FieldOffset(0)] public uint SizeBytes;
     [FieldOffset(4)] public uint Directions;
@@ -599,20 +612,20 @@ public unsafe partial struct LMQ_ALI_ROUTE_CONFIG
     [FieldOffset(16)] public ulong MaxPayloadBytes;
     [FieldOffset(24)] public uint MaxFrameCount;
     [FieldOffset(28)] public uint MaxPendingSends;
-    [FieldOffset(32)] public LMQ_ALI_BYTES ProfileConfig;
+    [FieldOffset(32)] public LMQ_GATEWAY_ADAPTER_BYTES ProfileConfig;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 48)]
-public unsafe partial struct LMQ_ALI_RECEIVE_INFO
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_RECEIVE_INFO
 {
     [FieldOffset(0)] public uint SizeBytes;
     [FieldOffset(4)] public uint Reserved;
-    [FieldOffset(8)] public LMQ_ALI_BYTES PeerIdentity;
+    [FieldOffset(8)] public LMQ_GATEWAY_ADAPTER_BYTES PeerIdentity;
     [FieldOffset(32)] public LMQ_KEY Topic;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 32)]
-public unsafe partial struct LMQ_ALI_SEND_INFO
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_SEND_INFO
 {
     [FieldOffset(0)] public uint SizeBytes;
     [FieldOffset(4)] public uint Reserved;
@@ -620,26 +633,26 @@ public unsafe partial struct LMQ_ALI_SEND_INFO
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 40)]
-public unsafe partial struct LMQ_ALI_HOST_API
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_HOST_API
 {
     [FieldOffset(0)] public uint SizeBytes;
     [FieldOffset(4)] public uint Version;
-    [FieldOffset(8)] public delegate* unmanaged[Stdcall]<nint, LMQ_ALI_FRAME_LIST*, LMQ_ALI_RECEIVE_INFO*, uint*, int> Receive;
+    [FieldOffset(8)] public delegate* unmanaged[Stdcall]<nint, LMQ_GATEWAY_ADAPTER_FRAME_LIST*, LMQ_GATEWAY_ADAPTER_RECEIVE_INFO*, uint*, int> Receive;
     [FieldOffset(16)] public delegate* unmanaged[Stdcall]<nint, ulong, uint, int, void> CompleteSend;
     [FieldOffset(24)] public delegate* unmanaged[Stdcall]<nint, void> NotifySendReady;
     [FieldOffset(32)] public delegate* unmanaged[Stdcall]<nint, uint, int, void> ReportState;
 }
 
 [StructLayout(LayoutKind.Explicit, Size = 56)]
-public unsafe partial struct LMQ_ALI_ADAPTER_API
+public unsafe partial struct LMQ_GATEWAY_ADAPTER_API
 {
     [FieldOffset(0)] public uint SizeBytes;
     [FieldOffset(4)] public uint Version;
     [FieldOffset(8)] public uint Capabilities;
     [FieldOffset(12)] public uint Reserved;
-    [FieldOffset(16)] public delegate* unmanaged[Stdcall]<LMQ_ALI_HOST_API*, nint, LMQ_ALI_ROUTE_CONFIG*, nint*, int> Create;
+    [FieldOffset(16)] public delegate* unmanaged[Stdcall]<LMQ_GATEWAY_ADAPTER_HOST_API*, nint, LMQ_GATEWAY_ADAPTER_ROUTE_CONFIG*, nint*, int> Create;
     [FieldOffset(24)] public delegate* unmanaged[Stdcall]<nint, int> Start;
-    [FieldOffset(32)] public delegate* unmanaged[Stdcall]<nint, ulong, LMQ_ALI_FRAME_LIST*, LMQ_ALI_SEND_INFO*, int> Submit;
+    [FieldOffset(32)] public delegate* unmanaged[Stdcall]<nint, ulong, LMQ_GATEWAY_ADAPTER_FRAME_LIST*, LMQ_GATEWAY_ADAPTER_SEND_INFO*, int> Submit;
     [FieldOffset(40)] public delegate* unmanaged[Stdcall]<nint, void> Stop;
     [FieldOffset(48)] public delegate* unmanaged[Stdcall]<nint, void> Destroy;
 }
@@ -822,12 +835,6 @@ public unsafe partial struct LMQ_SEGMENTEDCACHEMETRICS
     [FieldOffset(80)] public fixed long PerSegmentEntryCount[1024];
 }
 
-[InlineArray(2)]
-public struct NativeArray0
-{
-    private long _element0;
-}
-
 public static class NativeConstants
 {
     public const nint LMQ_CACHEENTRY_NO_ADDITIONAL_ENTROPY = 0;
@@ -874,6 +881,11 @@ public static class NativeConstants
     public const uint LMQ_XDPMODE_AUTO = 0U;
     public const uint LMQ_XDPMODE_GENERIC = 1U;
     public const uint LMQ_XDPMODE_NATIVE = 2U;
+    public const uint LMQ_DELIVERYMODE_RECOVERABLE = 0U;
+    public const uint LMQ_DELIVERYMODE_EXPRESS = 1U;
+    public const uint LMQ_QUEUEPOLICY_CREATE = 0U;
+    public const uint LMQ_QUEUEPOLICY_OPEN_EXISTING = 1U;
+    public const uint LMQ_QUEUEPOLICY_CREATE_AND_DELETE = 2U;
     public const uint LMQ_CERTIFICATEHASH_FLAG_MACHINE_STORE = 1U;
     public const uint LMQ_CERTIFICATEVALIDATION_FLAG_NO_VALIDATION = 1U;
     public const uint LMQ_CERTIFICATEVALIDATION_FLAG_REVOCATION_CHECK_END_CERT = 2U;
@@ -888,20 +900,20 @@ public static class NativeConstants
     public const uint LMQ_PEERSTATEEVENT_FLAG_OVERFLOW = 1U;
     public const uint LMQ_MAX_TOPICS_PER_CALL = 65536U;
     public const uint LMQ_ADDPEER_FLAG_GATED = 1U;
-    public const uint LMQ_ALI_VERSION_1 = 1U;
-    public const uint LMQ_ALI_CAP_SEND = 1U;
-    public const uint LMQ_ALI_CAP_RECEIVE = 2U;
-    public const uint LMQ_ALI_ADMISSION_QUEUED = 1U;
-    public const uint LMQ_ALI_ADMISSION_DURABLE = 2U;
-    public const uint LMQ_ALI_SEND_LOCAL = 1U;
-    public const uint LMQ_ALI_SEND_PROTOCOL_ACK = 2U;
-    public const uint LMQ_ALI_SEND_APPLICATION_ACK = 3U;
-    public const uint LMQ_ALI_SEND_RETRYABLE = 4U;
-    public const uint LMQ_ALI_SEND_REJECTED = 5U;
-    public const uint LMQ_ALI_SEND_UNKNOWN = 6U;
-    public const uint LMQ_ALI_STATE_READY = 1U;
-    public const uint LMQ_ALI_STATE_RECOVERING = 2U;
-    public const uint LMQ_ALI_STATE_FAILED = 3U;
+    public const uint LMQ_GATEWAY_ADAPTER_VERSION_1 = 1U;
+    public const uint LMQ_GATEWAY_ADAPTER_CAP_SEND = 1U;
+    public const uint LMQ_GATEWAY_ADAPTER_CAP_RECEIVE = 2U;
+    public const uint LMQ_GATEWAY_ADAPTER_ADMISSION_QUEUED = 1U;
+    public const uint LMQ_GATEWAY_ADAPTER_ADMISSION_DURABLE = 2U;
+    public const uint LMQ_GATEWAY_ADAPTER_SEND_LOCAL = 1U;
+    public const uint LMQ_GATEWAY_ADAPTER_SEND_PROTOCOL_ACK = 2U;
+    public const uint LMQ_GATEWAY_ADAPTER_SEND_APPLICATION_ACK = 3U;
+    public const uint LMQ_GATEWAY_ADAPTER_SEND_RETRYABLE = 4U;
+    public const uint LMQ_GATEWAY_ADAPTER_SEND_REJECTED = 5U;
+    public const uint LMQ_GATEWAY_ADAPTER_SEND_UNKNOWN = 6U;
+    public const uint LMQ_GATEWAY_ADAPTER_STATE_READY = 1U;
+    public const uint LMQ_GATEWAY_ADAPTER_STATE_RECOVERING = 2U;
+    public const uint LMQ_GATEWAY_ADAPTER_STATE_FAILED = 3U;
     public const uint LMQ_ROUTE_WIRE_MAGIC = 1383165260U;
     public const uint LMQ_ROUTE_WIRE_VERSION = 1U;
     public const uint LMQ_ROUTING_ENVELOPE_MAGIC = 1164734796U;
@@ -945,7 +957,6 @@ public static class NativeConstants
     public const ulong LMQ_KVSTORE_32GB_MAX_SIZE = 34359738368UL;
     public const ulong LMQ_KVSTORE_64GB_MAX_SIZE = 68719476736UL;
     public const uint LMQ_MAX_COMPRESSION_DATA_SIZE = 2130706432U;
-    public const uint LMQ_SWITCH_PLUGIN_VERSION = 1U;
     public const int QUEUE_USER_APC_FLAGS_NONE = 0;
     public const int QUEUE_USER_APC_FLAGS_SPECIAL_USER_APC = 1;
     public const int QUEUE_USER_APC_CALLBACK_DATA_CONTEXT = 65536;
@@ -1037,6 +1048,13 @@ public static class NativeConstants
     public const int LMQ_TRANSPORTCONTROL_SETMULTICASTLOOPBACK = 2203723;
     public const int LMQ_TRANSPORTCONTROL_SETXDPMODE = 2203727;
     public const int LMQ_TRANSPORTCONTROL_SETALLOWEDORIGINS = 2203739;
+    public const int LMQ_TRANSPORTCONTROL_SETDELIVERYMODE = 2203747;
+    public const int LMQ_TRANSPORTCONTROL_SETTIMETOBERECEIVEDMS = 2203751;
+    public const int LMQ_TRANSPORTCONTROL_SETTIMETOREACHQUEUEMS = 2203755;
+    public const int LMQ_TRANSPORTCONTROL_SETQUEUEPOLICY = 2203759;
+    public const int LMQ_TRANSPORTCONTROL_SETQUEUEQUOTAKB = 2203763;
+    public const int LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEHASH = 2203767;
+    public const int LMQ_TRANSPORTCONTROL_SETCLIENTCERTIFICATEPKCS12 = 2203771;
     public const int LMQ_PEERSTATE_DISCONNECTED = 0;
     public const int LMQ_PEERSTATE_CONNECTED = 1;
     public const int LMQ_PEERSTATE_REMOVED = 2;
@@ -1047,6 +1065,10 @@ public static class NativeConstants
     public const int LMQ_PEERADMISSION_DENY = 0;
     public const int LMQ_PEERADMISSION_ALLOW = 1;
     public const int LMQ_PEERADMISSION_ALLOW_GATED = 2;
+    public const int LMQ_AUTOINCREMENT_NONE = 0;
+    public const int LMQ_AUTOINCREMENT_INTERLOCKED = 1;
+    public const int LMQ_AUTOINCREMENT_WAKE_SINGLE = 2;
+    public const int LMQ_AUTOINCREMENT_WAKE_ALL = 4;
     public const int LMQ_SEGMENTTYPE_SINGLEFRAMEMESSAGE = 0;
     public const int LMQ_SEGMENTTYPE_MESSAGEHEADER = 1;
     public const int LMQ_SEGMENTTYPE_DATAFRAME = 2;
@@ -1056,8 +1078,6 @@ public static class NativeConstants
     public const int LMQ_COMPRESSION_NONE = 0;
     public const int LMQ_COMPRESSION_LZ4 = 1;
     public const int LMQ_COMPRESSION_DEFLATE = 2;
-    public const int LMQ_SWITCH_SCREENACTION_ALLOW = 0;
-    public const int LMQ_SWITCH_SCREENACTION_DROP = 1;
     public const ushort LMQ_CURRENT_API_VERSION = 1;
     public const ulong LMQ_PEER_NONE = 0UL;
     public const ulong LMQ_PEER_ANY = 18446744073709551615UL;
@@ -1070,6 +1090,7 @@ public static class NativeConstants
     public const ushort LMQ_ADDRESS_FORMAT_NPIPE = 6;
     public const ushort LMQ_ADDRESS_FORMAT_UNIX = 7;
     public const ushort LMQ_ADDRESS_FORMAT_WEBSOCKET = 8;
+    public const ushort LMQ_ADDRESS_FORMAT_BLUETOOTH = 9;
     public const ushort LMQ_ADDRESSINFO_FLAG_HOST_NAME = 1;
     public const ushort LMQ_ADDRESSINFO_FLAG_UNRESOLVED = 2;
     public const ushort LMQ_ADDRESSINFO_FLAG_NAME_NOT_KEPT = 4;

@@ -9,6 +9,28 @@ eviction of any entry when the cache needs capacity. Both caches support
 optional TTL policies, read-through callbacks, compression, and encryption.
 The regular cache can store byte buffers or reference-counted COM objects.
 
+Why a Cache?
+============
+
+A cache stores the result of work that is slow or expensive, so that the
+next request for the same result is fast. A cache is smaller than the data
+it serves. When it is full, it removes the least recently used entry. The
+program must be able to recreate any entry.
+
+**Use it when**
+
+- The same data is requested many times: parsed files, decoded images, query
+  results.
+- Recreating an entry costs more than keeping it in memory.
+- Stale data is acceptable for a limited time. A time limit (TTL) removes old
+  entries.
+
+**Limits**
+
+- A cache is not storage. Any entry can disappear. Use :doc:`storage` for
+  data that must remain.
+- Memory use is bounded by the capacity that you set.
+
 Choosing a Cache
 ================
 
@@ -50,8 +72,7 @@ metadata separately. Observe process memory use as well as
 cache metrics when choosing these settings.
 
 Compression options include LZ4, Deflate, and Intel QAT Deflate where the build,
-hardware, and drivers support it. Compression can reduce memory use but adds
-CPU cost. Measure with representative values.
+hardware, and drivers support it. Compression can reduce memory use. It uses CPU time. Measure with representative values.
 
 Use process and resource permissions to control access to the cache.
 Encryption options and authentication behavior depend on entry size. Some

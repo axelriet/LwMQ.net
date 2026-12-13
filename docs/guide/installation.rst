@@ -8,6 +8,11 @@ Use an elevated installation process or the organization's deployment system.
 Installers
 """"""""""
 
+.. figure:: /diagrams/guide-installation-sdk-and-runtime.svg
+   :alt: SDK and runtime installation. The development machine needs the SDK, which includes the runtime. A target machine uses the runtime MSI with the application.
+   :width: 492px
+   :figclass: lwmq-diagram
+
 LwMQ has two MSIs: one for the SDK, and one for the redistributable
 runtime components.
 
@@ -46,12 +51,13 @@ runtime from a well-known location and include it with the application.
    lwmq.setup.msi  Runtime components for applications using LwMQ
    ==============  ==============================================
 
-The runtime MSI installs the LwMQ runtime DLLs and the private MsQuic DLL
-used by QUIC. Include the appropriate runtime version in the application's
+The runtime MSI installs the LwMQ runtime DLLs, the transport adapters for
+QUIC, XDP, and LLDP (see :ref:`external-transport-adapters`), and the private
+MsQuic DLL used by QUIC. Include the appropriate runtime version in the application's
 deployment process. The SDK installer also installs these runtime components
 on development machines.
 
-Both packages place ``LmqSwitch.exe``, ``LmqLocator.exe``, their guides, and
+Both packages place ``lwmq-switch.exe``, ``lwmq-locator.exe``, their guides, and
 counter manifests in ``%SystemRoot%\System32\LwMQ``. They register the
 hosts' Application Event Log sources and performance-counter descriptions.
 Administrators create each required service and supply its deployment
@@ -116,3 +122,12 @@ which reinstalls all files, to adapt the binaries to the new processor:
 .. code-block:: powershell
 
    msiexec.exe /fa lwmq.setup.msi
+
+.. seealso::
+
+   * :doc:`compatibility` for choosing versions and planning upgrade or rollback.
+   * :doc:`deployment-labs` for verifying an installed path with test traffic.
+   * :doc:`requirements` for the Windows and hardware prerequisites.
+   * :doc:`permissions`
+     for installation rights and the rights of the account that runs the
+     service.

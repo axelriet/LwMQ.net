@@ -400,3 +400,9 @@ Functions
     {
         hr = HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
     }
+
+.. seealso::
+
+   * :doc:`../guide/tutorial-compressed-storage`
+     for sizing a destination buffer and verifying a round trip.
+   * :doc:`storage` for choosing compression when adding a stored value.

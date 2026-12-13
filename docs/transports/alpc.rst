@@ -5,6 +5,12 @@ LwMQ ALPC Transport
 The ALPC transport connects processes on the same Windows machine. It
 supports message channels and raw buffer access.
 
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
+
 Why ALPC?
 =========
 
@@ -49,6 +55,8 @@ URI and Roles
 Use ``alpc://name``. The name is case sensitive and contains 1 to 100
 letters, digits, hyphens, underscores, or periods. A port suffix is not
 accepted.
+
+Examples: ``alpc://example`` and ``alpc://company-product.channel``.
 
 A server owns the named endpoint and accepts one peer at a time. A client
 connects to that name and tries again until the server is available. Both
@@ -120,3 +128,10 @@ Performance Tips
   permits it. Include idle-to-first-message latency and request/reply traffic.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the ALPC port name, preamble, and data message layout.
+   * :doc:`../guide/permissions`
+     for access rules on Windows transport resources.

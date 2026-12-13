@@ -9,16 +9,19 @@ can use this adapter or :doc:`mudp+rio` in the same group.
 UDP multicast does not retransmit lost traffic, encrypt it, or authenticate
 senders. A receiver that joins later does not receive earlier traffic.
 
-.. mermaid::
-
-   flowchart LR
-       S1["Sender<br/>mudp:// with SEND"] --> G["Multicast group"]
-       S2["Sender<br/>mudp+rio:// with SEND"] --> G
-       G --> R1["Receiver<br/>mudp:// with RECEIVE"]
-       G --> R2["Receiver<br/>mudp+rio:// with RECEIVE"]
+.. figure:: /diagrams/transports-mudp-01.svg
+   :alt: LwMQ UDP Multicast Transport. Standard and RIO UDP multicast senders and receivers can use the same multicast group.
+   :width: 746px
+   :figclass: lwmq-diagram
 
 Each transport has one direction. The network copies each packet to the
 receivers in the group. A lost packet is not sent again.
+
+.. list-table::
+   :widths: 22 78
+
+   * - Implementation
+     - Internal: built into ``api-lwmq-messaging-1-0.dll``
 
 Why UDP Multicast?
 ==================
@@ -195,3 +198,8 @@ Performance Tips
   feed design.
 
 See :doc:`performance` for assessment methods and shared tuning guidance.
+
+.. seealso::
+
+   * :doc:`transport-protocols`
+     for the UDP multicast payload and trailer layout.

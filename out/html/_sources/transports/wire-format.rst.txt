@@ -12,6 +12,8 @@ The definitions describe the current runtime and the published
 when implementing another client to preserve the byte offsets and bit positions
 across compilers and languages.
 
+See :doc:`wireshark` to inspect this encoding in a packet capture.
+
 Buffer Boundaries and Byte Order
 ================================
 
@@ -48,7 +50,8 @@ Bits 0 and 1 select the segment type; bit 2 indicates an optional timestamp.
      - Bits 3..4: zero. Bits 5..7: payload-size field byte count.
    * - 1
      - Message header
-     - Bits 3..4: frame-count field byte count. Bits 5..7: zero.
+     - Bits 3..4: frame-count field byte count. Bit 5: a topic follows.
+       Bits 6..7: zero.
    * - 2
      - Data frame
      - Bits 3..4: zero. Bits 5..7: payload-size field byte count.
@@ -95,8 +98,15 @@ the declared number of type-2 frames:
 .. code:: text
 
    [type-1 header] [frame count - 1, if present] [timestamp, if present]
+   [topic, 16 bytes, if bit 5 is set]
    [type-2 header] [payload size - 1, if present] [timestamp, if present] [payload]
    ... remaining declared frames ...
+
+A message with a topic always uses a type-1 header, also when it has one
+frame or none. The topic is not a frame and is not counted in the frame
+count. It is 16 bytes, copied as they are: the first eight bytes are the
+class of the topic and the last eight its item, each a little-endian 64-bit
+integer. The all-zero topic is not valid.
 
 Type-2 segments are valid only as frames of a preceding message header.
 They cannot appear as top-level messages. A type-1 message with zero frames

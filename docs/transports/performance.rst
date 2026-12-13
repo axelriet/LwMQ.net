@@ -153,3 +153,8 @@ See `Microsoft's DCB overview`_ and `NVIDIA's Ethernet and RoCE configuration gu
 .. _Microsoft's network adapter tuning guide: https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics
 .. _Microsoft's DCB overview: https://learn.microsoft.com/en-us/windows-hardware/drivers/network/overview-of-data-center-bridging
 .. _NVIDIA's Ethernet and RoCE configuration guide: https://networking-docs.nvidia.com/winof2driverum/251050020/ethernet-network
+
+.. seealso::
+
+   * :doc:`../guide/performance`
+     for choosing what to measure before tuning an adapter or transport.

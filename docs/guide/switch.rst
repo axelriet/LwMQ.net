@@ -69,19 +69,10 @@ arrivals. All three ports can send and receive. A buffer received from A goes
 to B and C; a later buffer from B goes to A and C. Neither is sent back through
 its ingress port. The rule is the same for ``MANY_TO_MANY`` and ``RAW_MANY_TO_MANY``.
 
-.. mermaid::
-
-   flowchart LR
-      subgraph fromA["Buffer received from A"]
-         A1["Port A: ingress"] --> S1["Opaque buffer forwarding"]
-         S1 --> B1["Port B: destination"]
-         S1 --> C1["Port C: destination"]
-      end
-      subgraph fromB["Later buffer received from B"]
-         B2["Port B: ingress"] --> S2["Opaque buffer forwarding"]
-         S2 --> A2["Port A: destination"]
-         S2 --> C2["Port C: destination"]
-      end
+.. figure:: /diagrams/guide-switch-01.svg
+   :alt: Per-Ingress Forwarding. When A is ingress, the switch forwards to B and C. When B is ingress, the eligible outputs change to A and C.
+   :width: 508px
+   :figclass: lwmq-diagram
 
 A switch broadcasts to eligible ports. In this example, C receives both
 A's traffic and B's replies. Use separate channels or explicit port directions
@@ -139,16 +130,10 @@ choice.
      - ``-inout``
      - Injects buffers and observes other ingresses. Its own ingress is excluded.
 
-.. mermaid::
-
-   flowchart TB
-      subgraph hostbus["Hyper-V host"]
-         Injector["Host sender: optional"] -->|"IPC to RECEIVE port"| Bus["MANY_TO_MANY or RAW_MANY_TO_MANY"]
-         Bus -->|"IPC from SEND port"| Observer["Host observer: optional"]
-      end
-      Bus <-->|"Hyper-V socket"| A["VM A: duplex"]
-      Bus <-->|"Hyper-V socket"| B["VM B: duplex"]
-      Bus <-->|"Hyper-V socket"| C["VM C: duplex"]
+.. figure:: /diagrams/guide-switch-02.svg
+   :alt: Shared VM Bus. Duplex Hyper-V socket ports share a VM bus. Optional IPC ports connect a host sender or observer.
+   :width: 1187px
+   :figclass: lwmq-diagram
 
 The diagram shows link directions. A buffer from A reaches B, C, and the
 host observer. No copy goes back through the ingress of A. A host injection
@@ -167,7 +152,7 @@ when the observer needs them.
 Keep an observer draining its input. A slow or absent observer can block
 forwarding and apply backpressure to the bus, as a VM destination can.
 Destination copies complete independently. Some peers can receive a buffer
-when another destination fails. ``LmqSwitch.exe`` stops when it finds a
+when another destination fails. ``lwmq-switch.exe`` stops when it finds a
 permanent port failure, also on an observer port. An application that uses
 the channel API can read ``LMQ_CHANNELCONTROLCODE_GETFAILURESTATUS``.
 
@@ -244,12 +229,10 @@ and ``LMQ_RECEIVEQUEUETYPE_NA`` with ``LMQ_QUEUECAPACITY_NA`` when opening.
 The raw variant uses the same forwarding rules and exposes no application
 buffer APIs. Listening or connecting is independent of direction.
 
-.. mermaid::
-
-   flowchart LR
-      P["Producer"] --> I["1:n forwarder<br/>one receive-capable ingress"]
-      I -->|"send-only"| A["Consumer A"]
-      I -->|"send-only"| B["Consumer B"]
+.. figure:: /diagrams/guide-switch-03.svg
+   :alt: One-to-Many Port Rules. One receive-capable port supplies a one-to-many forwarder. Separate send-only ports carry data to each consumer.
+   :width: 707px
+   :figclass: lwmq-diagram
 
 Use 1:n for a relatively small number of routing or dispatch destinations.
 The forwarder copies each input buffer to every eligible output. Use a
@@ -276,13 +259,10 @@ the listener.
   the one ingress feeds, a hub that consumers join and leave without a new
   configuration.
 
-.. mermaid::
-
-   flowchart LR
-      P["Producer"] --> I["1:n forwarder<br/>static ingress"]
-      I --> L["Listener"]
-      L -->|"admitted"| A["Consumer A"]
-      L -->|"admitted"| B["Consumer B"]
+.. figure:: /diagrams/guide-switch-04.svg
+   :alt: Listener Ports. The forwarder has one static ingress and send-enabled listener ports that admit consumers.
+   :width: 754px
+   :figclass: lwmq-diagram
 
 The ports that the application added wait for a buffer of their peer, as
 on a forwarding channel without a listener. The admitted peers follow
@@ -304,13 +284,10 @@ send-enabled port. Only ``MANY_TO_MANY`` accepts optional local message
 queues. Both n:m variants also forward incoming buffers and have no
 application receive queue.
 
-.. mermaid::
-
-   flowchart LR
-      App["Application: local post"] --> S["MANY_TO_MANY channel"]
-      S --> A["Peer A: writable port"]
-      S --> B["Peer B: writable port"]
-      In["Remote sender: receive-only port"] --> S
+.. figure:: /diagrams/guide-switch-05.svg
+   :alt: Local Message Broadcast. A local post reaches writable peer ports on a many-to-many channel. The receive-only port supplies ingress.
+   :width: 770px
+   :figclass: lwmq-diagram
 
 ``RAW_MANY_TO_MANY`` has no message API or local buffer broadcast API. Use its
 transport ports for transit traffic. For example, the message switch can
@@ -425,14 +402,10 @@ transport buffers through Hyper-V sockets. Responses follow the reverse path.
 The guest reaches the host over the Hyper-V socket on VMBus. Hyper-V sockets
 use VMBus. The host application's TCP endpoint is independent of that link.
 
-.. mermaid::
-
-   flowchart TB
-      A["Host application"] <-->|"TCP on host"| S["MANY_TO_MANY or RAW_MANY_TO_MANY on host"]
-      S <-->|"Hyper-V socket over VM bus"| G["LwMQ endpoint in guest"]
-      subgraph vm["Running VM: no guest networking required"]
-         G
-      end
+.. figure:: /diagrams/guide-switch-06.svg
+   :alt: TCP to Hyper-V Sockets. A host application reaches a switch over TCP. The switch forwards to an endpoint inside an isolated VM over a Hyper-V socket.
+   :width: 313px
+   :figclass: lwmq-diagram
 
 In the guest:
 
@@ -453,3 +426,10 @@ Hyper-V ingress goes to TCP. The same setup carries raw buffers with
 running, and its LwMQ endpoint must listen on the matching Hyper-V socket
 service. Hyper-V socket support, host service registration, and access
 permissions still apply even when the VM has no networking.
+
+.. seealso::
+
+   * :doc:`lmqgateway`
+     for external protocol integration through a signed adapter.
+   * :ref:`directed-switch-two-hosts`
+     for a routed deployment with explicitly selected egress ports.

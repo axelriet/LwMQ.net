@@ -39,15 +39,10 @@ message lets every subscriber skip the messages it does not need.
 One Feed, Many Subscribers
 ==========================
 
-.. mermaid::
-
-   flowchart LR
-       P["Publisher<br/>One send-capable multicast transport"]
-       M["Multicast-capable network<br/>Switches / routers replicate the feed"]
-       P -->|"Topic frame + payload frames"| M
-       M --> A["Subscriber A<br/>Accept: quotes/ABC"]
-       M --> B["Subscriber B<br/>Accept: quotes/XYZ"]
-       M --> N["Additional subscribers<br/>Local topic filters"]
+.. figure:: /diagrams/guide-pub-sub-01.svg
+   :alt: One Feed, Many Subscribers. A publisher sends one multicast feed. The network replicates the feed, and each subscriber filters for its own topics.
+   :width: 992px
+   :figclass: lwmq-diagram
 
 The publisher posts a message once to its multicast transport. The network
 replicates traffic along the multicast distribution tree. One multicast send
@@ -272,3 +267,10 @@ See :doc:`scenarios` for distribution architectures and
 `Microsoft's multicast programming guide`_ for Windows group management.
 
 .. _Microsoft's multicast programming guide: https://learn.microsoft.com/en-us/windows/win32/winsock/multicast-programming
+
+.. seealso::
+
+   * :c:func:`LmqSubscribeTopics`
+     for matching a list of native topics by exact value or class.
+   * :doc:`reliability`
+     for planning loss detection, recovery, and application acknowledgment.

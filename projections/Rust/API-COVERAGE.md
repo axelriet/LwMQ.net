@@ -13,6 +13,7 @@ in the workspace README.
 | `api-lwmq-segmented-cache.h` | Segmented byte cache plus raw callback/segment/allocation APIs |
 | `api-lwmq-storage.h` | Persistent store, compression workspace/blob, and all raw functions |
 | `api-lwmq-files.h` | Cleanup, file size, file hash, and all raw functions |
+| `api-lwmq-gateway-plugin.h` | Gateway adapter layer interface layouts, callbacks, constants, and entry-point name, in `sys` |
 | `api-lwmq-time.h` | Tick/FILETIME wrappers and all raw functions |
 | `api-lwmq-messaging.h` | Channels, queues, messages, raw buffers, and all raw functions |
 | `api-lwmq-messaging-wireformat.h` | Wire headers, bit-field accessors, and constants |

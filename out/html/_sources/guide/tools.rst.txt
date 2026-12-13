@@ -2,10 +2,14 @@
 LwMQ SDK Tools
 ##############
 
+See :doc:`lmqgateway` for protocol integration with a signed adapter.
+
 Use the command-line tools to check connectivity, measure messaging
 performance, and test the runtime. The SDK installs the messaging
 performance tools below. See ``Tools.txt`` and ``RunningTests.txt`` in the
 SDK's ``tools`` folder for the files included with your SDK version.
+Use the :doc:`LwMQ dissector for Wireshark <../transports/wireshark>` to
+inspect packet captures of supported transports.
 
 Messaging Performance Tools
 ===========================
@@ -65,8 +69,7 @@ To measure the in-process transport, run one command:
 
 Use **Release** builds for performance measurements. Results depend on the
 CPU, payload, queue configuration, contention, transport, and network. The
-latency tool estimates one-way latency from round trips; it does not measure
-a one-way transfer with synchronized clocks.
+latency tool estimates one-way latency from round trips.
 
 Raw Buffer Latency
 ------------------
@@ -214,7 +217,7 @@ File and Cache Tools
 ====================
 
 The separate X-Utils installer contains ``xdel.exe``, ``xff.exe``, and
-``xhash.exe``. They are not part of the messaging SDK tool set.
+``xhash.exe``. The messaging SDK tool set ships separately.
 ``xff`` searches for files that match a pattern. ``xhash`` computes file
 checksums or hashes; use ``-sha256`` to select SHA-256, for example:
 
@@ -243,8 +246,8 @@ Windows service. Use ``-in``, ``-out``, and ``-inout`` to define its ports.
 
 The runtime and SDK installers place ``LmqSwitch.exe`` and its
 ``LmqSwitch.md`` guide together in ``%SystemRoot%\System32\LwMQ``. They
-register the Application Event Log source. They do not create a switch
-service or its saved topology.
+register the Application Event Log source. Use the TransportSwitch example to
+create a switch service and its saved topology.
 
 See :doc:`lmqswitch` for role defaults, buffer limits, saved configuration,
 service deployment, and flow diagrams. Its examples include a host IPC

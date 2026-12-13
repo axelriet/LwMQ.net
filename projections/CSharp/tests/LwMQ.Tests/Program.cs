@@ -97,7 +97,7 @@ internal static unsafe partial class Program
             Assert(NativeLibrary.GetExport(module, name) != 0, "Export: " + name);
             count++;
         }
-        Assert(count == 163);
+        Assert(count == 164);
         foreach (JsonElement constant in root.GetProperty("constants").EnumerateArray())
         {
             FieldInfo field = typeof(NativeConstants).GetField(constant.GetProperty("name").GetString()!)!;

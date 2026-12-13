@@ -1126,3 +1126,10 @@ Base64 Functions
                                   EncodedSize,
                                   Decoded,
                                   &Count);
+
+.. seealso::
+
+   * :doc:`../guide/tutorial-keys-and-authentication`
+     for key generation, encoding, and matching authentication tags.
+   * :doc:`../guide/tutorial-files`
+     for checksums and a digest of file contents.

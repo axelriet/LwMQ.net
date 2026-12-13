@@ -550,3 +550,11 @@ Functions
 
     HRESULT hr = LmqAdvSegmentedCacheAddExtent(Cache,
                                                16 * 4096); // 4,096 entries for each of 16 segments.
+
+.. seealso::
+
+   * :doc:`../guide/caching`
+     for choosing between a regular cache and a segmented cache.
+   * :doc:`../guide/tutorial-secure-cache`
+     for the limits of encrypted entries and an example with additional
+     entropy.

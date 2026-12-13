@@ -9,7 +9,8 @@ work from the public repository or installed SDK.
 Start with the Contract
 =======================
 
-1. Read :doc:`requirements` and :doc:`sdk` for runtime, architecture,
+1. Read :doc:`compatibility` to select the runtime and projection versions.
+   Read :doc:`requirements` and :doc:`sdk` for architecture,
    installation, and build requirements. The native runtime uses Windows or
    Windows Server x64 with AVX2. Match the SDK, native DLLs, and process architecture.
 2. Choose C, C++, :doc:`rust`, :doc:`python`, or :doc:`csharp`. Each projection's
@@ -28,6 +29,47 @@ The SDK's :doc:`WinMD files <sdk>` describe the native API for projection and
 interop tools. The guides explain behavior and provide application examples.
 Use a projection's documented wrapper API or its available native bindings.
 
+Describe how to verify the result. Name the command, expected output or
+assertion, and the resource to release. For messaging, record which step
+the example proves: local posting, transport handoff, receipt, or application
+processing. See :doc:`reliability` for the distinction.
+
+Verify a Deployment
+===================
+
+Choose the matching versions in :doc:`compatibility` before using a
+deployment example. Use the linked contract to decide which behavior to
+depend on. Use :doc:`troubleshooting` to collect evidence when an
+acceptance check fails.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 23 24 24 29
+
+   * - Task
+     - Contract
+     - Run
+     - Acceptance check
+   * - Relay traffic through a Windows service
+     - :doc:`lmqswitch`
+     - :ref:`deploy-windows-relay`
+     - Verify all 100 buffers at the receiver. Confirm the timeout and
+       repeat after starting the service.
+   * - Reach a VM over VMBus
+     - :doc:`../transports/hvsocket`
+     - :ref:`deploy-isolated-worker`
+     - Check the guest adapter configuration and verify 100 buffers
+       in the guest.
+   * - Publish a reading over MQTT
+     - :doc:`lmqgateway`
+     - :ref:`deploy-mqtt-route`
+     - Check the gateway's publication outcome and the subscriber value.
+   * - Verify a runtime or SDK baseline
+     - :doc:`compatibility`
+     - :doc:`verify-examples`
+     - Require the sample checks to pass. Record the versions and
+       verify the application paths separately.
+
 Find a Task, Guide, and Sample
 ==============================
 
@@ -41,8 +83,17 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Task
      - Guide
      - Complete native sample
+   * - Verify a first two-process TCP exchange
+     - :doc:`getting-started`
+     - `Python peer sample <https://github.com/axelriet/LwMQ.net/blob/main/samples/Python/peer.py>`_
+   * - Observe a disconnect and resumed traffic
+     - :ref:`peer-recovery-exercise`
+     - `PeerRecovery <https://github.com/axelriet/LwMQ.net/tree/main/samples/Native/Messaging/Advanced/PeerRecovery>`_
+   * - Publish a reading to a test MQTT broker
+     - :doc:`lmqgateway`
+     - `Gateway publication sender <https://github.com/axelriet/LwMQ.net/blob/main/samples/Python/gateway_publish.py>`_
    * - Exchange multipart messages
-     - :doc:`messaging`
+     - :doc:`tutorial-buffers-and-frames`
      - `MultipartMessages <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/MultipartMessages/MultipartMessages.cpp>`_
    * - Select buffer capacity and enumerate frames
      - :doc:`tutorial-buffers-and-frames`
@@ -53,6 +104,9 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Exchange raw buffers with explicit ownership
      - :doc:`messaging`
      - `RawPingPong <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/RawPingPong/RawPingPong.cpp>`_
+   * - Exchange raw buffers over a Bluetooth link
+     - :doc:`../transports/bth`
+     - `BluetoothLink <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BluetoothLink/BluetoothLink.cpp>`_
    * - Forward buffers across transports
      - :doc:`switch`
      - `TransportSwitch <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/TransportSwitch/TransportSwitch.cpp>`_
@@ -62,6 +116,12 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Exchange messages with a Linux or POSIX peer (sample)
      - :doc:`linux-interop`
      - `lwmq-posix-peer <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Interop/Posix/lwmq-posix-peer.c>`_
+   * - Send a Protocol Buffers message in a message frame
+     - :doc:`protobuf`
+     - `ProtobufMessages <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Protobuf/ProtobufMessages/ProtobufMessages.cpp>`_
+   * - Send a Protocol Buffers message in a raw buffer
+     - :doc:`protobuf`
+     - `ProtobufRawSender <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Protobuf/ProtobufRawSender/ProtobufRawSender.cpp>`_ and `ProtobufRawReceiver <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Protobuf/ProtobufRawReceiver/ProtobufRawReceiver.cpp>`_
    * - Merge several message producers
      - :doc:`channel-types`
      - `FanInMessages <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/FanInMessages/FanInMessages.cpp>`_
@@ -101,8 +161,14 @@ and command-line options are in :doc:`samples` and each sample's help output.
    * - Coordinate send phases
      - :doc:`barriers`
      - `BarrierPhases <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/BarrierPhases/BarrierPhases.cpp>`_
+   * - Count batches or channels that reached a queue position
+     - :doc:`barrier-autoincrement`
+     - `AutoIncrementBarrier <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/AutoIncrementBarrier/AutoIncrementBarrier.cpp>`_
+   * - Schedule queued batches with a Windows timer
+     - :ref:`barrier-timer-lab`
+     - `barrier_timer.py <https://github.com/axelriet/LwMQ.net/blob/main/samples/Python/barrier_timer.py>`_
    * - Run a local callback at a queue barrier
-     - :doc:`barriers`
+     - :ref:`barrier-handoff-lab`
      - `CallbackBarriers <https://github.com/axelriet/LwMQ.net/blob/main/samples/Native/Messaging/Advanced/CallbackBarriers/CallbackBarriers.cpp>`_
    * - Read channel counters and failure status
      - :doc:`messaging`
@@ -273,13 +339,10 @@ transport providers available at each boundary. Ask it to produce separate
 directory and data diagrams and a table that records the listening side,
 connecting side, endpoint, and port access for every link.
 
-.. mermaid::
-
-   flowchart LR
-       Brief["List realms, service IDs, and constraints"] --> Graph["Draw the two graphs"]
-       Graph --> Ports["List endpoint roles, link IDs, and generations"]
-       Ports --> Code["Select sample and map APIs"]
-       Code --> Test["Run local and deployment checks"]
+.. figure:: /diagrams/guide-coding-assistants-01.svg
+   :alt: Program and plan a routed deployment. Plan the realms and service IDs, draw directory and data paths, map the link IDs and APIs, then check the deployment.
+   :width: 1400px
+   :figclass: lwmq-diagram
 
 Give the assistant this brief for the two-host example:
 

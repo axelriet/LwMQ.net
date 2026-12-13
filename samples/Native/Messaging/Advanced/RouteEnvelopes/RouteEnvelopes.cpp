@@ -15,7 +15,7 @@ Prerequisites:
 
     Install the LwMQ SDK and WIL headers. No locator host is required. The
     sample builds a route record with the published wire layout. A running
-    LmqLocator.exe returns live routes from LmqLocatorResolveRoute; see the
+    lwmq-locator.exe returns live routes from LmqLocatorResolveRoute; see the
     ServiceDiscovery sample. The -moniker option inspects a moniker that
     another program produced.
 

@@ -248,3 +248,10 @@ File Size and Hashing
                             Hash,
                             &HashLength,
                             &FileSizeBytes);
+
+.. seealso::
+
+   * :doc:`../../guide/tutorial-files`
+     for a worked example of cleanup, file size, and hashing.
+   * :doc:`../hashing`
+     for computing checksums and authentication values over bytes in memory.
